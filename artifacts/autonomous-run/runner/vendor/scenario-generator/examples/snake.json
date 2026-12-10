@@ -1,0 +1,16 @@
+{
+  "arena": "snake",
+  "turns": 240,
+  "seeds": {"diagnostic": [201], "verification": [3301]},
+  "schedule_seed": 12037,
+  "switch": {"tick": 120, "jitter": 0},
+  "rules": {
+    "common": {"regular_reward": 3, "collision_penalty": 5, "respawn_delay": 3, "horizontal_wrap": false},
+    "A": {"premium_reward": 2},
+    "B": {"premium_reward": 12}
+  },
+  "candidates": {
+    "low": {"rule_estimates": [{"rule": "premium_reward", "value": 2}]},
+    "high": {"rule_estimates": [{"rule": "premium_reward", "value": 12}]}
+  }
+}

@@ -1,0 +1,1721 @@
+{
+  "late_changed_matches_retained_without_actionable_signal": 8,
+  "matches": 70,
+  "stock_fixed_matches_identical_points": 16,
+  "summaries": {
+    "compact": {
+      "comparisons": [
+        {
+          "candidate": "full",
+          "control": "high",
+          "mean_delta": 48.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 44,
+              "phase_deltas": [
+                16,
+                28
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 53,
+              "phase_deltas": [
+                20,
+                33
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AA"
+        },
+        {
+          "candidate": "full",
+          "control": "low",
+          "mean_delta": 0,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AA"
+        },
+        {
+          "candidate": "low",
+          "control": "high",
+          "mean_delta": 48.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 44,
+              "phase_deltas": [
+                16,
+                28
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 53,
+              "phase_deltas": [
+                20,
+                33
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AA"
+        },
+        {
+          "candidate": "full",
+          "control": "high",
+          "mean_delta": 33,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 73,
+              "phase_deltas": [
+                16,
+                57
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": -7,
+              "phase_deltas": [
+                20,
+                -27
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "full",
+          "control": "instant",
+          "mean_delta": -15,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 39,
+              "phase_deltas": [
+                0,
+                39
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": -69,
+              "phase_deltas": [
+                0,
+                -69
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "full",
+          "control": "low",
+          "mean_delta": 34.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 69,
+              "phase_deltas": [
+                0,
+                69
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "instant",
+          "control": "high",
+          "mean_delta": 48,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 34,
+              "phase_deltas": [
+                16,
+                18
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 62,
+              "phase_deltas": [
+                20,
+                42
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "instant",
+          "control": "low",
+          "mean_delta": 49.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 30,
+              "phase_deltas": [
+                0,
+                30
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 69,
+              "phase_deltas": [
+                0,
+                69
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "low",
+          "control": "high",
+          "mean_delta": -1.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 4,
+              "phase_deltas": [
+                16,
+                -12
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": -7,
+              "phase_deltas": [
+                20,
+                -27
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "full",
+          "control": "high",
+          "mean_delta": 3,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 6,
+              "phase_deltas": [
+                0,
+                6
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "full",
+          "control": "instant",
+          "mean_delta": -18,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": -7,
+              "phase_deltas": [
+                0,
+                -7
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": -29,
+              "phase_deltas": [
+                0,
+                -29
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "full",
+          "control": "low",
+          "mean_delta": -23.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 53,
+              "phase_deltas": [
+                52,
+                1
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": -100,
+              "phase_deltas": [
+                -53,
+                -47
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "high",
+          "control": "low",
+          "mean_delta": -26.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 47,
+              "phase_deltas": [
+                52,
+                -5
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": -100,
+              "phase_deltas": [
+                -53,
+                -47
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "instant",
+          "control": "high",
+          "mean_delta": 21,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 13,
+              "phase_deltas": [
+                0,
+                13
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 29,
+              "phase_deltas": [
+                0,
+                29
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "instant",
+          "control": "low",
+          "mean_delta": -5.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 60,
+              "phase_deltas": [
+                52,
+                8
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": -71,
+              "phase_deltas": [
+                -53,
+                -18
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "full",
+          "control": "high",
+          "mean_delta": 0,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BB"
+        },
+        {
+          "candidate": "full",
+          "control": "low",
+          "mean_delta": -1.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 57,
+              "phase_deltas": [
+                52,
+                5
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": -60,
+              "phase_deltas": [
+                -53,
+                -7
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BB"
+        },
+        {
+          "candidate": "high",
+          "control": "low",
+          "mean_delta": -1.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 57,
+              "phase_deltas": [
+                52,
+                5
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": -60,
+              "phase_deltas": [
+                -53,
+                -7
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BB"
+        }
+      ],
+      "evidence": [
+        {
+          "arm": "full",
+          "insufficient_initial_pickups": null,
+          "matches": 2,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "AA"
+        },
+        {
+          "arm": "high",
+          "insufficient_initial_pickups": null,
+          "matches": 2,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "AA"
+        },
+        {
+          "arm": "low",
+          "insufficient_initial_pickups": null,
+          "matches": 2,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "AA"
+        },
+        {
+          "arm": "full",
+          "insufficient_initial_pickups": 1,
+          "matches": 2,
+          "no_actionable_post_change_witness": 0,
+          "no_confirmed_change": 1,
+          "scenario": "AB"
+        },
+        {
+          "arm": "high",
+          "insufficient_initial_pickups": 0,
+          "matches": 2,
+          "no_actionable_post_change_witness": 0,
+          "no_confirmed_change": null,
+          "scenario": "AB"
+        },
+        {
+          "arm": "instant",
+          "insufficient_initial_pickups": 1,
+          "matches": 2,
+          "no_actionable_post_change_witness": 0,
+          "no_confirmed_change": null,
+          "scenario": "AB"
+        },
+        {
+          "arm": "low",
+          "insufficient_initial_pickups": 1,
+          "matches": 2,
+          "no_actionable_post_change_witness": 0,
+          "no_confirmed_change": null,
+          "scenario": "AB"
+        },
+        {
+          "arm": "full",
+          "insufficient_initial_pickups": 1,
+          "matches": 2,
+          "no_actionable_post_change_witness": 0,
+          "no_confirmed_change": 1,
+          "scenario": "BA"
+        },
+        {
+          "arm": "high",
+          "insufficient_initial_pickups": 1,
+          "matches": 2,
+          "no_actionable_post_change_witness": 0,
+          "no_confirmed_change": null,
+          "scenario": "BA"
+        },
+        {
+          "arm": "instant",
+          "insufficient_initial_pickups": 1,
+          "matches": 2,
+          "no_actionable_post_change_witness": 0,
+          "no_confirmed_change": null,
+          "scenario": "BA"
+        },
+        {
+          "arm": "low",
+          "insufficient_initial_pickups": 0,
+          "matches": 2,
+          "no_actionable_post_change_witness": 0,
+          "no_confirmed_change": null,
+          "scenario": "BA"
+        },
+        {
+          "arm": "full",
+          "insufficient_initial_pickups": null,
+          "matches": 2,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "BB"
+        },
+        {
+          "arm": "high",
+          "insufficient_initial_pickups": null,
+          "matches": 2,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "BB"
+        },
+        {
+          "arm": "low",
+          "insufficient_initial_pickups": null,
+          "matches": 2,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "BB"
+        }
+      ],
+      "finished_matches": 28,
+      "holdout_seeds_not_used": [
+        4601,
+        4602,
+        4603,
+        4604,
+        4605,
+        4606,
+        4607,
+        4608
+      ],
+      "manifest_sha256": "a614ceb8ce975737d1c62efadce20eb052dff217bbd7a242b2a1b743d1dd96b5",
+      "phase_ticks": [
+        116,
+        120
+      ],
+      "planned_seeds": [
+        201,
+        202
+      ],
+      "roster": "compact",
+      "split": "diagnostic"
+    },
+    "expanded": {
+      "comparisons": [
+        {
+          "candidate": "full",
+          "control": "high",
+          "mean_delta": 58,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": -12,
+              "phase_deltas": [
+                -6,
+                -6
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 128,
+              "phase_deltas": [
+                49,
+                79
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AA"
+        },
+        {
+          "candidate": "full",
+          "control": "low",
+          "mean_delta": 0,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AA"
+        },
+        {
+          "candidate": "low",
+          "control": "high",
+          "mean_delta": 58,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": -12,
+              "phase_deltas": [
+                -6,
+                -6
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 128,
+              "phase_deltas": [
+                49,
+                79
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AA"
+        },
+        {
+          "candidate": "full",
+          "control": "high",
+          "mean_delta": 21,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 20,
+              "phase_deltas": [
+                -6,
+                26
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 22,
+              "phase_deltas": [
+                49,
+                -27
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "full",
+          "control": "instant",
+          "mean_delta": 5.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": -27,
+              "phase_deltas": [
+                0,
+                -27
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 38,
+              "phase_deltas": [
+                0,
+                38
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "full",
+          "control": "low",
+          "mean_delta": 47,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 18,
+              "phase_deltas": [
+                0,
+                18
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 76,
+              "phase_deltas": [
+                0,
+                76
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "instant",
+          "control": "high",
+          "mean_delta": 15.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 47,
+              "phase_deltas": [
+                -6,
+                53
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": -16,
+              "phase_deltas": [
+                49,
+                -65
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "instant",
+          "control": "low",
+          "mean_delta": 41.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 45,
+              "phase_deltas": [
+                0,
+                45
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 38,
+              "phase_deltas": [
+                0,
+                38
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "low",
+          "control": "high",
+          "mean_delta": -26,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 2,
+              "phase_deltas": [
+                -6,
+                8
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": -54,
+              "phase_deltas": [
+                49,
+                -103
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "full",
+          "control": "high",
+          "mean_delta": 62.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 77,
+              "phase_deltas": [
+                0,
+                77
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 48,
+              "phase_deltas": [
+                0,
+                48
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "full",
+          "control": "instant",
+          "mean_delta": 36.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 53,
+              "phase_deltas": [
+                0,
+                53
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 20,
+              "phase_deltas": [
+                0,
+                20
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "full",
+          "control": "low",
+          "mean_delta": -9.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": -26,
+              "phase_deltas": [
+                -39,
+                13
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 7,
+              "phase_deltas": [
+                7,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "high",
+          "control": "low",
+          "mean_delta": -72,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": -103,
+              "phase_deltas": [
+                -39,
+                -64
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": -41,
+              "phase_deltas": [
+                7,
+                -48
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "instant",
+          "control": "high",
+          "mean_delta": 26,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 24,
+              "phase_deltas": [
+                0,
+                24
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 28,
+              "phase_deltas": [
+                0,
+                28
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "instant",
+          "control": "low",
+          "mean_delta": -46,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": -79,
+              "phase_deltas": [
+                -39,
+                -40
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": -13,
+              "phase_deltas": [
+                7,
+                -20
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "full",
+          "control": "high",
+          "mean_delta": 0,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BB"
+        },
+        {
+          "candidate": "full",
+          "control": "low",
+          "mean_delta": 23.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": -11,
+              "phase_deltas": [
+                -39,
+                28
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 58,
+              "phase_deltas": [
+                7,
+                51
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BB"
+        },
+        {
+          "candidate": "high",
+          "control": "low",
+          "mean_delta": 23.5,
+          "n_pairs": 2,
+          "pairs": [
+            {
+              "delta": -11,
+              "phase_deltas": [
+                -39,
+                28
+              ],
+              "phase_tick": 116,
+              "seed": 201
+            },
+            {
+              "delta": 58,
+              "phase_deltas": [
+                7,
+                51
+              ],
+              "phase_tick": 120,
+              "seed": 202
+            }
+          ],
+          "scenario": "BB"
+        }
+      ],
+      "evidence": [
+        {
+          "arm": "full",
+          "insufficient_initial_pickups": null,
+          "matches": 2,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "AA"
+        },
+        {
+          "arm": "high",
+          "insufficient_initial_pickups": null,
+          "matches": 2,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "AA"
+        },
+        {
+          "arm": "low",
+          "insufficient_initial_pickups": null,
+          "matches": 2,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "AA"
+        },
+        {
+          "arm": "full",
+          "insufficient_initial_pickups": 0,
+          "matches": 2,
+          "no_actionable_post_change_witness": 0,
+          "no_confirmed_change": 0,
+          "scenario": "AB"
+        },
+        {
+          "arm": "high",
+          "insufficient_initial_pickups": 0,
+          "matches": 2,
+          "no_actionable_post_change_witness": 0,
+          "no_confirmed_change": null,
+          "scenario": "AB"
+        },
+        {
+          "arm": "instant",
+          "insufficient_initial_pickups": 0,
+          "matches": 2,
+          "no_actionable_post_change_witness": 0,
+          "no_confirmed_change": null,
+          "scenario": "AB"
+        },
+        {
+          "arm": "low",
+          "insufficient_initial_pickups": 0,
+          "matches": 2,
+          "no_actionable_post_change_witness": 0,
+          "no_confirmed_change": null,
+          "scenario": "AB"
+        },
+        {
+          "arm": "full",
+          "insufficient_initial_pickups": 0,
+          "matches": 2,
+          "no_actionable_post_change_witness": 0,
+          "no_confirmed_change": 0,
+          "scenario": "BA"
+        },
+        {
+          "arm": "high",
+          "insufficient_initial_pickups": 0,
+          "matches": 2,
+          "no_actionable_post_change_witness": 0,
+          "no_confirmed_change": null,
+          "scenario": "BA"
+        },
+        {
+          "arm": "instant",
+          "insufficient_initial_pickups": 0,
+          "matches": 2,
+          "no_actionable_post_change_witness": 0,
+          "no_confirmed_change": null,
+          "scenario": "BA"
+        },
+        {
+          "arm": "low",
+          "insufficient_initial_pickups": 0,
+          "matches": 2,
+          "no_actionable_post_change_witness": 0,
+          "no_confirmed_change": null,
+          "scenario": "BA"
+        },
+        {
+          "arm": "full",
+          "insufficient_initial_pickups": null,
+          "matches": 2,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "BB"
+        },
+        {
+          "arm": "high",
+          "insufficient_initial_pickups": null,
+          "matches": 2,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "BB"
+        },
+        {
+          "arm": "low",
+          "insufficient_initial_pickups": null,
+          "matches": 2,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "BB"
+        }
+      ],
+      "finished_matches": 28,
+      "holdout_seeds_not_used": [
+        4601,
+        4602,
+        4603,
+        4604,
+        4605,
+        4606,
+        4607,
+        4608
+      ],
+      "manifest_sha256": "58c655f4215303d1b9c7e2ef505ac72f89607a90e3ed167819ffc39d7ba768cb",
+      "phase_ticks": [
+        116,
+        120
+      ],
+      "planned_seeds": [
+        201,
+        202
+      ],
+      "roster": "expanded",
+      "split": "diagnostic"
+    },
+    "late": {
+      "comparisons": [
+        {
+          "candidate": "full",
+          "control": "high",
+          "mean_delta": -3,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": -3,
+              "phase_deltas": [
+                -3,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "AA"
+        },
+        {
+          "candidate": "full",
+          "control": "low",
+          "mean_delta": 0,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "AA"
+        },
+        {
+          "candidate": "low",
+          "control": "high",
+          "mean_delta": -3,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": -3,
+              "phase_deltas": [
+                -3,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "AA"
+        },
+        {
+          "candidate": "full",
+          "control": "high",
+          "mean_delta": -3,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": -3,
+              "phase_deltas": [
+                -3,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "full",
+          "control": "instant",
+          "mean_delta": 0,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "full",
+          "control": "low",
+          "mean_delta": 0,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "instant",
+          "control": "high",
+          "mean_delta": -3,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": -3,
+              "phase_deltas": [
+                -3,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "instant",
+          "control": "low",
+          "mean_delta": 0,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "low",
+          "control": "high",
+          "mean_delta": -3,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": -3,
+              "phase_deltas": [
+                -3,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "AB"
+        },
+        {
+          "candidate": "full",
+          "control": "high",
+          "mean_delta": 0,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "full",
+          "control": "instant",
+          "mean_delta": 0,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "full",
+          "control": "low",
+          "mean_delta": 126,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": 126,
+              "phase_deltas": [
+                126,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "high",
+          "control": "low",
+          "mean_delta": 126,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": 126,
+              "phase_deltas": [
+                126,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "instant",
+          "control": "high",
+          "mean_delta": 0,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "instant",
+          "control": "low",
+          "mean_delta": 126,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": 126,
+              "phase_deltas": [
+                126,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "BA"
+        },
+        {
+          "candidate": "full",
+          "control": "high",
+          "mean_delta": 0,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "BB"
+        },
+        {
+          "candidate": "full",
+          "control": "low",
+          "mean_delta": 126,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": 126,
+              "phase_deltas": [
+                126,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "BB"
+        },
+        {
+          "candidate": "high",
+          "control": "low",
+          "mean_delta": 126,
+          "n_pairs": 1,
+          "pairs": [
+            {
+              "delta": 126,
+              "phase_deltas": [
+                126,
+                0
+              ],
+              "phase_tick": 239,
+              "seed": 203
+            }
+          ],
+          "scenario": "BB"
+        }
+      ],
+      "evidence": [
+        {
+          "arm": "full",
+          "insufficient_initial_pickups": null,
+          "matches": 1,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "AA"
+        },
+        {
+          "arm": "high",
+          "insufficient_initial_pickups": null,
+          "matches": 1,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "AA"
+        },
+        {
+          "arm": "low",
+          "insufficient_initial_pickups": null,
+          "matches": 1,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "AA"
+        },
+        {
+          "arm": "full",
+          "insufficient_initial_pickups": 0,
+          "matches": 1,
+          "no_actionable_post_change_witness": 1,
+          "no_confirmed_change": 1,
+          "scenario": "AB"
+        },
+        {
+          "arm": "high",
+          "insufficient_initial_pickups": 0,
+          "matches": 1,
+          "no_actionable_post_change_witness": 1,
+          "no_confirmed_change": null,
+          "scenario": "AB"
+        },
+        {
+          "arm": "instant",
+          "insufficient_initial_pickups": 0,
+          "matches": 1,
+          "no_actionable_post_change_witness": 1,
+          "no_confirmed_change": null,
+          "scenario": "AB"
+        },
+        {
+          "arm": "low",
+          "insufficient_initial_pickups": 0,
+          "matches": 1,
+          "no_actionable_post_change_witness": 1,
+          "no_confirmed_change": null,
+          "scenario": "AB"
+        },
+        {
+          "arm": "full",
+          "insufficient_initial_pickups": 0,
+          "matches": 1,
+          "no_actionable_post_change_witness": 1,
+          "no_confirmed_change": 1,
+          "scenario": "BA"
+        },
+        {
+          "arm": "high",
+          "insufficient_initial_pickups": 0,
+          "matches": 1,
+          "no_actionable_post_change_witness": 1,
+          "no_confirmed_change": null,
+          "scenario": "BA"
+        },
+        {
+          "arm": "instant",
+          "insufficient_initial_pickups": 0,
+          "matches": 1,
+          "no_actionable_post_change_witness": 1,
+          "no_confirmed_change": null,
+          "scenario": "BA"
+        },
+        {
+          "arm": "low",
+          "insufficient_initial_pickups": 0,
+          "matches": 1,
+          "no_actionable_post_change_witness": 1,
+          "no_confirmed_change": null,
+          "scenario": "BA"
+        },
+        {
+          "arm": "full",
+          "insufficient_initial_pickups": null,
+          "matches": 1,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "BB"
+        },
+        {
+          "arm": "high",
+          "insufficient_initial_pickups": null,
+          "matches": 1,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "BB"
+        },
+        {
+          "arm": "low",
+          "insufficient_initial_pickups": null,
+          "matches": 1,
+          "no_actionable_post_change_witness": null,
+          "no_confirmed_change": null,
+          "scenario": "BB"
+        }
+      ],
+      "finished_matches": 14,
+      "holdout_seeds_not_used": [
+        4601,
+        4602,
+        4603,
+        4604,
+        4605,
+        4606,
+        4607,
+        4608
+      ],
+      "manifest_sha256": "e1f51320438d3f8dd9356644b935514a86c08c72634b5cf937e67f7ffefecd9e",
+      "phase_ticks": [
+        239
+      ],
+      "planned_seeds": [
+        203
+      ],
+      "roster": "compact",
+      "split": "diagnostic"
+    }
+  }
+}

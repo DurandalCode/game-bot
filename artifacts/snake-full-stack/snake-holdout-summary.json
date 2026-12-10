@@ -1,0 +1,3723 @@
+{
+  "clock": "logical",
+  "rosters": {
+    "compact": {
+      "evidence": {
+        "AA": {
+          "affected_seeds": {
+            "initial_short": [],
+            "no_actionable_witness": [],
+            "no_confirmed_change": []
+          },
+          "change_to_application": [],
+          "change_to_first_observation": [],
+          "confirmation_to_application": [],
+          "events": {
+            "confirmed_inputs": 1920,
+            "false_applications": 0,
+            "food_reward_witness": 94,
+            "ticks_worker_pending": 938
+          }
+        },
+        "AB": {
+          "affected_seeds": {
+            "initial_short": [
+              4601
+            ],
+            "no_actionable_witness": [],
+            "no_confirmed_change": [
+              4601
+            ]
+          },
+          "change_to_application": [
+            17,
+            18,
+            17,
+            32,
+            10,
+            21,
+            16
+          ],
+          "change_to_first_observation": [
+            91,
+            12,
+            11,
+            9,
+            9,
+            1,
+            3,
+            9
+          ],
+          "confirmation_to_application": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "events": {
+            "confirmed_inputs": 1920,
+            "decision_applied": 7,
+            "decision_keep": 7,
+            "false_applications": 0,
+            "false_detector_events": 0,
+            "false_recommendations": 0,
+            "food_reward_witness": 127,
+            "premium_confirmed": 7,
+            "premium_suspected": 7,
+            "recommendation_keep": 7,
+            "recommendation_switch": 7,
+            "rule_change": 14,
+            "ticks_worker_pending": 936
+          }
+        },
+        "BA": {
+          "affected_seeds": {
+            "initial_short": [],
+            "no_actionable_witness": [],
+            "no_confirmed_change": []
+          },
+          "change_to_application": [
+            64,
+            28,
+            47,
+            60,
+            96,
+            34,
+            16,
+            102
+          ],
+          "change_to_first_observation": [
+            47,
+            24,
+            16,
+            34,
+            20,
+            4,
+            7,
+            50
+          ],
+          "confirmation_to_application": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "events": {
+            "confirmed_inputs": 1914,
+            "decision_applied": 8,
+            "decision_keep": 8,
+            "false_applications": 0,
+            "false_detector_events": 0,
+            "false_recommendations": 0,
+            "food_reward_witness": 69,
+            "premium_confirmed": 8,
+            "premium_suspected": 8,
+            "recommendation_keep": 8,
+            "recommendation_switch": 8,
+            "rule_change": 16,
+            "ticks_worker_pending": 941
+          }
+        },
+        "BB": {
+          "affected_seeds": {
+            "initial_short": [],
+            "no_actionable_witness": [],
+            "no_confirmed_change": []
+          },
+          "change_to_application": [],
+          "change_to_first_observation": [],
+          "confirmation_to_application": [],
+          "events": {
+            "confirmed_inputs": 1911,
+            "false_applications": 0,
+            "food_reward_witness": 83,
+            "ticks_worker_pending": 935
+          }
+        }
+      },
+      "manifest_sha256": "a614ceb8ce975737d1c62efadce20eb052dff217bbd7a242b2a1b743d1dd96b5",
+      "matches": 112,
+      "pairs": {
+        "AA/full/high": {
+          "ci95": [
+            10.875,
+            41.25
+          ],
+          "losses": 1,
+          "mean": 26.375,
+          "median": 23.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 11,
+              "phase_deltas": [
+                9,
+                2
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 27,
+              "phase_deltas": [
+                15,
+                12
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 41,
+              "phase_deltas": [
+                10,
+                31
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 20,
+              "phase_deltas": [
+                38,
+                -18
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 50,
+              "phase_deltas": [
+                19,
+                31
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": -12,
+              "phase_deltas": [
+                -10,
+                -2
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 60,
+              "phase_deltas": [
+                30,
+                30
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 14,
+              "phase_deltas": [
+                3,
+                11
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            14.25,
+            12.125
+          ],
+          "ties": 0,
+          "wins": 7
+        },
+        "AA/full/low": {
+          "ci95": [
+            0,
+            0
+          ],
+          "losses": 0,
+          "mean": 0,
+          "median": 0.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            0,
+            0
+          ],
+          "ties": 8,
+          "wins": 0
+        },
+        "AA/low/high": {
+          "ci95": [
+            10.875,
+            41.25
+          ],
+          "losses": 1,
+          "mean": 26.375,
+          "median": 23.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 11,
+              "phase_deltas": [
+                9,
+                2
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 27,
+              "phase_deltas": [
+                15,
+                12
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 41,
+              "phase_deltas": [
+                10,
+                31
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 20,
+              "phase_deltas": [
+                38,
+                -18
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 50,
+              "phase_deltas": [
+                19,
+                31
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": -12,
+              "phase_deltas": [
+                -10,
+                -2
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 60,
+              "phase_deltas": [
+                30,
+                30
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 14,
+              "phase_deltas": [
+                3,
+                11
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            14.25,
+            12.125
+          ],
+          "ties": 0,
+          "wins": 7
+        },
+        "AB/full/high": {
+          "ci95": [
+            -30.625,
+            47.125
+          ],
+          "losses": 3,
+          "mean": 9,
+          "median": 15.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": -69,
+              "phase_deltas": [
+                9,
+                -78
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 48,
+              "phase_deltas": [
+                15,
+                33
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 103,
+              "phase_deltas": [
+                10,
+                93
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": -7,
+              "phase_deltas": [
+                38,
+                -45
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 43,
+              "phase_deltas": [
+                19,
+                24
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": -76,
+              "phase_deltas": [
+                -10,
+                -66
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 9,
+              "phase_deltas": [
+                30,
+                -21
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 21,
+              "phase_deltas": [
+                3,
+                18
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            14.25,
+            -5.25
+          ],
+          "ties": 0,
+          "wins": 5
+        },
+        "AB/full/instant": {
+          "ci95": [
+            -27.75,
+            40.125
+          ],
+          "losses": 4,
+          "mean": 4.875,
+          "median": -10.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": -48,
+              "phase_deltas": [
+                0,
+                -48
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": -36,
+              "phase_deltas": [
+                0,
+                -36
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 39,
+              "phase_deltas": [
+                0,
+                39
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": -36,
+              "phase_deltas": [
+                0,
+                -36
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 66,
+              "phase_deltas": [
+                0,
+                66
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 15,
+              "phase_deltas": [
+                0,
+                15
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": -42,
+              "phase_deltas": [
+                0,
+                -42
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 81,
+              "phase_deltas": [
+                0,
+                81
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            0,
+            4.875
+          ],
+          "ties": 0,
+          "wins": 4
+        },
+        "AB/full/low": {
+          "ci95": [
+            13.125,
+            45.75
+          ],
+          "losses": 0,
+          "mean": 28.875,
+          "median": 27.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 21,
+              "phase_deltas": [
+                0,
+                21
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 72,
+              "phase_deltas": [
+                0,
+                72
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 33,
+              "phase_deltas": [
+                0,
+                33
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 33,
+              "phase_deltas": [
+                0,
+                33
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 6,
+              "phase_deltas": [
+                0,
+                6
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 9,
+              "phase_deltas": [
+                0,
+                9
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 57,
+              "phase_deltas": [
+                0,
+                57
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            0,
+            28.875
+          ],
+          "ties": 1,
+          "wins": 7
+        },
+        "AB/instant/high": {
+          "ci95": [
+            -36.875,
+            43.625
+          ],
+          "losses": 4,
+          "mean": 4.125,
+          "median": 4.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": -21,
+              "phase_deltas": [
+                9,
+                -30
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 84,
+              "phase_deltas": [
+                15,
+                69
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 64,
+              "phase_deltas": [
+                10,
+                54
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 29,
+              "phase_deltas": [
+                38,
+                -9
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": -23,
+              "phase_deltas": [
+                19,
+                -42
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": -91,
+              "phase_deltas": [
+                -10,
+                -81
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 51,
+              "phase_deltas": [
+                30,
+                21
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": -60,
+              "phase_deltas": [
+                3,
+                -63
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            14.25,
+            -10.125
+          ],
+          "ties": 0,
+          "wins": 4
+        },
+        "AB/instant/low": {
+          "ci95": [
+            -2.625,
+            48
+          ],
+          "losses": 3,
+          "mean": 24,
+          "median": 40.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 48,
+              "phase_deltas": [
+                0,
+                48
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 57,
+              "phase_deltas": [
+                0,
+                57
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 33,
+              "phase_deltas": [
+                0,
+                33
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 69,
+              "phase_deltas": [
+                0,
+                69
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": -33,
+              "phase_deltas": [
+                0,
+                -33
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": -9,
+              "phase_deltas": [
+                0,
+                -9
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 51,
+              "phase_deltas": [
+                0,
+                51
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": -24,
+              "phase_deltas": [
+                0,
+                -24
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            0,
+            24
+          ],
+          "ties": 0,
+          "wins": 5
+        },
+        "AB/low/high": {
+          "ci95": [
+            -48.75,
+            7.125
+          ],
+          "losses": 4,
+          "mean": -19.875,
+          "median": -18.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": -69,
+              "phase_deltas": [
+                9,
+                -78
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 27,
+              "phase_deltas": [
+                15,
+                12
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 31,
+              "phase_deltas": [
+                10,
+                21
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": -40,
+              "phase_deltas": [
+                38,
+                -78
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 10,
+              "phase_deltas": [
+                19,
+                -9
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": -82,
+              "phase_deltas": [
+                -10,
+                -72
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                30,
+                -30
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": -36,
+              "phase_deltas": [
+                3,
+                -39
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            14.25,
+            -34.125
+          ],
+          "ties": 1,
+          "wins": 3
+        },
+        "BA/full/high": {
+          "ci95": [
+            -3.5,
+            17
+          ],
+          "losses": 2,
+          "mean": 6.125,
+          "median": 0.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 1,
+              "phase_deltas": [
+                0,
+                1
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 36,
+              "phase_deltas": [
+                0,
+                36
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 9,
+              "phase_deltas": [
+                0,
+                9
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": -11,
+              "phase_deltas": [
+                0,
+                -11
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 23,
+              "phase_deltas": [
+                0,
+                23
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": -9,
+              "phase_deltas": [
+                0,
+                -9
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            0,
+            6.125
+          ],
+          "ties": 2,
+          "wins": 4
+        },
+        "BA/full/instant": {
+          "ci95": [
+            -20.375,
+            -0.125
+          ],
+          "losses": 7,
+          "mean": -10.5,
+          "median": -12.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": -10,
+              "phase_deltas": [
+                0,
+                -10
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": -18,
+              "phase_deltas": [
+                0,
+                -18
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": -36,
+              "phase_deltas": [
+                0,
+                -36
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": -4,
+              "phase_deltas": [
+                0,
+                -4
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": -18,
+              "phase_deltas": [
+                0,
+                -18
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 18,
+              "phase_deltas": [
+                0,
+                18
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": -15,
+              "phase_deltas": [
+                0,
+                -15
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": -1,
+              "phase_deltas": [
+                0,
+                -1
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            0,
+            -10.5
+          ],
+          "ties": 0,
+          "wins": 1
+        },
+        "BA/full/low": {
+          "ci95": [
+            -23,
+            36.75
+          ],
+          "losses": 3,
+          "mean": 8,
+          "median": 18.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 22,
+              "phase_deltas": [
+                42,
+                -20
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 58,
+              "phase_deltas": [
+                51,
+                7
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": -65,
+              "phase_deltas": [
+                -33,
+                -32
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": -51,
+              "phase_deltas": [
+                -32,
+                -19
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 39,
+              "phase_deltas": [
+                60,
+                -21
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 15,
+              "phase_deltas": [
+                15,
+                0
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 57,
+              "phase_deltas": [
+                69,
+                -12
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": -11,
+              "phase_deltas": [
+                24,
+                -35
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            24.5,
+            -16.5
+          ],
+          "ties": 0,
+          "wins": 5
+        },
+        "BA/high/low": {
+          "ci95": [
+            -28.875,
+            32.25
+          ],
+          "losses": 4,
+          "mean": 1.875,
+          "median": 6.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 21,
+              "phase_deltas": [
+                42,
+                -21
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 22,
+              "phase_deltas": [
+                51,
+                -29
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": -65,
+              "phase_deltas": [
+                -33,
+                -32
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": -60,
+              "phase_deltas": [
+                -32,
+                -28
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 50,
+              "phase_deltas": [
+                60,
+                -10
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": -8,
+              "phase_deltas": [
+                15,
+                -23
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 66,
+              "phase_deltas": [
+                69,
+                -3
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": -11,
+              "phase_deltas": [
+                24,
+                -35
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            24.5,
+            -22.625
+          ],
+          "ties": 0,
+          "wins": 4
+        },
+        "BA/instant/high": {
+          "ci95": [
+            6.25,
+            29.5
+          ],
+          "losses": 0,
+          "mean": 16.625,
+          "median": 9.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 11,
+              "phase_deltas": [
+                0,
+                11
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 54,
+              "phase_deltas": [
+                0,
+                54
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 36,
+              "phase_deltas": [
+                0,
+                36
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 13,
+              "phase_deltas": [
+                0,
+                13
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 7,
+              "phase_deltas": [
+                0,
+                7
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 5,
+              "phase_deltas": [
+                0,
+                5
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 6,
+              "phase_deltas": [
+                0,
+                6
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 1,
+              "phase_deltas": [
+                0,
+                1
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            0,
+            16.625
+          ],
+          "ties": 0,
+          "wins": 8
+        },
+        "BA/instant/low": {
+          "ci95": [
+            -12.25,
+            48.875
+          ],
+          "losses": 4,
+          "mean": 18.5,
+          "median": 14.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 32,
+              "phase_deltas": [
+                42,
+                -10
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 76,
+              "phase_deltas": [
+                51,
+                25
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": -29,
+              "phase_deltas": [
+                -33,
+                4
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": -47,
+              "phase_deltas": [
+                -32,
+                -15
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 57,
+              "phase_deltas": [
+                60,
+                -3
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": -3,
+              "phase_deltas": [
+                15,
+                -18
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 72,
+              "phase_deltas": [
+                69,
+                3
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": -10,
+              "phase_deltas": [
+                24,
+                -34
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            24.5,
+            -6
+          ],
+          "ties": 0,
+          "wins": 4
+        },
+        "BB/full/high": {
+          "ci95": [
+            0,
+            0
+          ],
+          "losses": 0,
+          "mean": 0,
+          "median": 0.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            0,
+            0
+          ],
+          "ties": 8,
+          "wins": 0
+        },
+        "BB/full/low": {
+          "ci95": [
+            -5.25,
+            54.75
+          ],
+          "losses": 2,
+          "mean": 24.375,
+          "median": 25.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 1,
+              "phase_deltas": [
+                42,
+                -41
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 52,
+              "phase_deltas": [
+                51,
+                1
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": -45,
+              "phase_deltas": [
+                -33,
+                -12
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": -20,
+              "phase_deltas": [
+                -32,
+                12
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 60,
+              "phase_deltas": [
+                60,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 42,
+              "phase_deltas": [
+                15,
+                27
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 96,
+              "phase_deltas": [
+                69,
+                27
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 9,
+              "phase_deltas": [
+                24,
+                -15
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            24.5,
+            -0.125
+          ],
+          "ties": 0,
+          "wins": 6
+        },
+        "BB/high/low": {
+          "ci95": [
+            -5.25,
+            54.75
+          ],
+          "losses": 2,
+          "mean": 24.375,
+          "median": 25.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 1,
+              "phase_deltas": [
+                42,
+                -41
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 52,
+              "phase_deltas": [
+                51,
+                1
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": -45,
+              "phase_deltas": [
+                -33,
+                -12
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": -20,
+              "phase_deltas": [
+                -32,
+                12
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 60,
+              "phase_deltas": [
+                60,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 42,
+              "phase_deltas": [
+                15,
+                27
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 96,
+              "phase_deltas": [
+                69,
+                27
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 9,
+              "phase_deltas": [
+                24,
+                -15
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            24.5,
+            -0.125
+          ],
+          "ties": 0,
+          "wins": 6
+        }
+      },
+      "phase_ticks": [
+        118,
+        119,
+        120,
+        121,
+        122,
+        124
+      ],
+      "scores": {
+        "AA": {
+          "full": {
+            "points": 126.625,
+            "rank": 2,
+            "wins": 4
+          },
+          "high": {
+            "points": 100.25,
+            "rank": 3.875,
+            "wins": 0
+          },
+          "low": {
+            "points": 126.625,
+            "rank": 2,
+            "wins": 4
+          }
+        },
+        "AB": {
+          "full": {
+            "points": 219.25,
+            "rank": 1.625,
+            "wins": 6
+          },
+          "high": {
+            "points": 210.25,
+            "rank": 1.625,
+            "wins": 6
+          },
+          "instant": {
+            "points": 214.375,
+            "rank": 1.5,
+            "wins": 5
+          },
+          "low": {
+            "points": 190.375,
+            "rank": 2.375,
+            "wins": 3
+          }
+        },
+        "BA": {
+          "full": {
+            "points": 170.25,
+            "rank": 2,
+            "wins": 4
+          },
+          "high": {
+            "points": 164.125,
+            "rank": 2,
+            "wins": 4
+          },
+          "instant": {
+            "points": 180.75,
+            "rank": 1.875,
+            "wins": 4
+          },
+          "low": {
+            "points": 162.25,
+            "rank": 2.5,
+            "wins": 2
+          }
+        },
+        "BB": {
+          "full": {
+            "points": 206.625,
+            "rank": 1.875,
+            "wins": 5
+          },
+          "high": {
+            "points": 206.625,
+            "rank": 1.875,
+            "wins": 5
+          },
+          "low": {
+            "points": 182.25,
+            "rank": 3.375,
+            "wins": 1
+          }
+        }
+      },
+      "verified_ticks": 26880
+    },
+    "expanded": {
+      "evidence": {
+        "AA": {
+          "affected_seeds": {
+            "initial_short": [],
+            "no_actionable_witness": [],
+            "no_confirmed_change": []
+          },
+          "change_to_application": [],
+          "change_to_first_observation": [],
+          "confirmation_to_application": [],
+          "events": {
+            "confirmed_inputs": 1910,
+            "false_applications": 0,
+            "food_reward_witness": 112,
+            "ticks_worker_pending": 1732
+          }
+        },
+        "AB": {
+          "affected_seeds": {
+            "initial_short": [],
+            "no_actionable_witness": [],
+            "no_confirmed_change": []
+          },
+          "change_to_application": [
+            59,
+            46,
+            45,
+            27,
+            66,
+            85,
+            13,
+            5
+          ],
+          "change_to_first_observation": [
+            2,
+            42,
+            9,
+            6,
+            42,
+            15,
+            3,
+            1
+          ],
+          "confirmation_to_application": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "events": {
+            "confirmed_inputs": 1911,
+            "decision_applied": 8,
+            "decision_keep": 8,
+            "false_applications": 0,
+            "false_detector_events": 0,
+            "false_recommendations": 0,
+            "food_reward_witness": 123,
+            "premium_confirmed": 8,
+            "premium_suspected": 8,
+            "recommendation_keep": 8,
+            "recommendation_switch": 8,
+            "rule_change": 16,
+            "ticks_worker_pending": 1734
+          }
+        },
+        "BA": {
+          "affected_seeds": {
+            "initial_short": [],
+            "no_actionable_witness": [],
+            "no_confirmed_change": []
+          },
+          "change_to_application": [
+            44,
+            69,
+            21,
+            55,
+            34,
+            34,
+            25,
+            44
+          ],
+          "change_to_first_observation": [
+            17,
+            53,
+            13,
+            10,
+            14,
+            13,
+            16,
+            12
+          ],
+          "confirmation_to_application": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "events": {
+            "confirmed_inputs": 1887,
+            "decision_applied": 8,
+            "decision_keep": 8,
+            "false_applications": 0,
+            "false_detector_events": 0,
+            "false_recommendations": 0,
+            "food_reward_witness": 124,
+            "premium_confirmed": 8,
+            "premium_suspected": 8,
+            "recommendation_keep": 8,
+            "recommendation_switch": 8,
+            "rule_change": 16,
+            "ticks_worker_pending": 1715
+          }
+        },
+        "BB": {
+          "affected_seeds": {
+            "initial_short": [],
+            "no_actionable_witness": [],
+            "no_confirmed_change": []
+          },
+          "change_to_application": [],
+          "change_to_first_observation": [],
+          "confirmation_to_application": [],
+          "events": {
+            "confirmed_inputs": 1866,
+            "false_applications": 0,
+            "food_reward_witness": 136,
+            "ticks_worker_pending": 1701
+          }
+        }
+      },
+      "manifest_sha256": "58c655f4215303d1b9c7e2ef505ac72f89607a90e3ed167819ffc39d7ba768cb",
+      "matches": 112,
+      "pairs": {
+        "AA/full/high": {
+          "ci95": [
+            40.125,
+            94.875
+          ],
+          "losses": 0,
+          "mean": 67.875,
+          "median": 73.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 128,
+              "phase_deltas": [
+                79,
+                49
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 61,
+              "phase_deltas": [
+                52,
+                9
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 85,
+              "phase_deltas": [
+                21,
+                64
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 110,
+              "phase_deltas": [
+                49,
+                61
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 9,
+              "phase_deltas": [
+                -2,
+                11
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 88,
+              "phase_deltas": [
+                59,
+                29
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 18,
+              "phase_deltas": [
+                7,
+                11
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 44,
+              "phase_deltas": [
+                9,
+                35
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            34.25,
+            33.625
+          ],
+          "ties": 0,
+          "wins": 8
+        },
+        "AA/full/low": {
+          "ci95": [
+            0,
+            0
+          ],
+          "losses": 0,
+          "mean": 0,
+          "median": 0.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            0,
+            0
+          ],
+          "ties": 8,
+          "wins": 0
+        },
+        "AA/low/high": {
+          "ci95": [
+            40.125,
+            94.875
+          ],
+          "losses": 0,
+          "mean": 67.875,
+          "median": 73.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 128,
+              "phase_deltas": [
+                79,
+                49
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 61,
+              "phase_deltas": [
+                52,
+                9
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 85,
+              "phase_deltas": [
+                21,
+                64
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 110,
+              "phase_deltas": [
+                49,
+                61
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 9,
+              "phase_deltas": [
+                -2,
+                11
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 88,
+              "phase_deltas": [
+                59,
+                29
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 18,
+              "phase_deltas": [
+                7,
+                11
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 44,
+              "phase_deltas": [
+                9,
+                35
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            34.25,
+            33.625
+          ],
+          "ties": 0,
+          "wins": 8
+        },
+        "AB/full/high": {
+          "ci95": [
+            -22,
+            56
+          ],
+          "losses": 3,
+          "mean": 17.375,
+          "median": 17.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 28,
+              "phase_deltas": [
+                79,
+                -51
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 111,
+              "phase_deltas": [
+                52,
+                59
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 6,
+              "phase_deltas": [
+                21,
+                -15
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 34,
+              "phase_deltas": [
+                49,
+                -15
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": -42,
+              "phase_deltas": [
+                -2,
+                -40
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 80,
+              "phase_deltas": [
+                59,
+                21
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": -3,
+              "phase_deltas": [
+                7,
+                -10
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": -75,
+              "phase_deltas": [
+                9,
+                -84
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            34.25,
+            -16.875
+          ],
+          "ties": 0,
+          "wins": 5
+        },
+        "AB/full/instant": {
+          "ci95": [
+            -59,
+            41.375
+          ],
+          "losses": 4,
+          "mean": -9,
+          "median": -7.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 107,
+              "phase_deltas": [
+                0,
+                107
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 20,
+              "phase_deltas": [
+                0,
+                20
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": -141,
+              "phase_deltas": [
+                0,
+                -141
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": -51,
+              "phase_deltas": [
+                0,
+                -51
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 47,
+              "phase_deltas": [
+                0,
+                47
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 39,
+              "phase_deltas": [
+                0,
+                39
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": -59,
+              "phase_deltas": [
+                0,
+                -59
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": -34,
+              "phase_deltas": [
+                0,
+                -34
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            0,
+            -9
+          ],
+          "ties": 0,
+          "wins": 4
+        },
+        "AB/full/low": {
+          "ci95": [
+            -20.625,
+            36
+          ],
+          "losses": 2,
+          "mean": 10.125,
+          "median": 13.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 75,
+              "phase_deltas": [
+                0,
+                75
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 9,
+              "phase_deltas": [
+                0,
+                9
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 9,
+              "phase_deltas": [
+                0,
+                9
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 30,
+              "phase_deltas": [
+                0,
+                30
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 24,
+              "phase_deltas": [
+                0,
+                24
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": -3,
+              "phase_deltas": [
+                0,
+                -3
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": -81,
+              "phase_deltas": [
+                0,
+                -81
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 18,
+              "phase_deltas": [
+                0,
+                18
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            0,
+            10.125
+          ],
+          "ties": 0,
+          "wins": 6
+        },
+        "AB/instant/high": {
+          "ci95": [
+            -30.5,
+            80
+          ],
+          "losses": 3,
+          "mean": 26.375,
+          "median": 48.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": -79,
+              "phase_deltas": [
+                79,
+                -158
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 91,
+              "phase_deltas": [
+                52,
+                39
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 147,
+              "phase_deltas": [
+                21,
+                126
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 85,
+              "phase_deltas": [
+                49,
+                36
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": -89,
+              "phase_deltas": [
+                -2,
+                -87
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 41,
+              "phase_deltas": [
+                59,
+                -18
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 56,
+              "phase_deltas": [
+                7,
+                49
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": -41,
+              "phase_deltas": [
+                9,
+                -50
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            34.25,
+            -7.875
+          ],
+          "ties": 0,
+          "wins": 5
+        },
+        "AB/instant/low": {
+          "ci95": [
+            -20.625,
+            65.25
+          ],
+          "losses": 5,
+          "mean": 19.125,
+          "median": -16.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": -32,
+              "phase_deltas": [
+                0,
+                -32
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": -11,
+              "phase_deltas": [
+                0,
+                -11
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 150,
+              "phase_deltas": [
+                0,
+                150
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 81,
+              "phase_deltas": [
+                0,
+                81
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": -23,
+              "phase_deltas": [
+                0,
+                -23
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": -42,
+              "phase_deltas": [
+                0,
+                -42
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": -22,
+              "phase_deltas": [
+                0,
+                -22
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 52,
+              "phase_deltas": [
+                0,
+                52
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            0,
+            19.125
+          ],
+          "ties": 0,
+          "wins": 3
+        },
+        "AB/low/high": {
+          "ci95": [
+            -39.75,
+            54.75
+          ],
+          "losses": 4,
+          "mean": 7.25,
+          "median": 0.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": -47,
+              "phase_deltas": [
+                79,
+                -126
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 102,
+              "phase_deltas": [
+                52,
+                50
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": -3,
+              "phase_deltas": [
+                21,
+                -24
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 4,
+              "phase_deltas": [
+                49,
+                -45
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": -66,
+              "phase_deltas": [
+                -2,
+                -64
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 83,
+              "phase_deltas": [
+                59,
+                24
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 78,
+              "phase_deltas": [
+                7,
+                71
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": -93,
+              "phase_deltas": [
+                9,
+                -102
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            34.25,
+            -27
+          ],
+          "ties": 0,
+          "wins": 4
+        },
+        "BA/full/high": {
+          "ci95": [
+            16.875,
+            35.5
+          ],
+          "losses": 0,
+          "mean": 25.625,
+          "median": 23.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 28,
+              "phase_deltas": [
+                0,
+                28
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 25,
+              "phase_deltas": [
+                0,
+                25
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 51,
+              "phase_deltas": [
+                0,
+                51
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 22,
+              "phase_deltas": [
+                0,
+                22
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 17,
+              "phase_deltas": [
+                0,
+                17
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 42,
+              "phase_deltas": [
+                0,
+                42
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 14,
+              "phase_deltas": [
+                0,
+                14
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 6,
+              "phase_deltas": [
+                0,
+                6
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            0,
+            25.625
+          ],
+          "ties": 0,
+          "wins": 8
+        },
+        "BA/full/instant": {
+          "ci95": [
+            -15.875,
+            2.125
+          ],
+          "losses": 4,
+          "mean": -6.875,
+          "median": -6.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 3,
+              "phase_deltas": [
+                0,
+                3
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 15,
+              "phase_deltas": [
+                0,
+                15
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": -26,
+              "phase_deltas": [
+                0,
+                -26
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": -12,
+              "phase_deltas": [
+                0,
+                -12
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 2,
+              "phase_deltas": [
+                0,
+                2
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": -22,
+              "phase_deltas": [
+                0,
+                -22
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": -15,
+              "phase_deltas": [
+                0,
+                -15
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            0,
+            -6.875
+          ],
+          "ties": 1,
+          "wins": 3
+        },
+        "BA/full/low": {
+          "ci95": [
+            -33.5,
+            33.75
+          ],
+          "losses": 4,
+          "mean": 0.75,
+          "median": -5.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 12,
+              "phase_deltas": [
+                56,
+                -44
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": -84,
+              "phase_deltas": [
+                -79,
+                -5
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": -27,
+              "phase_deltas": [
+                -43,
+                16
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": -22,
+              "phase_deltas": [
+                -27,
+                5
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 69,
+              "phase_deltas": [
+                115,
+                -46
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 40,
+              "phase_deltas": [
+                7,
+                33
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 55,
+              "phase_deltas": [
+                67,
+                -12
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": -37,
+              "phase_deltas": [
+                30,
+                -67
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            15.75,
+            -15
+          ],
+          "ties": 0,
+          "wins": 4
+        },
+        "BA/high/low": {
+          "ci95": [
+            -60.25,
+            10.25
+          ],
+          "losses": 6,
+          "mean": -24.875,
+          "median": -29.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": -16,
+              "phase_deltas": [
+                56,
+                -72
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": -109,
+              "phase_deltas": [
+                -79,
+                -30
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": -78,
+              "phase_deltas": [
+                -43,
+                -35
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": -44,
+              "phase_deltas": [
+                -27,
+                -17
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 52,
+              "phase_deltas": [
+                115,
+                -63
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": -2,
+              "phase_deltas": [
+                7,
+                -9
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 41,
+              "phase_deltas": [
+                67,
+                -26
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": -43,
+              "phase_deltas": [
+                30,
+                -73
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            15.75,
+            -40.625
+          ],
+          "ties": 0,
+          "wins": 2
+        },
+        "BA/instant/high": {
+          "ci95": [
+            26.875,
+            38.375
+          ],
+          "losses": 0,
+          "mean": 32.5,
+          "median": 32.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 25,
+              "phase_deltas": [
+                0,
+                25
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 25,
+              "phase_deltas": [
+                0,
+                25
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 36,
+              "phase_deltas": [
+                0,
+                36
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 48,
+              "phase_deltas": [
+                0,
+                48
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 29,
+              "phase_deltas": [
+                0,
+                29
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 40,
+              "phase_deltas": [
+                0,
+                40
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 36,
+              "phase_deltas": [
+                0,
+                36
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 21,
+              "phase_deltas": [
+                0,
+                21
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            0,
+            32.5
+          ],
+          "ties": 0,
+          "wins": 8
+        },
+        "BA/instant/low": {
+          "ci95": [
+            -29.375,
+            43.875
+          ],
+          "losses": 3,
+          "mean": 7.625,
+          "median": 6.5,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 9,
+              "phase_deltas": [
+                56,
+                -47
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": -84,
+              "phase_deltas": [
+                -79,
+                -5
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": -42,
+              "phase_deltas": [
+                -43,
+                1
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 4,
+              "phase_deltas": [
+                -27,
+                31
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 81,
+              "phase_deltas": [
+                115,
+                -34
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 38,
+              "phase_deltas": [
+                7,
+                31
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 77,
+              "phase_deltas": [
+                67,
+                10
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": -22,
+              "phase_deltas": [
+                30,
+                -52
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            15.75,
+            -8.125
+          ],
+          "ties": 0,
+          "wins": 5
+        },
+        "BB/full/high": {
+          "ci95": [
+            0,
+            0
+          ],
+          "losses": 0,
+          "mean": 0,
+          "median": 0.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 0,
+              "phase_deltas": [
+                0,
+                0
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            0,
+            0
+          ],
+          "ties": 8,
+          "wins": 0
+        },
+        "BB/full/low": {
+          "ci95": [
+            -45.625,
+            98.375
+          ],
+          "losses": 2,
+          "mean": 28,
+          "median": 40.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 59,
+              "phase_deltas": [
+                56,
+                3
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": -121,
+              "phase_deltas": [
+                -79,
+                -42
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 52,
+              "phase_deltas": [
+                -43,
+                95
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": -136,
+              "phase_deltas": [
+                -27,
+                -109
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 153,
+              "phase_deltas": [
+                115,
+                38
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 19,
+              "phase_deltas": [
+                7,
+                12
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 170,
+              "phase_deltas": [
+                67,
+                103
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 28,
+              "phase_deltas": [
+                30,
+                -2
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            15.75,
+            12.25
+          ],
+          "ties": 0,
+          "wins": 6
+        },
+        "BB/high/low": {
+          "ci95": [
+            -45.625,
+            98.375
+          ],
+          "losses": 2,
+          "mean": 28,
+          "median": 40.0,
+          "pairs": 8,
+          "per_seed": [
+            {
+              "delta": 59,
+              "phase_deltas": [
+                56,
+                3
+              ],
+              "phase_tick": 120,
+              "seed": 4601
+            },
+            {
+              "delta": -121,
+              "phase_deltas": [
+                -79,
+                -42
+              ],
+              "phase_tick": 119,
+              "seed": 4602
+            },
+            {
+              "delta": 52,
+              "phase_deltas": [
+                -43,
+                95
+              ],
+              "phase_tick": 118,
+              "seed": 4603
+            },
+            {
+              "delta": -136,
+              "phase_deltas": [
+                -27,
+                -109
+              ],
+              "phase_tick": 121,
+              "seed": 4604
+            },
+            {
+              "delta": 153,
+              "phase_deltas": [
+                115,
+                38
+              ],
+              "phase_tick": 120,
+              "seed": 4605
+            },
+            {
+              "delta": 19,
+              "phase_deltas": [
+                7,
+                12
+              ],
+              "phase_tick": 119,
+              "seed": 4606
+            },
+            {
+              "delta": 170,
+              "phase_deltas": [
+                67,
+                103
+              ],
+              "phase_tick": 124,
+              "seed": 4607
+            },
+            {
+              "delta": 28,
+              "phase_deltas": [
+                30,
+                -2
+              ],
+              "phase_tick": 122,
+              "seed": 4608
+            }
+          ],
+          "phases": [
+            15.75,
+            12.25
+          ],
+          "ties": 0,
+          "wins": 6
+        }
+      },
+      "phase_ticks": [
+        118,
+        119,
+        120,
+        121,
+        122,
+        124
+      ],
+      "scores": {
+        "AA": {
+          "full": {
+            "points": 177.75,
+            "rank": 6.625,
+            "wins": 1
+          },
+          "high": {
+            "points": 109.875,
+            "rank": 12.625,
+            "wins": 0
+          },
+          "low": {
+            "points": 177.75,
+            "rank": 6.625,
+            "wins": 1
+          }
+        },
+        "AB": {
+          "full": {
+            "points": 233.625,
+            "rank": 8.875,
+            "wins": 0
+          },
+          "high": {
+            "points": 216.25,
+            "rank": 8.75,
+            "wins": 0
+          },
+          "instant": {
+            "points": 242.625,
+            "rank": 7.875,
+            "wins": 0
+          },
+          "low": {
+            "points": 223.5,
+            "rank": 9.375,
+            "wins": 0
+          }
+        },
+        "BA": {
+          "full": {
+            "points": 219.25,
+            "rank": 7.375,
+            "wins": 0
+          },
+          "high": {
+            "points": 193.625,
+            "rank": 8.75,
+            "wins": 0
+          },
+          "instant": {
+            "points": 226.125,
+            "rank": 7.25,
+            "wins": 0
+          },
+          "low": {
+            "points": 218.5,
+            "rank": 8,
+            "wins": 0
+          }
+        },
+        "BB": {
+          "full": {
+            "points": 260.625,
+            "rank": 7.75,
+            "wins": 1
+          },
+          "high": {
+            "points": 260.625,
+            "rank": 7.75,
+            "wins": 1
+          },
+          "low": {
+            "points": 232.625,
+            "rank": 10.25,
+            "wins": 0
+          }
+        }
+      },
+      "verified_ticks": 26880
+    }
+  },
+  "seeds": [
+    4601,
+    4602,
+    4603,
+    4604,
+    4605,
+    4606,
+    4607,
+    4608
+  ]
+}

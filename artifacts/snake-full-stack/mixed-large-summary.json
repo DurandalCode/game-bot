@@ -1,0 +1,1871 @@
+{
+  "matches": 100,
+  "checked_ticks": 17760,
+  "pairs_in_live_report": 50,
+  "logical_stages": {
+    "first": {
+      "scores": {
+        "8/full": {
+          "mean_points": 122.5,
+          "mean_rank": 12.25,
+          "pressure": 0.0,
+          "matches": 4
+        },
+        "8/high": {
+          "mean_points": 125,
+          "mean_rank": 10,
+          "pressure": 0.0,
+          "matches": 4
+        },
+        "8/low": {
+          "mean_points": 142.75,
+          "mean_rank": 7.25,
+          "pressure": 0.0,
+          "matches": 4
+        },
+        "8/depth": {
+          "mean_points": 130.75,
+          "mean_rank": 8,
+          "pressure": 0.0,
+          "matches": 4
+        },
+        "4/high": {
+          "mean_points": 97,
+          "mean_rank": 16.5,
+          "pressure": 0.0,
+          "matches": 4
+        },
+        "4/full": {
+          "mean_points": 124.5,
+          "mean_rank": 9.75,
+          "pressure": 0.0,
+          "matches": 4
+        },
+        "4/depth": {
+          "mean_points": 131.75,
+          "mean_rank": 7.75,
+          "pressure": 0.001388888888888889,
+          "matches": 4
+        },
+        "4/low": {
+          "mean_points": 149,
+          "mean_rank": 5.25,
+          "pressure": 0.0,
+          "matches": 4
+        }
+      },
+      "paired_differences": [
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4801,
+          "control": "depth",
+          "delta": 10,
+          "phase_deltas": [
+            -5,
+            15
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4801,
+          "control": "low",
+          "delta": 12,
+          "phase_deltas": [
+            0,
+            12
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4801,
+          "control": "high",
+          "delta": -18,
+          "phase_deltas": [
+            3,
+            -21
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4801,
+          "control": "depth",
+          "delta": -36,
+          "phase_deltas": [
+            -18,
+            -18
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4801,
+          "control": "low",
+          "delta": -56,
+          "phase_deltas": [
+            -36,
+            -20
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4801,
+          "control": "high",
+          "delta": 7,
+          "phase_deltas": [
+            0,
+            7
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4801,
+          "control": "depth",
+          "delta": -16,
+          "phase_deltas": [
+            -24,
+            8
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4801,
+          "control": "low",
+          "delta": -27,
+          "phase_deltas": [
+            -18,
+            -9
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4801,
+          "control": "high",
+          "delta": 4,
+          "phase_deltas": [
+            0,
+            4
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4801,
+          "control": "depth",
+          "delta": 24,
+          "phase_deltas": [
+            1,
+            23
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4801,
+          "control": "low",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4801,
+          "control": "high",
+          "delta": 44,
+          "phase_deltas": [
+            17,
+            27
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4801,
+          "control": "depth",
+          "delta": -6,
+          "phase_deltas": [
+            -5,
+            -1
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4801,
+          "control": "low",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4801,
+          "control": "high",
+          "delta": 4,
+          "phase_deltas": [
+            3,
+            1
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4801,
+          "control": "depth",
+          "delta": -60,
+          "phase_deltas": [
+            -18,
+            -42
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4801,
+          "control": "low",
+          "delta": -75,
+          "phase_deltas": [
+            -36,
+            -39
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4801,
+          "control": "high",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4801,
+          "control": "depth",
+          "delta": -21,
+          "phase_deltas": [
+            -24,
+            3
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4801,
+          "control": "low",
+          "delta": -66,
+          "phase_deltas": [
+            -18,
+            -48
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4801,
+          "control": "high",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4801,
+          "control": "depth",
+          "delta": 43,
+          "phase_deltas": [
+            1,
+            42
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4801,
+          "control": "low",
+          "delta": 33,
+          "phase_deltas": [
+            0,
+            33
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4801,
+          "control": "high",
+          "delta": 59,
+          "phase_deltas": [
+            17,
+            42
+          ]
+        }
+      ]
+    },
+    "fresh": {
+      "scores": {
+        "4/low": {
+          "mean_points": 84.125,
+          "mean_rank": 17.25,
+          "pressure": 0.0,
+          "matches": 8
+        },
+        "4/full": {
+          "mean_points": 99.625,
+          "mean_rank": 15.125,
+          "pressure": 0.0,
+          "matches": 8
+        },
+        "4/high": {
+          "mean_points": 96,
+          "mean_rank": 16.5,
+          "pressure": 0.001388888888888889,
+          "matches": 8
+        },
+        "4/depth": {
+          "mean_points": 113.625,
+          "mean_rank": 12.875,
+          "pressure": 0.0,
+          "matches": 8
+        },
+        "8/full": {
+          "mean_points": 109.5,
+          "mean_rank": 13.875,
+          "pressure": 0.0006958942240779402,
+          "matches": 8
+        },
+        "8/low": {
+          "mean_points": 100,
+          "mean_rank": 14.875,
+          "pressure": 0.0,
+          "matches": 8
+        },
+        "8/depth": {
+          "mean_points": 115.25,
+          "mean_rank": 12.875,
+          "pressure": 0.0,
+          "matches": 8
+        },
+        "8/high": {
+          "mean_points": 106.625,
+          "mean_rank": 16.25,
+          "pressure": 0.0,
+          "matches": 8
+        }
+      },
+      "paired_differences": [
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4802,
+          "control": "depth",
+          "delta": 2,
+          "phase_deltas": [
+            -1,
+            3
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4802,
+          "control": "low",
+          "delta": 39,
+          "phase_deltas": [
+            0,
+            39
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4802,
+          "control": "high",
+          "delta": 56,
+          "phase_deltas": [
+            8,
+            48
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4802,
+          "control": "depth",
+          "delta": -26,
+          "phase_deltas": [
+            9,
+            -35
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4802,
+          "control": "low",
+          "delta": -5,
+          "phase_deltas": [
+            0,
+            -5
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4802,
+          "control": "high",
+          "delta": 1,
+          "phase_deltas": [
+            9,
+            -8
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4802,
+          "control": "depth",
+          "delta": 8,
+          "phase_deltas": [
+            27,
+            -19
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4802,
+          "control": "low",
+          "delta": 22,
+          "phase_deltas": [
+            24,
+            -2
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4802,
+          "control": "high",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4802,
+          "control": "depth",
+          "delta": -19,
+          "phase_deltas": [
+            -6,
+            -13
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4802,
+          "control": "low",
+          "delta": -22,
+          "phase_deltas": [
+            -9,
+            -13
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4802,
+          "control": "high",
+          "delta": 3,
+          "phase_deltas": [
+            0,
+            3
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4802,
+          "control": "depth",
+          "delta": 0,
+          "phase_deltas": [
+            -1,
+            1
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4802,
+          "control": "low",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4802,
+          "control": "high",
+          "delta": 32,
+          "phase_deltas": [
+            8,
+            24
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4802,
+          "control": "depth",
+          "delta": 7,
+          "phase_deltas": [
+            9,
+            -2
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4802,
+          "control": "low",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4802,
+          "control": "high",
+          "delta": 26,
+          "phase_deltas": [
+            9,
+            17
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4802,
+          "control": "depth",
+          "delta": -45,
+          "phase_deltas": [
+            27,
+            -72
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4802,
+          "control": "low",
+          "delta": -3,
+          "phase_deltas": [
+            24,
+            -27
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4802,
+          "control": "high",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4802,
+          "control": "depth",
+          "delta": -18,
+          "phase_deltas": [
+            -6,
+            -12
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4802,
+          "control": "low",
+          "delta": -27,
+          "phase_deltas": [
+            -9,
+            -18
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4802,
+          "control": "high",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4803,
+          "control": "depth",
+          "delta": -19,
+          "phase_deltas": [
+            -1,
+            -18
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4803,
+          "control": "low",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4803,
+          "control": "high",
+          "delta": -53,
+          "phase_deltas": [
+            4,
+            -57
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4803,
+          "control": "depth",
+          "delta": -41,
+          "phase_deltas": [
+            10,
+            -51
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4803,
+          "control": "low",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4803,
+          "control": "high",
+          "delta": -22,
+          "phase_deltas": [
+            14,
+            -36
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4803,
+          "control": "depth",
+          "delta": -30,
+          "phase_deltas": [
+            0,
+            -30
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4803,
+          "control": "low",
+          "delta": 27,
+          "phase_deltas": [
+            30,
+            -3
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4803,
+          "control": "high",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4803,
+          "control": "depth",
+          "delta": 10,
+          "phase_deltas": [
+            -15,
+            25
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4803,
+          "control": "low",
+          "delta": 55,
+          "phase_deltas": [
+            39,
+            16
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4803,
+          "control": "high",
+          "delta": 1,
+          "phase_deltas": [
+            0,
+            1
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4803,
+          "control": "depth",
+          "delta": -7,
+          "phase_deltas": [
+            -1,
+            -6
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4803,
+          "control": "low",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4803,
+          "control": "high",
+          "delta": -6,
+          "phase_deltas": [
+            4,
+            -10
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4803,
+          "control": "depth",
+          "delta": 17,
+          "phase_deltas": [
+            10,
+            7
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4803,
+          "control": "low",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4803,
+          "control": "high",
+          "delta": 14,
+          "phase_deltas": [
+            14,
+            0
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4803,
+          "control": "depth",
+          "delta": -21,
+          "phase_deltas": [
+            0,
+            -21
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4803,
+          "control": "low",
+          "delta": 39,
+          "phase_deltas": [
+            30,
+            9
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4803,
+          "control": "high",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4803,
+          "control": "depth",
+          "delta": 24,
+          "phase_deltas": [
+            -15,
+            39
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4803,
+          "control": "low",
+          "delta": 75,
+          "phase_deltas": [
+            39,
+            36
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4803,
+          "control": "high",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "combined": {
+      "scores": {
+        "8/full": {
+          "mean_points": 113.83333333333333,
+          "mean_rank": 13.333333333333334,
+          "pressure": 0.0004636068613815484,
+          "matches": 12
+        },
+        "8/high": {
+          "mean_points": 112.75,
+          "mean_rank": 14.166666666666666,
+          "pressure": 0.0,
+          "matches": 12
+        },
+        "8/low": {
+          "mean_points": 114.25,
+          "mean_rank": 12.333333333333334,
+          "pressure": 0.0,
+          "matches": 12
+        },
+        "8/depth": {
+          "mean_points": 120.41666666666667,
+          "mean_rank": 11.25,
+          "pressure": 0.0,
+          "matches": 12
+        },
+        "4/high": {
+          "mean_points": 96.33333333333333,
+          "mean_rank": 16.5,
+          "pressure": 0.000925925925925926,
+          "matches": 12
+        },
+        "4/full": {
+          "mean_points": 107.91666666666667,
+          "mean_rank": 13.333333333333334,
+          "pressure": 0.0,
+          "matches": 12
+        },
+        "4/depth": {
+          "mean_points": 119.66666666666667,
+          "mean_rank": 11.166666666666666,
+          "pressure": 0.000462962962962963,
+          "matches": 12
+        },
+        "4/low": {
+          "mean_points": 105.75,
+          "mean_rank": 13.25,
+          "pressure": 0.0,
+          "matches": 12
+        }
+      },
+      "paired_differences": [
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4801,
+          "control": "depth",
+          "delta": 10,
+          "phase_deltas": [
+            -5,
+            15
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4801,
+          "control": "low",
+          "delta": 12,
+          "phase_deltas": [
+            0,
+            12
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4801,
+          "control": "high",
+          "delta": -18,
+          "phase_deltas": [
+            3,
+            -21
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4801,
+          "control": "depth",
+          "delta": -36,
+          "phase_deltas": [
+            -18,
+            -18
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4801,
+          "control": "low",
+          "delta": -56,
+          "phase_deltas": [
+            -36,
+            -20
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4801,
+          "control": "high",
+          "delta": 7,
+          "phase_deltas": [
+            0,
+            7
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4801,
+          "control": "depth",
+          "delta": -16,
+          "phase_deltas": [
+            -24,
+            8
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4801,
+          "control": "low",
+          "delta": -27,
+          "phase_deltas": [
+            -18,
+            -9
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4801,
+          "control": "high",
+          "delta": 4,
+          "phase_deltas": [
+            0,
+            4
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4801,
+          "control": "depth",
+          "delta": 24,
+          "phase_deltas": [
+            1,
+            23
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4801,
+          "control": "low",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4801,
+          "control": "high",
+          "delta": 44,
+          "phase_deltas": [
+            17,
+            27
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4801,
+          "control": "depth",
+          "delta": -6,
+          "phase_deltas": [
+            -5,
+            -1
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4801,
+          "control": "low",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4801,
+          "control": "high",
+          "delta": 4,
+          "phase_deltas": [
+            3,
+            1
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4801,
+          "control": "depth",
+          "delta": -60,
+          "phase_deltas": [
+            -18,
+            -42
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4801,
+          "control": "low",
+          "delta": -75,
+          "phase_deltas": [
+            -36,
+            -39
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4801,
+          "control": "high",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4801,
+          "control": "depth",
+          "delta": -21,
+          "phase_deltas": [
+            -24,
+            3
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4801,
+          "control": "low",
+          "delta": -66,
+          "phase_deltas": [
+            -18,
+            -48
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4801,
+          "control": "high",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4801,
+          "control": "depth",
+          "delta": 43,
+          "phase_deltas": [
+            1,
+            42
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4801,
+          "control": "low",
+          "delta": 33,
+          "phase_deltas": [
+            0,
+            33
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4801,
+          "control": "high",
+          "delta": 59,
+          "phase_deltas": [
+            17,
+            42
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4802,
+          "control": "depth",
+          "delta": 2,
+          "phase_deltas": [
+            -1,
+            3
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4802,
+          "control": "low",
+          "delta": 39,
+          "phase_deltas": [
+            0,
+            39
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4802,
+          "control": "high",
+          "delta": 56,
+          "phase_deltas": [
+            8,
+            48
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4802,
+          "control": "depth",
+          "delta": -26,
+          "phase_deltas": [
+            9,
+            -35
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4802,
+          "control": "low",
+          "delta": -5,
+          "phase_deltas": [
+            0,
+            -5
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4802,
+          "control": "high",
+          "delta": 1,
+          "phase_deltas": [
+            9,
+            -8
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4802,
+          "control": "depth",
+          "delta": 8,
+          "phase_deltas": [
+            27,
+            -19
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4802,
+          "control": "low",
+          "delta": 22,
+          "phase_deltas": [
+            24,
+            -2
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4802,
+          "control": "high",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4802,
+          "control": "depth",
+          "delta": -19,
+          "phase_deltas": [
+            -6,
+            -13
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4802,
+          "control": "low",
+          "delta": -22,
+          "phase_deltas": [
+            -9,
+            -13
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4802,
+          "control": "high",
+          "delta": 3,
+          "phase_deltas": [
+            0,
+            3
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4802,
+          "control": "depth",
+          "delta": 0,
+          "phase_deltas": [
+            -1,
+            1
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4802,
+          "control": "low",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4802,
+          "control": "high",
+          "delta": 32,
+          "phase_deltas": [
+            8,
+            24
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4802,
+          "control": "depth",
+          "delta": 7,
+          "phase_deltas": [
+            9,
+            -2
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4802,
+          "control": "low",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4802,
+          "control": "high",
+          "delta": 26,
+          "phase_deltas": [
+            9,
+            17
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4802,
+          "control": "depth",
+          "delta": -45,
+          "phase_deltas": [
+            27,
+            -72
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4802,
+          "control": "low",
+          "delta": -3,
+          "phase_deltas": [
+            24,
+            -27
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4802,
+          "control": "high",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4802,
+          "control": "depth",
+          "delta": -18,
+          "phase_deltas": [
+            -6,
+            -12
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4802,
+          "control": "low",
+          "delta": -27,
+          "phase_deltas": [
+            -9,
+            -18
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4802,
+          "control": "high",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4803,
+          "control": "depth",
+          "delta": -19,
+          "phase_deltas": [
+            -1,
+            -18
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4803,
+          "control": "low",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AB",
+          "seed": 4803,
+          "control": "high",
+          "delta": -53,
+          "phase_deltas": [
+            4,
+            -57
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4803,
+          "control": "depth",
+          "delta": -41,
+          "phase_deltas": [
+            10,
+            -51
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4803,
+          "control": "low",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AB",
+          "seed": 4803,
+          "control": "high",
+          "delta": -22,
+          "phase_deltas": [
+            14,
+            -36
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4803,
+          "control": "depth",
+          "delta": -30,
+          "phase_deltas": [
+            0,
+            -30
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4803,
+          "control": "low",
+          "delta": 27,
+          "phase_deltas": [
+            30,
+            -3
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BA",
+          "seed": 4803,
+          "control": "high",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4803,
+          "control": "depth",
+          "delta": 10,
+          "phase_deltas": [
+            -15,
+            25
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4803,
+          "control": "low",
+          "delta": 55,
+          "phase_deltas": [
+            39,
+            16
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BA",
+          "seed": 4803,
+          "control": "high",
+          "delta": 1,
+          "phase_deltas": [
+            0,
+            1
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4803,
+          "control": "depth",
+          "delta": -7,
+          "phase_deltas": [
+            -1,
+            -6
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4803,
+          "control": "low",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "AA",
+          "seed": 4803,
+          "control": "high",
+          "delta": -6,
+          "phase_deltas": [
+            4,
+            -10
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4803,
+          "control": "depth",
+          "delta": 17,
+          "phase_deltas": [
+            10,
+            7
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4803,
+          "control": "low",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "AA",
+          "seed": 4803,
+          "control": "high",
+          "delta": 14,
+          "phase_deltas": [
+            14,
+            0
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4803,
+          "control": "depth",
+          "delta": -21,
+          "phase_deltas": [
+            0,
+            -21
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4803,
+          "control": "low",
+          "delta": 39,
+          "phase_deltas": [
+            30,
+            9
+          ]
+        },
+        {
+          "strong": 4,
+          "scenario": "BB",
+          "seed": 4803,
+          "control": "high",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4803,
+          "control": "depth",
+          "delta": 24,
+          "phase_deltas": [
+            -15,
+            39
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4803,
+          "control": "low",
+          "delta": 75,
+          "phase_deltas": [
+            39,
+            36
+          ]
+        },
+        {
+          "strong": 8,
+          "scenario": "BB",
+          "seed": 4803,
+          "control": "high",
+          "delta": 0,
+          "phase_deltas": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "4/AB": {
+      "matches": 3,
+      "initial_short": 0,
+      "no_witness": 0,
+      "confirmed": 2,
+      "applied": 2,
+      "false_applied": 0,
+      "depth_detected": 3
+    },
+    "4/BA": {
+      "matches": 3,
+      "initial_short": 0,
+      "no_witness": 1,
+      "confirmed": 1,
+      "applied": 1,
+      "false_applied": 0,
+      "depth_detected": 3
+    },
+    "8/AB": {
+      "matches": 3,
+      "initial_short": 0,
+      "no_witness": 1,
+      "confirmed": 2,
+      "applied": 2,
+      "false_applied": 0,
+      "depth_detected": 3
+    },
+    "8/BA": {
+      "matches": 3,
+      "initial_short": 0,
+      "no_witness": 0,
+      "confirmed": 3,
+      "applied": 3,
+      "false_applied": 0,
+      "depth_detected": 2
+    }
+  },
+  "retried_match_ids": [
+    "cheap-heavy-logical-4801-AB-depth-none",
+    "cheap-heavy-logical-4801-AB-full-none",
+    "cheap-heavy-logical-4801-AB-high-none",
+    "cheap-heavy-logical-4801-AB-low-none"
+  ],
+  "wall_matches": [
+    {
+      "match_id": "cheap-heavy-wall-4799-AB-low-none",
+      "points": 67,
+      "profile_transitions": [],
+      "operations": {
+        "accepted": 120,
+        "active_ticks": 120,
+        "missed": 0,
+        "planning_ms": {
+          "n": 120,
+          "p50": 0.083125,
+          "p95": 0.132417
+        },
+        "rejected_late": 0
+      }
+    },
+    {
+      "match_id": "cheap-heavy-wall-4799-AB-full-none",
+      "points": 79,
+      "profile_transitions": [
+        {
+          "evidence_tick": 95,
+          "profile": "high",
+          "revision": 2,
+          "source": "adviser",
+          "tick": 95
+        }
+      ],
+      "operations": {
+        "accepted": 120,
+        "active_ticks": 120,
+        "missed": 0,
+        "planning_ms": {
+          "n": 120,
+          "p50": 0.082417,
+          "p95": 0.176583
+        },
+        "rejected_late": 0
+      }
+    },
+    {
+      "match_id": "cheap-heavy-wall-4799-BA-full-none",
+      "points": 105,
+      "profile_transitions": [],
+      "operations": {
+        "accepted": 120,
+        "active_ticks": 120,
+        "missed": 0,
+        "planning_ms": {
+          "n": 120,
+          "p50": 0.081459,
+          "p95": 0.111333
+        },
+        "rejected_late": 0
+      }
+    },
+    {
+      "match_id": "cheap-heavy-wall-4799-BA-high-none",
+      "points": 105,
+      "profile_transitions": [],
+      "operations": {
+        "accepted": 120,
+        "active_ticks": 120,
+        "missed": 0,
+        "planning_ms": {
+          "n": 120,
+          "p50": 0.0825,
+          "p95": 0.112292
+        },
+        "rejected_late": 0
+      }
+    }
+  ]
+}

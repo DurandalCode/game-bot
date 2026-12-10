@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.game-bot/
+.env
+rust-analyst/target/

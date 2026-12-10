@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "workspace/datsescape-autonomous-run/outputs/reliable/run.py", line 35, in <module>
+    server=HTTPServer(('127.0.0.1',a.port),H);put(d/'server.json',{'port':server.server_port,'pid':os.getpid()});server.serve_forever();sys.exit()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.pyenv/versions/3.12.0/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "~/.pyenv/versions/3.12.0/lib/python3.12/http/server.py", line 136, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "~/.pyenv/versions/3.12.0/lib/python3.12/socketserver.py", line 473, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted

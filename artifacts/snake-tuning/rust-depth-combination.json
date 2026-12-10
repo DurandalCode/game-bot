@@ -1,0 +1,4717 @@
+{
+  "Прежние сиды": {
+    "raw": {
+      "101": {
+        "base": {
+          "case": "base",
+          "seed": 101,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "e2dfb5a6620aad728c7c95e0f61e7d21f96048ce1e64d130dcf2fdfedfed8030",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 113,
+          "points_after_first_change": 111,
+          "rank": 16,
+          "winner": "meta-sol",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.47912501031532884,
+          "target_moves": 299,
+          "stats": {
+            "expanded_states": 146720,
+            "depth_total": 1794,
+            "horizon": 299
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "b3855a0d8c5331b1212854b5af6a1224e6455e09c96d28a56229a9935756661e",
+          "elapsed_seconds": 8.88
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 101,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "e2dfb5a6620aad728c7c95e0f61e7d21f96048ce1e64d130dcf2fdfedfed8030",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 110,
+          "points_after_first_change": 108,
+          "rank": 18,
+          "winner": "rust-grazer",
+          "collisions": 0,
+          "survived": true,
+          "planning_ms_p95": 0.4544170224107802,
+          "target_moves": 300,
+          "stats": {
+            "expanded_states": 110669,
+            "depth_total": 1800,
+            "horizon": 300
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "2ed1cc62be3640d04bd7961260f169fd9960e0c5635c5f7c360283b5d9b19252",
+          "elapsed_seconds": 8.758
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 101,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "e2dfb5a6620aad728c7c95e0f61e7d21f96048ce1e64d130dcf2fdfedfed8030",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 151,
+          "points_after_first_change": 149,
+          "rank": 7,
+          "winner": "meta-terra",
+          "collisions": 0,
+          "survived": true,
+          "planning_ms_p95": 1.7235829727724195,
+          "target_moves": 300,
+          "stats": {
+            "expanded_states": 144480,
+            "depth_total": 1800,
+            "horizon": 300
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "aca7a7d4b5cb9b770fa4bf017b12d665ad15cd1e3e640f8c61ff4722076a17b8",
+          "elapsed_seconds": 10.071
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 101,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "e2dfb5a6620aad728c7c95e0f61e7d21f96048ce1e64d130dcf2fdfedfed8030",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 195,
+          "points_after_first_change": 193,
+          "rank": 1,
+          "winner": "rust-depth",
+          "collisions": 0,
+          "survived": true,
+          "planning_ms_p95": 0.6491669919341803,
+          "target_moves": 300,
+          "stats": {
+            "expanded_states": 116488,
+            "depth_total": 1800,
+            "horizon": 300
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "4c1f118712efbd13ddbe228797ec6f11dd424e8b97b2438fc8e7e3ca52722838",
+          "elapsed_seconds": 8.879
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 101,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "e2dfb5a6620aad728c7c95e0f61e7d21f96048ce1e64d130dcf2fdfedfed8030",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 113,
+          "points_after_first_change": 111,
+          "rank": 16,
+          "winner": "meta-sol",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.46079198364168406,
+          "target_moves": 299,
+          "stats": {
+            "expanded_states": 146720,
+            "depth_total": 1794,
+            "horizon": 299
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "b3855a0d8c5331b1212854b5af6a1224e6455e09c96d28a56229a9935756661e",
+          "elapsed_seconds": 8.819
+        }
+      },
+      "102": {
+        "base": {
+          "case": "base",
+          "seed": 102,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "72e39f06f68489c53e84e8e1e79aabed95ec419986633cb49e588e9cb52884f3",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 192,
+          "points_after_first_change": 170,
+          "rank": 2,
+          "winner": "deep",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.9372910135425627,
+          "target_moves": 297,
+          "stats": {
+            "expanded_states": 147669,
+            "depth_total": 1782,
+            "horizon": 297
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "680890e960c476af7290a313c5ca3620fed424a0a65997a658cb8c5c1e05bc0d",
+          "elapsed_seconds": 11.5
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 102,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "72e39f06f68489c53e84e8e1e79aabed95ec419986633cb49e588e9cb52884f3",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 165,
+          "points_after_first_change": 143,
+          "rank": 11,
+          "winner": "deep",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.6307089934125543,
+          "target_moves": 295,
+          "stats": {
+            "expanded_states": 121935,
+            "depth_total": 1764,
+            "horizon": 294,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "2ca680ed90ef6ce5ea36a389e55c766473cfd651811f1c9bd4487baa9ac7ac35",
+          "elapsed_seconds": 10.798
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 102,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "72e39f06f68489c53e84e8e1e79aabed95ec419986633cb49e588e9cb52884f3",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 171,
+          "points_after_first_change": 149,
+          "rank": 7,
+          "winner": "deep",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.8099999977275729,
+          "target_moves": 297,
+          "stats": {
+            "expanded_states": 149063,
+            "depth_total": 1782,
+            "horizon": 297
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "6250ae0ac0af4f728393127ecdd40cc083e6478a9abd0d2ed6efb9c8630becb5",
+          "elapsed_seconds": 11.127
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 102,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "72e39f06f68489c53e84e8e1e79aabed95ec419986633cb49e588e9cb52884f3",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 162,
+          "points_after_first_change": 140,
+          "rank": 11,
+          "winner": "deep",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.5569589557126164,
+          "target_moves": 296,
+          "stats": {
+            "expanded_states": 112577,
+            "depth_total": 1770,
+            "horizon": 295,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "190836861f3162343b32b868c0d8131dfc460615ca67b05de20bbfd51584ae47",
+          "elapsed_seconds": 9.301
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 102,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "72e39f06f68489c53e84e8e1e79aabed95ec419986633cb49e588e9cb52884f3",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 192,
+          "points_after_first_change": 170,
+          "rank": 2,
+          "winner": "deep",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 1.0524170356802642,
+          "target_moves": 297,
+          "stats": {
+            "expanded_states": 147669,
+            "depth_total": 1782,
+            "horizon": 297
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "680890e960c476af7290a313c5ca3620fed424a0a65997a658cb8c5c1e05bc0d",
+          "elapsed_seconds": 11.545
+        }
+      },
+      "103": {
+        "base": {
+          "case": "base",
+          "seed": 103,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "83bb0443f3a01261d851d1fe4f96986a304d34c38a077876647f1bb34d91994f",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 176,
+          "points_after_first_change": 148,
+          "rank": 14,
+          "winner": "meta-sol",
+          "collisions": 6,
+          "survived": true,
+          "planning_ms_p95": 0.7614580099470913,
+          "target_moves": 281,
+          "stats": {
+            "expanded_states": 135909,
+            "depth_total": 1680,
+            "horizon": 280,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "2db9ed0f66c92d4d43e9caaf8d199011c635b9f86a89111aff2e9f3d0d6b72ec",
+          "elapsed_seconds": 9.837
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 103,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "83bb0443f3a01261d851d1fe4f96986a304d34c38a077876647f1bb34d91994f",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 255,
+          "points_after_first_change": 227,
+          "rank": 1,
+          "winner": "rust-depth",
+          "collisions": 0,
+          "survived": true,
+          "planning_ms_p95": 0.5398330395109951,
+          "target_moves": 300,
+          "stats": {
+            "expanded_states": 116284,
+            "depth_total": 1800,
+            "horizon": 300
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "7710557d93188556c9cfc4f1d6fbde23910bb326bb58e1ae8dea9b6a284bf966",
+          "elapsed_seconds": 9.177
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 103,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "83bb0443f3a01261d851d1fe4f96986a304d34c38a077876647f1bb34d91994f",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 180,
+          "points_after_first_change": 159,
+          "rank": 14,
+          "winner": "rust-grazer",
+          "collisions": 4,
+          "survived": true,
+          "planning_ms_p95": 0.5439579836092889,
+          "target_moves": 285,
+          "stats": {
+            "expanded_states": 145619,
+            "depth_total": 1710,
+            "horizon": 285
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "dcee11627ac79016c492165b8cb4d35ba100cd4dce914eea7410a40e4cc0cc5c",
+          "elapsed_seconds": 9.126
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 103,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "83bb0443f3a01261d851d1fe4f96986a304d34c38a077876647f1bb34d91994f",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 240,
+          "points_after_first_change": 219,
+          "rank": 1,
+          "winner": "rust-depth",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.5069579929113388,
+          "target_moves": 296,
+          "stats": {
+            "expanded_states": 114025,
+            "depth_total": 1776,
+            "horizon": 296
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "87659ae59de9e5c33765c44319a1bf0f70ccdef631239e17f95e10eabf6e57fd",
+          "elapsed_seconds": 9.326
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 103,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "83bb0443f3a01261d851d1fe4f96986a304d34c38a077876647f1bb34d91994f",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 176,
+          "points_after_first_change": 148,
+          "rank": 14,
+          "winner": "meta-sol",
+          "collisions": 6,
+          "survived": true,
+          "planning_ms_p95": 0.8608750067651272,
+          "target_moves": 281,
+          "stats": {
+            "expanded_states": 135909,
+            "depth_total": 1680,
+            "horizon": 280,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "2db9ed0f66c92d4d43e9caaf8d199011c635b9f86a89111aff2e9f3d0d6b72ec",
+          "elapsed_seconds": 9.873
+        }
+      },
+      "104": {
+        "base": {
+          "case": "base",
+          "seed": 104,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "6ebd5eedc3c351b7c18ac362bb29a99776a41791bc2dcefba5966aaece298bf7",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 224,
+          "points_after_first_change": 178,
+          "rank": 5,
+          "winner": "rust-guard",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.5283749778755009,
+          "target_moves": 291,
+          "stats": {
+            "expanded_states": 143700,
+            "depth_total": 1740,
+            "horizon": 290,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "44d4ab6b067ee904d5f2c3edcd5fa1d8b7387704804aaf726e52d9192447597d",
+          "elapsed_seconds": 8.885
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 104,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "6ebd5eedc3c351b7c18ac362bb29a99776a41791bc2dcefba5966aaece298bf7",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 300,
+          "points_after_first_change": 263,
+          "rank": 1,
+          "winner": "rust-depth",
+          "collisions": 0,
+          "survived": true,
+          "planning_ms_p95": 0.5553749506361783,
+          "target_moves": 300,
+          "stats": {
+            "expanded_states": 107329,
+            "depth_total": 1800,
+            "horizon": 300
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "b0bbc1547d5f9b88560852c4a45165cca92a76ed5aede045c07f40cd9ef61088",
+          "elapsed_seconds": 9.047
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 104,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "6ebd5eedc3c351b7c18ac362bb29a99776a41791bc2dcefba5966aaece298bf7",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 250,
+          "points_after_first_change": 225,
+          "rank": 3,
+          "winner": "meta-luna",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.9116670116782188,
+          "target_moves": 292,
+          "stats": {
+            "expanded_states": 140749,
+            "depth_total": 1752,
+            "horizon": 292
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "741252ff0e9cf1b0050b5ef7ed006450d509c62e9925d4819277c0e347332afe",
+          "elapsed_seconds": 9.862
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 104,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "6ebd5eedc3c351b7c18ac362bb29a99776a41791bc2dcefba5966aaece298bf7",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 185,
+          "points_after_first_change": 171,
+          "rank": 11,
+          "winner": "rust-risk",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.49341702833771706,
+          "target_moves": 289,
+          "stats": {
+            "expanded_states": 117112,
+            "depth_total": 1734,
+            "horizon": 289
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "91886b6cb614cb1ab443aa82c91f13476da51abf30d469cab301132f77744f7c",
+          "elapsed_seconds": 9.054
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 104,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "6ebd5eedc3c351b7c18ac362bb29a99776a41791bc2dcefba5966aaece298bf7",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 224,
+          "points_after_first_change": 178,
+          "rank": 5,
+          "winner": "rust-guard",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.5322499782778323,
+          "target_moves": 291,
+          "stats": {
+            "expanded_states": 143700,
+            "depth_total": 1740,
+            "horizon": 290,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "44d4ab6b067ee904d5f2c3edcd5fa1d8b7387704804aaf726e52d9192447597d",
+          "elapsed_seconds": 8.903
+        }
+      },
+      "105": {
+        "base": {
+          "case": "base",
+          "seed": 105,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "64756202c605b6c4900f24ff9224d3a67b5f2857bf951534b4ba455e043f7ee2",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 294,
+          "points_after_first_change": 282,
+          "rank": 1,
+          "winner": "rust-depth",
+          "collisions": 0,
+          "survived": true,
+          "planning_ms_p95": 1.1640839511528611,
+          "target_moves": 300,
+          "stats": {
+            "expanded_states": 144202,
+            "depth_total": 1800,
+            "horizon": 300
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "b0720f879fda45d3ffef278c8b98098bdfbea23bf72511eacc37cc217914f820",
+          "elapsed_seconds": 10.015
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 105,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "64756202c605b6c4900f24ff9224d3a67b5f2857bf951534b4ba455e043f7ee2",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 162,
+          "points_after_first_change": 155,
+          "rank": 17,
+          "winner": "rust-frontier",
+          "collisions": 4,
+          "survived": true,
+          "planning_ms_p95": 0.8699579630047083,
+          "target_moves": 292,
+          "stats": {
+            "expanded_states": 127297,
+            "depth_total": 1752,
+            "horizon": 292
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "ea7308ae185c2b556aef0cee0b225168eaeabed3fa34d2b30d01084aa35497d9",
+          "elapsed_seconds": 9.945
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 105,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "64756202c605b6c4900f24ff9224d3a67b5f2857bf951534b4ba455e043f7ee2",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 197,
+          "points_after_first_change": 185,
+          "rank": 13,
+          "winner": "rust-grazer",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.6426249747164547,
+          "target_moves": 299,
+          "stats": {
+            "expanded_states": 150939,
+            "depth_total": 1794,
+            "horizon": 299
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "69bf9ef8ba71866918a8cb72b3a3e9fd53a4ba3ee98e1164bb453a5b33597ddd",
+          "elapsed_seconds": 9.575
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 105,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "64756202c605b6c4900f24ff9224d3a67b5f2857bf951534b4ba455e043f7ee2",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 218,
+          "points_after_first_change": 211,
+          "rank": 9,
+          "winner": "meta-sol",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.516083964612335,
+          "target_moves": 293,
+          "stats": {
+            "expanded_states": 117911,
+            "depth_total": 1758,
+            "horizon": 293
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "65e42fc26874ecc27344ae63429fd38c96c02af053e1fdc4ae7a9062a20af075",
+          "elapsed_seconds": 8.896
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 105,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "64756202c605b6c4900f24ff9224d3a67b5f2857bf951534b4ba455e043f7ee2",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 294,
+          "points_after_first_change": 282,
+          "rank": 1,
+          "winner": "rust-depth",
+          "collisions": 0,
+          "survived": true,
+          "planning_ms_p95": 0.9731670143082738,
+          "target_moves": 300,
+          "stats": {
+            "expanded_states": 144202,
+            "depth_total": 1800,
+            "horizon": 300
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "b0720f879fda45d3ffef278c8b98098bdfbea23bf72511eacc37cc217914f820",
+          "elapsed_seconds": 9.883
+        }
+      },
+      "106": {
+        "base": {
+          "case": "base",
+          "seed": 106,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "3919ec3b11de810c791c7ff4da7f21c88e5927b2fece8f93d20e6197ea61196f",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 182,
+          "points_after_first_change": 152,
+          "rank": 9,
+          "winner": "deep",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.577291997615248,
+          "target_moves": 291,
+          "stats": {
+            "expanded_states": 138001,
+            "depth_total": 1746,
+            "horizon": 291
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "33c1707ecfe472b6806432637c57389257293472064e155331ace2eea9ce43c6",
+          "elapsed_seconds": 9.273
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 106,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "3919ec3b11de810c791c7ff4da7f21c88e5927b2fece8f93d20e6197ea61196f",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 240,
+          "points_after_first_change": 209,
+          "rank": 3,
+          "winner": "meta-terra",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.9575830190442502,
+          "target_moves": 290,
+          "stats": {
+            "expanded_states": 114187,
+            "depth_total": 1740,
+            "horizon": 290
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "6157daa897ab307d11ad853181a71c1c738e8d3c71e72c677b4367a4046b1c84",
+          "elapsed_seconds": 9.295
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 106,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "3919ec3b11de810c791c7ff4da7f21c88e5927b2fece8f93d20e6197ea61196f",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 256,
+          "points_after_first_change": 226,
+          "rank": 1,
+          "winner": "rust-depth",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.6244590040296316,
+          "target_moves": 299,
+          "stats": {
+            "expanded_states": 155285,
+            "depth_total": 1794,
+            "horizon": 299
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "9a7369bbf07f63b34020ec66fd38983e8d998ed35462263ea5229cca9e8d5bb1",
+          "elapsed_seconds": 8.868
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 106,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "3919ec3b11de810c791c7ff4da7f21c88e5927b2fece8f93d20e6197ea61196f",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 222,
+          "points_after_first_change": 191,
+          "rank": 3,
+          "winner": "meta-terra",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.5296250456012785,
+          "target_moves": 290,
+          "stats": {
+            "expanded_states": 114984,
+            "depth_total": 1740,
+            "horizon": 290
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "7ae375dae25b2493c5a73493a4f7a55a988bbd071cdc7b3c4cca19ce7a4fd730",
+          "elapsed_seconds": 8.509
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 106,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "3919ec3b11de810c791c7ff4da7f21c88e5927b2fece8f93d20e6197ea61196f",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 182,
+          "points_after_first_change": 152,
+          "rank": 9,
+          "winner": "deep",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.7433750433847308,
+          "target_moves": 291,
+          "stats": {
+            "expanded_states": 138001,
+            "depth_total": 1746,
+            "horizon": 291
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "33c1707ecfe472b6806432637c57389257293472064e155331ace2eea9ce43c6",
+          "elapsed_seconds": 9.466
+        }
+      },
+      "107": {
+        "base": {
+          "case": "base",
+          "seed": 107,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "c72b8608a4f0238ef87cd114983287f21defb4436e305cab400a4dbd5697d5ca",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 128,
+          "points_after_first_change": 110,
+          "rank": 24,
+          "winner": "rust-frontier",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.5644579650834203,
+          "target_moves": 286,
+          "stats": {
+            "expanded_states": 140432,
+            "depth_total": 1710,
+            "horizon": 285,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "cf4c45267d093a7badaa1fe530a43986e3bd5cd82aa9aa31e3bb61179892751f",
+          "elapsed_seconds": 9.152
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 107,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "c72b8608a4f0238ef87cd114983287f21defb4436e305cab400a4dbd5697d5ca",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 237,
+          "points_after_first_change": 219,
+          "rank": 5,
+          "winner": "auditor",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.7061249925754964,
+          "target_moves": 296,
+          "stats": {
+            "expanded_states": 118558,
+            "depth_total": 1764,
+            "horizon": 294,
+            "no_path": 2
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "1cad047c24b0d8a76a8c3f9dcd13b51d83fcfd1516a5f8e9de0dced6642a9b32",
+          "elapsed_seconds": 9.458
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 107,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "c72b8608a4f0238ef87cd114983287f21defb4436e305cab400a4dbd5697d5ca",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 210,
+          "points_after_first_change": 192,
+          "rank": 8,
+          "winner": "meta-luna",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.5192499957047403,
+          "target_moves": 294,
+          "stats": {
+            "expanded_states": 148900,
+            "depth_total": 1758,
+            "horizon": 293,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "fa957fdda50475426a7fd6082a97feb3b1a9aa61c65e9f967757590b0623bade",
+          "elapsed_seconds": 8.891
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 107,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "c72b8608a4f0238ef87cd114983287f21defb4436e305cab400a4dbd5697d5ca",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 190,
+          "points_after_first_change": 172,
+          "rank": 11,
+          "winner": "rust-frontier",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.5519160185940564,
+          "target_moves": 297,
+          "stats": {
+            "expanded_states": 119344,
+            "depth_total": 1776,
+            "horizon": 296,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "533c3663c903b9517d630664e38b04a1d5150610935a9bdc154ea8c26870ee36",
+          "elapsed_seconds": 9.286
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 107,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "c72b8608a4f0238ef87cd114983287f21defb4436e305cab400a4dbd5697d5ca",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 128,
+          "points_after_first_change": 110,
+          "rank": 24,
+          "winner": "rust-frontier",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.6271249731071293,
+          "target_moves": 286,
+          "stats": {
+            "expanded_states": 140432,
+            "depth_total": 1710,
+            "horizon": 285,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "cf4c45267d093a7badaa1fe530a43986e3bd5cd82aa9aa31e3bb61179892751f",
+          "elapsed_seconds": 9.239
+        }
+      },
+      "108": {
+        "base": {
+          "case": "base",
+          "seed": 108,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "42199da269e021e194aad1db05743471814334077c5ea13acd2d041f598d9740",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 280,
+          "points_after_first_change": 261,
+          "rank": 1,
+          "winner": "rust-depth",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.5942920106463134,
+          "target_moves": 299,
+          "stats": {
+            "expanded_states": 146558,
+            "depth_total": 1794,
+            "horizon": 299
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "5a124c916b888e096614931c2858d04074ae7aedfe398431681730ca285dd513",
+          "elapsed_seconds": 9.367
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 108,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "42199da269e021e194aad1db05743471814334077c5ea13acd2d041f598d9740",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 198,
+          "points_after_first_change": 179,
+          "rank": 7,
+          "winner": "rust-guard",
+          "collisions": 0,
+          "survived": true,
+          "planning_ms_p95": 0.49991696141660213,
+          "target_moves": 300,
+          "stats": {
+            "expanded_states": 118022,
+            "depth_total": 1800,
+            "horizon": 300
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "fa86ebc37759a0303bbff8f1ef75f1155841169d39786f0059725f90779a279f",
+          "elapsed_seconds": 8.253
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 108,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "42199da269e021e194aad1db05743471814334077c5ea13acd2d041f598d9740",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 237,
+          "points_after_first_change": 224,
+          "rank": 3,
+          "winner": "rust-frontier",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.5430420278571546,
+          "target_moves": 292,
+          "stats": {
+            "expanded_states": 146767,
+            "depth_total": 1752,
+            "horizon": 292
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "8daa803a2606e67401169a195eeb5c7940573e03fbd5676c52d0637c9fbf418c",
+          "elapsed_seconds": 8.56
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 108,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "42199da269e021e194aad1db05743471814334077c5ea13acd2d041f598d9740",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 155,
+          "points_after_first_change": 142,
+          "rank": 17,
+          "winner": "rust-guard",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.5308749969117343,
+          "target_moves": 292,
+          "stats": {
+            "expanded_states": 115757,
+            "depth_total": 1752,
+            "horizon": 292
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "62483ba591a4fd43262c507de8903a8409b4ead647971f7428e8077ef588abb8",
+          "elapsed_seconds": 8.791
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 108,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "42199da269e021e194aad1db05743471814334077c5ea13acd2d041f598d9740",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 280,
+          "points_after_first_change": 261,
+          "rank": 1,
+          "winner": "rust-depth",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.6672079907730222,
+          "target_moves": 299,
+          "stats": {
+            "expanded_states": 146558,
+            "depth_total": 1794,
+            "horizon": 299
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "5a124c916b888e096614931c2858d04074ae7aedfe398431681730ca285dd513",
+          "elapsed_seconds": 9.303
+        }
+      },
+      "109": {
+        "base": {
+          "case": "base",
+          "seed": 109,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "c5ad215a00e89d01c7a74c8cf637e4135dbb98c63f357ea5f979d34360d37841",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 189,
+          "points_after_first_change": 168,
+          "rank": 2,
+          "winner": "rust-frontier",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.5176659906283021,
+          "target_moves": 299,
+          "stats": {
+            "expanded_states": 146639,
+            "depth_total": 1794,
+            "horizon": 299
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "b0cd5031cb4b5686e2df15a6d746d1b59784d51a32618ef5079ff82c707b8d3f",
+          "elapsed_seconds": 8.979
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 109,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "c5ad215a00e89d01c7a74c8cf637e4135dbb98c63f357ea5f979d34360d37841",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 137,
+          "points_after_first_change": 123,
+          "rank": 11,
+          "winner": "raider",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.490083999466151,
+          "target_moves": 290,
+          "stats": {
+            "expanded_states": 119052,
+            "depth_total": 1740,
+            "horizon": 290
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "226fc3813374546221205bf75a50f8815f7cebcb8b01fb1c00b5d02b2643af8e",
+          "elapsed_seconds": 8.934
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 109,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "c5ad215a00e89d01c7a74c8cf637e4135dbb98c63f357ea5f979d34360d37841",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 191,
+          "points_after_first_change": 175,
+          "rank": 3,
+          "winner": "meta-luna",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.6083750049583614,
+          "target_moves": 291,
+          "stats": {
+            "expanded_states": 150442,
+            "depth_total": 1729,
+            "horizon": 288,
+            "no_path": 3
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "ea7a5205648392cdebd952485b94a27e862b3b59c485368b0122ea1b79b1d168",
+          "elapsed_seconds": 9.16
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 109,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "c5ad215a00e89d01c7a74c8cf637e4135dbb98c63f357ea5f979d34360d37841",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 181,
+          "points_after_first_change": 167,
+          "rank": 4,
+          "winner": "rust-grazer",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.47670898493379354,
+          "target_moves": 297,
+          "stats": {
+            "expanded_states": 119550,
+            "depth_total": 1782,
+            "horizon": 297
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "e5ec4a16477bc5e247cd83a8abf8c7d615e11cc897df69f7b0481cf8de64b5dc",
+          "elapsed_seconds": 9.349
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 109,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "c5ad215a00e89d01c7a74c8cf637e4135dbb98c63f357ea5f979d34360d37841",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 189,
+          "points_after_first_change": 168,
+          "rank": 2,
+          "winner": "rust-frontier",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.5327500402927399,
+          "target_moves": 299,
+          "stats": {
+            "expanded_states": 146639,
+            "depth_total": 1794,
+            "horizon": 299
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "b0cd5031cb4b5686e2df15a6d746d1b59784d51a32618ef5079ff82c707b8d3f",
+          "elapsed_seconds": 9.135
+        }
+      },
+      "110": {
+        "base": {
+          "case": "base",
+          "seed": 110,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "62d75841e9f842cc3fbffbf2429cb64987952b621a30e29beb15fca1705b4704",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 201,
+          "points_after_first_change": 191,
+          "rank": 10,
+          "winner": "rust-grazer",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.6361659616231918,
+          "target_moves": 291,
+          "stats": {
+            "expanded_states": 150574,
+            "depth_total": 1746,
+            "horizon": 291
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "0c33d21672960d4ddc6ff3de12d0234caddc4f0425099481a950f2057f47b44e",
+          "elapsed_seconds": 9.476
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 110,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "62d75841e9f842cc3fbffbf2429cb64987952b621a30e29beb15fca1705b4704",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 221,
+          "points_after_first_change": 211,
+          "rank": 4,
+          "winner": "lookout",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.5638750153593719,
+          "target_moves": 284,
+          "stats": {
+            "expanded_states": 109327,
+            "depth_total": 1698,
+            "horizon": 283,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "26a1ea6ac42bd5e5e0dc5e5e13688293daedbe2d318805ba7ba07a61be1ab665",
+          "elapsed_seconds": 9.188
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 110,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "62d75841e9f842cc3fbffbf2429cb64987952b621a30e29beb15fca1705b4704",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 239,
+          "points_after_first_change": 229,
+          "rank": 3,
+          "winner": "meta-terra",
+          "collisions": 0,
+          "survived": true,
+          "planning_ms_p95": 0.5066249868832529,
+          "target_moves": 300,
+          "stats": {
+            "expanded_states": 149805,
+            "depth_total": 1800,
+            "horizon": 300
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "64bc1e956ae15f872c8e3c29b280ae72f4e940532142d73d4b78af8249a93828",
+          "elapsed_seconds": 8.958
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 110,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "62d75841e9f842cc3fbffbf2429cb64987952b621a30e29beb15fca1705b4704",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 221,
+          "points_after_first_change": 211,
+          "rank": 4,
+          "winner": "lookout",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.4559579538181424,
+          "target_moves": 284,
+          "stats": {
+            "expanded_states": 110196,
+            "depth_total": 1698,
+            "horizon": 283,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "26a1ea6ac42bd5e5e0dc5e5e13688293daedbe2d318805ba7ba07a61be1ab665",
+          "elapsed_seconds": 8.71
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 110,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "62d75841e9f842cc3fbffbf2429cb64987952b621a30e29beb15fca1705b4704",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 201,
+          "points_after_first_change": 191,
+          "rank": 10,
+          "winner": "rust-grazer",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.5594169488176703,
+          "target_moves": 291,
+          "stats": {
+            "expanded_states": 150574,
+            "depth_total": 1746,
+            "horizon": 291
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "0c33d21672960d4ddc6ff3de12d0234caddc4f0425099481a950f2057f47b44e",
+          "elapsed_seconds": 9.467
+        }
+      }
+    },
+    "paired": {
+      "base": {
+        "median": 0.0,
+        "mean": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "same": 10,
+        "worse": 0,
+        "sign_test_p": 1.0,
+        "median_points": 190.5,
+        "median_rank": 7.0,
+        "median_p95_ms": 0.5857920041307807,
+        "wins": 2,
+        "states_per_move": 490.9352419904567
+      },
+      "width-24": {
+        "median": 8.5,
+        "mean": 4.6,
+        "ci95": [
+          -54.5,
+          76.0
+        ],
+        "better": 5,
+        "same": 0,
+        "worse": 5,
+        "sign_test_p": 1.0,
+        "median_points": 209.5,
+        "median_rank": 6.0,
+        "median_p95_ms": 0.5596249829977751,
+        "wins": 2,
+        "states_per_move": 394.5232439769257
+      },
+      "mobility-0.9": {
+        "median": 15.0,
+        "mean": 10.3,
+        "ci95": [
+          -21.0,
+          56.0
+        ],
+        "better": 7,
+        "same": 0,
+        "worse": 3,
+        "sign_test_p": 0.34375,
+        "median_points": 203.5,
+        "median_rank": 5.0,
+        "median_p95_ms": 0.6164170044939965,
+        "wins": 1,
+        "states_per_move": 502.5598507968803
+      },
+      "combo-width24-mobility09": {
+        "median": 6.0,
+        "mean": -1,
+        "ci95": [
+          -53.0,
+          62.0
+        ],
+        "better": 5,
+        "same": 0,
+        "worse": 5,
+        "sign_test_p": 1.0,
+        "median_points": 192.5,
+        "median_rank": 6.5,
+        "median_p95_ms": 0.5228545051068068,
+        "wins": 2,
+        "states_per_move": 394.66394001363324
+      },
+      "base-repeat": {
+        "median": 0.0,
+        "mean": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "same": 10,
+        "worse": 0,
+        "sign_test_p": 1.0
+      }
+    },
+    "interaction": {
+      "median": -9.5,
+      "mean": -15.9,
+      "ci95": [
+        -92.0,
+        42.0
+      ],
+      "better": 4,
+      "same": 1,
+      "worse": 5,
+      "sign_test_p": 1.0
+    },
+    "interaction_by_seed": [
+      47,
+      18,
+      -19,
+      -141,
+      153,
+      -92,
+      -129,
+      0,
+      42,
+      -38
+    ],
+    "hindsight_points": [
+      195,
+      192,
+      255,
+      300,
+      294,
+      256,
+      237,
+      280,
+      191,
+      239
+    ],
+    "hindsight_winners_including_ties": {
+      "combo-width24-mobility09": 1,
+      "base": 3,
+      "width-24": 3,
+      "mobility-0.9": 3
+    },
+    "hindsight_gain_against_base": {
+      "median": 56.0,
+      "mean": 46,
+      "ci95": [
+        0.0,
+        79.0
+      ],
+      "better": 7,
+      "same": 3,
+      "worse": 0,
+      "sign_test_p": 0.015625
+    },
+    "hindsight_regret_against_combo": {
+      "median": 32.0,
+      "mean": 47,
+      "ci95": [
+        14.0,
+        81.0
+      ],
+      "better": 9,
+      "same": 1,
+      "worse": 0,
+      "sign_test_p": 0.00390625
+    },
+    "repeat_identical_traces": 10
+  },
+  "Новые сиды": {
+    "raw": {
+      "201": {
+        "base": {
+          "case": "base",
+          "seed": 201,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "7536af081a04d8c6af1428decd2ae0feae5b41a9cda23b48805ed3aea952cf55",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 237,
+          "points_after_first_change": 211,
+          "rank": 5,
+          "winner": "rust-frontier",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.5282080383040011,
+          "target_moves": 293,
+          "stats": {
+            "expanded_states": 147830,
+            "depth_total": 1758,
+            "horizon": 293
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "b722c1fe498c1044ab0543632d39999f2f96c6482131233e39295101611bdb7c",
+          "elapsed_seconds": 9.43
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 201,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "7536af081a04d8c6af1428decd2ae0feae5b41a9cda23b48805ed3aea952cf55",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 238,
+          "points_after_first_change": 212,
+          "rank": 4,
+          "winner": "deep",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.4567920113913715,
+          "target_moves": 299,
+          "stats": {
+            "expanded_states": 114516,
+            "depth_total": 1794,
+            "horizon": 299
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "e682b53d809d3b621b9097fc5de2e4257cd0d3c5d728180d8d144c7276d57268",
+          "elapsed_seconds": 9.207
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 201,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "7536af081a04d8c6af1428decd2ae0feae5b41a9cda23b48805ed3aea952cf55",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 210,
+          "points_after_first_change": 184,
+          "rank": 5,
+          "winner": "ledger",
+          "collisions": 4,
+          "survived": true,
+          "planning_ms_p95": 0.5344999954104424,
+          "target_moves": 292,
+          "stats": {
+            "expanded_states": 151836,
+            "depth_total": 1752,
+            "horizon": 292
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "42ac6f229951df173687928d6973617af3bacef4122488ae079ac9843428cbf0",
+          "elapsed_seconds": 8.866
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 201,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "7536af081a04d8c6af1428decd2ae0feae5b41a9cda23b48805ed3aea952cf55",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 291,
+          "points_after_first_change": 265,
+          "rank": 2,
+          "winner": "rust-frontier",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.48983399756252766,
+          "target_moves": 296,
+          "stats": {
+            "expanded_states": 117380,
+            "depth_total": 1770,
+            "horizon": 295,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "4c48d92529a7e86d7d085f19726c26dabb9f0d91458e10d742946f5d37757945",
+          "elapsed_seconds": 8.651
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 201,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "7536af081a04d8c6af1428decd2ae0feae5b41a9cda23b48805ed3aea952cf55",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 237,
+          "points_after_first_change": 211,
+          "rank": 5,
+          "winner": "rust-frontier",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.5154999671503901,
+          "target_moves": 293,
+          "stats": {
+            "expanded_states": 147830,
+            "depth_total": 1758,
+            "horizon": 293
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "b722c1fe498c1044ab0543632d39999f2f96c6482131233e39295101611bdb7c",
+          "elapsed_seconds": 9.389
+        }
+      },
+      "202": {
+        "base": {
+          "case": "base",
+          "seed": 202,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "0395d59734772e0167baa5c9ca1b2bcacbbf4c2def24502bc254a65cc49e2c3f",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 269,
+          "points_after_first_change": 244,
+          "rank": 1,
+          "winner": "rust-depth",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.5586660117842257,
+          "target_moves": 297,
+          "stats": {
+            "expanded_states": 142532,
+            "depth_total": 1782,
+            "horizon": 297
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "bb17993be0879dfd92eb56127530c9f9b977287575ebd38e31a68845e6aef709",
+          "elapsed_seconds": 9.019
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 202,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "0395d59734772e0167baa5c9ca1b2bcacbbf4c2def24502bc254a65cc49e2c3f",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 267,
+          "points_after_first_change": 242,
+          "rank": 2,
+          "winner": "rust-guard",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.4837089800275862,
+          "target_moves": 297,
+          "stats": {
+            "expanded_states": 112851,
+            "depth_total": 1782,
+            "horizon": 297
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "051904630184aaebf44255af1c742ff687ac825610a02f342e18139b33437c72",
+          "elapsed_seconds": 9.017
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 202,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "0395d59734772e0167baa5c9ca1b2bcacbbf4c2def24502bc254a65cc49e2c3f",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 177,
+          "points_after_first_change": 155,
+          "rank": 18,
+          "winner": "rust-risk",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.4938329802826047,
+          "target_moves": 289,
+          "stats": {
+            "expanded_states": 147752,
+            "depth_total": 1734,
+            "horizon": 289
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "a4fe7dfe68b3f71ab792e7b839cf86d4bc7ed93da02ad1b7f8fa5ecc3137ccb0",
+          "elapsed_seconds": 9.246
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 202,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "0395d59734772e0167baa5c9ca1b2bcacbbf4c2def24502bc254a65cc49e2c3f",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 158,
+          "points_after_first_change": 136,
+          "rank": 22,
+          "winner": "rust-risk",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.4342499887570739,
+          "target_moves": 281,
+          "stats": {
+            "expanded_states": 116911,
+            "depth_total": 1686,
+            "horizon": 281
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "554f4989027ef6246e94136ac610e75548b82e49f30de3f2c4024f023ba68509",
+          "elapsed_seconds": 9.352
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 202,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "0395d59734772e0167baa5c9ca1b2bcacbbf4c2def24502bc254a65cc49e2c3f",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 269,
+          "points_after_first_change": 244,
+          "rank": 1,
+          "winner": "rust-depth",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.5320420023053885,
+          "target_moves": 297,
+          "stats": {
+            "expanded_states": 142532,
+            "depth_total": 1782,
+            "horizon": 297
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "bb17993be0879dfd92eb56127530c9f9b977287575ebd38e31a68845e6aef709",
+          "elapsed_seconds": 9.039
+        }
+      },
+      "203": {
+        "base": {
+          "case": "base",
+          "seed": 203,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "2c5d905ea4f19f5dee5b8af55ea5bebcfb28fd4c16e94a4342b64414d043e18e",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 191,
+          "points_after_first_change": 172,
+          "rank": 14,
+          "winner": "rust-risk",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.49754197243601084,
+          "target_moves": 276,
+          "stats": {
+            "expanded_states": 146474,
+            "depth_total": 1656,
+            "horizon": 276
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "273ef8bda74c1d3338661cffbd403ce680713fceb83e8803e8e26c7283fb3ba1",
+          "elapsed_seconds": 9.424
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 203,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "2c5d905ea4f19f5dee5b8af55ea5bebcfb28fd4c16e94a4342b64414d043e18e",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 258,
+          "points_after_first_change": 239,
+          "rank": 3,
+          "winner": "rust-grazer",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.494415988214314,
+          "target_moves": 289,
+          "stats": {
+            "expanded_states": 117339,
+            "depth_total": 1728,
+            "horizon": 288,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "52e639a2ad73aac1769e422390e8921b054189e068a343d1d2338b5790192bf2",
+          "elapsed_seconds": 9.396
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 203,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "2c5d905ea4f19f5dee5b8af55ea5bebcfb28fd4c16e94a4342b64414d043e18e",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 200,
+          "points_after_first_change": 181,
+          "rank": 7,
+          "winner": "meta-sol",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.5237499717622995,
+          "target_moves": 292,
+          "stats": {
+            "expanded_states": 148849,
+            "depth_total": 1752,
+            "horizon": 292
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "e6929c1a000214229aafb38945b10fac6729c6631468b4902d3370b5def76169",
+          "elapsed_seconds": 8.803
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 203,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "2c5d905ea4f19f5dee5b8af55ea5bebcfb28fd4c16e94a4342b64414d043e18e",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 203,
+          "points_after_first_change": 184,
+          "rank": 8,
+          "winner": "rust-risk",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.545166025403887,
+          "target_moves": 281,
+          "stats": {
+            "expanded_states": 119989,
+            "depth_total": 1686,
+            "horizon": 281
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "79ca53809bc52515c55bf7da2cd3e3f7817c46b98be278e9987e4bd755acadb6",
+          "elapsed_seconds": 9.412
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 203,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "2c5d905ea4f19f5dee5b8af55ea5bebcfb28fd4c16e94a4342b64414d043e18e",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 191,
+          "points_after_first_change": 172,
+          "rank": 14,
+          "winner": "rust-risk",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.5205409834161401,
+          "target_moves": 276,
+          "stats": {
+            "expanded_states": 146474,
+            "depth_total": 1656,
+            "horizon": 276
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "273ef8bda74c1d3338661cffbd403ce680713fceb83e8803e8e26c7283fb3ba1",
+          "elapsed_seconds": 9.459
+        }
+      },
+      "204": {
+        "base": {
+          "case": "base",
+          "seed": 204,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "0ea3747e1736840338eda08a3d07f3011aa8db282d65544648cf79d8e3fe7843",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 136,
+          "points_after_first_change": 118,
+          "rank": 15,
+          "winner": "rust-guard",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.6420420249924064,
+          "target_moves": 299,
+          "stats": {
+            "expanded_states": 139271,
+            "depth_total": 1779,
+            "horizon": 296,
+            "no_path": 3
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "37d335f3bd3ad08d7043f4edb951ccfe25bf3f15c40a43c1c5f6108e85cbd6c9",
+          "elapsed_seconds": 9.923
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 204,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "0ea3747e1736840338eda08a3d07f3011aa8db282d65544648cf79d8e3fe7843",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 173,
+          "points_after_first_change": 155,
+          "rank": 4,
+          "winner": "auditor",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.5786250112578273,
+          "target_moves": 298,
+          "stats": {
+            "expanded_states": 118053,
+            "depth_total": 1777,
+            "horizon": 296,
+            "no_path": 2
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "c70292d5120364f1cde51d6fbdd98286fff22dfc233e211dab200e0cce1fea59",
+          "elapsed_seconds": 9.023
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 204,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "0ea3747e1736840338eda08a3d07f3011aa8db282d65544648cf79d8e3fe7843",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 130,
+          "points_after_first_change": 112,
+          "rank": 16,
+          "winner": "meta-terra",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.6339999963529408,
+          "target_moves": 297,
+          "stats": {
+            "expanded_states": 156017,
+            "depth_total": 1782,
+            "horizon": 297
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "c47855ee4e6bef02f52766ee972e3446d3e49c6b1d58198ebfbae512d0ee7351",
+          "elapsed_seconds": 9.358
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 204,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "0ea3747e1736840338eda08a3d07f3011aa8db282d65544648cf79d8e3fe7843",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 113,
+          "points_after_first_change": 93,
+          "rank": 17,
+          "winner": "forager",
+          "collisions": 0,
+          "survived": true,
+          "planning_ms_p95": 0.536374980583787,
+          "target_moves": 300,
+          "stats": {
+            "expanded_states": 119734,
+            "depth_total": 1800,
+            "horizon": 300
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "9d4d299fedca86a4bf96b00b2654096a3e49e635fbd133b817435c4040dc61e5",
+          "elapsed_seconds": 9.458
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 204,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "0ea3747e1736840338eda08a3d07f3011aa8db282d65544648cf79d8e3fe7843",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 136,
+          "points_after_first_change": 118,
+          "rank": 15,
+          "winner": "rust-guard",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.6374579970724881,
+          "target_moves": 299,
+          "stats": {
+            "expanded_states": 139271,
+            "depth_total": 1779,
+            "horizon": 296,
+            "no_path": 3
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "37d335f3bd3ad08d7043f4edb951ccfe25bf3f15c40a43c1c5f6108e85cbd6c9",
+          "elapsed_seconds": 9.925
+        }
+      },
+      "205": {
+        "base": {
+          "case": "base",
+          "seed": 205,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "77ae9b466466df23ffa9f225a2bcd4a1e13b887dafffeb31a355404d27102348",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 231,
+          "points_after_first_change": 206,
+          "rank": 3,
+          "winner": "deep",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.6740419776178896,
+          "target_moves": 297,
+          "stats": {
+            "expanded_states": 136051,
+            "depth_total": 1782,
+            "horizon": 297
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "1e86954b0c84be270815d6c5dfea45e4cdd20fded9af0b3b80d95a99f01b751d",
+          "elapsed_seconds": 9.866
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 205,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "77ae9b466466df23ffa9f225a2bcd4a1e13b887dafffeb31a355404d27102348",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 241,
+          "points_after_first_change": 216,
+          "rank": 3,
+          "winner": "deep",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.5935830413363874,
+          "target_moves": 297,
+          "stats": {
+            "expanded_states": 114509,
+            "depth_total": 1782,
+            "horizon": 297
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "be3b37b6209506298a59cc341f768d8937d095be3608557470dd5fb575b223dd",
+          "elapsed_seconds": 10.585
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 205,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "77ae9b466466df23ffa9f225a2bcd4a1e13b887dafffeb31a355404d27102348",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 196,
+          "points_after_first_change": 171,
+          "rank": 5,
+          "winner": "lookout",
+          "collisions": 0,
+          "survived": true,
+          "planning_ms_p95": 0.6485829944722354,
+          "target_moves": 300,
+          "stats": {
+            "expanded_states": 140607,
+            "depth_total": 1800,
+            "horizon": 300
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "c42ece62b3f12ed5b1d2d89cc97d43b9519fe69f42d56394daafda6fdb9362a2",
+          "elapsed_seconds": 10.05
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 205,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "77ae9b466466df23ffa9f225a2bcd4a1e13b887dafffeb31a355404d27102348",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 200,
+          "points_after_first_change": 175,
+          "rank": 2,
+          "winner": "rust-risk",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.5787080153822899,
+          "target_moves": 298,
+          "stats": {
+            "expanded_states": 118346,
+            "depth_total": 1788,
+            "horizon": 298
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "f815a23f174246b86701ef09e52a7391b5c2ecc5e722b599d72b903a6d7cf533",
+          "elapsed_seconds": 9.426
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 205,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "77ae9b466466df23ffa9f225a2bcd4a1e13b887dafffeb31a355404d27102348",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 231,
+          "points_after_first_change": 206,
+          "rank": 3,
+          "winner": "deep",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.6180420168675482,
+          "target_moves": 297,
+          "stats": {
+            "expanded_states": 136051,
+            "depth_total": 1782,
+            "horizon": 297
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "1e86954b0c84be270815d6c5dfea45e4cdd20fded9af0b3b80d95a99f01b751d",
+          "elapsed_seconds": 9.835
+        }
+      },
+      "206": {
+        "base": {
+          "case": "base",
+          "seed": 206,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "8623baef22d9f8b74d968229a6b8a58c8c1b8d3db93c39d9b5c22c0e7dab7966",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 178,
+          "points_after_first_change": 155,
+          "rank": 14,
+          "winner": "horizon",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.6585000082850456,
+          "target_moves": 292,
+          "stats": {
+            "expanded_states": 139380,
+            "depth_total": 1752,
+            "horizon": 292
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "c31e6b4dcf5cf65f474d52399773b41b889962f19cb520ddde0132d11a0ab24e",
+          "elapsed_seconds": 9.159
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 206,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "8623baef22d9f8b74d968229a6b8a58c8c1b8d3db93c39d9b5c22c0e7dab7966",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 250,
+          "points_after_first_change": 227,
+          "rank": 2,
+          "winner": "rust-grazer",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.6317080114968121,
+          "target_moves": 300,
+          "stats": {
+            "expanded_states": 114077,
+            "depth_total": 1789,
+            "horizon": 298,
+            "no_path": 2
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "f9167537256bda916176e1bcf879eee17d0ba53838ec4cbe4628a3799c72939c",
+          "elapsed_seconds": 9.15
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 206,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "8623baef22d9f8b74d968229a6b8a58c8c1b8d3db93c39d9b5c22c0e7dab7966",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 146,
+          "points_after_first_change": 123,
+          "rank": 19,
+          "winner": "meta-sol",
+          "collisions": 4,
+          "survived": true,
+          "planning_ms_p95": 0.6364999571815133,
+          "target_moves": 275,
+          "stats": {
+            "expanded_states": 139336,
+            "depth_total": 1644,
+            "horizon": 274,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "681ab1470bbaf8ff1bfdd98093b6100d7e2835322ccfc137357ad2dd22e14a63",
+          "elapsed_seconds": 9.102
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 206,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "8623baef22d9f8b74d968229a6b8a58c8c1b8d3db93c39d9b5c22c0e7dab7966",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 146,
+          "points_after_first_change": 123,
+          "rank": 19,
+          "winner": "meta-sol",
+          "collisions": 4,
+          "survived": true,
+          "planning_ms_p95": 0.5868329899385571,
+          "target_moves": 275,
+          "stats": {
+            "expanded_states": 111065,
+            "depth_total": 1644,
+            "horizon": 274,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "681ab1470bbaf8ff1bfdd98093b6100d7e2835322ccfc137357ad2dd22e14a63",
+          "elapsed_seconds": 9.057
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 206,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "8623baef22d9f8b74d968229a6b8a58c8c1b8d3db93c39d9b5c22c0e7dab7966",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 178,
+          "points_after_first_change": 155,
+          "rank": 14,
+          "winner": "horizon",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.5979169509373605,
+          "target_moves": 292,
+          "stats": {
+            "expanded_states": 139380,
+            "depth_total": 1752,
+            "horizon": 292
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "c31e6b4dcf5cf65f474d52399773b41b889962f19cb520ddde0132d11a0ab24e",
+          "elapsed_seconds": 9.107
+        }
+      },
+      "207": {
+        "base": {
+          "case": "base",
+          "seed": 207,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "958fd87203507197655c56640d549e4ae41f6f113d9356339d6e8b8cd78821c1",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 204,
+          "points_after_first_change": 189,
+          "rank": 9,
+          "winner": "rust-grazer",
+          "collisions": 4,
+          "survived": true,
+          "planning_ms_p95": 0.5590419750660658,
+          "target_moves": 284,
+          "stats": {
+            "expanded_states": 144501,
+            "depth_total": 1698,
+            "horizon": 283,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "3d1a0f8cffe43fe99be3d6f55a772e13ae906291e4df47d4cde32ace7c5abcdf",
+          "elapsed_seconds": 9.091
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 207,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "958fd87203507197655c56640d549e4ae41f6f113d9356339d6e8b8cd78821c1",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 183,
+          "points_after_first_change": 168,
+          "rank": 14,
+          "winner": "deep",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.535291968844831,
+          "target_moves": 295,
+          "stats": {
+            "expanded_states": 116551,
+            "depth_total": 1764,
+            "horizon": 294,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "35dd9a8ebe33910de4390dfe76ea8ba3f659d13be58d0d228b76f3d6ea07cc0d",
+          "elapsed_seconds": 9.208
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 207,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "958fd87203507197655c56640d549e4ae41f6f113d9356339d6e8b8cd78821c1",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 267,
+          "points_after_first_change": 252,
+          "rank": 3,
+          "winner": "rust-risk",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.6127909873612225,
+          "target_moves": 297,
+          "stats": {
+            "expanded_states": 140039,
+            "depth_total": 1782,
+            "horizon": 297
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "5d469f7d5d0fcbd32b266e7da8ef53ece6d651c940c384654f50c5af58e791e4",
+          "elapsed_seconds": 9.268
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 207,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "958fd87203507197655c56640d549e4ae41f6f113d9356339d6e8b8cd78821c1",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 220,
+          "points_after_first_change": 205,
+          "rank": 8,
+          "winner": "rust-risk",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.5651250248774886,
+          "target_moves": 289,
+          "stats": {
+            "expanded_states": 112077,
+            "depth_total": 1734,
+            "horizon": 289
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "9559288a74731634d17c1eef3fb05b03ed5f4bc51bdd8a4f49694958e737e7e3",
+          "elapsed_seconds": 9.306
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 207,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "958fd87203507197655c56640d549e4ae41f6f113d9356339d6e8b8cd78821c1",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 204,
+          "points_after_first_change": 189,
+          "rank": 9,
+          "winner": "rust-grazer",
+          "collisions": 4,
+          "survived": true,
+          "planning_ms_p95": 0.5127500044181943,
+          "target_moves": 284,
+          "stats": {
+            "expanded_states": 144501,
+            "depth_total": 1698,
+            "horizon": 283,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "3d1a0f8cffe43fe99be3d6f55a772e13ae906291e4df47d4cde32ace7c5abcdf",
+          "elapsed_seconds": 9.032
+        }
+      },
+      "208": {
+        "base": {
+          "case": "base",
+          "seed": 208,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "75ac7efee2c14cdf3e8587059a515c3876743429760ea9e529ab19aa2cee69aa",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 169,
+          "points_after_first_change": 157,
+          "rank": 16,
+          "winner": "meta-terra",
+          "collisions": 4,
+          "survived": true,
+          "planning_ms_p95": 0.5174590041860938,
+          "target_moves": 280,
+          "stats": {
+            "expanded_states": 142567,
+            "depth_total": 1680,
+            "horizon": 280
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "3b95a0c81620bf7f3cc904d45806b781950f2ea4f2930923085e81e0aa622cf9",
+          "elapsed_seconds": 8.899
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 208,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "75ac7efee2c14cdf3e8587059a515c3876743429760ea9e529ab19aa2cee69aa",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 194,
+          "points_after_first_change": 182,
+          "rank": 6,
+          "winner": "meta-terra",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.5072909989394248,
+          "target_moves": 294,
+          "stats": {
+            "expanded_states": 120128,
+            "depth_total": 1764,
+            "horizon": 294
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "d7733504b7de8999f885a849aa4664793f13f8a29878c3d9442ce4a46ec20d99",
+          "elapsed_seconds": 8.72
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 208,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "75ac7efee2c14cdf3e8587059a515c3876743429760ea9e529ab19aa2cee69aa",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 126,
+          "points_after_first_change": 114,
+          "rank": 25,
+          "winner": "meta-terra",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.6817909888923168,
+          "target_moves": 294,
+          "stats": {
+            "expanded_states": 157490,
+            "depth_total": 1764,
+            "horizon": 294
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "7429275853bfafb1bb2c86c6266ef36bef139bf77d859e8ad7ff4954982932ef",
+          "elapsed_seconds": 9.018
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 208,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "75ac7efee2c14cdf3e8587059a515c3876743429760ea9e529ab19aa2cee69aa",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 204,
+          "points_after_first_change": 192,
+          "rank": 6,
+          "winner": "meta-terra",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.6059580482542515,
+          "target_moves": 294,
+          "stats": {
+            "expanded_states": 123488,
+            "depth_total": 1764,
+            "horizon": 294
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "e2dfed5f16dd18186a7bb4501142c2674efe0b2af4d548a6fe58ef11c9712d4d",
+          "elapsed_seconds": 8.917
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 208,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "75ac7efee2c14cdf3e8587059a515c3876743429760ea9e529ab19aa2cee69aa",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 169,
+          "points_after_first_change": 157,
+          "rank": 16,
+          "winner": "meta-terra",
+          "collisions": 4,
+          "survived": true,
+          "planning_ms_p95": 0.5264159990474582,
+          "target_moves": 280,
+          "stats": {
+            "expanded_states": 142567,
+            "depth_total": 1680,
+            "horizon": 280
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "3b95a0c81620bf7f3cc904d45806b781950f2ea4f2930923085e81e0aa622cf9",
+          "elapsed_seconds": 8.896
+        }
+      },
+      "209": {
+        "base": {
+          "case": "base",
+          "seed": 209,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "cb280d768765b4ec750cf945629062d5d2c9fffe9f2eb4c9cd390b4e21204229",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 245,
+          "points_after_first_change": 227,
+          "rank": 3,
+          "winner": "rust-risk",
+          "collisions": 0,
+          "survived": true,
+          "planning_ms_p95": 0.7678330293856561,
+          "target_moves": 300,
+          "stats": {
+            "expanded_states": 144056,
+            "depth_total": 1800,
+            "horizon": 300
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "7360646a00b7923aa50555911fd58b444822acbf4c0a50a7650dc652d7370325",
+          "elapsed_seconds": 9.866
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 209,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "cb280d768765b4ec750cf945629062d5d2c9fffe9f2eb4c9cd390b4e21204229",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 173,
+          "points_after_first_change": 155,
+          "rank": 18,
+          "winner": "rust-risk",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.6034160032868385,
+          "target_moves": 290,
+          "stats": {
+            "expanded_states": 125482,
+            "depth_total": 1734,
+            "horizon": 289,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "062ec9cf5e0bd8fc97b8eade4b78eb263ec239459adb3aebcdd80f0153115444",
+          "elapsed_seconds": 10.236
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 209,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "cb280d768765b4ec750cf945629062d5d2c9fffe9f2eb4c9cd390b4e21204229",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 261,
+          "points_after_first_change": 243,
+          "rank": 4,
+          "winner": "deep",
+          "collisions": 1,
+          "survived": true,
+          "planning_ms_p95": 0.6957500008866191,
+          "target_moves": 299,
+          "stats": {
+            "expanded_states": 150135,
+            "depth_total": 1794,
+            "horizon": 299
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "009a4b7782b6f043dd4424ca1129d4b95cb6ccf0bb061c481819ed36e4011ae0",
+          "elapsed_seconds": 9.932
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 209,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "cb280d768765b4ec750cf945629062d5d2c9fffe9f2eb4c9cd390b4e21204229",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 232,
+          "points_after_first_change": 214,
+          "rank": 7,
+          "winner": "deep",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.7693750085309148,
+          "target_moves": 298,
+          "stats": {
+            "expanded_states": 120819,
+            "depth_total": 1788,
+            "horizon": 298
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "9470354792d1430bdaec489f33d02d4eb9c4d76a732d786a40231ae6caad6b69",
+          "elapsed_seconds": 9.889
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 209,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "cb280d768765b4ec750cf945629062d5d2c9fffe9f2eb4c9cd390b4e21204229",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 245,
+          "points_after_first_change": 227,
+          "rank": 3,
+          "winner": "rust-risk",
+          "collisions": 0,
+          "survived": true,
+          "planning_ms_p95": 0.7820000173524022,
+          "target_moves": 300,
+          "stats": {
+            "expanded_states": 144056,
+            "depth_total": 1800,
+            "horizon": 300
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "7360646a00b7923aa50555911fd58b444822acbf4c0a50a7650dc652d7370325",
+          "elapsed_seconds": 9.736
+        }
+      },
+      "210": {
+        "base": {
+          "case": "base",
+          "seed": 210,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "86769fe09016da25313cb4ba83188d4e374d344bfc88713b25e433a1a048887b",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 155,
+          "points_after_first_change": 119,
+          "rank": 21,
+          "winner": "lookout",
+          "collisions": 4,
+          "survived": true,
+          "planning_ms_p95": 0.7353749824687839,
+          "target_moves": 282,
+          "stats": {
+            "expanded_states": 143851,
+            "depth_total": 1686,
+            "horizon": 281,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "e2546e229f6578beedf9d4d6637350f4a64c5ad65c81661c98419b1e151edab6",
+          "elapsed_seconds": 9.864
+        },
+        "width-24": {
+          "case": "width-24",
+          "seed": 210,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "86769fe09016da25313cb4ba83188d4e374d344bfc88713b25e433a1a048887b",
+          "changes": {
+            "width": 24
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 244,
+          "points_after_first_change": 208,
+          "rank": 5,
+          "winner": "lookout",
+          "collisions": 3,
+          "survived": true,
+          "planning_ms_p95": 0.4621249972842634,
+          "target_moves": 290,
+          "stats": {
+            "expanded_states": 114005,
+            "depth_total": 1740,
+            "horizon": 290
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "df8e366d01a8eec9145db614e601ca45a11fdf70a85ab5a1632b650776816e85",
+          "elapsed_seconds": 9.066
+        },
+        "mobility-0.9": {
+          "case": "mobility-0.9",
+          "seed": 210,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "86769fe09016da25313cb4ba83188d4e374d344bfc88713b25e433a1a048887b",
+          "changes": {
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 155,
+          "points_after_first_change": 119,
+          "rank": 21,
+          "winner": "lookout",
+          "collisions": 4,
+          "survived": true,
+          "planning_ms_p95": 0.4532919847406447,
+          "target_moves": 282,
+          "stats": {
+            "expanded_states": 144863,
+            "depth_total": 1686,
+            "horizon": 281,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "e2546e229f6578beedf9d4d6637350f4a64c5ad65c81661c98419b1e151edab6",
+          "elapsed_seconds": 9.125
+        },
+        "combo-width24-mobility09": {
+          "case": "combo-width24-mobility09",
+          "seed": 210,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "86769fe09016da25313cb4ba83188d4e374d344bfc88713b25e433a1a048887b",
+          "changes": {
+            "width": 24,
+            "mobility_weight": 0.9
+          },
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.9,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 24,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 193,
+          "points_after_first_change": 157,
+          "rank": 11,
+          "winner": "rust-risk",
+          "collisions": 2,
+          "survived": true,
+          "planning_ms_p95": 0.45541604049503803,
+          "target_moves": 291,
+          "stats": {
+            "expanded_states": 112391,
+            "depth_total": 1746,
+            "horizon": 291
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "2b02e228fc6c479554d8329ab89ac2a2b0e4b939b8c9e9ca42ef364072135661",
+          "elapsed_seconds": 8.813
+        },
+        "base-repeat": {
+          "case": "base-repeat",
+          "seed": 210,
+          "turns": 300,
+          "bots": 34,
+          "opponent_variation": 0.12,
+          "pair_fingerprint": "86769fe09016da25313cb4ba83188d4e374d344bfc88713b25e433a1a048887b",
+          "changes": {},
+          "start_strategy": {
+            "schema_version": 1,
+            "mode": "balanced",
+            "reward_weight": 1.3,
+            "collision_weight": 2.0,
+            "mobility_weight": 0.5,
+            "rule_estimates": [],
+            "reward_overrides": [],
+            "motion_overrides": [],
+            "search": {
+              "depth": 6,
+              "width": 32,
+              "budget_ms": 28.0,
+              "workers": 1
+            },
+            "analysis": null
+          },
+          "points": 155,
+          "points_after_first_change": 119,
+          "rank": 21,
+          "winner": "lookout",
+          "collisions": 4,
+          "survived": true,
+          "planning_ms_p95": 0.4801250179298222,
+          "target_moves": 282,
+          "stats": {
+            "expanded_states": 143851,
+            "depth_total": 1686,
+            "horizon": 281,
+            "no_path": 1
+          },
+          "native_failures_all_players": 0,
+          "trace_fingerprint": "e2546e229f6578beedf9d4d6637350f4a64c5ad65c81661c98419b1e151edab6",
+          "elapsed_seconds": 9.199
+        }
+      }
+    },
+    "paired": {
+      "base": {
+        "median": 0.0,
+        "mean": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "same": 10,
+        "worse": 0,
+        "sign_test_p": 1.0,
+        "median_points": 197.5,
+        "median_rank": 11.5,
+        "median_p95_ms": 0.6005420000292361,
+        "wins": 1,
+        "states_per_move": 491.90103448275863
+      },
+      "width-24": {
+        "median": 17.5,
+        "mean": 20.6,
+        "ci95": [
+          -10.0,
+          67.0
+        ],
+        "better": 7,
+        "same": 0,
+        "worse": 3,
+        "sign_test_p": 0.34375,
+        "median_points": 239.5,
+        "median_rank": 4.0,
+        "median_p95_ms": 0.5212914838921279,
+        "wins": 0,
+        "states_per_move": 395.9006442861987
+      },
+      "mobility-0.9": {
+        "median": -16.5,
+        "mean": -14.7,
+        "ci95": [
+          -37.5,
+          9.0
+        ],
+        "better": 3,
+        "same": 1,
+        "worse": 6,
+        "sign_test_p": 0.5078125,
+        "median_points": 186.5,
+        "median_rank": 11.5,
+        "median_p95_ms": 0.6233954918570817,
+        "wins": 0,
+        "states_per_move": 506.3160781624957
+      },
+      "combo-width24-mobility09": {
+        "median": -0.5,
+        "mean": -5.5,
+        "ci95": [
+          -31.0,
+          35.0
+        ],
+        "better": 5,
+        "same": 0,
+        "worse": 5,
+        "sign_test_p": 1.0,
+        "median_points": 201.5,
+        "median_rank": 8.0,
+        "median_p95_ms": 0.5551455251406878,
+        "wins": 0,
+        "states_per_move": 403.78918360316914
+      },
+      "base-repeat": {
+        "median": 0.0,
+        "mean": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "same": 10,
+        "worse": 0,
+        "sign_test_p": 1.0
+      }
+    },
+    "interaction": {
+      "median": -21.5,
+      "mean": -11.4,
+      "ci95": [
+        -57.5,
+        43.0
+      ],
+      "better": 3,
+      "same": 0,
+      "worse": 7,
+      "sign_test_p": 0.34375
+    },
+    "interaction_by_seed": [
+      80,
+      -17,
+      -64,
+      -54,
+      -6,
+      -72,
+      -26,
+      53,
+      43,
+      -51
+    ],
+    "hindsight_points": [
+      291,
+      269,
+      258,
+      173,
+      241,
+      250,
+      267,
+      204,
+      261,
+      244
+    ],
+    "hindsight_winners_including_ties": {
+      "combo-width24-mobility09": 2,
+      "base": 1,
+      "width-24": 5,
+      "mobility-0.9": 2
+    },
+    "hindsight_gain_against_base": {
+      "median": 45.5,
+      "mean": 44.3,
+      "ci95": [
+        16.0,
+        67.5
+      ],
+      "better": 9,
+      "same": 1,
+      "worse": 0,
+      "sign_test_p": 0.00390625
+    },
+    "hindsight_regret_against_combo": {
+      "median": 49.0,
+      "mean": 49.8,
+      "ci95": [
+        23.5,
+        79.5
+      ],
+      "better": 8,
+      "same": 2,
+      "worse": 0,
+      "sign_test_p": 0.0078125
+    },
+    "repeat_identical_traces": 10
+  }
+}

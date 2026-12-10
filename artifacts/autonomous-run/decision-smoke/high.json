@@ -1,0 +1,138 @@
+{
+  "event": "run",
+  "match_id": "strong-heavy-logical-9011-BA-high-none",
+  "scenario": "BA",
+  "seed": 9011,
+  "profile": "high",
+  "phase_tick": 10,
+  "evidence_coverage": {
+    "initial_premium_pickups": 1,
+    "actionable_post_change_pickups": 1,
+    "final_tick_premium_pickup": false,
+    "insufficient_initial_pickups": true,
+    "no_actionable_post_change_witness": false,
+    "no_confirmed_change": null
+  },
+  "fixture": null,
+  "initial_profile": "high",
+  "final_profile": "high",
+  "spawn": [
+    40,
+    32,
+    3
+  ],
+  "start_fingerprint": "945e3219e6b0b3c5e85017e20b8753caea6bc876873c7aee3e10a25f9fdbddc9",
+  "prefix_fingerprint": "e536f06eca754a2eda137dedb81b80165f5b74745fcd31af30a7031f44cab72b",
+  "tail_fingerprint": "f3547996fafbff0aedd732d60b630a7b7765f038e975faa348f8501f673bb649",
+  "roster": {
+    "rust-grazer": "6ad860871b426bdf347d40fecab697d92017cc79c87c42ec081ac2dd5a8557a0",
+    "rust-guard": "8d87b81ff71b5befcb784899b1022b56b05c2ae0bbbf9454127273856f9d4f08",
+    "rust-risk": "956102829fbe416354856bfa92c8ba5bbb6fedb0dd29ef94473893b946715621",
+    "rust-frontier": "c394895f3f91d221f5cf9b927502da35404858ccbbf66d86ff40bfe8349000ab",
+    "rust-depth": "6ed683f7f0fdeb2e2884d0fa144f5bc945e14d9a5e68c0f4733ac328e44a38ea",
+    "horizon": "3d46eaafc139268464baa8aaaad01e9b220e4a545c55e498f9803650b878e612",
+    "ledger": "2f2da62920aa9c359f6e9ae682358507b93a774e79a1e7cff9587d82bff323d5",
+    "lookout": "87d70fa1b1fef437e50ea65a2cc676914b7d8e02bc62a4697cb270ba0462dbec",
+    "starter-balanced": "4c79b04fa8369abfb4b639680fa7e9481638743650fbd0ab4813393e7ba50739",
+    "orchard": "f24d83eafba44222a18cd3d9dc7dd655b233665aa8c20a7a6ea0a01d28c4f7e6",
+    "sugar": "8a531183aa76d5a89540da25ea3fb302a4d4ac26d3e3340b725d700f5448e87b",
+    "forager": "f05d07a9f93863535c941bdad159b300029a7b359b85f45f3baded241715ee56",
+    "rush": "e6c5e31946dfd95ddea20313a204b3dcefc0628529766faa17776ef64f747bd7",
+    "sentry": "de51defd8e2dfcf68e99039961326380f057a95ffd6b99e07346b1c19e760cc5",
+    "bastion": "c4b0fe08de58c39c2f4c7a07f9b092be0cc317f648e19ed72ea522c8d2b7bb0d",
+    "keeper": "4741c762ac6f76cb50a193b11cc263f18aaf8e0e8203f8d81cef154185bf7008",
+    "tortoise": "666fb534ca5e78d98f1e9b2c2c4cff57b92bc05640da2c68dfa53e1c4678af14",
+    "pincer": "6c5d0b99dbec52dcd0b52d6451e0ece160135773692b370284de447aa2962e21",
+    "shadow": "a1c21b6e318cc8b1fa22cece21ebd644d9d06a845109bcb2edf3a2ba271ffc65",
+    "cutoff": "361b86d0895cadc65f29d6466a106db5f03cb8da33f482071355dc75b04ff917",
+    "raider": "822a3abc98c6d1b1edafd868c6384c6fdf329689bfc0d50a902ac107b0b88d1c",
+    "survey": "c3e629ca31b45ac4b7dc0953be12d3466c3e38812c4908f751087bc29066bb9d",
+    "coast": "3f48826750e1786abda232bfc1bd9ae0e02ce9548b2f93bcbbb7f2e5c80a5f12"
+  },
+  "change_ticks": [
+    10
+  ],
+  "points": 17,
+  "rank": 19,
+  "phase_points": [
+    15,
+    2
+  ],
+  "premium_events": [
+    {
+      "tick": 3,
+      "reward": 12,
+      "clean": true
+    },
+    {
+      "tick": 10,
+      "reward": 2,
+      "clean": true
+    }
+  ],
+  "detector_evidence": [],
+  "profile_transitions": [],
+  "operations": {
+    "active_ticks": 20,
+    "accepted": 20,
+    "missed": null,
+    "rejected_late": null,
+    "planning_ms": {
+      "n": 20,
+      "p50": 0.0665,
+      "p95": 0.132333
+    }
+  },
+  "phase_operations": [
+    {
+      "active_ticks": 10,
+      "accepted": 10,
+      "collisions": 0,
+      "rejected_late": null,
+      "missed": null,
+      "planning_ms": {
+        "n": 10,
+        "p50": 0.082625,
+        "p95": 0.132333
+      }
+    },
+    {
+      "active_ticks": 10,
+      "accepted": 10,
+      "collisions": 0,
+      "rejected_late": null,
+      "missed": null,
+      "planning_ms": {
+        "n": 10,
+        "p50": 0.063709,
+        "p95": 0.074833
+      }
+    }
+  ],
+  "monitor": {
+    "false_applications": 0
+  },
+  "profile_ticks_alive": {
+    "high": 20
+  },
+  "worker_ms_on_events": {
+    "n": 0,
+    "p50": null,
+    "p95": null
+  },
+  "missed_while_worker_pending": 0,
+  "clock": "logical",
+  "wall_tick_ms": null,
+  "fault": "none",
+  "contested_moves": 0,
+  "depth_rule_updates": [],
+  "board_size": [
+    64,
+    64,
+    12
+  ],
+  "participants": 24,
+  "strong_opponents": 8,
+  "elapsed_s": 0.31862658401951194,
+  "raw_log": "strong-heavy-logical-9011-BA-high-none.jsonl.gz"
+}

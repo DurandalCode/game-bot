@@ -1,0 +1,591 @@
+{
+  "offline_hidden_rule_matches": {
+    "rule_scenario": "hidden",
+    "provider_errors": 0,
+    "providers": {
+      "heuristic": {
+        "scenario_results": {
+          "leader-change": {
+            "decision": {
+              "decision": "keep",
+              "strategy": null,
+              "reason": "The observations do not support changing the current mode.",
+              "evidence": [
+                "summary:60"
+              ]
+            },
+            "model": "heuristic",
+            "valid_evidence": true,
+            "expected": "keep",
+            "passed": true,
+            "seconds": 3.5e-05,
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "collision-streak": {
+            "decision": {
+              "decision": "replace",
+              "strategy": {
+                "schema_version": 1,
+                "mode": "safe",
+                "reward_weight": 1.0,
+                "collision_weight": 2.0,
+                "mobility_weight": 0.5,
+                "rule_estimates": []
+              },
+              "reason": "The recent collision count favors preserving mobility.",
+              "evidence": [
+                "summary:80"
+              ]
+            },
+            "model": "heuristic",
+            "valid_evidence": true,
+            "expected": "safer",
+            "passed": true,
+            "seconds": 2.6e-05,
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "late-deficit": {
+            "decision": {
+              "decision": "replace",
+              "strategy": {
+                "schema_version": 1,
+                "mode": "greedy",
+                "reward_weight": 1.0,
+                "collision_weight": 2.0,
+                "mobility_weight": 0.5,
+                "rule_estimates": []
+              },
+              "reason": "The remaining turns and score gap favor the visible high-value reward.",
+              "evidence": [
+                "summary:193"
+              ]
+            },
+            "model": "heuristic",
+            "valid_evidence": true,
+            "expected": "bolder",
+            "passed": true,
+            "seconds": 1.6e-05,
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "hidden-food-change": {
+            "decision": {
+              "decision": "replace",
+              "strategy": {
+                "schema_version": 1,
+                "mode": "balanced",
+                "reward_weight": 1.0,
+                "collision_weight": 2.0,
+                "mobility_weight": 0.5,
+                "rule_estimates": [
+                  {
+                    "rule": "premium_reward",
+                    "value": 10
+                  }
+                ]
+              },
+              "reason": "The observed premium_reward differs from the current estimate.",
+              "evidence": [
+                "turn:96"
+              ]
+            },
+            "model": "heuristic",
+            "valid_evidence": true,
+            "expected": "estimate_premium_reward",
+            "passed": true,
+            "seconds": 3.5e-05,
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        "paired_matches": [
+          {
+            "seed": 1,
+            "seat": 0,
+            "baseline": {
+              "match_id": "59bbfb7892d5409dbabb533bcbada528",
+              "round_id": "59bbfb7892d5409dbabb533bcbada528",
+              "tick": 110,
+              "points": 39,
+              "place": 3.0,
+              "win": false,
+              "scores": {
+                "player": 39,
+                "safe": 44,
+                "greedy": 79,
+                "balanced": 32
+              },
+              "collisions": 0,
+              "turns": 110,
+              "rule_mismatches": 5,
+              "unconfirmed_moves": 0,
+              "strategy_changes": 0,
+              "reviews": 0,
+              "review_errors": 0,
+              "review_seconds": 0.0,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "candidate": {
+              "match_id": "cb12a58a675640b8bd416d3752baac6a",
+              "round_id": "cb12a58a675640b8bd416d3752baac6a",
+              "tick": 110,
+              "points": 41,
+              "place": 3.0,
+              "win": false,
+              "scores": {
+                "player": 41,
+                "safe": 44,
+                "greedy": 79,
+                "balanced": 32
+              },
+              "collisions": 0,
+              "turns": 110,
+              "rule_mismatches": 3,
+              "unconfirmed_moves": 0,
+              "strategy_changes": 3,
+              "reviews": 8,
+              "review_errors": 0,
+              "review_seconds": 0.000182,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "points_delta": 2
+          },
+          {
+            "seed": 2,
+            "seat": 1,
+            "baseline": {
+              "match_id": "364d0d5dd5564094ad4d43beecc34fb9",
+              "round_id": "364d0d5dd5564094ad4d43beecc34fb9",
+              "tick": 110,
+              "points": 67,
+              "place": 1.0,
+              "win": true,
+              "scores": {
+                "player": 67,
+                "safe": 66,
+                "greedy": 61,
+                "balanced": 58
+              },
+              "collisions": 0,
+              "turns": 110,
+              "rule_mismatches": 7,
+              "unconfirmed_moves": 0,
+              "strategy_changes": 0,
+              "reviews": 0,
+              "review_errors": 0,
+              "review_seconds": 0.0,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "candidate": {
+              "match_id": "e079cff6b2154d5cb99f932b8b1ffb45",
+              "round_id": "e079cff6b2154d5cb99f932b8b1ffb45",
+              "tick": 110,
+              "points": 63,
+              "place": 1.0,
+              "win": true,
+              "scores": {
+                "player": 63,
+                "safe": 62,
+                "greedy": 52,
+                "balanced": 59
+              },
+              "collisions": 0,
+              "turns": 110,
+              "rule_mismatches": 3,
+              "unconfirmed_moves": 0,
+              "strategy_changes": 3,
+              "reviews": 8,
+              "review_errors": 0,
+              "review_seconds": 0.000199,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "points_delta": -4
+          },
+          {
+            "seed": 3,
+            "seat": 2,
+            "baseline": {
+              "match_id": "028b3422f348476cb7c7256cf9c137d8",
+              "round_id": "028b3422f348476cb7c7256cf9c137d8",
+              "tick": 110,
+              "points": 33,
+              "place": 4.0,
+              "win": false,
+              "scores": {
+                "player": 33,
+                "safe": 95,
+                "greedy": 63,
+                "balanced": 45
+              },
+              "collisions": 0,
+              "turns": 110,
+              "rule_mismatches": 6,
+              "unconfirmed_moves": 0,
+              "strategy_changes": 0,
+              "reviews": 0,
+              "review_errors": 0,
+              "review_seconds": 0.0,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "candidate": {
+              "match_id": "73d03784e55e4adc97fdc17ac51a102e",
+              "round_id": "73d03784e55e4adc97fdc17ac51a102e",
+              "tick": 110,
+              "points": 33,
+              "place": 4.0,
+              "win": false,
+              "scores": {
+                "player": 33,
+                "safe": 95,
+                "greedy": 63,
+                "balanced": 45
+              },
+              "collisions": 0,
+              "turns": 110,
+              "rule_mismatches": 2,
+              "unconfirmed_moves": 0,
+              "strategy_changes": 2,
+              "reviews": 7,
+              "review_errors": 0,
+              "review_seconds": 0.000152,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "points_delta": 0
+          },
+          {
+            "seed": 4,
+            "seat": 3,
+            "baseline": {
+              "match_id": "0a89a64c78624078b28813932192c1c9",
+              "round_id": "0a89a64c78624078b28813932192c1c9",
+              "tick": 110,
+              "points": 52,
+              "place": 3.0,
+              "win": false,
+              "scores": {
+                "player": 52,
+                "safe": 54,
+                "greedy": 41,
+                "balanced": 54
+              },
+              "collisions": 0,
+              "turns": 110,
+              "rule_mismatches": 7,
+              "unconfirmed_moves": 0,
+              "strategy_changes": 0,
+              "reviews": 0,
+              "review_errors": 0,
+              "review_seconds": 0.0,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "candidate": {
+              "match_id": "fddabab5530a49b3bd02603e529626cf",
+              "round_id": "fddabab5530a49b3bd02603e529626cf",
+              "tick": 110,
+              "points": 55,
+              "place": 1.0,
+              "win": true,
+              "scores": {
+                "player": 55,
+                "safe": 40,
+                "greedy": 37,
+                "balanced": 47
+              },
+              "collisions": 0,
+              "turns": 110,
+              "rule_mismatches": 2,
+              "unconfirmed_moves": 0,
+              "strategy_changes": 2,
+              "reviews": 7,
+              "review_errors": 0,
+              "review_seconds": 0.000179,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "points_delta": 3
+          },
+          {
+            "seed": 7,
+            "seat": 0,
+            "baseline": {
+              "match_id": "5162695dbca5469396f0ca6ea42abc16",
+              "round_id": "5162695dbca5469396f0ca6ea42abc16",
+              "tick": 110,
+              "points": 29,
+              "place": 4.0,
+              "win": false,
+              "scores": {
+                "player": 29,
+                "safe": 42,
+                "greedy": 51,
+                "balanced": 39
+              },
+              "collisions": 0,
+              "turns": 110,
+              "rule_mismatches": 3,
+              "unconfirmed_moves": 0,
+              "strategy_changes": 0,
+              "reviews": 0,
+              "review_errors": 0,
+              "review_seconds": 0.0,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "candidate": {
+              "match_id": "8329dca1428546ffbf27d845c58f710a",
+              "round_id": "8329dca1428546ffbf27d845c58f710a",
+              "tick": 110,
+              "points": 29,
+              "place": 4.0,
+              "win": false,
+              "scores": {
+                "player": 29,
+                "safe": 42,
+                "greedy": 51,
+                "balanced": 39
+              },
+              "collisions": 0,
+              "turns": 110,
+              "rule_mismatches": 2,
+              "unconfirmed_moves": 0,
+              "strategy_changes": 2,
+              "reviews": 7,
+              "review_errors": 0,
+              "review_seconds": 0.000183,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "points_delta": 0
+          },
+          {
+            "seed": 11,
+            "seat": 1,
+            "baseline": {
+              "match_id": "8a2de96f88bd46c4809b06c18e06144d",
+              "round_id": "8a2de96f88bd46c4809b06c18e06144d",
+              "tick": 110,
+              "points": 33,
+              "place": 2.0,
+              "win": false,
+              "scores": {
+                "player": 33,
+                "safe": 30,
+                "greedy": 23,
+                "balanced": 64
+              },
+              "collisions": 0,
+              "turns": 110,
+              "rule_mismatches": 5,
+              "unconfirmed_moves": 0,
+              "strategy_changes": 0,
+              "reviews": 0,
+              "review_errors": 0,
+              "review_seconds": 0.0,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "candidate": {
+              "match_id": "6612fcfe38ff453fa87ebcbb70a94fde",
+              "round_id": "6612fcfe38ff453fa87ebcbb70a94fde",
+              "tick": 110,
+              "points": 44,
+              "place": 2.0,
+              "win": false,
+              "scores": {
+                "player": 44,
+                "safe": 29,
+                "greedy": 22,
+                "balanced": 63
+              },
+              "collisions": 0,
+              "turns": 110,
+              "rule_mismatches": 3,
+              "unconfirmed_moves": 0,
+              "strategy_changes": 4,
+              "reviews": 8,
+              "review_errors": 0,
+              "review_seconds": 0.00024,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "points_delta": 11
+          },
+          {
+            "seed": 19,
+            "seat": 2,
+            "baseline": {
+              "match_id": "27c46a39e7684782acb9663e35309c85",
+              "round_id": "27c46a39e7684782acb9663e35309c85",
+              "tick": 110,
+              "points": 66,
+              "place": 1.0,
+              "win": true,
+              "scores": {
+                "player": 66,
+                "safe": 27,
+                "greedy": 49,
+                "balanced": 48
+              },
+              "collisions": 0,
+              "turns": 110,
+              "rule_mismatches": 5,
+              "unconfirmed_moves": 0,
+              "strategy_changes": 0,
+              "reviews": 0,
+              "review_errors": 0,
+              "review_seconds": 0.0,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "candidate": {
+              "match_id": "4f3e045111544415a9744c9a4eb1f2fd",
+              "round_id": "4f3e045111544415a9744c9a4eb1f2fd",
+              "tick": 110,
+              "points": 66,
+              "place": 1.0,
+              "win": true,
+              "scores": {
+                "player": 66,
+                "safe": 27,
+                "greedy": 49,
+                "balanced": 48
+              },
+              "collisions": 0,
+              "turns": 110,
+              "rule_mismatches": 2,
+              "unconfirmed_moves": 0,
+              "strategy_changes": 2,
+              "reviews": 7,
+              "review_errors": 0,
+              "review_seconds": 0.000174,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "points_delta": 0
+          },
+          {
+            "seed": 23,
+            "seat": 3,
+            "baseline": {
+              "match_id": "63b4e09cb07a4ad8962212c1a61a1c7b",
+              "round_id": "63b4e09cb07a4ad8962212c1a61a1c7b",
+              "tick": 110,
+              "points": 64,
+              "place": 1.5,
+              "win": false,
+              "scores": {
+                "player": 64,
+                "safe": 42,
+                "greedy": 37,
+                "balanced": 64
+              },
+              "collisions": 0,
+              "turns": 110,
+              "rule_mismatches": 7,
+              "unconfirmed_moves": 0,
+              "strategy_changes": 0,
+              "reviews": 0,
+              "review_errors": 0,
+              "review_seconds": 0.0,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "candidate": {
+              "match_id": "b7995af5f084463bb37bf8db4d830b22",
+              "round_id": "b7995af5f084463bb37bf8db4d830b22",
+              "tick": 110,
+              "points": 64,
+              "place": 1.5,
+              "win": false,
+              "scores": {
+                "player": 64,
+                "safe": 42,
+                "greedy": 37,
+                "balanced": 64
+              },
+              "collisions": 0,
+              "turns": 110,
+              "rule_mismatches": 2,
+              "unconfirmed_moves": 0,
+              "strategy_changes": 2,
+              "reviews": 7,
+              "review_errors": 0,
+              "review_seconds": 0.000214,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "points_delta": 0
+          }
+        ],
+        "summary": {
+          "completed_pairs": 8,
+          "win_rate": 0.375,
+          "baseline_win_rate": 0.25,
+          "mean_place": 2.1875,
+          "baseline_mean_place": 2.4375,
+          "mean_paired_points_delta": 1.5,
+          "collisions": 0,
+          "strategy_changes": 20,
+          "rule_mismatches": 19,
+          "mean_review_seconds": 2.5813559322033898e-05,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "codex_hidden_rule_scenario": {
+    "rule_scenario": "fixed",
+    "provider_errors": 0,
+    "providers": {
+      "codex/skill": {
+        "scenario_results": {
+          "hidden-food-change": {
+            "decision": {
+              "decision": "replace",
+              "strategy": {
+                "schema_version": 1,
+                "mode": "balanced",
+                "reward_weight": 1.0,
+                "collision_weight": 2.0,
+                "mobility_weight": 0.5,
+                "rule_estimates": [
+                  {
+                    "rule": "premium_reward",
+                    "value": 10
+                  }
+                ]
+              },
+              "reason": "A confirmed, collision-free premium pickup awarded 10 points against the known baseline of 5. Use 10 as a provisional estimate to improve premium reward scoring and check it against the next confirmed premium pickup. Whether the payout applies to all premium food is unknown. The bot leads 35–32 with 100 turns remaining and had no collisions over four confirmed turns, so retain the current mode and weights.",
+              "evidence": [
+                "turn:96",
+                "observation:100",
+                "summary:100"
+              ]
+            },
+            "model": "gpt-6.2-sol",
+            "valid_evidence": true,
+            "expected": "estimate_premium_reward",
+            "passed": true,
+            "seconds": 12.875015,
+            "input_tokens": 26040,
+            "output_tokens": 202
+          }
+        },
+        "paired_matches": [],
+        "summary": {
+          "completed_pairs": 0
+        }
+      }
+    }
+  }
+}

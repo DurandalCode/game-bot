@@ -1,0 +1,11 @@
+{"event": "recommendation_fallback", "error": "[Errno 2] No such file or directory: '/nonexistent/recommendation.json'"}
+{"event": "decision", "seed": 101, "control": "low", "choice": {"action": "next", "reason": "fallback: predefined plan"}, "execution": "AB pair on fresh seed; repeat and next share the fixed smoke plan"}
+{"event": "completed", "id": "compact-logical-101-AB-low-none", "attempt": 1}
+{"event": "completed", "id": "compact-logical-101-AB-full-none", "attempt": 1}
+{"event": "controlled_stop", "after_new_matches": 2}
+{"event": "recommendation_fallback", "error": "[Errno 2] No such file or directory: '/nonexistent/recommendation.json'"}
+{"event": "decision", "seed": 102, "control": "low", "choice": {"action": "next", "reason": "fallback: predefined plan"}, "execution": "AB pair on fresh seed; repeat and next share the fixed smoke plan"}
+{"event": "temporary_failure", "id": "compact-logical-102-AB-low-none", "attempt": 1, "error": "injected transient failure before match"}
+{"event": "completed", "id": "compact-logical-102-AB-low-none", "attempt": 2}
+{"event": "completed", "id": "compact-logical-102-AB-full-none", "attempt": 1}
+{"event": "finished", "matches": 4}

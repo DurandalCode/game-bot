@@ -1,0 +1,6 @@
+{
+  "first_exit": 0,
+  "second_exit": 3,
+  "second_stderr": "SLOT_BUSY: another sender owns this data directory",
+  "first_stderr": ""
+}

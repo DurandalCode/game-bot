@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.game-bot/
+.env
+rust-analyst/target/
+
+__pycache__/
+*.py[cod]
+/.local-runs/
+/examples/reliable/vendor/

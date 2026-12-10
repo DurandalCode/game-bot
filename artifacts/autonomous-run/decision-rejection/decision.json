@@ -1,0 +1,15 @@
+{
+  "status": "fallback",
+  "decision": {
+    "scenario": "AB",
+    "control": "low",
+    "reason": "predefined fallback plan"
+  },
+  "seed": 9011,
+  "roster": "strong-heavy",
+  "turns": 20,
+  "clock": "logical",
+  "budget_matches": 2,
+  "source": "outputs/invalid-recommendation.json",
+  "error": "expected scenario AB or BA and nonempty reason, no extra fields"
+}

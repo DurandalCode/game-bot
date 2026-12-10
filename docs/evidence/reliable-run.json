@@ -1,0 +1,107 @@
+{
+  "concurrent_sender": {
+    "scope": "same data directory",
+    "second_exit": 3,
+    "status": "SLOT_BUSY"
+  },
+  "environment": "local HTTP, logical ticks",
+  "modes": {
+    "fault_test": {
+      "accepted_ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "attempt_ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "client_events": {
+        "confirmed": 7,
+        "done": 1,
+        "injected_stop_before_report": 1,
+        "llm_default": 2,
+        "lock_acquired": 2,
+        "planner_fallback": 1,
+        "planner_result": 7,
+        "reconciled_accepted": 1,
+        "report_rebuilt": 3,
+        "round_journaled": 1,
+        "send": 8
+      },
+      "points": 1,
+      "round_count": 1,
+      "selected_client_events": [
+        {
+          "action": "x+",
+          "event": "planner_fallback",
+          "injected": true,
+          "tick": 0
+        },
+        {
+          "arbiter_tick": 3,
+          "event": "reconciled_accepted",
+          "tick": 2
+        },
+        {
+          "event": "injected_stop_before_report"
+        }
+      ],
+      "server_events": {
+        "accepted": 8,
+        "attempt": 8,
+        "response_dropped": 1
+      }
+    },
+    "normal": {
+      "accepted_ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "attempt_ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "client_events": {
+        "confirmed": 8,
+        "done": 2,
+        "llm_default": 2,
+        "lock_acquired": 2,
+        "planner_result": 8,
+        "report_rebuilt": 4,
+        "round_journaled": 1,
+        "send": 8
+      },
+      "points": 1,
+      "round_count": 1,
+      "selected_client_events": [],
+      "server_events": {
+        "accepted": 8,
+        "attempt": 8
+      }
+    }
+  }
+}

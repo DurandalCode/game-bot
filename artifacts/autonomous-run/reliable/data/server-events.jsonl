@@ -1,0 +1,17 @@
+{"event": "attempt", "tick": 0}
+{"event": "accepted", "tick": 0, "action": "x+"}
+{"event": "attempt", "tick": 1}
+{"event": "accepted", "tick": 1, "action": "x+"}
+{"event": "attempt", "tick": 2}
+{"event": "accepted", "tick": 2, "action": "y+"}
+{"event": "response_dropped", "tick": 2}
+{"event": "attempt", "tick": 3}
+{"event": "accepted", "tick": 3, "action": "y+"}
+{"event": "attempt", "tick": 4}
+{"event": "accepted", "tick": 4, "action": "y+"}
+{"event": "attempt", "tick": 5}
+{"event": "accepted", "tick": 5, "action": "y+"}
+{"event": "attempt", "tick": 6}
+{"event": "accepted", "tick": 6, "action": "x-"}
+{"event": "attempt", "tick": 7}
+{"event": "accepted", "tick": 7, "action": "z-"}

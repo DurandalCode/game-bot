@@ -1,0 +1,5 @@
+WARNING: proceeding, even though we could not create PATH aliases: Operation not permitted (os error 1)
+2026-12-10T13:16:58.912237Z  WARN codex_state::runtime: failed to open memories db at ~/.codex/memories_1.sqlite: failed to open memories DB at ~/.codex/memories_1.sqlite: error returned from database: (code: 14) unable to open database file
+2026-12-10T13:16:58.914417Z  WARN codex_rollout::state_db: failed to initialize state runtime: failed to initialize state runtime at ~/.codex: failed to open memories DB at ~/.codex/memories_1.sqlite: error returned from database: (code: 14) unable to open database file: error returned from database: (code: 14) unable to open database file: (code: 14) unable to open database file
+Reading additional input from stdin...
+Error: failed to initialize in-process app-server client: Operation not permitted (os error 1)

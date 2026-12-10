@@ -1,0 +1,1 @@
+Optimize the final standing. Use score gap, remaining turns, recent points per turn and visible reward opportunities to assess whether a different strategy is likely to improve the finish. Preserve useful settings and explain what would make a change pay off.

@@ -1,0 +1,35 @@
+{"event": "lock_acquired", "pid": 55676}
+{"event": "report_rebuilt", "rounds": 0}
+{"event": "llm_default", "reason": "recommendation unavailable; no wait", "profile": "rust-depth"}
+{"event": "planner_result", "tick": 0, "action": "x+", "elapsed_ms": 5.521, "stop_reason": "horizon"}
+{"event": "send", "tick": 0, "action": "x+"}
+{"event": "confirmed", "tick": 0}
+{"event": "planner_result", "tick": 1, "action": "x+", "elapsed_ms": 0.198, "stop_reason": "horizon"}
+{"event": "send", "tick": 1, "action": "x+"}
+{"event": "confirmed", "tick": 1}
+{"event": "planner_result", "tick": 2, "action": "y+", "elapsed_ms": 0.462, "stop_reason": "horizon"}
+{"event": "send", "tick": 2, "action": "y+"}
+{"event": "confirmed", "tick": 2}
+{"event": "planner_result", "tick": 3, "action": "y+", "elapsed_ms": 0.187, "stop_reason": "horizon"}
+{"event": "send", "tick": 3, "action": "y+"}
+{"event": "confirmed", "tick": 3}
+{"event": "planner_result", "tick": 4, "action": "y+", "elapsed_ms": 0.198, "stop_reason": "horizon"}
+{"event": "send", "tick": 4, "action": "y+"}
+{"event": "confirmed", "tick": 4}
+{"event": "planner_result", "tick": 5, "action": "y+", "elapsed_ms": 0.203, "stop_reason": "horizon"}
+{"event": "send", "tick": 5, "action": "y+"}
+{"event": "confirmed", "tick": 5}
+{"event": "planner_result", "tick": 6, "action": "x-", "elapsed_ms": 0.188, "stop_reason": "horizon"}
+{"event": "send", "tick": 6, "action": "x-"}
+{"event": "confirmed", "tick": 6}
+{"event": "planner_result", "tick": 7, "action": "z-", "elapsed_ms": 0.188, "stop_reason": "horizon"}
+{"event": "send", "tick": 7, "action": "z-"}
+{"event": "confirmed", "tick": 7}
+{"event": "round_journaled", "round": "local-round-1"}
+{"event": "report_rebuilt", "rounds": 1}
+{"event": "done", "attempts": 8, "accepted": 8, "rust_successes": 8, "rust_failures": 0}
+{"event": "lock_acquired", "pid": 55906}
+{"event": "report_rebuilt", "rounds": 1}
+{"event": "llm_default", "reason": "recommendation unavailable; no wait", "profile": "rust-depth"}
+{"event": "report_rebuilt", "rounds": 1}
+{"event": "done", "attempts": 8, "accepted": 8, "rust_successes": 0, "rust_failures": 0}

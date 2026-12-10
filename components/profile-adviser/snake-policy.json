@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "policy_revision": "snake-premium-v1",
+  "profiles": [
+    {"name": "low", "revision": "snake-v1"},
+    {"name": "high", "revision": "snake-v1"}
+  ],
+  "applicability": [
+    {
+      "signal_key": "premium_reward",
+      "value": 2,
+      "preferred_profile": "low",
+      "min_remaining_ticks": 1,
+      "ttl_ticks": 12,
+      "reason": "В локальной серии с наградой 2 профиль low набрал в среднем на 32,2 очка больше high."
+    },
+    {
+      "signal_key": "premium_reward",
+      "value": 12,
+      "preferred_profile": "high",
+      "min_remaining_ticks": 1,
+      "ttl_ticks": 12,
+      "reason": "В локальной серии с наградой 12 профиль high набрал в среднем на 35,0 очка больше low."
+    }
+  ]
+}

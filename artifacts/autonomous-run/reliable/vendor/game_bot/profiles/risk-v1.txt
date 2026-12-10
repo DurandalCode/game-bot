@@ -1,0 +1,1 @@
+Evaluate the downside of the current route using recent collisions, available mobility and the score gap. Seek higher upside near the end when behind and a reachable reward can close the gap. If comfortably ahead, protect the lead. Explain why the observed downside is acceptable or worth avoiding.

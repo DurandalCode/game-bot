@@ -1,0 +1,16 @@
+{
+  "arena": "canals",
+  "turns": 180,
+  "seeds": {"diagnostic": [1001], "verification": [4201]},
+  "schedule_seed": 32017,
+  "switch": {"tick": 32, "jitter": 3},
+  "rules": {
+    "common": {"link_cost": 4, "contract": 1},
+    "A": {"clay_yield": 5, "chalk_yield": 2},
+    "B": {"clay_yield": 1, "chalk_yield": 7}
+  },
+  "candidates": {
+    "base": {},
+    "harvest": {"weights": {"harvest": 1.65, "room": 0.25}}
+  }
+}

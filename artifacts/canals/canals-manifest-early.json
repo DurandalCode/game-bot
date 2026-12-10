@@ -1,0 +1,477 @@
+{
+  "arena_version": {
+    "adapter_sha256": "d8c1c93bf390fffbcb8b7061f9a3d668156f33fb7674df8dc92e3dce4252160a",
+    "dependencies": {},
+    "python": "3.12.0",
+    "upstream_sha256": "f76a192439b0ed853c02b0ff4048bbd26f9c9b38f9982636546009cde41ce355"
+  },
+  "maps": [
+    {
+      "arbiter": {
+        "AA": {
+          "events": [],
+          "initial_rules": {
+            "chalk_yield": 2,
+            "clay_yield": 5,
+            "contract": 1,
+            "link_cost": 4
+          }
+        },
+        "AB": {
+          "events": [
+            {
+              "changes": {
+                "chalk_yield": 7,
+                "clay_yield": 1
+              },
+              "effective_tick": 6,
+              "visibility": "hidden"
+            }
+          ],
+          "initial_rules": {
+            "chalk_yield": 2,
+            "clay_yield": 5,
+            "contract": 1,
+            "link_cost": 4
+          }
+        },
+        "BA": {
+          "events": [
+            {
+              "changes": {
+                "chalk_yield": 2,
+                "clay_yield": 5
+              },
+              "effective_tick": 6,
+              "visibility": "hidden"
+            }
+          ],
+          "initial_rules": {
+            "chalk_yield": 7,
+            "clay_yield": 1,
+            "contract": 1,
+            "link_cost": 4
+          }
+        },
+        "BB": {
+          "events": [],
+          "initial_rules": {
+            "chalk_yield": 7,
+            "clay_yield": 1,
+            "contract": 1,
+            "link_cost": 4
+          }
+        }
+      },
+      "initial_world_sha256": "3c679aa96c9b7dc6c6f55b58660f97d2775385f4f3a46baeaf7f99ecb904fff7",
+      "map_seed": 1001,
+      "split": "diagnostic",
+      "start_positions": {
+        "canals-ledger": [
+          2,
+          15
+        ],
+        "canals-orchard": [
+          15,
+          2
+        ],
+        "canals-raider": [
+          15,
+          8
+        ],
+        "canals-sentry": [
+          21,
+          15
+        ],
+        "canals-survey": [
+          21,
+          2
+        ],
+        "canals-tuner": [
+          8,
+          8
+        ],
+        "meta-fixed": [
+          21,
+          8
+        ],
+        "meta-luna": [
+          15,
+          15
+        ],
+        "meta-rust": [
+          2,
+          2
+        ],
+        "meta-sol": [
+          8,
+          15
+        ],
+        "meta-terra": [
+          2,
+          8
+        ]
+      }
+    },
+    {
+      "arbiter": {
+        "AA": {
+          "events": [],
+          "initial_rules": {
+            "chalk_yield": 2,
+            "clay_yield": 5,
+            "contract": 1,
+            "link_cost": 4
+          }
+        },
+        "AB": {
+          "events": [
+            {
+              "changes": {
+                "chalk_yield": 7,
+                "clay_yield": 1
+              },
+              "effective_tick": 6,
+              "visibility": "hidden"
+            }
+          ],
+          "initial_rules": {
+            "chalk_yield": 2,
+            "clay_yield": 5,
+            "contract": 1,
+            "link_cost": 4
+          }
+        },
+        "BA": {
+          "events": [
+            {
+              "changes": {
+                "chalk_yield": 2,
+                "clay_yield": 5
+              },
+              "effective_tick": 6,
+              "visibility": "hidden"
+            }
+          ],
+          "initial_rules": {
+            "chalk_yield": 7,
+            "clay_yield": 1,
+            "contract": 1,
+            "link_cost": 4
+          }
+        },
+        "BB": {
+          "events": [],
+          "initial_rules": {
+            "chalk_yield": 7,
+            "clay_yield": 1,
+            "contract": 1,
+            "link_cost": 4
+          }
+        }
+      },
+      "initial_world_sha256": "46dd7f484f48c7ea4e4e8520ce29b4bf0b36b31f4f701de86d0d552b3814b167",
+      "map_seed": 4201,
+      "split": "verification",
+      "start_positions": {
+        "canals-ledger": [
+          21,
+          2
+        ],
+        "canals-orchard": [
+          15,
+          15
+        ],
+        "canals-raider": [
+          21,
+          15
+        ],
+        "canals-sentry": [
+          15,
+          2
+        ],
+        "canals-survey": [
+          15,
+          8
+        ],
+        "canals-tuner": [
+          2,
+          15
+        ],
+        "meta-fixed": [
+          8,
+          8
+        ],
+        "meta-luna": [
+          2,
+          8
+        ],
+        "meta-rust": [
+          21,
+          8
+        ],
+        "meta-sol": [
+          2,
+          2
+        ],
+        "meta-terra": [
+          8,
+          15
+        ]
+      }
+    }
+  ],
+  "opponents": [
+    {
+      "policy": {
+        "planner": "one-move",
+        "strategy": {
+          "estimates": {
+            "chalk_yield": 2,
+            "clay_yield": 5,
+            "link_cost": 4
+          },
+          "weights": {
+            "disrupt": 0.75,
+            "harvest": 1.0,
+            "reserve": 0.7,
+            "room": 0.65,
+            "service": 1.05
+          }
+        }
+      },
+      "slot": "meta-rust",
+      "version": "aaeb46d8aa016faf660a5659a520104a730b184a47ef025597bb587c0c7ba03b"
+    },
+    {
+      "policy": {
+        "planner": "one-move",
+        "strategy": {
+          "estimates": {
+            "chalk_yield": 2,
+            "clay_yield": 5,
+            "link_cost": 4
+          },
+          "weights": {
+            "disrupt": 0.75,
+            "harvest": 1.0,
+            "reserve": 0.7,
+            "room": 0.65,
+            "service": 1.05
+          }
+        }
+      },
+      "slot": "meta-sol",
+      "version": "aaeb46d8aa016faf660a5659a520104a730b184a47ef025597bb587c0c7ba03b"
+    },
+    {
+      "policy": {
+        "planner": "one-move",
+        "strategy": {
+          "estimates": {
+            "chalk_yield": 2,
+            "clay_yield": 5,
+            "link_cost": 4
+          },
+          "weights": {
+            "disrupt": 0.75,
+            "harvest": 1.0,
+            "reserve": 0.7,
+            "room": 0.65,
+            "service": 1.05
+          }
+        }
+      },
+      "slot": "meta-terra",
+      "version": "aaeb46d8aa016faf660a5659a520104a730b184a47ef025597bb587c0c7ba03b"
+    },
+    {
+      "policy": {
+        "planner": "one-move",
+        "strategy": {
+          "estimates": {
+            "chalk_yield": 2,
+            "clay_yield": 5,
+            "link_cost": 4
+          },
+          "weights": {
+            "disrupt": 0.75,
+            "harvest": 1.0,
+            "reserve": 0.7,
+            "room": 0.65,
+            "service": 1.05
+          }
+        }
+      },
+      "slot": "meta-luna",
+      "version": "aaeb46d8aa016faf660a5659a520104a730b184a47ef025597bb587c0c7ba03b"
+    },
+    {
+      "policy": {
+        "planner": "one-move",
+        "strategy": {
+          "estimates": {
+            "chalk_yield": 2,
+            "clay_yield": 5,
+            "link_cost": 4
+          },
+          "weights": {
+            "disrupt": 0.75,
+            "harvest": 1.65,
+            "reserve": 0.7,
+            "room": 0.25,
+            "service": 1.05
+          }
+        }
+      },
+      "slot": "canals-orchard",
+      "version": "22cd0e3427f598c757d008419bec7df020b01214d68bc7ce3fd35121ea858178"
+    },
+    {
+      "policy": {
+        "planner": "one-move",
+        "strategy": {
+          "estimates": {
+            "chalk_yield": 2,
+            "clay_yield": 5,
+            "link_cost": 4
+          },
+          "weights": {
+            "disrupt": 0.2,
+            "harvest": 1.0,
+            "reserve": 1.2,
+            "room": 0.65,
+            "service": 2.0
+          }
+        }
+      },
+      "slot": "canals-sentry",
+      "version": "7230907c2338ee634b8297887ef8cfd0471a5238146daded94a702416040abb0"
+    },
+    {
+      "policy": {
+        "planner": "one-move",
+        "strategy": {
+          "estimates": {
+            "chalk_yield": 2,
+            "clay_yield": 5,
+            "link_cost": 4
+          },
+          "weights": {
+            "disrupt": 3.4,
+            "harvest": 1.0,
+            "reserve": 0.7,
+            "room": 0.9,
+            "service": 1.05
+          }
+        }
+      },
+      "slot": "canals-raider",
+      "version": "cdf602cc829e7ce66a6d3a2d0d95ec40aa6fede2c1a3d0c8dd95279033f383d2"
+    },
+    {
+      "policy": {
+        "planner": "one-move",
+        "strategy": {
+          "estimates": {
+            "chalk_yield": 2,
+            "clay_yield": 5,
+            "link_cost": 4
+          },
+          "weights": {
+            "disrupt": 0.75,
+            "harvest": 0.75,
+            "reserve": 0.7,
+            "room": 2.1,
+            "service": 1.05
+          }
+        }
+      },
+      "slot": "canals-survey",
+      "version": "c2f3b1afa8636dcd31985263334b03658863b90452e67c754c7b70aca846c917"
+    },
+    {
+      "policy": {
+        "planner": "ledger",
+        "strategy": {
+          "estimates": {
+            "chalk_yield": 2,
+            "clay_yield": 5,
+            "link_cost": 4
+          },
+          "weights": {
+            "disrupt": 0.75,
+            "harvest": 1.0,
+            "reserve": 0.7,
+            "room": 1.6,
+            "service": 1.25
+          }
+        }
+      },
+      "slot": "canals-ledger",
+      "version": "0c084a75bdd4719b680b7e2f23896eca7cdcfbcbe51ee24ac5ba3c73e23d6cd4"
+    },
+    {
+      "policy": {
+        "planner": "one-move",
+        "strategy": {
+          "estimates": {
+            "chalk_yield": 2,
+            "clay_yield": 5,
+            "link_cost": 4
+          },
+          "weights": {
+            "disrupt": 0.75,
+            "harvest": 1.0,
+            "reserve": 1.05,
+            "room": 0.65,
+            "service": 1.05
+          }
+        }
+      },
+      "slot": "canals-tuner",
+      "version": "327729b4b0ef11e5d57344e6a1af96af1e20713390a1ca28fdf46457ce478072"
+    }
+  ],
+  "plan": {
+    "arena": "canals",
+    "candidates": {
+      "base": {},
+      "harvest": {
+        "weights": {
+          "harvest": 1.65,
+          "room": 0.25
+        }
+      }
+    },
+    "rules": {
+      "A": {
+        "chalk_yield": 2,
+        "clay_yield": 5
+      },
+      "B": {
+        "chalk_yield": 7,
+        "clay_yield": 1
+      },
+      "common": {
+        "contract": 1,
+        "link_cost": 4
+      }
+    },
+    "schedule_seed": 32017,
+    "seeds": {
+      "diagnostic": [
+        1001
+      ],
+      "verification": [
+        4201
+      ]
+    },
+    "switch": {
+      "jitter": 1,
+      "tick": 5
+    },
+    "turns": 38
+  },
+  "schema": 1
+}

@@ -1,0 +1,4 @@
+{
+  "estimates": {"clay_yield": 5, "chalk_yield": 2, "link_cost": 4},
+  "weights": {"harvest": 1.0, "room": 0.65, "service": 1.05, "disrupt": 0.75, "reserve": 0.7}
+}

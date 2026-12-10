@@ -1,0 +1,1912 @@
+{
+  "turns": 240,
+  "switch_tick": 120,
+  "premium_rewards": {
+    "A": 2,
+    "B": 12
+  },
+  "summary": {
+    "AA": {
+      "matches": 24,
+      "suspected": {
+        "count": 0,
+        "median_delay_ticks": null,
+        "max_delay_ticks": null
+      },
+      "confirmed": {
+        "count": 0,
+        "median_delay_ticks": null,
+        "max_delay_ticks": null
+      }
+    },
+    "BB": {
+      "matches": 24,
+      "suspected": {
+        "count": 0,
+        "median_delay_ticks": null,
+        "max_delay_ticks": null
+      },
+      "confirmed": {
+        "count": 0,
+        "median_delay_ticks": null,
+        "max_delay_ticks": null
+      }
+    },
+    "AB": {
+      "matches": 24,
+      "suspected": {
+        "count": 24,
+        "median_delay_ticks": 15.5,
+        "max_delay_ticks": 64
+      },
+      "confirmed": {
+        "count": 23,
+        "median_delay_ticks": 39,
+        "max_delay_ticks": 99
+      }
+    },
+    "BA": {
+      "matches": 24,
+      "suspected": {
+        "count": 24,
+        "median_delay_ticks": 16.5,
+        "max_delay_ticks": 107
+      },
+      "confirmed": {
+        "count": 23,
+        "median_delay_ticks": 44,
+        "max_delay_ticks": 117
+      }
+    }
+  },
+  "runs": [
+    {
+      "scenario": "AA",
+      "seed": 301,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 9,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 302,
+      "premium_pickups_before": 5,
+      "premium_pickups_after": 3,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 303,
+      "premium_pickups_before": 2,
+      "premium_pickups_after": 3,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 304,
+      "premium_pickups_before": 3,
+      "premium_pickups_after": 6,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 305,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 4,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 306,
+      "premium_pickups_before": 7,
+      "premium_pickups_after": 9,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 307,
+      "premium_pickups_before": 5,
+      "premium_pickups_after": 4,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 308,
+      "premium_pickups_before": 5,
+      "premium_pickups_after": 4,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 309,
+      "premium_pickups_before": 9,
+      "premium_pickups_after": 5,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 310,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 3,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 311,
+      "premium_pickups_before": 7,
+      "premium_pickups_after": 6,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 312,
+      "premium_pickups_before": 8,
+      "premium_pickups_after": 6,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 313,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 4,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 314,
+      "premium_pickups_before": 7,
+      "premium_pickups_after": 8,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 315,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 10,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 316,
+      "premium_pickups_before": 8,
+      "premium_pickups_after": 6,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 317,
+      "premium_pickups_before": 2,
+      "premium_pickups_after": 7,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 318,
+      "premium_pickups_before": 5,
+      "premium_pickups_after": 2,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 319,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 4,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 320,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 3,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 321,
+      "premium_pickups_before": 3,
+      "premium_pickups_after": 6,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 322,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 1,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 323,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 5,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AA",
+      "seed": 324,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 8,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 301,
+      "premium_pickups_before": 5,
+      "premium_pickups_after": 4,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 302,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 5,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 303,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 7,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 304,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 4,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 305,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 2,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 306,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 4,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 307,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 5,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 308,
+      "premium_pickups_before": 3,
+      "premium_pickups_after": 3,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 309,
+      "premium_pickups_before": 8,
+      "premium_pickups_after": 8,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 310,
+      "premium_pickups_before": 9,
+      "premium_pickups_after": 7,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 311,
+      "premium_pickups_before": 7,
+      "premium_pickups_after": 5,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 312,
+      "premium_pickups_before": 3,
+      "premium_pickups_after": 2,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 313,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 6,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 314,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 7,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 315,
+      "premium_pickups_before": 11,
+      "premium_pickups_after": 5,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 316,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 5,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 317,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 6,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 318,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 3,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 319,
+      "premium_pickups_before": 3,
+      "premium_pickups_after": 2,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 320,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 7,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 321,
+      "premium_pickups_before": 3,
+      "premium_pickups_after": 7,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 322,
+      "premium_pickups_before": 2,
+      "premium_pickups_after": 4,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 323,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 1,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "BB",
+      "seed": 324,
+      "premium_pickups_before": 7,
+      "premium_pickups_after": 5,
+      "suspected": null,
+      "confirmed": null
+    },
+    {
+      "scenario": "AB",
+      "seed": 301,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 9,
+      "suspected": {
+        "delay_ticks": 10,
+        "evidence_ticks": {
+          "old": [
+            81,
+            85
+          ],
+          "new": [
+            129
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 15,
+        "evidence_ticks": {
+          "old": [
+            81,
+            85
+          ],
+          "new": [
+            129,
+            134
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 302,
+      "premium_pickups_before": 5,
+      "premium_pickups_after": 3,
+      "suspected": {
+        "delay_ticks": 27,
+        "evidence_ticks": {
+          "old": [
+            53,
+            76
+          ],
+          "new": [
+            146
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 77,
+        "evidence_ticks": {
+          "old": [
+            53,
+            76
+          ],
+          "new": [
+            146,
+            196
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 303,
+      "premium_pickups_before": 2,
+      "premium_pickups_after": 3,
+      "suspected": {
+        "delay_ticks": 64,
+        "evidence_ticks": {
+          "old": [
+            67,
+            119
+          ],
+          "new": [
+            183
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 99,
+        "evidence_ticks": {
+          "old": [
+            67,
+            119
+          ],
+          "new": [
+            183,
+            218
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 304,
+      "premium_pickups_before": 3,
+      "premium_pickups_after": 6,
+      "suspected": {
+        "delay_ticks": 19,
+        "evidence_ticks": {
+          "old": [
+            34,
+            76
+          ],
+          "new": [
+            138
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 39,
+        "evidence_ticks": {
+          "old": [
+            34,
+            76
+          ],
+          "new": [
+            138,
+            158
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 305,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 4,
+      "suspected": {
+        "delay_ticks": 19,
+        "evidence_ticks": {
+          "old": [
+            76,
+            102
+          ],
+          "new": [
+            138
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 28,
+        "evidence_ticks": {
+          "old": [
+            76,
+            102
+          ],
+          "new": [
+            138,
+            147
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 306,
+      "premium_pickups_before": 7,
+      "premium_pickups_after": 9,
+      "suspected": {
+        "delay_ticks": 1,
+        "evidence_ticks": {
+          "old": [
+            102,
+            112
+          ],
+          "new": [
+            120
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 5,
+        "evidence_ticks": {
+          "old": [
+            102,
+            112
+          ],
+          "new": [
+            120,
+            124
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 307,
+      "premium_pickups_before": 5,
+      "premium_pickups_after": 4,
+      "suspected": {
+        "delay_ticks": 52,
+        "evidence_ticks": {
+          "old": [
+            61,
+            108
+          ],
+          "new": [
+            171
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 55,
+        "evidence_ticks": {
+          "old": [
+            61,
+            108
+          ],
+          "new": [
+            171,
+            174
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 308,
+      "premium_pickups_before": 5,
+      "premium_pickups_after": 4,
+      "suspected": {
+        "delay_ticks": 3,
+        "evidence_ticks": {
+          "old": [
+            97,
+            117
+          ],
+          "new": [
+            122
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 77,
+        "evidence_ticks": {
+          "old": [
+            97,
+            117
+          ],
+          "new": [
+            122,
+            196
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 309,
+      "premium_pickups_before": 9,
+      "premium_pickups_after": 5,
+      "suspected": {
+        "delay_ticks": 5,
+        "evidence_ticks": {
+          "old": [
+            94,
+            109
+          ],
+          "new": [
+            124
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 22,
+        "evidence_ticks": {
+          "old": [
+            94,
+            109
+          ],
+          "new": [
+            124,
+            141
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 310,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 3,
+      "suspected": {
+        "delay_ticks": 20,
+        "evidence_ticks": {
+          "old": [
+            50,
+            85
+          ],
+          "new": [
+            139
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 30,
+        "evidence_ticks": {
+          "old": [
+            50,
+            85
+          ],
+          "new": [
+            139,
+            149
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 311,
+      "premium_pickups_before": 7,
+      "premium_pickups_after": 6,
+      "suspected": {
+        "delay_ticks": 4,
+        "evidence_ticks": {
+          "old": [
+            98,
+            115
+          ],
+          "new": [
+            123
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 16,
+        "evidence_ticks": {
+          "old": [
+            98,
+            115
+          ],
+          "new": [
+            123,
+            135
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 312,
+      "premium_pickups_before": 8,
+      "premium_pickups_after": 6,
+      "suspected": {
+        "delay_ticks": 4,
+        "evidence_ticks": {
+          "old": [
+            77,
+            106
+          ],
+          "new": [
+            123
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 11,
+        "evidence_ticks": {
+          "old": [
+            77,
+            106
+          ],
+          "new": [
+            123,
+            130
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 313,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 4,
+      "suspected": {
+        "delay_ticks": 47,
+        "evidence_ticks": {
+          "old": [
+            96,
+            119
+          ],
+          "new": [
+            166
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 52,
+        "evidence_ticks": {
+          "old": [
+            96,
+            119
+          ],
+          "new": [
+            166,
+            171
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 314,
+      "premium_pickups_before": 7,
+      "premium_pickups_after": 8,
+      "suspected": {
+        "delay_ticks": 15,
+        "evidence_ticks": {
+          "old": [
+            115,
+            117
+          ],
+          "new": [
+            134
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 27,
+        "evidence_ticks": {
+          "old": [
+            115,
+            117
+          ],
+          "new": [
+            134,
+            146
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 315,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 10,
+      "suspected": {
+        "delay_ticks": 16,
+        "evidence_ticks": {
+          "old": [
+            43,
+            69
+          ],
+          "new": [
+            135
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 25,
+        "evidence_ticks": {
+          "old": [
+            43,
+            69
+          ],
+          "new": [
+            135,
+            144
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 316,
+      "premium_pickups_before": 8,
+      "premium_pickups_after": 6,
+      "suspected": {
+        "delay_ticks": 8,
+        "evidence_ticks": {
+          "old": [
+            102,
+            114
+          ],
+          "new": [
+            127
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 53,
+        "evidence_ticks": {
+          "old": [
+            102,
+            114
+          ],
+          "new": [
+            127,
+            172
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 317,
+      "premium_pickups_before": 2,
+      "premium_pickups_after": 7,
+      "suspected": {
+        "delay_ticks": 13,
+        "evidence_ticks": {
+          "old": [
+            19,
+            88
+          ],
+          "new": [
+            132
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 63,
+        "evidence_ticks": {
+          "old": [
+            19,
+            88
+          ],
+          "new": [
+            132,
+            182
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 318,
+      "premium_pickups_before": 5,
+      "premium_pickups_after": 2,
+      "suspected": {
+        "delay_ticks": 18,
+        "evidence_ticks": {
+          "old": [
+            92,
+            99
+          ],
+          "new": [
+            137
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 80,
+        "evidence_ticks": {
+          "old": [
+            92,
+            99
+          ],
+          "new": [
+            137,
+            199
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 319,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 4,
+      "suspected": {
+        "delay_ticks": 1,
+        "evidence_ticks": {
+          "old": [
+            109,
+            114
+          ],
+          "new": [
+            120
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 54,
+        "evidence_ticks": {
+          "old": [
+            109,
+            114
+          ],
+          "new": [
+            120,
+            173
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 320,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 3,
+      "suspected": {
+        "delay_ticks": 2,
+        "evidence_ticks": {
+          "old": [
+            37,
+            106
+          ],
+          "new": [
+            121
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 58,
+        "evidence_ticks": {
+          "old": [
+            37,
+            106
+          ],
+          "new": [
+            121,
+            177
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 321,
+      "premium_pickups_before": 3,
+      "premium_pickups_after": 6,
+      "suspected": {
+        "delay_ticks": 14,
+        "evidence_ticks": {
+          "old": [
+            47,
+            89
+          ],
+          "new": [
+            133
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 17,
+        "evidence_ticks": {
+          "old": [
+            47,
+            89
+          ],
+          "new": [
+            133,
+            136
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 322,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 1,
+      "suspected": {
+        "delay_ticks": 24,
+        "evidence_ticks": {
+          "old": [
+            98,
+            108
+          ],
+          "new": [
+            143
+          ]
+        }
+      },
+      "confirmed": null
+    },
+    {
+      "scenario": "AB",
+      "seed": 323,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 5,
+      "suspected": {
+        "delay_ticks": 34,
+        "evidence_ticks": {
+          "old": [
+            85,
+            110
+          ],
+          "new": [
+            153
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 44,
+        "evidence_ticks": {
+          "old": [
+            85,
+            110
+          ],
+          "new": [
+            153,
+            163
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "AB",
+      "seed": 324,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 8,
+      "suspected": {
+        "delay_ticks": 30,
+        "evidence_ticks": {
+          "old": [
+            88,
+            92
+          ],
+          "new": [
+            149
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 35,
+        "evidence_ticks": {
+          "old": [
+            88,
+            92
+          ],
+          "new": [
+            149,
+            154
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 301,
+      "premium_pickups_before": 5,
+      "premium_pickups_after": 4,
+      "suspected": {
+        "delay_ticks": 64,
+        "evidence_ticks": {
+          "old": [
+            61,
+            74
+          ],
+          "new": [
+            183
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 77,
+        "evidence_ticks": {
+          "old": [
+            61,
+            74
+          ],
+          "new": [
+            183,
+            196
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 302,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 5,
+      "suspected": {
+        "delay_ticks": 40,
+        "evidence_ticks": {
+          "old": [
+            55,
+            64
+          ],
+          "new": [
+            159
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 60,
+        "evidence_ticks": {
+          "old": [
+            55,
+            64
+          ],
+          "new": [
+            159,
+            179
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 303,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 7,
+      "suspected": {
+        "delay_ticks": 2,
+        "evidence_ticks": {
+          "old": [
+            74,
+            109
+          ],
+          "new": [
+            121
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 11,
+        "evidence_ticks": {
+          "old": [
+            74,
+            109
+          ],
+          "new": [
+            121,
+            130
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 304,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 4,
+      "suspected": {
+        "delay_ticks": 8,
+        "evidence_ticks": {
+          "old": [
+            65,
+            70
+          ],
+          "new": [
+            127
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 41,
+        "evidence_ticks": {
+          "old": [
+            65,
+            70
+          ],
+          "new": [
+            127,
+            160
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 305,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 2,
+      "suspected": {
+        "delay_ticks": 82,
+        "evidence_ticks": {
+          "old": [
+            93,
+            113
+          ],
+          "new": [
+            201
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 117,
+        "evidence_ticks": {
+          "old": [
+            93,
+            113
+          ],
+          "new": [
+            201,
+            236
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 306,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 4,
+      "suspected": {
+        "delay_ticks": 2,
+        "evidence_ticks": {
+          "old": [
+            77,
+            106
+          ],
+          "new": [
+            121
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 27,
+        "evidence_ticks": {
+          "old": [
+            77,
+            106
+          ],
+          "new": [
+            121,
+            146
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 307,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 5,
+      "suspected": {
+        "delay_ticks": 44,
+        "evidence_ticks": {
+          "old": [
+            112,
+            118
+          ],
+          "new": [
+            163
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 60,
+        "evidence_ticks": {
+          "old": [
+            112,
+            118
+          ],
+          "new": [
+            163,
+            179
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 308,
+      "premium_pickups_before": 3,
+      "premium_pickups_after": 3,
+      "suspected": {
+        "delay_ticks": 107,
+        "evidence_ticks": {
+          "old": [
+            101,
+            104
+          ],
+          "new": [
+            226
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 115,
+        "evidence_ticks": {
+          "old": [
+            101,
+            104
+          ],
+          "new": [
+            226,
+            234
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 309,
+      "premium_pickups_before": 8,
+      "premium_pickups_after": 8,
+      "suspected": {
+        "delay_ticks": 2,
+        "evidence_ticks": {
+          "old": [
+            74,
+            90
+          ],
+          "new": [
+            121
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 13,
+        "evidence_ticks": {
+          "old": [
+            74,
+            90
+          ],
+          "new": [
+            121,
+            132
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 310,
+      "premium_pickups_before": 9,
+      "premium_pickups_after": 7,
+      "suspected": {
+        "delay_ticks": 17,
+        "evidence_ticks": {
+          "old": [
+            111,
+            119
+          ],
+          "new": [
+            136
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 36,
+        "evidence_ticks": {
+          "old": [
+            111,
+            119
+          ],
+          "new": [
+            136,
+            155
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 311,
+      "premium_pickups_before": 7,
+      "premium_pickups_after": 5,
+      "suspected": {
+        "delay_ticks": 5,
+        "evidence_ticks": {
+          "old": [
+            61,
+            116
+          ],
+          "new": [
+            124
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 28,
+        "evidence_ticks": {
+          "old": [
+            61,
+            116
+          ],
+          "new": [
+            124,
+            147
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 312,
+      "premium_pickups_before": 3,
+      "premium_pickups_after": 2,
+      "suspected": {
+        "delay_ticks": 3,
+        "evidence_ticks": {
+          "old": [
+            93,
+            107
+          ],
+          "new": [
+            122
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 70,
+        "evidence_ticks": {
+          "old": [
+            93,
+            107
+          ],
+          "new": [
+            122,
+            189
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 313,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 6,
+      "suspected": {
+        "delay_ticks": 8,
+        "evidence_ticks": {
+          "old": [
+            48,
+            95
+          ],
+          "new": [
+            127
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 13,
+        "evidence_ticks": {
+          "old": [
+            48,
+            95
+          ],
+          "new": [
+            127,
+            132
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 314,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 7,
+      "suspected": {
+        "delay_ticks": 3,
+        "evidence_ticks": {
+          "old": [
+            34,
+            93
+          ],
+          "new": [
+            122
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 13,
+        "evidence_ticks": {
+          "old": [
+            34,
+            93
+          ],
+          "new": [
+            122,
+            132
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 315,
+      "premium_pickups_before": 11,
+      "premium_pickups_after": 5,
+      "suspected": {
+        "delay_ticks": 4,
+        "evidence_ticks": {
+          "old": [
+            110,
+            115
+          ],
+          "new": [
+            123
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 8,
+        "evidence_ticks": {
+          "old": [
+            110,
+            115
+          ],
+          "new": [
+            123,
+            127
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 316,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 5,
+      "suspected": {
+        "delay_ticks": 21,
+        "evidence_ticks": {
+          "old": [
+            48,
+            74
+          ],
+          "new": [
+            140
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 55,
+        "evidence_ticks": {
+          "old": [
+            48,
+            74
+          ],
+          "new": [
+            140,
+            174
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 317,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 6,
+      "suspected": {
+        "delay_ticks": 6,
+        "evidence_ticks": {
+          "old": [
+            74,
+            106
+          ],
+          "new": [
+            125
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 23,
+        "evidence_ticks": {
+          "old": [
+            74,
+            106
+          ],
+          "new": [
+            125,
+            142
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 318,
+      "premium_pickups_before": 4,
+      "premium_pickups_after": 3,
+      "suspected": {
+        "delay_ticks": 69,
+        "evidence_ticks": {
+          "old": [
+            16,
+            22
+          ],
+          "new": [
+            188
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 92,
+        "evidence_ticks": {
+          "old": [
+            16,
+            22
+          ],
+          "new": [
+            188,
+            211
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 319,
+      "premium_pickups_before": 3,
+      "premium_pickups_after": 2,
+      "suspected": {
+        "delay_ticks": 12,
+        "evidence_ticks": {
+          "old": [
+            82,
+            112
+          ],
+          "new": [
+            131
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 86,
+        "evidence_ticks": {
+          "old": [
+            82,
+            112
+          ],
+          "new": [
+            131,
+            205
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 320,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 7,
+      "suspected": {
+        "delay_ticks": 27,
+        "evidence_ticks": {
+          "old": [
+            66,
+            100
+          ],
+          "new": [
+            146
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 29,
+        "evidence_ticks": {
+          "old": [
+            66,
+            100
+          ],
+          "new": [
+            146,
+            148
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 321,
+      "premium_pickups_before": 3,
+      "premium_pickups_after": 7,
+      "suspected": {
+        "delay_ticks": 37,
+        "evidence_ticks": {
+          "old": [
+            67,
+            93
+          ],
+          "new": [
+            156
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 45,
+        "evidence_ticks": {
+          "old": [
+            67,
+            93
+          ],
+          "new": [
+            156,
+            164
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 322,
+      "premium_pickups_before": 2,
+      "premium_pickups_after": 4,
+      "suspected": {
+        "delay_ticks": 65,
+        "evidence_ticks": {
+          "old": [
+            70,
+            106
+          ],
+          "new": [
+            184
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 94,
+        "evidence_ticks": {
+          "old": [
+            70,
+            106
+          ],
+          "new": [
+            184,
+            213
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "BA",
+      "seed": 323,
+      "premium_pickups_before": 6,
+      "premium_pickups_after": 1,
+      "suspected": {
+        "delay_ticks": 16,
+        "evidence_ticks": {
+          "old": [
+            48,
+            111
+          ],
+          "new": [
+            135
+          ]
+        }
+      },
+      "confirmed": null
+    },
+    {
+      "scenario": "BA",
+      "seed": 324,
+      "premium_pickups_before": 7,
+      "premium_pickups_after": 5,
+      "suspected": {
+        "delay_ticks": 41,
+        "evidence_ticks": {
+          "old": [
+            91,
+            117
+          ],
+          "new": [
+            160
+          ]
+        }
+      },
+      "confirmed": {
+        "delay_ticks": 44,
+        "evidence_ticks": {
+          "old": [
+            91,
+            117
+          ],
+          "new": [
+            160,
+            163
+          ]
+        }
+      }
+    }
+  ]
+}

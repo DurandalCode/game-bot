@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "game-bot"
+version = "0.1.0"
+description = "Local arena, adaptive game bot, and strategy evaluation"
+requires-python = ">=3.12"
+dependencies = [
+  "httpx>=0.28,<1",
+  "mcp>=1.12,<2",
+  "openai>=2,<3",
+  "pydantic>=2.11,<3",
+  "starlette>=0.50,<2",
+  "uvicorn>=0.31,<1",
+]
+
+[project.scripts]
+game-bot = "game_bot.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

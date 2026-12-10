@@ -1,0 +1,14 @@
+{
+  "status": "accepted",
+  "decision": {
+    "scenario": "BA",
+    "control": "high",
+    "reason": "В срезе для восьми сильных BA дал +2,7 очка full к high и три положительные пары из трёх; предлагаю повторить снижение на новом seed. Выбор разведочный: выборка мала, 20 ходов smoke не подтверждают эффект."
+  },
+  "seed": 9011,
+  "roster": "strong-heavy",
+  "turns": 20,
+  "clock": "logical",
+  "budget_matches": 2,
+  "source": "outputs/model-recommendation.json"
+}
