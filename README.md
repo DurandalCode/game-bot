@@ -4,6 +4,7 @@
 
 ## План хакатона
 
+- [Что ещё проверить и как провести репетицию на большой змейке](docs/datsescape-rehearsal.md)
 - [Готовность и распределение задач](docs/datsescape-readiness.md)
 - [Стартовый промпт для ведущего чата](docs/datsescape-start-prompt.md)
 - [Памятка автономной тренировки](docs/datsescape-autopilot.md)
