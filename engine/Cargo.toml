@@ -1,0 +1,46 @@
+[package]
+name = "dats-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Shadow game engine and HTTP arena for the DatsEscape testbed (sparse 3D snake as the first mechanic)"
+publish = false
+
+[features]
+default = ["snake"]
+snake = ["dep:clap", "dep:libc", "dep:sha2", "dep:ureq"]
+
+[lib]
+name = "dats_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dats-arena"
+path = "src/bin/dats-arena.rs"
+required-features = ["snake"]
+
+[[bin]]
+name = "dats-snake-stdio"
+path = "src/bin/dats-snake-stdio.rs"
+required-features = ["snake"]
+
+[dependencies]
+anyhow = "1"
+form_urlencoded = "1"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["http1", "server"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+clap = { version = "4", features = ["derive"], optional = true }
+flate2 = "1"
+indexmap = { version = "2", features = ["serde"] }
+libc = { version = "0.2.191", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = { version = "0.10", optional = true }
+tokio = { version = "1", features = ["full"] }
+ureq = { version = "2", default-features = false, features = ["json"], optional = true }
+
+[dev-dependencies]
+ureq = { version = "2", default-features = false, features = ["json"] }
+
+[profile.release]
+debug = 1

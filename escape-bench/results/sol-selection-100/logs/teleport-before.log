@@ -1,0 +1,20 @@
+
+running 1 test
+test teleport_cannot_land_on_another_moves_resolved_endpoint ... FAILED
+
+failures:
+
+---- teleport_cannot_land_on_another_moves_resolved_endpoint stdout ----
+
+thread 'teleport_cannot_land_on_another_moves_resolved_endpoint' panicked at /Users/danilaorehov/DatsEscape/escape-bench/results/sol-selection-100/teleport_repro.rs:69:5:
+assertion `left == right` failed
+  left: ((4, 1), (4, 1), 5, 0)
+ right: ((2, 1), (4, 1), 0, 5)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    teleport_cannot_land_on_another_moves_resolved_endpoint
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

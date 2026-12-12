@@ -1,0 +1,66 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DatsEscape · Карта наблюдений</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b131f;color:#eef6ff;font:15px system-ui}main{display:grid;grid-template-columns:310px minmax(0,1fr);height:100dvh}aside{padding:30px 24px;border-right:1px solid #29394e;overflow:auto}h1{font-size:27px;line-height:1.13;letter-spacing:-.7px}small{color:#69ddbc;letter-spacing:2px;font-weight:700}p{color:#a6bad2;line-height:1.5}label{display:block;margin:10px 0}b{color:#f7fbff;font-size:22px}button,select{background:#17263a;border:1px solid #344963;border-radius:8px;color:white;font:inherit;padding:8px;cursor:pointer}select{width:100%}button:hover{background:#304764}input{accent-color:#69ddbc}section{min-height:0;position:relative}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}footer{position:absolute;bottom:15px;left:15px;background:#0b131fe8;padding:8px;font:13px monospace}hr{border:0;border-top:1px solid #29394e;margin:22px 0}i{display:inline-block;width:11px;height:11px;border-radius:2px;margin:0 6px}
+@media(max-width:720px){main{grid-template-columns:1fr;grid-template-rows:40dvh 60dvh}aside{padding:15px}h1{font-size:20px;margin:7px 0}}
+</style>
+<main><aside><small>DATSESCAPE / 823 × 823</small><h1>Карта наблюдений</h1><select id="round" aria-label="Раунд"></select><p id="stat"></p><hr><div id="layers"></div><p>Метки показывают все замеченные позиции за раунд. Одна клетка может встречаться в нескольких слоях.</p>
+<button id="minus">−</button> <button id="plus">+</button> <button id="fit">Вся карта</button> <button id="deep">Вглубь</button>
+<hr><label for="other">Сравнить с раундом</label><select id="other"></select>
+<p id="diff"></p><button id="jump" hidden>К отличию</button>
+<p>Масштаб меняется колесом. Перетащите карту мышью. Крест обозначает геометрический центр. Тёмные участки не разведаны.</p></aside><section><canvas id="view"></canvas><footer id="pos"></footer></section></main>
+<script>
+const maps=DATA_JSON, $=id=>document.getElementById(id), v=$('view'), ctx=v.getContext('2d'), n=823;
+const layers=[['floor','Проход','#7799bf'],['walls','Стена','#41536f'],['enemy','Соперники','#ff9973'],['units','Наши мыши','#57f2c1']];
+for(const id of Object.keys(maps)) $('round').add(new Option(id,id));
+for(const [id,title,c] of layers)$('layers').insertAdjacentHTML('beforeend','<label><input checked type="checkbox" id="'+id+'"><i style="background:'+c+'"></i>'+title+'</label>');
+let changed=[],cursor=0;
+function compareOptions(){
+ const other=$('other');
+ other.replaceChildren(new Option('Без сравнения',''));
+ for(const id of Object.keys(maps))if(id!==$('round').value)other.add(new Option(id,id));
+}
+compareOptions();
+let x=411.5,y=411.5,z=1,scale=1,drag,world=document.createElement('canvas');world.width=world.height=n;
+function draw(){
+ v.width=v.clientWidth*devicePixelRatio;v.height=v.clientHeight*devicePixelRatio;
+ ctx.scale(devicePixelRatio,devicePixelRatio);ctx.translate(v.clientWidth/2,v.clientHeight/2);
+ scale=Math.min(v.clientWidth,v.clientHeight)/843*z;ctx.scale(scale,scale);ctx.translate(-x,-y);
+ ctx.strokeStyle='#203247';ctx.lineWidth=1/scale;
+ for(let r of [100,200,300,380,405]){ctx.beginPath();ctx.arc(411.5,411.5,r,0,Math.PI*2);ctx.stroke()}
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(world,0,0);ctx.fillStyle='#ffdc76';ctx.fillRect(407,411,9,1);ctx.fillRect(411,407,1,9);
+ $('pos').textContent=z.toFixed(1)+'×';
+}
+function render(){
+ const m=maps[$('round').value], pen=world.getContext('2d');pen.clearRect(0,0,n,n);
+ for(const [id,,color] of layers){if(!$(id).checked)continue;pen.fillStyle=color;for(const q of m[id])pen.fillRect(q%n,Math.floor(q/n),1,1)}
+ const other=maps[$('other').value];
+ changed=[];cursor=0;
+ if(other){
+  const floor=new Set(other.floor),walls=new Set(other.walls);
+  let overlap=0;
+  for(const key of ['floor','walls'])for(const q of m[key]){
+   if(!floor.has(q)&&!walls.has(q))continue;
+   overlap++;
+   if((key==='floor')!==floor.has(q))changed.push(q);
+  }
+  const r=q=>Math.hypot(q%n-411,Math.floor(q/n)-411);
+  changed.sort((a,b)=>r(a)-r(b));
+  pen.fillStyle='#ff4cc6';
+  for(const q of changed)pen.fillRect(q%n,Math.floor(q/n),1,1);
+  $('diff').innerHTML='<i style="background:#ff4cc6"></i>Стена ↔ проход · '+changed.length+' из '+overlap+' общих клеток';
+ }else $('diff').textContent='';
+ $('jump').hidden=!changed.length;
+ $('stat').innerHTML='<b>'+(m.floor.length+m.walls.length).toLocaleString('ru')+'</b> клеток за '+m.turns+' ходов<br>Из них '+m.inner+' ближе 380 клеток к центру.';draw();
+}
+function zoom(f,dx=0,dy=0){let a=z;z=Math.min(48,Math.max(1,z*f));x+=dx/scale*(1-a/z);y+=dy/scale*(1-a/z);draw()}
+v.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.002),e.offsetX-v.clientWidth/2,e.offsetY-v.clientHeight/2)};
+v.onpointerdown=e=>{v.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y]};
+v.onpointerup=v.onpointercancel=()=>drag=null;
+v.onpointermove=e=>{if(drag){x=drag[2]-(e.clientX-drag[0])/scale;y=drag[3]-(e.clientY-drag[1])/scale;draw()}
+ $('pos').textContent=z.toFixed(1)+'×  ·  '+Math.floor(x+(e.offsetX-v.clientWidth/2)/scale)+', '+Math.floor(y+(e.offsetY-v.clientHeight/2)/scale)};
+$('fit').onclick=()=>{x=y=411.5;z=1;draw()};$('plus').onclick=()=>zoom(2);$('minus').onclick=()=>zoom(.5);
+$('deep').onclick=()=>{const distance=q=>Math.hypot(q%n-411,Math.floor(q/n)-411);let p=maps[$('round').value].units.reduce((a,b)=>distance(a)<distance(b)?a:b);x=p%n+.5;y=Math.floor(p/n)+.5;z=8;draw()};
+$('jump').onclick=()=>{const q=changed[cursor++%changed.length];x=q%n+.5;y=Math.floor(q/n)+.5;z=16;draw()};
+$('other').onchange=render;
+$('round').onchange=()=>{compareOptions();$('fit').click();render()};$('layers').onchange=render;window.onresize=draw;render();
+</script></html>

@@ -4,6 +4,9 @@
 
 ## План хакатона
 
+- [Спецификация полигона, анализаторов и бота](docs/datsescape-training-spec.md)
+- [Итоги вечерней репетиции 10 декабря и действия на старте](docs/datsescape-evening-2026-12-10.md)
+
 - [Что ещё проверить и как провести репетицию на большой змейке](docs/datsescape-rehearsal.md)
 - [Готовность и распределение задач](docs/datsescape-readiness.md)
 - [Стартовый промпт для ведущего чата](docs/datsescape-start-prompt.md)
@@ -19,12 +22,16 @@
 ## Эксперименты
 
 - [Змейка со скрытой сменой награды](docs/snake-rule-switch.md)
+- [Восстановление скрытой награды по ходу матча](docs/online-reward-model.md)
 - [Большой прогон змейки](docs/datsescape-large-run-report.md)
+- [Rust-арена, REST-боты и замер подбора стратегии](docs/rest-strategy-benchmark.md)
 - [Проверка способов расходовать тренировочный бюджет на Canals](docs/canals-training-strategy.md)
 
 ## Игровые исходники
 
 - [Локальная 3D-змейка и Rust-планировщик](docs/snake-runtime.md) — исходники в `src/`, `rust-analyst/` и `tests/`.
+- [Rust-обвязка бота](docs/rust-harness.md) — игровой цикл, журнал и восстановление в `bot/`, управление из MCP через локальный интерфейс.
+- [Rust-арена змейки](engine/README.md) и [Rust-арена Canals](canals-engine/README.md).
 - [Локальная арена Canals](arenas/canals/DATSSOL.md) — автономный стенд в `arenas/canals/`.
 - [Фоновые компоненты](components/) — детектор, советник и постматчевый анализатор.
 - [Артефакты и данные по чатам](artifacts/README.md) — пакеты прогонов, журналы, отчёты и исходники экспериментальных запускателей.

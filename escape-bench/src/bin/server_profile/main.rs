@@ -1,0 +1,126 @@
+//! One match of the test-server profile: the unchanged surveyor control
+//! against the rim crowd, on the 823×823 test-server map.
+//!
+//! The surveyor gets only its own /api/arena (obs::observe) and the turns
+//! left, exactly as the live bot does (bot/src/surveyor.rs). The seed, the map,
+//! the exit and everything it does not see stay with the referee.
+//!
+//!   server_profile [--profile test-server] [--seed N] [--turns N]
+//!                  [--crowd N] [--aggression P] [--depth N]
+//!                  [--surveyors N] [--journal PATH]
+//!
+//! JSON to stdout. `--journal` writes the first surveyor team's frames and
+//! commands in the format of the live raw journal (one GET /api/arena line
+//! with the response body, one POST /api/move line per sent command), so
+//! server_calibration.py measures the local and the live game the same way.
+mod crowd;
+
+use escape_bench::{
+    engine::{TeamCmd, World},
+    map::generate,
+    model::Rng,
+    obs::observe,
+    params::Params,
+    surveyor,
+};
+use serde_json::json;
+use std::io::Write;
+use std::time::Instant;
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let mut profile = "test-server".to_string();
+    let (mut seed, mut turns, mut crowd_n, mut aggression, mut depth, mut surveyors) = (1u64, None, 100usize, 0.3f64, 30u32, 1usize);
+    let mut journal: Option<String> = None;
+    let mut i = 0;
+    while i < args.len() {
+        let v = args.get(i + 1).cloned().unwrap_or_default();
+        match args[i].as_str() {
+            "--profile" => profile = v,
+            "--seed" => seed = v.parse().expect("seed"),
+            "--turns" => turns = Some(v.parse().expect("turns")),
+            "--crowd" => crowd_n = v.parse().expect("crowd"),
+            "--aggression" => aggression = v.parse().expect("aggression"),
+            "--depth" => depth = v.parse().expect("depth"),
+            "--surveyors" => surveyors = v.parse().expect("surveyors"),
+            "--journal" => journal = Some(v),
+            other => panic!("unknown argument {other}"),
+        }
+        i += 2;
+    }
+    let mut p = Params::profile(&profile).expect("profile: local-123, test-server or test-server-911");
+    if let Some(t) = turns {
+        p.turns = t;
+    }
+    let started = Instant::now();
+    let w0 = generate(&p, &mut Rng::new(seed));
+    let mut w = World::new(p.clone(), w0.grid, seed ^ 0xA5A5, format!("{profile}-{seed}"));
+    w.coins.extend(w0.coins);
+    w.cheese.extend(w0.cheese);
+    for (q, it) in w0.items {
+        w.items.entry(q).or_insert([0; 4])[it.idx()] += 1;
+    }
+    w.traps = w0.traps;
+    w.balls = w0.balls;
+    let n = surveyors + crowd_n;
+    let mut policies: Vec<surveyor::Policy> = (0..surveyors).map(|_| surveyor::Policy::default()).collect();
+    for t in 0..n {
+        let name = if t < surveyors { "surveyor" } else { "crowd" };
+        let id = w.add_team(&format!("team-{t}"), name);
+        if !w.spawn(id) {
+            w.teams[id].respawn_at = Some(0);
+        }
+    }
+    w.refresh_vision();
+    let mut crowd = crowd::Crowd::new(&w, depth, aggression, seed ^ 0xC0FFEE);
+    let crowd_teams: Vec<usize> = (surveyors..n).collect();
+    let mut out = journal.map(|path| std::io::BufWriter::new(std::fs::File::create(path).expect("journal")));
+    let mut first_evac = vec![None::<u32>; surveyors];
+    let mut decide_us = Vec::new();
+    while w.turn < p.turns {
+        let mut cmds: Vec<Option<TeamCmd>> = vec![None; n];
+        for (t, policy) in policies.iter_mut().enumerate() {
+            let a = observe(&w, t);
+            let remaining = p.turns - w.turn;
+            let clock = Instant::now();
+            let cmd = policy.decide(&a, remaining);
+            decide_us.push(clock.elapsed().as_micros() as u64);
+            if t == 0 {
+                if let Some(f) = out.as_mut() {
+                    let get = json!({"method": "GET", "path": "/api/arena", "status": 200, "ts": w.turn, "response": serde_json::to_string(&a).unwrap()});
+                    writeln!(f, "{get}").unwrap();
+                    if !cmd.mice.is_empty() || cmd.recall {
+                        let body = json!({"roundId": w.round_id, "turnNo": w.turn, "mice": cmd.mice, "recall": cmd.recall});
+                        let post = json!({"method": "POST", "path": "/api/move", "status": 200, "ts": w.turn, "request": body.to_string(), "response": "{\"code\":0,\"errors\":[]}"});
+                        writeln!(f, "{post}").unwrap();
+                    }
+                }
+            }
+            cmds[t] = Some(cmd);
+        }
+        crowd.decide(&w, &crowd_teams, &mut cmds);
+        w.step(&cmds);
+        for (t, first) in first_evac.iter_mut().enumerate() {
+            if w.teams[t].evacuated > 0 {
+                first.get_or_insert(w.turn);
+            }
+        }
+    }
+    w.finish();
+    let team = |t: usize| {
+        let x = &w.teams[t];
+        json!({"team": x.id, "policy": x.name, "score": x.score, "evacuated": x.evacuated, "coins_delivered": x.coins_delivered,
+               "lost": x.lost, "kills": x.kills, "penalties": x.penalties, "expeditions": x.expedition, "ball_deaths": x.ball_deaths})
+    };
+    let crowd_sum = |f: fn(&escape_bench::engine::Team) -> i64| crowd_teams.iter().map(|&t| f(&w.teams[t])).sum::<i64>();
+    decide_us.sort_unstable();
+    let report = json!({
+        "profile": profile, "seed": seed, "turns": p.turns, "crowd": crowd_n, "aggression": aggression, "depth": depth,
+        "spawn_zones": w.grid.spawns.len(), "size": [w.grid.w, w.grid.h],
+        "surveyor": (0..surveyors).map(|t| { let mut v = team(t); v["first_evac_turn"] = json!(first_evac[t]); v }).collect::<Vec<_>>(),
+        "crowd_total": {"score": crowd_sum(|x| x.score), "evacuated": crowd_sum(|x| x.evacuated as i64), "lost": crowd_sum(|x| x.lost as i64),
+                        "kills": crowd_sum(|x| x.kills as i64), "coins_delivered": crowd_sum(|x| x.coins_delivered as i64)},
+        "decide_us_p50": decide_us.get(decide_us.len() / 2), "elapsed_s": started.elapsed().as_secs_f64(),
+    });
+    println!("{}", serde_json::to_string_pretty(&report).unwrap());
+}

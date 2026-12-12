@@ -1,0 +1,602 @@
+{
+ "orchard": {
+  "family": "hunter",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "greedy",
+   "reward_weight": 2.0,
+   "collision_weight": 2.0,
+   "mobility_weight": 0.5,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": false,
+  "delay_ms": 8,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "sugar": {
+  "family": "hunter",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "greedy",
+   "reward_weight": 3.5,
+   "collision_weight": 1.6,
+   "mobility_weight": 0.5,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": false,
+  "delay_ms": 15,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "forager": {
+  "family": "hunter",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "balanced",
+   "reward_weight": 2.3,
+   "collision_weight": 2.0,
+   "mobility_weight": 0.9,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": false,
+  "delay_ms": 28,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "rush": {
+  "family": "hunter",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "greedy",
+   "reward_weight": 4.0,
+   "collision_weight": 0.5,
+   "mobility_weight": 0.5,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": false,
+  "delay_ms": 46,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "sentry": {
+  "family": "cautious",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "safe",
+   "reward_weight": 1.0,
+   "collision_weight": 6.0,
+   "mobility_weight": 0.8,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": false,
+  "delay_ms": 7,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "bastion": {
+  "family": "cautious",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "safe",
+   "reward_weight": 0.65,
+   "collision_weight": 2.0,
+   "mobility_weight": 2.2,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": false,
+  "delay_ms": 18,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "keeper": {
+  "family": "cautious",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "balanced",
+   "reward_weight": 1.0,
+   "collision_weight": 5.0,
+   "mobility_weight": 1.6,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": false,
+  "delay_ms": 35,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "tortoise": {
+  "family": "cautious",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "safe",
+   "reward_weight": 1.0,
+   "collision_weight": 7.0,
+   "mobility_weight": 3.0,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": false,
+  "delay_ms": 78,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "pincer": {
+  "family": "interceptor",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "greedy",
+   "reward_weight": 1.0,
+   "collision_weight": 1.0,
+   "mobility_weight": 0.5,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": false,
+  "delay_ms": 11,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "shadow": {
+  "family": "interceptor",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "balanced",
+   "reward_weight": 1.0,
+   "collision_weight": 2.8,
+   "mobility_weight": 0.5,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": false,
+  "delay_ms": 25,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "cutoff": {
+  "family": "interceptor",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "balanced",
+   "reward_weight": 1.5,
+   "collision_weight": 2.0,
+   "mobility_weight": 0.7,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": false,
+  "delay_ms": 36,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "raider": {
+  "family": "interceptor",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "greedy",
+   "reward_weight": 1.0,
+   "collision_weight": 0.8,
+   "mobility_weight": 0.5,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": false,
+  "delay_ms": 59,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "survey": {
+  "family": "scout",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "balanced",
+   "reward_weight": 0.85,
+   "collision_weight": 2.0,
+   "mobility_weight": 1.2,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": true,
+  "delay_ms": 12,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "coast": {
+  "family": "scout",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "safe",
+   "reward_weight": 1.0,
+   "collision_weight": 2.0,
+   "mobility_weight": 0.8,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": true,
+  "delay_ms": 20,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "wander": {
+  "family": "scout",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "balanced",
+   "reward_weight": 0.55,
+   "collision_weight": 2.5,
+   "mobility_weight": 0.5,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": false,
+  "delay_ms": 43,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "perimeter": {
+  "family": "scout",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "balanced",
+   "reward_weight": 1.2,
+   "collision_weight": 2.0,
+   "mobility_weight": 0.3,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": true,
+  "delay_ms": 65,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "horizon": {
+  "family": "search",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "balanced",
+   "reward_weight": 1.0,
+   "collision_weight": 2.0,
+   "mobility_weight": 0.5,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": false,
+  "delay_ms": 7,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 4,
+   "width": 20,
+   "budget_ms": 12
+  }
+ },
+ "ledger": {
+  "family": "search",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "greedy",
+   "reward_weight": 1.0,
+   "collision_weight": 2.0,
+   "mobility_weight": 0.5,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": false,
+  "delay_ms": 15,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 5,
+   "width": 28,
+   "budget_ms": 20
+  }
+ },
+ "lookout": {
+  "family": "search",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "safe",
+   "reward_weight": 1.0,
+   "collision_weight": 2.0,
+   "mobility_weight": 0.5,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": true,
+  "delay_ms": 30,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 6,
+   "width": 32,
+   "budget_ms": 30
+  }
+ },
+ "deep": {
+  "family": "search",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "balanced",
+   "reward_weight": 1.5,
+   "collision_weight": 2.0,
+   "mobility_weight": 0.7,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": true,
+  "delay_ms": 54,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 8,
+   "width": 48,
+   "budget_ms": 45
+  }
+ },
+ "tuner": {
+  "family": "adaptive",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "balanced",
+   "reward_weight": 1.15,
+   "collision_weight": 2.0,
+   "mobility_weight": 0.5,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": true,
+  "delay_ms": 8,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "auditor": {
+  "family": "adaptive",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "safe",
+   "reward_weight": 1.35,
+   "collision_weight": 2.0,
+   "mobility_weight": 0.5,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": true,
+  "delay_ms": 24,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "reactor": {
+  "family": "adaptive",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "greedy",
+   "reward_weight": 1.0,
+   "collision_weight": 2.0,
+   "mobility_weight": 1.1,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": true,
+  "delay_ms": 38,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ },
+ "sentinel": {
+  "family": "adaptive",
+  "strategy": {
+   "schema_version": 1,
+   "mode": "balanced",
+   "reward_weight": 1.0,
+   "collision_weight": 3.2,
+   "mobility_weight": 1.2,
+   "rule_estimates": [],
+   "reward_overrides": [],
+   "motion_overrides": [],
+   "search": null,
+   "analysis": null
+  },
+  "adaptive": true,
+  "delay_ms": 70,
+  "spike_probability": 0.0,
+  "backend": "python",
+  "model": null,
+  "search": {
+   "depth": 0,
+   "width": 0,
+   "budget_ms": 0
+  }
+ }
+}

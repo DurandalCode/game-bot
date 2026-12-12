@@ -1,0 +1,126 @@
+{
+  "elapsed": 25.129506541998126,
+  "exe": "07bf5a46c16f024186a18ffc72d088da1d6de6d1f8a91be2d65e04314bc4052f",
+  "teams": {
+    "4,1,10,3,0,6": {
+      "total": 21339,
+      "mean": 853.56,
+      "median": 0,
+      "by_map": [
+        5126,
+        146,
+        947,
+        11574,
+        3546
+      ],
+      "seen": 20,
+      "targeted": 9,
+      "banked": 11,
+      "coins": 1573,
+      "invalid": 0
+    },
+    "6,5,8,2,0,6": {
+      "total": 5255,
+      "mean": 210.2,
+      "median": 0,
+      "by_map": [
+        2538,
+        0,
+        860,
+        0,
+        1857
+      ],
+      "seen": 14,
+      "targeted": 4,
+      "banked": 6,
+      "coins": 372,
+      "invalid": 0
+    },
+    "4,1,10,3,0,6@1": {
+      "total": 35323,
+      "mean": 1412.92,
+      "median": 490,
+      "by_map": [
+        13039,
+        1043,
+        13010,
+        4331,
+        3900
+      ],
+      "seen": 16,
+      "targeted": 16,
+      "banked": 15,
+      "coins": 2572,
+      "invalid": 0
+    },
+    "4,1,10,3,0,6@2": {
+      "total": 50170,
+      "mean": 2006.8,
+      "median": 1228,
+      "by_map": [
+        3795,
+        15422,
+        1259,
+        8918,
+        20776
+      ],
+      "seen": 17,
+      "targeted": 17,
+      "banked": 17,
+      "coins": 3528,
+      "invalid": 0
+    },
+    "free-scout": {
+      "total": 0,
+      "mean": 0.0,
+      "median": 0,
+      "by_map": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "seen": 7,
+      "targeted": 0,
+      "banked": 0,
+      "coins": 0,
+      "invalid": 0
+    },
+    "pairs": {
+      "total": 0,
+      "mean": 0.0,
+      "median": 0,
+      "by_map": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "seen": 11,
+      "targeted": 0,
+      "banked": 0,
+      "coins": 0,
+      "invalid": 0
+    },
+    "raider": {
+      "total": 1887,
+      "mean": 75.48,
+      "median": 0,
+      "by_map": [
+        1874,
+        2,
+        9,
+        1,
+        1
+      ],
+      "seen": 6,
+      "targeted": 0,
+      "banked": 1,
+      "coins": 158,
+      "invalid": 0
+    }
+  },
+  "match_median_s": 5.867
+}

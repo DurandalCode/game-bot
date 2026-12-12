@@ -1,0 +1,102 @@
+{
+  "v2": {
+    "total": 11826,
+    "median": 0,
+    "success": 12,
+    "n": 25,
+    "coins": 871,
+    "kills": 0,
+    "loss": 540,
+    "seen": 12,
+    "invalid": 0,
+    "map_diffs": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "wins": 0,
+    "first_evac_median": 233.5
+  },
+  "adaptive": {
+    "total": 14822,
+    "median": 0,
+    "success": 12,
+    "n": 25,
+    "coins": 1026,
+    "kills": 0,
+    "loss": 646,
+    "seen": 14,
+    "invalid": 0,
+    "map_diffs": [
+      2261,
+      -3500,
+      4174,
+      -91,
+      152
+    ],
+    "wins": 3,
+    "first_evac_median": 199.0
+  },
+  "surveyor": {
+    "total": 21263,
+    "median": 0,
+    "success": 12,
+    "n": 25,
+    "coins": 1504,
+    "kills": 0,
+    "loss": 532,
+    "seen": 12,
+    "invalid": 0,
+    "map_diffs": [
+      960,
+      -2229,
+      3349,
+      6371,
+      986
+    ],
+    "wins": 4,
+    "first_evac_median": 140.5
+  },
+  "opportunist": {
+    "total": 14947,
+    "median": 0,
+    "success": 12,
+    "n": 25,
+    "coins": 1078,
+    "kills": 1,
+    "loss": 584,
+    "seen": 12,
+    "invalid": 0,
+    "map_diffs": [
+      1524,
+      -5202,
+      -543,
+      4849,
+      2493
+    ],
+    "wins": 3,
+    "first_evac_median": 226.5
+  },
+  "relay": {
+    "total": 14611,
+    "median": 274,
+    "success": 14,
+    "n": 25,
+    "coins": 985,
+    "kills": 0,
+    "loss": 428,
+    "seen": 15,
+    "invalid": 0,
+    "map_diffs": [
+      3121,
+      -5202,
+      -2652,
+      2654,
+      4864
+    ],
+    "wins": 3,
+    "first_evac_median": 190.0
+  }
+}

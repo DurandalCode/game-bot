@@ -1,0 +1,229 @@
+//! Local patrol and recall, usable without privileged map information.
+use crate::{
+    api::{Arena, MouseCmd, P2},
+    customs_v2::Watch,
+    engine::TeamCmd,
+    hunt::engage_on,
+    model::Dir,
+};
+use std::collections::{HashMap, HashSet, VecDeque};
+
+#[derive(Default)]
+pub struct Patrol {
+    round: Option<String>,
+    visited: HashMap<P2, u32>,
+    anchor: Option<P2>,
+    spawn: HashSet<P2>,
+    previous: Option<(u32, Vec<MouseCmd>)>,
+    // Temporary congestion must not permanently cut off a corridor.
+    yield_cell: HashMap<String, (P2, u32)>,
+}
+
+impl Patrol {
+    fn observe(&mut self, a: &Arena) {
+        if self.round.as_ref() != Some(&a.round_id) {
+            *self = Self {
+                round: Some(a.round_id.clone()),
+                ..Default::default()
+            };
+        }
+        self.yield_cell.retain(|_, (_, until)| *until >= a.turn_no);
+        let Some((turn, orders)) = self.previous.take() else {
+            return;
+        };
+        if turn.checked_add(1) != Some(a.turn_no) {
+            return;
+        }
+        for r in &a.moves {
+            if !matches!(r.reason.as_str(), "spawn" | "collision") {
+                continue;
+            }
+            let Some(cmd) = orders.iter().find(|c| c.id == r.mouse_id) else {
+                continue;
+            };
+            let Some(path) = cmd.path.as_ref() else {
+                continue;
+            };
+            // The final dash coordinate is the target, not a step taken by us.
+            let dash = cmd.target.is_some();
+            if r.action != (if dash { "dash" } else { "move" })
+                || r.requested as usize + usize::from(dash) != path.len()
+                || r.steps >= r.requested
+            {
+                continue;
+            }
+            let i = r.steps as usize;
+            if i > 0 && path[i - 1] != r.position {
+                continue;
+            }
+            if r.reason == "spawn" {
+                self.spawn.insert(path[i]);
+            } else if i == 0 {
+                self.yield_cell
+                    .insert(cmd.id.clone(), (path[0], a.turn_no + 1));
+            }
+        }
+    }
+
+    pub fn patrol(&mut self, a: &Arena, roam: bool) -> TeamCmd {
+        self.plan(a, roam, false, false, None)
+    }
+
+    pub fn decide(&mut self, a: &Arena, _remaining: u32) -> TeamCmd {
+        self.plan(a, false, true, true, None)
+    }
+
+    /// Use the shared perimeter when the arena reports a square field.
+    /// Without reliable dimensions retain Pack navigation and its memory.
+    pub fn ring(&mut self, a: &Arena, size: Option<[i32; 2]>) -> TeamCmd {
+        self.plan(a, false, true, true, Self::band(size))
+    }
+
+    pub(crate) fn checkpoint(&mut self, a: &Arena, size: Option<P2>, watch: &mut Watch) -> TeamCmd {
+        match Self::band(size) {
+            Some(band) => self.plan_inner(a, false, true, true, Some(band), Some(watch)),
+            None => self.decide(a, 0),
+        }
+    }
+
+    fn band(size: Option<P2>) -> Option<(P2, i32)> {
+        size.filter(|[w, h]| w == h && *w > 36)
+            .map(|[side, _]| ([side / 2; 2], side / 2 - 18))
+    }
+
+    pub(crate) fn remember_orders(&mut self, turn: u32, cmd: &TeamCmd) {
+        self.previous = Some((turn, cmd.mice.clone()));
+    }
+
+    pub(crate) fn plan(
+        &mut self,
+        a: &Arena,
+        roam: bool,
+        fight: bool,
+        recall: bool,
+        ring: Option<(P2, i32)>,
+    ) -> TeamCmd {
+        self.plan_inner(a, roam, fight, recall, ring, None)
+    }
+
+    fn plan_inner(
+        &mut self,
+        a: &Arena,
+        roam: bool,
+        fight: bool,
+        recall: bool,
+        ring: Option<(P2, i32)>,
+        mut watch: Option<&mut Watch>,
+    ) -> TeamCmd {
+        self.observe(a);
+        let mut c = TeamCmd::default();
+        let Some(first) = a.mice.first() else {
+            // The next squad may start inside a previously blocked room.
+            self.spawn.clear();
+            self.anchor = None;
+            self.yield_cell.clear();
+            return c;
+        };
+        let [x, y] = *self.anchor.get_or_insert(first.position);
+        let cells: HashSet<_> = a
+            .cells
+            .iter()
+            .copied()
+            .filter(|q| !self.spawn.contains(q))
+            .collect();
+        if fight {
+            engage_on(a, &mut c, false, &cells);
+            if recall && regroup(a, &c) {
+                return TeamCmd {
+                    recall: true,
+                    ..Default::default()
+                };
+            }
+        }
+        let assignments = watch
+            .as_deref_mut()
+            .zip(ring)
+            .map(|(w, (center, radius))| w.assign(a, &c, center, radius))
+            .unwrap_or_default();
+        let mut busy: HashSet<_> = a.mice.iter().chain(&a.enemy).map(|m| m.position).collect();
+        // Dashes finish before normal moves. Reserve their landings first.
+        for cmd in &c.mice {
+            if let Some([.., landing, _]) = cmd.path.as_deref() {
+                busy.insert(*landing);
+            }
+        }
+        for m in &a.mice {
+            self.visited.insert(m.position, a.turn_no + 1);
+            if c.mice.iter().any(|cmd| cmd.id == m.id) {
+                continue;
+            }
+            let aim = watch
+                .as_deref()
+                .and_then(|w| w.aim(m, a.turn_no, assignments.get(&m.id).copied()));
+            let avoid = self.yield_cell.get(&m.id).map(|v| v.0);
+            let mut todo = VecDeque::from([(m.position, 0)]);
+            let mut parent = HashMap::from([(m.position, m.position)]);
+            let mut best = (0, m.position);
+            while let Some((q, d)) = todo.pop_front() {
+                if !busy.contains(&q) {
+                    let age = (a.turn_no + 2 - self.visited.get(&q).copied().unwrap_or(0)).min(30);
+                    let span = q[0].abs_diff(x).max(q[1].abs_diff(y));
+                    let penalty = if let Some(([cx, cy], radius)) = ring {
+                        let distance =
+                            ((q[0] - cx) as f64).hypot((q[1] - cy) as f64).round() as i32;
+                        distance.abs_diff(radius).saturating_sub(1) * 75
+                    } else if roam {
+                        0
+                    } else {
+                        span.saturating_sub(18) * 20
+                    };
+                    let bonus = aim.map_or(0, |goal| goal.bonus(q, parent[&q]));
+                    best = best.max(((10000 + age * 8 + d + bonus).saturating_sub(penalty), q));
+                }
+                if d >= m.speed {
+                    continue;
+                }
+                for dir in Dir::ALL {
+                    let (dx, dy) = dir.delta();
+                    let n = [q[0] + dx, q[1] + dy];
+                    if d == 0 && Some(n) == avoid {
+                        continue;
+                    }
+                    if cells.contains(&n) && !parent.contains_key(&n) {
+                        parent.insert(n, q);
+                        todo.push_back((n, d + 1));
+                    }
+                }
+            }
+            let mut q = best.1;
+            if q == m.position {
+                let facing = Dir::parse(&m.facing).unwrap_or(Dir::Up).opposite();
+                c.mice.push(MouseCmd {
+                    id: m.id.clone(),
+                    facing: Some(facing.name().into()),
+                    ..Default::default()
+                });
+                continue;
+            }
+            busy.insert(q);
+            let mut path = vec![];
+            while q != m.position {
+                path.push(q);
+                q = parent[&q];
+            }
+            path.reverse();
+            c.mice.push(MouseCmd {
+                id: m.id.clone(),
+                path: Some(path),
+                ..Default::default()
+            });
+        }
+        self.remember_orders(a.turn_no, &c);
+        c
+    }
+}
+
+// The test server rejects exactly three active mice, even with HTTP 200.
+pub fn regroup(a: &Arena, c: &TeamCmd) -> bool {
+    (1..3).contains(&a.mice.len()) && !c.mice.iter().any(|m| m.target.is_some())
+}

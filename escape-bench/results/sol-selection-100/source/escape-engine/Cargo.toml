@@ -1,0 +1,21 @@
+[package]
+name = "escape-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Local DatsEscape (ratrace) arena built from the published rules and OpenAPI: maze, vision, 8-phase turn, scoring, API-compatible server."
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+flate2 = "1"
+rayon = "1"
+tiny_http = "0.12"
+
+[profile.release]
+opt-level = 3
+debug = 1
+
+[[bin]]
+name = "escape"
+path = "src/bin/escape.rs"

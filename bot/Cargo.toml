@@ -1,0 +1,24 @@
+[package]
+name = "game-bot-harness"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+description = "Rust game loop, HTTP adapter, journal and control interface for the game bot"
+
+[features]
+default = ["snake"]
+snake = ["dep:game-bot-rust-analyst"]
+
+[[bin]]
+name = "game-bot-harness"
+path = "src/main.rs"
+required-features = ["snake"]
+
+[dependencies]
+serde_json = "1"
+escape-bench = { path = "../escape-bench", default-features = false }
+escape-strategy = { path = "../escape-strategy" }
+game-bot-rust-analyst = { path = "../rust-analyst", optional = true }
+
+[profile.release]
+debug = false

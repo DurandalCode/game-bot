@@ -1,0 +1,16 @@
+fit: 11088 candidates × 43 journals
+74.578% ticks, 47558 cells  {"hp_base":4,"hp_per_a":1,"cap_base":4,"cap_per_a":1,"heal":3,"damage":4,"idle_wear":0,"idle_grace_base":0,"idle_grace_per_a":0,"phase_wear":0,"phase_period":12,"phase_offset":0}
+74.578% ticks, 47385 cells  {"hp_base":4,"hp_per_a":1,"cap_base":4,"cap_per_a":1,"heal":3,"damage":4,"idle_wear":1,"idle_grace_base":4,"idle_grace_per_a":3,"phase_wear":0,"phase_period":12,"phase_offset":0}
+74.578% ticks, 47301 cells  {"hp_base":4,"hp_per_a":1,"cap_base":4,"cap_per_a":1,"heal":3,"damage":4,"idle_wear":1,"idle_grace_base":12,"idle_grace_per_a":0,"phase_wear":0,"phase_period":12,"phase_offset":0}
+74.578% ticks, 47286 cells  {"hp_base":4,"hp_per_a":1,"cap_base":4,"cap_per_a":1,"heal":3,"damage":4,"idle_wear":1,"idle_grace_base":6,"idle_grace_per_a":1,"phase_wear":0,"phase_period":12,"phase_offset":0}
+74.578% ticks, 47219 cells  {"hp_base":4,"hp_per_a":1,"cap_base":4,"cap_per_a":1,"heal":3,"damage":4,"idle_wear":1,"idle_grace_base":0,"idle_grace_per_a":3,"phase_wear":0,"phase_period":12,"phase_offset":0}
+74.578% ticks, 47184 cells  {"hp_base":4,"hp_per_a":1,"cap_base":4,"cap_per_a":1,"heal":3,"damage":4,"idle_wear":1,"idle_grace_base":4,"idle_grace_per_a":2,"phase_wear":0,"phase_period":12,"phase_offset":0}
+74.578% ticks, 47149 cells  {"hp_base":4,"hp_per_a":1,"cap_base":4,"cap_per_a":1,"heal":3,"damage":4,"idle_wear":1,"idle_grace_base":8,"idle_grace_per_a":1,"phase_wear":0,"phase_period":12,"phase_offset":0}
+74.578% ticks, 47029 cells  {"hp_base":4,"hp_per_a":1,"cap_base":4,"cap_per_a":1,"heal":3,"damage":4,"idle_wear":1,"idle_grace_base":2,"idle_grace_per_a":2,"phase_wear":0,"phase_period":12,"phase_offset":0}
+72.568% ticks, 47149 cells  {"hp_base":4,"hp_per_a":1,"cap_base":4,"cap_per_a":1,"heal":3,"damage":4,"idle_wear":1,"idle_grace_base":0,"idle_grace_per_a":2,"phase_wear":0,"phase_period":12,"phase_offset":0}
+71.855% ticks, 47754 cells  {"hp_base":3,"hp_per_a":1,"cap_base":3,"cap_per_a":1,"heal":2,"damage":3,"idle_wear":0,"idle_grace_base":0,"idle_grace_per_a":0,"phase_wear":1,"phase_period":12,"phase_offset":0}
+71.855% ticks, 47738 cells  {"hp_base":5,"hp_per_a":1,"cap_base":5,"cap_per_a":1,"heal":3,"damage":4,"idle_wear":0,"idle_grace_base":0,"idle_grace_per_a":0,"phase_wear":1,"phase_period":6,"phase_offset":0}
+71.855% ticks, 47531 cells  {"hp_base":3,"hp_per_a":1,"cap_base":3,"cap_per_a":1,"heal":2,"damage":3,"idle_wear":1,"idle_grace_base":4,"idle_grace_per_a":3,"phase_wear":1,"phase_period":12,"phase_offset":0}
+71.855% ticks, 47516 cells  {"hp_base":5,"hp_per_a":1,"cap_base":5,"cap_per_a":1,"heal":3,"damage":4,"idle_wear":1,"idle_grace_base":4,"idle_grace_per_a":3,"phase_wear":1,"phase_period":6,"phase_offset":0}
+71.855% ticks, 47464 cells  {"hp_base":3,"hp_per_a":1,"cap_base":3,"cap_per_a":1,"heal":2,"damage":3,"idle_wear":1,"idle_grace_base":0,"idle_grace_per_a":3,"phase_wear":1,"phase_period":12,"phase_offset":0}
+71.855% ticks, 47449 cells  {"hp_base":5,"hp_per_a":1,"cap_base":5,"cap_per_a":1,"heal":3,"damage":4,"idle_wear":1,"idle_grace_base":0,"idle_grace_per_a":3,"phase_wear":1,"phase_period":6,"phase_offset":0}

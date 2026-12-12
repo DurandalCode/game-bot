@@ -1,0 +1,138 @@
+
+running 49 tests
+test adapter::tests::bag_contents_are_private ... ok
+test adapter::tests::distinguish_exit_from_death ... ok
+test expedition::tests::stops_on_known_exit_with_full_cargo ... ok
+test expedition::tests::avoids_unseen_shortcut ... ok
+test expedition::tests::recall_clears_actions ... ok
+test adaptive::tests::single_remaining_scout_restarts_the_window ... ok
+test adaptive::tests::evacuation_ends_search_but_a_trap_death_does_not ... ok
+test api::tests::parses_doc_examples ... ok
+test adaptive::tests::escalates_once_after_full_stall_window_and_resets_next_round ... ok
+test navigator::tactics::tests::queue_banks_rich_mouse_while_second_takes_a_coin ... ok
+test navigator::tactics::tests::scout_waits_for_rearm_attempts_once_then_resets ... ok
+test navigator::tactics::tests::hit_and_loot_can_operate_before_exit_and_rejects_armored_targets ... ok
+test navigator::tests::abandons_probe_when_all_mice_lose_access ... ok
+test adaptive::tests::active_probe_does_not_accumulate_stall_samples ... ok
+test navigator::tests::branch_scouts_split_at_fork_and_retire_stalled_goals ... ok
+test navigator::tests::fits_only_well_spread_visible_anchors ... ok
+test navigator::tests::chooses_nearest_reachable_plaza_by_route_length ... ok
+test navigator::tactics::tests::watch_releases_after_four_turns_and_never_uses_loaded_guard ... ok
+test navigator::tests::follows_known_corridor_and_reserves_endpoints ... ok
+test navigator::tactics::tests::trail_needs_two_distinct_couriers_then_probes_extension ... ok
+test navigator::tactics::tests::score_changes_choice_on_the_same_observation ... ok
+test navigator::tests::partial_plaza_requires_seven_known_cells_and_no_walls ... ok
+test navigator::tests::holds_progressing_probe_then_changes_goal_after_stall ... ok
+test adaptive::tests::exploration_in_either_metric_prevents_escalation ... ok
+test navigator::tests::prioritizes_complete_plaza_over_similarly_close_partial_one ... ok
+test navigator::tests::reset_round_and_ignore_trap_death ... ok
+test navigator::tests::tests_open_candidate_then_rejects_living_endpoints ... ok
+test navigator::tests::turnover_collects_on_route_and_ignores_distant_loot ... ok
+test navigator::tests::turnover_sends_last_mice_home_even_with_nearby_loot ... ok
+test opportunist::tests::adjacent_finisher_can_replace_a_scan_and_preserves_a_heal ... ok
+test navigator::tests::variants_keep_partial_probe_behavior_when_a_candidate_exists ... ok
+test opportunist::tests::finishing_dash_keeps_bent_transit_and_uses_facing_on_final_edge ... ok
+test opportunist::tests::leaves_reserved_endpoints_and_dangerous_cells_alone ... ok
+test opportunist::tests::preserves_navigation_when_the_hit_is_unreliable ... ok
+test opportunist::tests::stops_to_pick_up_cargo_and_preserves_a_known_destination ... ok
+test opportunist::tests::uses_exact_navigator_v2_fallback_without_tactical_opportunities ... ok
+test relay::tests::last_courier_banks_via_an_on_route_pickup ... ok
+test relay::tests::last_courier_skips_pickup_past_the_deadline ... ok
+test relay::tests::pre_exit_matches_v2 ... ok
+test relay::tests::reserves_exit_for_the_loaded_mouse ... ok
+test relay::tests::turnover_price_can_outweigh_a_small_distant_pile ... ok
+test surveyor::tests::infers_lattice_and_checks_plaza_before_all_corners_are_visible ... ok
+test surveyor::tests::revised_observations_invalidate_cached_plazas ... ok
+test surveyor::tests::scout_routes_around_reserved_endpoint ... ok
+test vision::tests::half_plane_with_sides_and_occlusion ... ok
+test surveyor::tests::probes_a_five_cell_plaza_and_returns_to_baseline_after_evacuation ... ok
+test vision::tests::mice_occlude ... ok
+test map::tests::maze_connected_and_has_features ... ok
+test navigator::tactics::tests::customs_kills_collects_then_banks_in_the_engine ... ok
+
+test result: ok. 49 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 5 tests
+test hatch_stops_dash ... ok
+test exit_control ... ok
+test teleport_cost ... ok
+test exact_penalty ... ok
+test hidden_bag ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test audit_extended_vision_occlusion ... ok
+test audit_four_trail_cells ... ok
+test audit_shadow_reopens_passage ... ok
+test audit_recall_dash ... ok
+test audit_shadow_unknown ... ok
+test audit_truncated_exit ... ok
+test audit_collision_cascade ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 1 test
+test tests::every_player_accepts_the_same_observation_interface ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test teleport_cannot_land_on_another_moves_resolved_endpoint ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 45 tests
+test audit_truncated_exit ... ok
+test audit_shadow_unknown ... ok
+test audit_recall_dash ... ok
+test audit_extended_vision_occlusion ... ok
+test audit_four_trail_cells ... ok
+test audit_shadow_reopens_passage ... ok
+test armor_absorbs_one_hit_immunity_blocks ... ok
+test bench_exact_penalty ... ok
+test ball_hits_crossing_mouse ... ok
+test ball_hypothesis_is_configurable ... ok
+test bench_teleport_cost ... ok
+test bench_hatch_stops_dash ... ok
+test dash_range_excludes_target_cell_and_needs_vision ... ok
+test diagonal_or_gap_or_too_long_is_invalid_whole ... ok
+test death_drops_bag_any_mouse_picks_up ... ok
+test bag_contents_hidden_in_observation ... ok
+test doc_example_move_truncated_by_wall ... ok
+test bench_hidden_bag ... ok
+test doc_example_penalty ... ok
+test doc_example_dash_and_damage_by_side ... ok
+test end_cell_contest_shortest_wins_ties_all_step_back ... ok
+test enemy_trail_only_for_visible_enemies_and_not_on_the_wire ... ok
+test evacuation_scores_and_ends_expedition_with_penalty ... ok
+test heal_spends_all_chosen_pieces_and_skips_at_full_hp ... ok
+test hatch_truncates_path_and_hurts_cap_absorbs ... ok
+test invalid_dash_on_trap_pays_nothing_teleport_still_moves ... ok
+test mutual_kill_and_kill_credit ... ok
+test mouse_ahead_blocks_extended_view_for_seen_by_and_dash ... ok
+test penalty_rate_configs_stay_compatible_and_exact ... ok
+test penalty_zero_losses_and_last_turn_gains_first ... ok
+test trail_counts_walked_cells_with_truncation_and_without_dash_target ... ok
+test recall_only_at_three_or_fewer ... ok
+test print_local_view_example ... ok
+test pickup_takes_real_bag_contents_while_observation_hides_them ... ok
+test trap_under_mouse_interrupts_its_move ... ok
+test shadow_ignores_late_frame_of_finished_round ... ok
+test truncated_exit_keeps_move_result_and_reports_fate ... ok
+test shadow_memory_freshness_both_ways_repeats_late_frames_and_rounds ... ok
+test shadow_bag_is_unknown_not_empty ... ok
+test shadow_replay_skips_late_frame_without_losing_the_round ... ok
+test recall_threshold_counts_mice_at_turn_start ... ok
+test spawn_delay_damage_from_eleventh_turn_and_no_entry ... ok
+test truncated_exit_signal_is_distinct_from_death_and_recall_and_not_early ... ok
+test penalty_is_exact_ceiling ... ok
+test audit_collision_cascade ... ok
+
+test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

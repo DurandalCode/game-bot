@@ -1,0 +1,37 @@
+{
+  "aggression": 0.3,
+  "crowd": 100,
+  "crowd_total": {
+    "coins_delivered": 0,
+    "evacuated": 0,
+    "kills": 2549,
+    "lost": 3031,
+    "score": 1916
+  },
+  "decide_us_p50": 1128,
+  "depth": 30,
+  "elapsed_s": 47.38290225,
+  "profile": "test-server",
+  "seed": 2,
+  "size": [
+    823,
+    823
+  ],
+  "spawn_zones": 458,
+  "surveyor": [
+    {
+      "ball_deaths": 0,
+      "coins_delivered": 0,
+      "evacuated": 0,
+      "expeditions": 17,
+      "first_evac_turn": null,
+      "kills": 0,
+      "lost": 84,
+      "penalties": 0,
+      "policy": "surveyor",
+      "score": 0,
+      "team": "team-0"
+    }
+  ],
+  "turns": 900
+}

@@ -1,0 +1,59 @@
+{
+  "directory": "/home/claude/data/rsl3/live-rs/rs-2028-ef38fe62b330",
+  "journal": "/home/claude/data/rsl3/live-rs/rs-2028-ef38fe62b330/match.jsonl.gz",
+  "url": "http://127.0.0.1:45287",
+  "build_ms": 6.796432,
+  "peak_rss_mb": 47.0703125,
+  "engine": {
+    "ticks": 300,
+    "prepare_ms": {
+      "p50": 2.015,
+      "p95": 3.42,
+      "max": 5.521
+    },
+    "resolve_ms": {
+      "p50": 0.153,
+      "p95": 0.246,
+      "max": 3.998
+    },
+    "tick_ms": {
+      "p50": 2.184,
+      "p95": 3.616,
+      "max": 5.876
+    }
+  },
+  "report": {
+    "commands_accepted": 7200,
+    "commands_missing": 0,
+    "rejected": {},
+    "close_overrun_p95_ms": 0.0,
+    "median_remaining_ms": 9959.663,
+    "collisions": 0,
+    "successful_wraps": 0,
+    "rule_changes": 3,
+    "winner": {
+      "bot": "rust-onestep-2",
+      "family": "rust-one-step",
+      "points": 119,
+      "backend": "rust-http",
+      "model": null,
+      "collisions": 0,
+      "lives_left": 8,
+      "survived": true,
+      "on_board": true,
+      "eliminated_tick": null,
+      "active_ticks": 300,
+      "accepted": 300,
+      "missed": 0,
+      "food_points": 119,
+      "before_change": 0,
+      "after_change": 0,
+      "wrapped_moves": 0,
+      "successful_wraps": 0,
+      "learned": 0,
+      "rejected_late": 0,
+      "native_failures": 0,
+      "rank": 1
+    }
+  }
+}

@@ -1,0 +1,16 @@
+[package]
+name = "escape-claude"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = {version="1", features=["derive"]}
+serde_json = "1"
+escape-strategy = {path="../escape-strategy"}
+
+[[bin]]
+name = "claude-league"
+path = "src/bin/league.rs"
+
+[profile.release]
+debug = false

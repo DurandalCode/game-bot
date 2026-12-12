@@ -1,0 +1,1285 @@
+{
+ "source": "../.game-bot/surveyor-test/matches/datsescape-surveyor-test.raw.jsonl",
+ "rounds": {
+  "18511-3736ab": {
+   "frames": 811,
+   "first_turn": 66,
+   "last_turn": 898,
+   "gaps": 17,
+   "missing_turns": 22,
+   "max_gap": 2,
+   "size": 911,
+   "expeditions": 6,
+   "squad_sizes": {
+    "5": 6
+   },
+   "squad_start_radius_rel": 0.9721323092758853,
+   "squad_extent_mode": "3x4",
+   "squad_extent_3x5_share": 0.5,
+   "expedition_turns_median": 80.0,
+   "share_mice_leaving_room": 0.3,
+   "leave_turn_median": 1,
+   "deaths": 32,
+   "death_causes": {
+    "trap_or_ball": 4,
+    "hit_or_unseen": 7,
+    "spawn_delay": 21
+   },
+   "share_deaths_spawn_delay": 0.65625,
+   "hits_per_100_mouse_turns_outside": 1.36327185244587,
+   "mouse_turns_outside": 1247,
+   "evacuations": 0,
+   "first_evacuation_turn": null,
+   "closest_to_centre_rel": 0.9034678055109296,
+   "foreign_door_radius_median": 440.0920358274042,
+   "foreign_door_radius_rel": 0.9672352435767124,
+   "visible_cells_per_mouse_mean": 191.31899274434485,
+   "enemies_visible_per_frame_mean": 2.9807938540332906,
+   "enemy_teams_seen": 104,
+   "enemy_per_visible_cell": {
+    "rim": 0.01063506672802577,
+    "mid": 0.0024048663177252795,
+    "inner": 0.0
+   },
+   "seen_floor": {
+    "rim": 7932,
+    "mid": 1624,
+    "inner": 233
+   },
+   "coins_per_10k_floor": {
+    "rim": 0.0,
+    "mid": 6.157635467980295,
+    "inner": 0.0
+   },
+   "cheese_per_10k_floor": {
+    "rim": 2.5214321734745337,
+    "mid": 12.31527093596059,
+    "inner": 85.83690987124463
+   },
+   "balls_per_visible_maze_cell": 0.002104432460870709,
+   "inner_floor_on_lattice_blocks": 0.43350864012021034,
+   "inner_floor_on_pillars": 0.03906836964688205,
+   "inner_floor_cells": 1331,
+   "submissions": {
+    "accepted": 600,
+    "unconfirmed": 33,
+    "skipped_wait": 177
+   },
+   "set": "incomplete",
+   "note": "old adapter until turn 574: frames with coins were not parsed and the turn was skipped; first frame at turn 66"
+  },
+  "18512-a857d0": {
+   "frames": 891,
+   "first_turn": 1,
+   "last_turn": 898,
+   "gaps": 7,
+   "missing_turns": 7,
+   "max_gap": 1,
+   "size": 911,
+   "expeditions": 12,
+   "squad_sizes": {
+    "5": 12
+   },
+   "squad_start_radius_rel": 0.9734308636029201,
+   "squad_extent_mode": "3x5",
+   "squad_extent_3x5_share": 0.3333333333333333,
+   "expedition_turns_median": 70.0,
+   "share_mice_leaving_room": 0.48333333333333334,
+   "leave_turn_median": 1,
+   "deaths": 58,
+   "death_causes": {
+    "spawn_delay": 32,
+    "hit_or_unseen": 21,
+    "trap_or_ball": 5
+   },
+   "share_deaths_spawn_delay": 0.5517241379310345,
+   "hits_per_100_mouse_turns_outside": 3.3779477374123648,
+   "mouse_turns_outside": 1569,
+   "evacuations": 0,
+   "first_evacuation_turn": null,
+   "closest_to_centre_rel": 0.869910543990905,
+   "foreign_door_radius_median": 440.1795086904581,
+   "foreign_door_radius_rel": 0.9674274916273804,
+   "visible_cells_per_mouse_mean": 157.66302270011948,
+   "enemies_visible_per_frame_mean": 4.056152927120669,
+   "enemy_teams_seen": 156,
+   "enemy_per_visible_cell": {
+    "rim": 0.014485074075843587,
+    "mid": 0.014637716516223469,
+    "inner": null
+   },
+   "seen_floor": {
+    "rim": 9206,
+    "mid": 949
+   },
+   "coins_per_10k_floor": {
+    "rim": 5.431240495329133,
+    "mid": 0.0,
+    "inner": null
+   },
+   "cheese_per_10k_floor": {
+    "rim": 7.603736693460786,
+    "mid": 0.0,
+    "inner": null
+   },
+   "balls_per_visible_maze_cell": 0.004391314954867041,
+   "inner_floor_on_lattice_blocks": 0.45582329317269077,
+   "inner_floor_on_pillars": 0.04618473895582329,
+   "inner_floor_cells": 498,
+   "submissions": {
+    "accepted": 792,
+    "unconfirmed": 45,
+    "skipped_wait": 54
+   },
+   "set": "calibration"
+  },
+  "18513-cb8b3a": {
+   "frames": 894,
+   "first_turn": 1,
+   "last_turn": 898,
+   "gaps": 4,
+   "missing_turns": 4,
+   "max_gap": 1,
+   "size": 911,
+   "expeditions": 19,
+   "squad_sizes": {
+    "5": 19
+   },
+   "squad_start_radius_rel": 0.9726356182498037,
+   "squad_extent_mode": "3x5",
+   "squad_extent_3x5_share": 0.5263157894736842,
+   "expedition_turns_median": 25,
+   "share_mice_leaving_room": 0.3263157894736842,
+   "leave_turn_median": 1,
+   "deaths": 95,
+   "death_causes": {
+    "spawn_delay": 64,
+    "hit_or_unseen": 28,
+    "trap_or_ball": 3
+   },
+   "share_deaths_spawn_delay": 0.6736842105263158,
+   "hits_per_100_mouse_turns_outside": 5.1233396584440225,
+   "mouse_turns_outside": 1054,
+   "evacuations": 0,
+   "first_evacuation_turn": null,
+   "closest_to_centre_rel": 0.8120455311696937,
+   "foreign_door_radius_median": 440.06306365330363,
+   "foreign_door_radius_rel": 0.9671715684687991,
+   "visible_cells_per_mouse_mean": 122.20536828963795,
+   "enemies_visible_per_frame_mean": 2.585518102372035,
+   "enemy_teams_seen": 138,
+   "enemy_per_visible_cell": {
+    "rim": 0.011888253894578052,
+    "mid": 0.007252215954875101,
+    "inner": 0.008988764044943821
+   },
+   "seen_floor": {
+    "rim": 11759,
+    "mid": 630,
+    "inner": 61
+   },
+   "coins_per_10k_floor": {
+    "rim": 0.0,
+    "mid": 0.0,
+    "inner": 0.0
+   },
+   "cheese_per_10k_floor": {
+    "rim": 9.354536950420954,
+    "mid": 15.873015873015873,
+    "inner": 0.0
+   },
+   "balls_per_visible_maze_cell": 0.00717458148274684,
+   "inner_floor_on_lattice_blocks": 0.47575757575757577,
+   "inner_floor_on_pillars": 0.04242424242424243,
+   "inner_floor_cells": 330,
+   "submissions": {
+    "accepted": 772,
+    "unconfirmed": 29,
+    "skipped_wait": 93
+   },
+   "set": "holdout"
+  },
+  "18514-3dbb93": {
+   "frames": 52,
+   "first_turn": 1,
+   "last_turn": 53,
+   "gaps": 1,
+   "missing_turns": 1,
+   "max_gap": 1,
+   "size": 823,
+   "expeditions": 1,
+   "squad_sizes": {
+    "5": 1
+   },
+   "squad_start_radius_rel": 0.9737887724658032,
+   "squad_extent_mode": "3x4",
+   "squad_extent_3x5_share": 0.0,
+   "expedition_turns_median": 53,
+   "share_mice_leaving_room": 1.0,
+   "leave_turn_median": 1,
+   "deaths": 3,
+   "death_causes": {
+    "trap_or_ball": 1,
+    "hit_or_unseen": 2
+   },
+   "share_deaths_spawn_delay": 0.0,
+   "hits_per_100_mouse_turns_outside": 2.985074626865672,
+   "mouse_turns_outside": 201,
+   "evacuations": 0,
+   "first_evacuation_turn": null,
+   "closest_to_centre_rel": 0.8577807033823409,
+   "foreign_door_radius_median": null,
+   "foreign_door_radius_rel": null,
+   "visible_cells_per_mouse_mean": 53.17307692307692,
+   "enemies_visible_per_frame_mean": 4.596153846153846,
+   "enemy_teams_seen": 16,
+   "enemy_per_visible_cell": {
+    "rim": 0.0254880694143167,
+    "mid": 0.0199921599372795,
+    "inner": null
+   },
+   "seen_floor": {
+    "rim": 1197,
+    "mid": 618
+   },
+   "coins_per_10k_floor": {
+    "rim": 16.70843776106934,
+    "mid": 32.362459546925564,
+    "inner": null
+   },
+   "cheese_per_10k_floor": {
+    "rim": 66.83375104427736,
+    "mid": 48.54368932038835,
+    "inner": null
+   },
+   "balls_per_visible_maze_cell": 0.005096040768326146,
+   "inner_floor_on_lattice_blocks": 0.4444444444444444,
+   "inner_floor_on_pillars": 0.04197530864197531,
+   "inner_floor_cells": 405,
+   "submissions": {
+    "accepted": 47,
+    "unconfirmed": 5
+   },
+   "set": "incomplete",
+   "note": "round restarted after turn 53 (new roundId 18514-4d0d4b)"
+  },
+  "18514-4d0d4b": {
+   "frames": 301,
+   "first_turn": 0,
+   "last_turn": 837,
+   "gaps": 4,
+   "missing_turns": 537,
+   "max_gap": 534,
+   "size": 911,
+   "expeditions": 5,
+   "squad_sizes": {
+    "5": 5
+   },
+   "squad_start_radius_rel": 0.9722294943019518,
+   "squad_extent_mode": "3x5",
+   "squad_extent_3x5_share": 0.6,
+   "expedition_turns_median": 53,
+   "share_mice_leaving_room": 0.56,
+   "leave_turn_median": 2.0,
+   "deaths": 21,
+   "death_causes": {
+    "trap_or_ball": 3,
+    "hit_or_unseen": 7,
+    "spawn_delay": 11
+   },
+   "share_deaths_spawn_delay": 0.5238095238095238,
+   "hits_per_100_mouse_turns_outside": 3.213610586011342,
+   "mouse_turns_outside": 529,
+   "evacuations": 0,
+   "first_evacuation_turn": null,
+   "closest_to_centre_rel": 0.8722395516869836,
+   "foreign_door_radius_median": 440.096580309368,
+   "foreign_door_radius_rel": 0.9672452314491604,
+   "visible_cells_per_mouse_mean": 135.19608540925267,
+   "enemies_visible_per_frame_mean": 2.323843416370107,
+   "enemy_teams_seen": 57,
+   "enemy_per_visible_cell": {
+    "rim": 0.009993723748370589,
+    "mid": 0.008403361344537815,
+    "inner": null
+   },
+   "seen_floor": {
+    "rim": 4985,
+    "mid": 790
+   },
+   "coins_per_10k_floor": {
+    "rim": 18.05416248746239,
+    "mid": 25.31645569620253,
+    "inner": null
+   },
+   "cheese_per_10k_floor": {
+    "rim": 18.05416248746239,
+    "mid": 25.31645569620253,
+    "inner": null
+   },
+   "balls_per_visible_maze_cell": 0.005777310924369748,
+   "inner_floor_on_lattice_blocks": 0.4329710144927536,
+   "inner_floor_on_pillars": 0.03985507246376811,
+   "inner_floor_cells": 552,
+   "submissions": {
+    "unconfirmed": 16,
+    "accepted": 265,
+    "skipped_wait": 20
+   },
+   "set": "incomplete",
+   "note": "API outage: no successful /api/arena for 535 turns (about 13 minutes)"
+  },
+  "18515-c97240": {
+   "frames": 895,
+   "first_turn": 1,
+   "last_turn": 898,
+   "gaps": 3,
+   "missing_turns": 3,
+   "max_gap": 1,
+   "size": 911,
+   "expeditions": 13,
+   "squad_sizes": {
+    "5": 13
+   },
+   "squad_start_radius_rel": 0.9723351147693874,
+   "squad_extent_mode": "3x5",
+   "squad_extent_3x5_share": 0.6923076923076923,
+   "expedition_turns_median": 63,
+   "share_mice_leaving_room": 0.4153846153846154,
+   "leave_turn_median": 1,
+   "deaths": 61,
+   "death_causes": {
+    "hit_or_unseen": 14,
+    "spawn_delay": 38,
+    "trap_or_ball": 9
+   },
+   "share_deaths_spawn_delay": 0.6229508196721312,
+   "hits_per_100_mouse_turns_outside": 2.6762402088772848,
+   "mouse_turns_outside": 1532,
+   "evacuations": 0,
+   "first_evacuation_turn": null,
+   "closest_to_centre_rel": 0.785572107323608,
+   "foreign_door_radius_median": 440.15111040230954,
+   "foreign_door_radius_rel": 0.9673650778072738,
+   "visible_cells_per_mouse_mean": 136.3931536926148,
+   "enemies_visible_per_frame_mean": 2.8718562874251496,
+   "enemy_teams_seen": 120,
+   "enemy_per_visible_cell": {
+    "rim": 0.011159689269860707,
+    "mid": 0.007772330503407868,
+    "inner": 0.0
+   },
+   "seen_floor": {
+    "rim": 8183,
+    "mid": 2143,
+    "inner": 177
+   },
+   "coins_per_10k_floor": {
+    "rim": 0.0,
+    "mid": 4.666355576294913,
+    "inner": 0.0
+   },
+   "cheese_per_10k_floor": {
+    "rim": 3.666137113528046,
+    "mid": 13.99906672888474,
+    "inner": 0.0
+   },
+   "balls_per_visible_maze_cell": 0.0029717682020802376,
+   "inner_floor_on_lattice_blocks": 0.44143576826196473,
+   "inner_floor_on_pillars": 0.044710327455919394,
+   "inner_floor_cells": 1588,
+   "submissions": {
+    "accepted": 791,
+    "skipped_wait": 60,
+    "unconfirmed": 44
+   },
+   "set": "calibration"
+  },
+  "18516-6b9e20": {
+   "frames": 891,
+   "first_turn": 1,
+   "last_turn": 898,
+   "gaps": 5,
+   "missing_turns": 7,
+   "max_gap": 2,
+   "size": 823,
+   "expeditions": 13,
+   "squad_sizes": {
+    "5": 13
+   },
+   "squad_start_radius_rel": 0.9693689596791628,
+   "squad_extent_mode": "3x5",
+   "squad_extent_3x5_share": 0.7692307692307693,
+   "expedition_turns_median": 48,
+   "share_mice_leaving_room": 0.5076923076923077,
+   "leave_turn_median": 1,
+   "deaths": 60,
+   "death_causes": {
+    "trap_or_ball": 6,
+    "hit_or_unseen": 22,
+    "spawn_delay": 32
+   },
+   "share_deaths_spawn_delay": 0.5333333333333333,
+   "hits_per_100_mouse_turns_outside": 2.8503562945368173,
+   "mouse_turns_outside": 1263,
+   "evacuations": 0,
+   "first_evacuation_turn": null,
+   "closest_to_centre_rel": 0.8552337393058661,
+   "foreign_door_radius_median": 396.23793352953436,
+   "foreign_door_radius_rel": 0.9640825633322004,
+   "visible_cells_per_mouse_mean": 147.11147212194143,
+   "enemies_visible_per_frame_mean": 2.927797833935018,
+   "enemy_teams_seen": 166,
+   "enemy_per_visible_cell": {
+    "rim": 0.013028465783964547,
+    "mid": 0.004741765987440728,
+    "inner": 0.0
+   },
+   "seen_floor": {
+    "rim": 10188,
+    "mid": 1964,
+    "inner": 32
+   },
+   "coins_per_10k_floor": {
+    "rim": 4.907734589713388,
+    "mid": 5.091649694501018,
+    "inner": 0.0
+   },
+   "cheese_per_10k_floor": {
+    "rim": 9.815469179426776,
+    "mid": 20.36659877800407,
+    "inner": 0.0
+   },
+   "balls_per_visible_maze_cell": 0.004797979797979798,
+   "inner_floor_on_lattice_blocks": 0.4411764705882353,
+   "inner_floor_on_pillars": 0.04213036565977742,
+   "inner_floor_cells": 1258,
+   "submissions": {
+    "unconfirmed": 52,
+    "accepted": 779,
+    "skipped_wait": 60
+   },
+   "set": "calibration"
+  },
+  "18517-ed7bbc": {
+   "frames": 890,
+   "first_turn": 1,
+   "last_turn": 899,
+   "gaps": 9,
+   "missing_turns": 9,
+   "max_gap": 1,
+   "size": 823,
+   "expeditions": 13,
+   "squad_sizes": {
+    "5": 13
+   },
+   "squad_start_radius_rel": 0.9701715745221919,
+   "squad_extent_mode": "3x5",
+   "squad_extent_3x5_share": 0.38461538461538464,
+   "expedition_turns_median": 48,
+   "share_mice_leaving_room": 0.4153846153846154,
+   "leave_turn_median": 1,
+   "deaths": 64,
+   "death_causes": {
+    "trap_or_ball": 5,
+    "hit_or_unseen": 21,
+    "spawn_delay": 38
+   },
+   "share_deaths_spawn_delay": 0.59375,
+   "hits_per_100_mouse_turns_outside": 2.846441947565543,
+   "mouse_turns_outside": 1335,
+   "evacuations": 0,
+   "first_evacuation_turn": null,
+   "closest_to_centre_rel": 0.8658826958918706,
+   "foreign_door_radius_median": 396.2227907508926,
+   "foreign_door_radius_rel": 0.9640457195885465,
+   "visible_cells_per_mouse_mean": 154.45104417670683,
+   "enemies_visible_per_frame_mean": 3.291566265060241,
+   "enemy_teams_seen": 152,
+   "enemy_per_visible_cell": {
+    "rim": 0.012757051260755457,
+    "mid": 0.0090311986863711,
+    "inner": null
+   },
+   "seen_floor": {
+    "rim": 10124,
+    "mid": 1450
+   },
+   "coins_per_10k_floor": {
+    "rim": 2.963255630185697,
+    "mid": 20.689655172413794,
+    "inner": null
+   },
+   "cheese_per_10k_floor": {
+    "rim": 9.877518767285657,
+    "mid": 34.48275862068966,
+    "inner": null
+   },
+   "balls_per_visible_maze_cell": 0.00451559934318555,
+   "inner_floor_on_lattice_blocks": 0.45169082125603865,
+   "inner_floor_on_pillars": 0.04468599033816425,
+   "inner_floor_cells": 828,
+   "submissions": {
+    "accepted": 764,
+    "unconfirmed": 66,
+    "skipped_wait": 60
+   },
+   "set": "calibration"
+  },
+  "18518-b23bb3": {
+   "frames": 896,
+   "first_turn": 1,
+   "last_turn": 898,
+   "gaps": 2,
+   "missing_turns": 2,
+   "max_gap": 1,
+   "size": 823,
+   "expeditions": 12,
+   "squad_sizes": {
+    "5": 12
+   },
+   "squad_start_radius_rel": 0.9696900113608138,
+   "squad_extent_mode": "3x5",
+   "squad_extent_3x5_share": 0.5833333333333334,
+   "expedition_turns_median": 55.0,
+   "share_mice_leaving_room": 0.4166666666666667,
+   "leave_turn_median": 1,
+   "deaths": 59,
+   "death_causes": {
+    "hit_or_unseen": 16,
+    "spawn_delay": 35,
+    "trap_or_ball": 8
+   },
+   "share_deaths_spawn_delay": 0.5932203389830508,
+   "hits_per_100_mouse_turns_outside": 3.230890464933018,
+   "mouse_turns_outside": 1269,
+   "evacuations": 0,
+   "first_evacuation_turn": null,
+   "closest_to_centre_rel": 0.8539175466998116,
+   "foreign_door_radius_median": 396.20827852850226,
+   "foreign_door_radius_rel": 0.9640104100450176,
+   "visible_cells_per_mouse_mean": 140.93216409036862,
+   "enemies_visible_per_frame_mean": 2.9167657550535075,
+   "enemy_teams_seen": 149,
+   "enemy_per_visible_cell": {
+    "rim": 0.0133261877268684,
+    "mid": 0.005942028985507246,
+    "inner": 0.0
+   },
+   "seen_floor": {
+    "rim": 8819,
+    "mid": 1797,
+    "inner": 21
+   },
+   "coins_per_10k_floor": {
+    "rim": 4.535661639641683,
+    "mid": 22.259321090706734,
+    "inner": 0.0
+   },
+   "cheese_per_10k_floor": {
+    "rim": 17.00873114865631,
+    "mid": 0.0,
+    "inner": 0.0
+   },
+   "balls_per_visible_maze_cell": 0.0031604654503663266,
+   "inner_floor_on_lattice_blocks": 0.4432793136320305,
+   "inner_floor_on_pillars": 0.042897998093422304,
+   "inner_floor_cells": 1049,
+   "submissions": {
+    "accepted": 801,
+    "skipped_wait": 55,
+    "unconfirmed": 40
+   },
+   "set": "calibration"
+  },
+  "18519-9cf716": {
+   "frames": 895,
+   "first_turn": 1,
+   "last_turn": 899,
+   "gaps": 3,
+   "missing_turns": 4,
+   "max_gap": 2,
+   "size": 823,
+   "expeditions": 10,
+   "squad_sizes": {
+    "5": 10
+   },
+   "squad_start_radius_rel": 0.9689322086563498,
+   "squad_extent_mode": "3x5",
+   "squad_extent_3x5_share": 0.5,
+   "expedition_turns_median": 73.0,
+   "share_mice_leaving_room": 0.56,
+   "leave_turn_median": 1.0,
+   "deaths": 44,
+   "death_causes": {
+    "trap_or_ball": 5,
+    "hit_or_unseen": 21,
+    "spawn_delay": 18
+   },
+   "share_deaths_spawn_delay": 0.4090909090909091,
+   "hits_per_100_mouse_turns_outside": 3.225806451612903,
+   "mouse_turns_outside": 1457,
+   "evacuations": 0,
+   "first_evacuation_turn": null,
+   "closest_to_centre_rel": 0.7538810768895357,
+   "foreign_door_radius_median": 396.1937656127524,
+   "foreign_door_radius_rel": 0.9639750988144826,
+   "visible_cells_per_mouse_mean": 128.41692156862746,
+   "enemies_visible_per_frame_mean": 2.655294117647059,
+   "enemy_teams_seen": 135,
+   "enemy_per_visible_cell": {
+    "rim": 0.014171248211753988,
+    "mid": 0.005050505050505051,
+    "inner": 0.0
+   },
+   "seen_floor": {
+    "rim": 7494,
+    "mid": 1851,
+    "inner": 286
+   },
+   "coins_per_10k_floor": {
+    "rim": 4.00320256204964,
+    "mid": 21.609940572663426,
+    "inner": 0.0
+   },
+   "cheese_per_10k_floor": {
+    "rim": 13.344008540165465,
+    "mid": 43.21988114532685,
+    "inner": 34.96503496503497
+   },
+   "balls_per_visible_maze_cell": 0.0013776634827332844,
+   "inner_floor_on_lattice_blocks": 0.44148936170212766,
+   "inner_floor_on_pillars": 0.03723404255319149,
+   "inner_floor_cells": 1504,
+   "submissions": {
+    "unconfirmed": 33,
+    "accepted": 817,
+    "skipped_wait": 45
+   },
+   "set": "holdout"
+  },
+  "18520-f50846": {
+   "frames": 177,
+   "first_turn": 1,
+   "last_turn": 177,
+   "gaps": 0,
+   "missing_turns": 0,
+   "max_gap": 0,
+   "size": 823,
+   "expeditions": 2,
+   "squad_sizes": {
+    "5": 2
+   },
+   "squad_start_radius_rel": 0.96871732708869,
+   "squad_extent_mode": "3x5",
+   "squad_extent_3x5_share": 1.0,
+   "expedition_turns_median": 86.0,
+   "share_mice_leaving_room": 0.7,
+   "leave_turn_median": 1,
+   "deaths": 8,
+   "death_causes": {
+    "hit_or_unseen": 4,
+    "spawn_delay": 3,
+    "trap_or_ball": 1
+   },
+   "share_deaths_spawn_delay": 0.375,
+   "hits_per_100_mouse_turns_outside": 3.8585209003215435,
+   "mouse_turns_outside": 311,
+   "evacuations": 0,
+   "first_evacuation_turn": null,
+   "closest_to_centre_rel": 0.8991378759174294,
+   "foreign_door_radius_median": 396.27136580581293,
+   "foreign_door_radius_rel": 0.9641639070701045,
+   "visible_cells_per_mouse_mean": 180.61288759689924,
+   "enemies_visible_per_frame_mean": 2.7267441860465116,
+   "enemy_teams_seen": 36,
+   "enemy_per_visible_cell": {
+    "rim": 0.011438219995097906,
+    "mid": 0.032279314888010543,
+    "inner": null
+   },
+   "seen_floor": {
+    "rim": 2222,
+    "mid": 457
+   },
+   "coins_per_10k_floor": {
+    "rim": 9.000900090009,
+    "mid": 21.88183807439825,
+    "inner": null
+   },
+   "cheese_per_10k_floor": {
+    "rim": 18.001800180018,
+    "mid": 87.527352297593,
+    "inner": null
+   },
+   "balls_per_visible_maze_cell": 0.002635046113306983,
+   "inner_floor_on_lattice_blocks": 0.4642857142857143,
+   "inner_floor_on_pillars": 0.027777777777777776,
+   "inner_floor_cells": 252,
+   "submissions": {
+    "accepted": 166,
+    "unconfirmed": 6,
+    "skipped_wait": 5
+   },
+   "set": "incomplete",
+   "note": "round restarted after turn 177 (new roundId 18520-fa89b5)"
+  },
+  "18520-fa89b5": {
+   "frames": 706,
+   "first_turn": 1,
+   "last_turn": 714,
+   "gaps": 7,
+   "missing_turns": 8,
+   "max_gap": 2,
+   "size": 823,
+   "expeditions": 12,
+   "squad_sizes": {
+    "5": 12
+   },
+   "squad_start_radius_rel": 0.9696725993137715,
+   "squad_extent_mode": "3x5",
+   "squad_extent_3x5_share": 0.75,
+   "expedition_turns_median": 46.0,
+   "share_mice_leaving_room": 0.4166666666666667,
+   "leave_turn_median": 1,
+   "deaths": 57,
+   "death_causes": {
+    "hit_or_unseen": 20,
+    "trap_or_ball": 3,
+    "spawn_delay": 34
+   },
+   "share_deaths_spawn_delay": 0.5964912280701754,
+   "hits_per_100_mouse_turns_outside": 4.081632653061225,
+   "mouse_turns_outside": 1029,
+   "evacuations": 0,
+   "first_evacuation_turn": null,
+   "closest_to_centre_rel": 0.8650858339138837,
+   "foreign_door_radius_median": 396.2335170073324,
+   "foreign_door_radius_rel": 0.9640718175360886,
+   "visible_cells_per_mouse_mean": 133.53384536610344,
+   "enemies_visible_per_frame_mean": 2.7434715821812596,
+   "enemy_teams_seen": 130,
+   "enemy_per_visible_cell": {
+    "rim": 0.012561445748599109,
+    "mid": 0.005450941526263627,
+    "inner": null
+   },
+   "seen_floor": {
+    "rim": 8701,
+    "mid": 1484
+   },
+   "coins_per_10k_floor": {
+    "rim": 2.2985863693828295,
+    "mid": 47.16981132075472,
+    "inner": null
+   },
+   "cheese_per_10k_floor": {
+    "rim": 8.045052292839904,
+    "mid": 53.908355795148246,
+    "inner": null
+   },
+   "balls_per_visible_maze_cell": 0.003633961017509085,
+   "inner_floor_on_lattice_blocks": 0.42961165048543687,
+   "inner_floor_on_pillars": 0.05218446601941747,
+   "inner_floor_cells": 824,
+   "submissions": {
+    "accepted": 622,
+    "unconfirmed": 29,
+    "skipped_wait": 55
+   },
+   "set": "incomplete",
+   "note": "record ends at turn 714"
+  },
+  "18521-02c86e": {
+   "frames": 898,
+   "first_turn": 1,
+   "last_turn": 899,
+   "gaps": 1,
+   "missing_turns": 1,
+   "max_gap": 1,
+   "size": 823,
+   "expeditions": 15,
+   "squad_sizes": {
+    "5": 15
+   },
+   "squad_start_radius_rel": 0.9709171889404816,
+   "squad_extent_mode": "3x5",
+   "squad_extent_3x5_share": 0.6,
+   "expedition_turns_median": 59,
+   "share_mice_leaving_room": 0.48,
+   "leave_turn_median": 1.5,
+   "deaths": 70,
+   "death_causes": {
+    "spawn_delay": 35,
+    "hit_or_unseen": 25,
+    "trap_or_ball": 10
+   },
+   "share_deaths_spawn_delay": 0.5,
+   "hits_per_100_mouse_turns_outside": 3.669724770642202,
+   "mouse_turns_outside": 1417,
+   "evacuations": 0,
+   "first_evacuation_turn": null,
+   "closest_to_centre_rel": 0.8540804488652988,
+   "foreign_door_radius_median": 396.16789370164764,
+   "foreign_door_radius_rel": 0.9639121501256633,
+   "visible_cells_per_mouse_mean": 141.55295536791314,
+   "enemies_visible_per_frame_mean": 2.9215922798552474,
+   "enemy_teams_seen": 158,
+   "enemy_per_visible_cell": {
+    "rim": 0.012186460510247358,
+    "mid": 0.004959120761292052,
+    "inner": 0.0
+   },
+   "seen_floor": {
+    "rim": 11068,
+    "mid": 2176,
+    "inner": 50
+   },
+   "coins_per_10k_floor": {
+    "rim": 1.8070112034694614,
+    "mid": 13.786764705882353,
+    "inner": 0.0
+   },
+   "cheese_per_10k_floor": {
+    "rim": 0.9035056017347307,
+    "mid": 4.595588235294118,
+    "inner": 0.0
+   },
+   "balls_per_visible_maze_cell": 0.0035937707972847066,
+   "inner_floor_on_lattice_blocks": 0.45630252100840335,
+   "inner_floor_on_pillars": 0.031932773109243695,
+   "inner_floor_cells": 1190,
+   "submissions": {
+    "accepted": 792,
+    "unconfirmed": 37,
+    "skipped_wait": 69
+   },
+   "set": "calibration"
+  },
+  "18522-7a4240": {
+   "frames": 899,
+   "first_turn": 1,
+   "last_turn": 899,
+   "gaps": 0,
+   "missing_turns": 0,
+   "max_gap": 0,
+   "size": 823,
+   "expeditions": 14,
+   "squad_sizes": {
+    "5": 14
+   },
+   "squad_start_radius_rel": 0.9702685293672069,
+   "squad_extent_mode": "3x5",
+   "squad_extent_3x5_share": 0.5714285714285714,
+   "expedition_turns_median": 46.0,
+   "share_mice_leaving_room": 0.4,
+   "leave_turn_median": 1.0,
+   "deaths": 69,
+   "death_causes": {
+    "hit_or_unseen": 19,
+    "trap_or_ball": 8,
+    "spawn_delay": 42
+   },
+   "share_deaths_spawn_delay": 0.6086956521739131,
+   "hits_per_100_mouse_turns_outside": 3.3078880407124682,
+   "mouse_turns_outside": 1179,
+   "evacuations": 0,
+   "first_evacuation_turn": null,
+   "closest_to_centre_rel": 0.735554141031441,
+   "foreign_door_radius_median": 396.2385644716111,
+   "foreign_door_radius_rel": 0.9640840984710732,
+   "visible_cells_per_mouse_mean": 110.47509992006395,
+   "enemies_visible_per_frame_mean": 2.366906474820144,
+   "enemy_teams_seen": 132,
+   "enemy_per_visible_cell": {
+    "rim": 0.014555795943642159,
+    "mid": 0.008404415454089313,
+    "inner": 0.0008952551477170994
+   },
+   "seen_floor": {
+    "inner": 698,
+    "mid": 1359,
+    "rim": 6758
+   },
+   "coins_per_10k_floor": {
+    "rim": 2.9594554601953242,
+    "mid": 0.0,
+    "inner": 0.0
+   },
+   "cheese_per_10k_floor": {
+    "rim": 13.317549570878958,
+    "mid": 51.50846210448859,
+    "inner": 0.0
+   },
+   "balls_per_visible_maze_cell": 0.006447054667490948,
+   "inner_floor_on_lattice_blocks": 0.4243191893603547,
+   "inner_floor_on_pillars": 0.0506649778340722,
+   "inner_floor_cells": 1579,
+   "submissions": {
+    "accepted": 825,
+    "unconfirmed": 9,
+    "skipped_wait": 65
+   },
+   "set": "calibration"
+  },
+  "18523-410818": {
+   "frames": 899,
+   "first_turn": 1,
+   "last_turn": 899,
+   "gaps": 0,
+   "missing_turns": 0,
+   "max_gap": 0,
+   "size": 823,
+   "expeditions": 15,
+   "squad_sizes": {
+    "5": 15
+   },
+   "squad_start_radius_rel": 0.9699131840463238,
+   "squad_extent_mode": "3x5",
+   "squad_extent_3x5_share": 0.3333333333333333,
+   "expedition_turns_median": 42,
+   "share_mice_leaving_room": 0.48,
+   "leave_turn_median": 1.0,
+   "deaths": 74,
+   "death_causes": {
+    "spawn_delay": 39,
+    "hit_or_unseen": 20,
+    "trap_or_ball": 15
+   },
+   "share_deaths_spawn_delay": 0.527027027027027,
+   "hits_per_100_mouse_turns_outside": 3.0303030303030303,
+   "mouse_turns_outside": 1320,
+   "evacuations": 0,
+   "first_evacuation_turn": null,
+   "closest_to_centre_rel": 0.840497909991098,
+   "foreign_door_radius_median": 396.1843005471065,
+   "foreign_door_radius_rel": 0.96395206945768,
+   "visible_cells_per_mouse_mean": 125.69648170486529,
+   "enemies_visible_per_frame_mean": 2.208685162846803,
+   "enemy_teams_seen": 137,
+   "enemy_per_visible_cell": {
+    "rim": 0.010609654845214091,
+    "mid": 0.005377032390218922,
+    "inner": 0.0
+   },
+   "seen_floor": {
+    "rim": 10644,
+    "mid": 2377,
+    "inner": 39
+   },
+   "coins_per_10k_floor": {
+    "rim": 0.9394964299135663,
+    "mid": 0.0,
+    "inner": 0.0
+   },
+   "cheese_per_10k_floor": {
+    "rim": 5.636978579481398,
+    "mid": 12.620950778291965,
+    "inner": 0.0
+   },
+   "balls_per_visible_maze_cell": 0.0031474254060178774,
+   "inner_floor_on_lattice_blocks": 0.4464414090582315,
+   "inner_floor_on_pillars": 0.0503235082674335,
+   "inner_floor_cells": 1391,
+   "submissions": {
+    "accepted": 800,
+    "unconfirmed": 29,
+    "skipped_wait": 70
+   },
+   "set": "holdout"
+  },
+  "18524-5ae1a4": {
+   "frames": 633,
+   "first_turn": 1,
+   "last_turn": 634,
+   "gaps": 1,
+   "missing_turns": 1,
+   "max_gap": 1,
+   "size": 823,
+   "expeditions": 10,
+   "squad_sizes": {
+    "5": 10
+   },
+   "squad_start_radius_rel": 0.9700350428472468,
+   "squad_extent_mode": "3x5",
+   "squad_extent_3x5_share": 0.5,
+   "expedition_turns_median": 38.0,
+   "share_mice_leaving_room": 0.34,
+   "leave_turn_median": 1,
+   "deaths": 45,
+   "death_causes": {
+    "spawn_delay": 29,
+    "hit_or_unseen": 11,
+    "trap_or_ball": 5
+   },
+   "share_deaths_spawn_delay": 0.6444444444444445,
+   "hits_per_100_mouse_turns_outside": 2.6348808030112925,
+   "mouse_turns_outside": 797,
+   "evacuations": 0,
+   "first_evacuation_turn": null,
+   "closest_to_centre_rel": 0.8334105848008776,
+   "foreign_door_radius_median": 396.1868246168719,
+   "foreign_door_radius_rel": 0.9639582107466469,
+   "visible_cells_per_mouse_mean": 173.3988378684807,
+   "enemies_visible_per_frame_mean": 2.488095238095238,
+   "enemy_teams_seen": 110,
+   "enemy_per_visible_cell": {
+    "rim": 0.010625258432275976,
+    "mid": 0.005680473372781065,
+    "inner": 0.0
+   },
+   "seen_floor": {
+    "rim": 7585,
+    "mid": 1161,
+    "inner": 117
+   },
+   "coins_per_10k_floor": {
+    "rim": 0.0,
+    "mid": 0.0,
+    "inner": 85.47008547008546
+   },
+   "cheese_per_10k_floor": {
+    "rim": 3.955174686882004,
+    "mid": 25.839793281653748,
+    "inner": 0.0
+   },
+   "balls_per_visible_maze_cell": 0.0015919945417329998,
+   "inner_floor_on_lattice_blocks": 0.42967032967032964,
+   "inner_floor_on_pillars": 0.046153846153846156,
+   "inner_floor_cells": 910,
+   "submissions": {
+    "accepted": 571,
+    "skipped_wait": 45,
+    "unconfirmed": 16
+   },
+   "set": "incomplete",
+   "note": "record ends at turn 634 (bot stopped)"
+  }
+ },
+ "calibration": {
+  "squad_start_radius_rel": {
+   "mean": 0.9708831774631663,
+   "min": 0.9693689596791628,
+   "max": 0.9734308636029201,
+   "n": 7
+  },
+  "squad_extent_3x5_share": {
+   "mean": 0.5620355834641549,
+   "min": 0.3333333333333333,
+   "max": 0.7692307692307693,
+   "n": 7
+  },
+  "foreign_door_radius_rel": {
+   "mean": 0.964989644428165,
+   "min": 0.9639121501256633,
+   "max": 0.9674274916273804,
+   "n": 7
+  },
+  "expedition_turns_median": {
+   "mean": 55.57142857142857,
+   "min": 46.0,
+   "max": 70.0,
+   "n": 7
+  },
+  "share_mice_leaving_room": {
+   "mean": 0.4454945054945055,
+   "min": 0.4,
+   "max": 0.5076923076923077,
+   "n": 7
+  },
+  "leave_turn_median": {
+   "mean": 1.0714285714285714,
+   "min": 1,
+   "max": 1.5,
+   "n": 7
+  },
+  "share_deaths_spawn_delay": {
+   "mean": 0.5719534688704947,
+   "min": 0.5,
+   "max": 0.6229508196721312,
+   "n": 7
+  },
+  "hits_per_100_mouse_turns_outside": {
+   "mean": 3.1370699235256714,
+   "min": 2.6762402088772848,
+   "max": 3.669724770642202,
+   "n": 7
+  },
+  "evacuations": {
+   "mean": 0.0,
+   "min": 0,
+   "max": 0,
+   "n": 7
+  },
+  "closest_to_centre_rel": {
+   "mean": 0.8314501747298287,
+   "min": 0.735554141031441,
+   "max": 0.869910543990905,
+   "n": 7
+  },
+  "visible_cells_per_mouse_mean": {
+   "mean": 141.22555886710404,
+   "min": 110.47509992006395,
+   "max": 157.66302270011948,
+   "n": 7
+  },
+  "enemies_visible_per_frame_mean": {
+   "mean": 3.050376831895711,
+   "min": 2.366906474820144,
+   "max": 4.056152927120669,
+   "n": 7
+  },
+  "balls_per_visible_maze_cell": {
+   "mean": 0.004268279030464944,
+   "min": 0.0029717682020802376,
+   "max": 0.006447054667490948,
+   "n": 7
+  },
+  "inner_floor_on_lattice_blocks": {
+   "mean": 0.44486105389710257,
+   "min": 0.4243191893603547,
+   "max": 0.45630252100840335,
+   "n": 7
+  },
+  "inner_floor_on_pillars": {
+   "mean": 0.0433153102066318,
+   "min": 0.031932773109243695,
+   "max": 0.0506649778340722,
+   "n": 7
+  },
+  "expeditions": 92,
+  "deaths": 441,
+  "evacuations_total": 0,
+  "enemy_per_visible_cell": {
+   "rim": 0.013071246367311745,
+   "mid": 0.00792693955633311,
+   "inner": 0.00017905102954341988
+  },
+  "coins_per_10k_floor": {
+   "rim": 3.2291941455049553,
+   "mid": 9.499106605685544,
+   "inner": 0.0
+  },
+  "cheese_per_10k_floor": {
+   "rim": 8.88466401071018,
+   "mid": 17.850353495337313,
+   "inner": 0.0
+  },
+  "squad_sizes": {
+   "5": 92
+  }
+ },
+ "holdout": {
+  "squad_start_radius_rel": {
+   "mean": 0.9704936703174925,
+   "min": 0.9689322086563498,
+   "max": 0.9726356182498037,
+   "n": 3
+  },
+  "squad_extent_3x5_share": {
+   "mean": 0.45321637426900585,
+   "min": 0.3333333333333333,
+   "max": 0.5263157894736842,
+   "n": 3
+  },
+  "foreign_door_radius_rel": {
+   "mean": 0.9650329122469872,
+   "min": 0.96395206945768,
+   "max": 0.9671715684687991,
+   "n": 3
+  },
+  "expedition_turns_median": {
+   "mean": 46.666666666666664,
+   "min": 25,
+   "max": 73.0,
+   "n": 3
+  },
+  "share_mice_leaving_room": {
+   "mean": 0.45543859649122814,
+   "min": 0.3263157894736842,
+   "max": 0.56,
+   "n": 3
+  },
+  "leave_turn_median": {
+   "mean": 1.0,
+   "min": 1,
+   "max": 1,
+   "n": 3
+  },
+  "share_deaths_spawn_delay": {
+   "mean": 0.536600715548084,
+   "min": 0.4090909090909091,
+   "max": 0.6736842105263158,
+   "n": 3
+  },
+  "hits_per_100_mouse_turns_outside": {
+   "mean": 3.7931497134533187,
+   "min": 3.0303030303030303,
+   "max": 5.1233396584440225,
+   "n": 3
+  },
+  "evacuations": {
+   "mean": 0.0,
+   "min": 0,
+   "max": 0,
+   "n": 3
+  },
+  "closest_to_centre_rel": {
+   "mean": 0.8021415060167758,
+   "min": 0.7538810768895357,
+   "max": 0.840497909991098,
+   "n": 3
+  },
+  "visible_cells_per_mouse_mean": {
+   "mean": 125.43959052104356,
+   "min": 122.20536828963795,
+   "max": 128.41692156862746,
+   "n": 3
+  },
+  "enemies_visible_per_frame_mean": {
+   "mean": 2.4831657942886323,
+   "min": 2.208685162846803,
+   "max": 2.655294117647059,
+   "n": 3
+  },
+  "balls_per_visible_maze_cell": {
+   "mean": 0.0038998901238326673,
+   "min": 0.0013776634827332844,
+   "max": 0.00717458148274684,
+   "n": 3
+  },
+  "inner_floor_on_lattice_blocks": {
+   "mean": 0.454562782172645,
+   "min": 0.44148936170212766,
+   "max": 0.47575757575757577,
+   "n": 3
+  },
+  "inner_floor_on_pillars": {
+   "mean": 0.0433272644149558,
+   "min": 0.03723404255319149,
+   "max": 0.0503235082674335,
+   "n": 3
+  },
+  "expeditions": 44,
+  "deaths": 213,
+  "evacuations_total": 0,
+  "enemy_per_visible_cell": {
+   "rim": 0.012223052317182043,
+   "mid": 0.005893251131866358,
+   "inner": 0.00299625468164794
+  },
+  "coins_per_10k_floor": {
+   "rim": 1.647566330654402,
+   "mid": 7.203313524221142,
+   "inner": 0.0
+  },
+  "cheese_per_10k_floor": {
+   "rim": 9.445174690022606,
+   "mid": 23.904615932211566,
+   "inner": 11.655011655011656
+  },
+  "squad_sizes": {
+   "5": 44
+  }
+ }
+}

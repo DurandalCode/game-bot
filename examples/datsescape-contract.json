@@ -1,0 +1,33 @@
+{
+  "observe_path": "/api/arena",
+  "after_query": null,
+  "submit_path": "/api/move",
+  "auth_header": "X-Auth-Token",
+  "auth_prefix": "",
+  "observation": {
+    "round": "/roundId",
+    "tick": "/turnNo",
+    "state": "",
+    "remaining": "/nextTurnIn",
+    "last": null,
+    "finished": null,
+    "eliminated": null
+  },
+  "deadline_unit_ms": 1000,
+  "command": {
+    "round": "roundId",
+    "tick": "turnNo",
+    "action": "mice",
+    "flatten_action": true
+  },
+  "action_json": true,
+  "rejected_status": 400,
+  "rejection_reasons": {},
+  "accepted_value": 0,
+  "reply": {
+    "accepted": "/code",
+    "tick": null,
+    "error": null,
+    "errors": "/errors"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "policy": "surveyor",
+  "implementation": "src/surveyor.rs",
+  "baseline_genes": [
+    4,
+    1,
+    10,
+    3,
+    0,
+    6
+  ],
+  "baseline_variant": 2,
+  "entrypoint": "surveyor::Policy::decide",
+  "binary_sha256": "72c60c5e42c98b2b474c4c22a7f1c09abfe54deb370eda62e685208393cd6931",
+  "scope": "local evaluation; not deployed"
+}

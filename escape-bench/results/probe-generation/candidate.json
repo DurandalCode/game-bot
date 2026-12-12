@@ -1,0 +1,23 @@
+{
+  "policy": "Navigator",
+  "implementation": "src/navigator.rs",
+  "genes": [
+    4,
+    1,
+    10,
+    3,
+    0,
+    6
+  ],
+  "fields": [
+    "scouts",
+    "replan_interval_turns",
+    "center_weight",
+    "bank_coins",
+    "risk_weight",
+    "explore_weight"
+  ],
+  "scope": "recommended for next local or test-server evaluation; not deployed",
+  "variant": 2,
+  "entrypoint": "Navigator::decide_variant"
+}

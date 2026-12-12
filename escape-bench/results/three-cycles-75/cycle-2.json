@@ -1,0 +1,139 @@
+{
+  "roster": [
+    "4,1,10,3,0,6@1",
+    "4,1,10,3,0,6@2",
+    "2,1,10,3,0,6@1",
+    "4,1,10,2,0,6@1"
+  ],
+  "ranking": [
+    "4,1,10,3,0,6@2",
+    "2,1,10,3,0,6@1",
+    "4,1,10,2,0,6@1",
+    "4,1,10,3,0,6@1"
+  ],
+  "next": "4,1,10,3,0,6@2",
+  "teams": {
+    "4,1,10,3,0,6@1": {
+      "total": 11021,
+      "maps": [
+        248,
+        3449,
+        4632,
+        2692,
+        0
+      ],
+      "successful": 12,
+      "seen": 15,
+      "probed": 11,
+      "coins": 784,
+      "invalid": 0,
+      "median": 0,
+      "wins": 0
+    },
+    "4,1,10,3,0,6@2": {
+      "total": 40934,
+      "maps": [
+        14130,
+        10494,
+        3989,
+        5077,
+        7244
+      ],
+      "successful": 21,
+      "seen": 22,
+      "probed": 21,
+      "coins": 2996,
+      "invalid": 0,
+      "median": 584,
+      "wins": 4
+    },
+    "2,1,10,3,0,6@1": {
+      "total": 23821,
+      "maps": [
+        1590,
+        4020,
+        4951,
+        2906,
+        10354
+      ],
+      "successful": 18,
+      "seen": 21,
+      "probed": 18,
+      "coins": 1695,
+      "invalid": 0,
+      "median": 434,
+      "wins": 5
+    },
+    "4,1,10,2,0,6@1": {
+      "total": 20437,
+      "maps": [
+        2669,
+        8457,
+        3903,
+        1373,
+        4035
+      ],
+      "successful": 15,
+      "seen": 16,
+      "probed": 15,
+      "coins": 1443,
+      "invalid": 0,
+      "median": 400,
+      "wins": 3
+    },
+    "free-scout": {
+      "total": 0,
+      "maps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "successful": 0,
+      "seen": 10,
+      "probed": 0,
+      "coins": 0,
+      "invalid": 0,
+      "median": 0,
+      "wins": 0
+    },
+    "pairs": {
+      "total": 0,
+      "maps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "successful": 0,
+      "seen": 8,
+      "probed": 0,
+      "coins": 0,
+      "invalid": 0,
+      "median": 0,
+      "wins": 0
+    },
+    "raider": {
+      "total": 20,
+      "maps": [
+        5,
+        5,
+        2,
+        2,
+        6
+      ],
+      "successful": 0,
+      "seen": 3,
+      "probed": 0,
+      "coins": 0,
+      "invalid": 0,
+      "median": 0,
+      "wins": 1
+    }
+  },
+  "seconds": 26.351376833976246,
+  "match_median_s": 6.459,
+  "exe_sha": "780667a01d343475104ca7a826fb9d43286626a0d5120579a6331c0be4ad337b"
+}

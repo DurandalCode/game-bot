@@ -1,0 +1,18 @@
+[package]
+name = "canals-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Black-box reimplementation of the local Canals arena (DatsSol-like), built only from reports and match journals."
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+flate2 = "1"
+rayon = "1"
+tiny_http = "0.12"
+ureq = { version = "2", default-features = false, features = ["json"] }
+
+[profile.release]
+opt-level = 3
+debug = 1

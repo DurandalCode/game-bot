@@ -1,0 +1,131 @@
+{
+  "profile": "surveyor",
+  "passed_training": true,
+  "training": {
+    "v2": {
+      "total": 42677,
+      "median": 183.5,
+      "success": 30,
+      "n": 50,
+      "coins": 3050,
+      "kills": 0,
+      "loss": 1176,
+      "seen": 30,
+      "invalid": 0,
+      "map_diffs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wins": 0,
+      "first_evac_median": 207.0
+    },
+    "adaptive": {
+      "total": 42752,
+      "median": 332.0,
+      "success": 31,
+      "n": 50,
+      "coins": 3006,
+      "kills": 0,
+      "loss": 1265,
+      "seen": 34,
+      "invalid": 0,
+      "map_diffs": [
+        -6081,
+        -1930,
+        -692,
+        4735,
+        1047,
+        2261,
+        -3500,
+        4174,
+        -91,
+        152
+      ],
+      "wins": 5,
+      "first_evac_median": 167
+    },
+    "surveyor": {
+      "total": 49419,
+      "median": 36.0,
+      "success": 25,
+      "n": 50,
+      "coins": 3493,
+      "kills": 0,
+      "loss": 1165,
+      "seen": 29,
+      "invalid": 0,
+      "map_diffs": [
+        -6034,
+        1054,
+        -1531,
+        6761,
+        -2945,
+        960,
+        -2229,
+        3349,
+        6371,
+        986
+      ],
+      "wins": 6,
+      "first_evac_median": 98
+    },
+    "opportunist": {
+      "total": 47210,
+      "median": 286.5,
+      "success": 31,
+      "n": 50,
+      "coins": 3358,
+      "kills": 3,
+      "loss": 1095,
+      "seen": 32,
+      "invalid": 0,
+      "map_diffs": [
+        -3461,
+        -2109,
+        -301,
+        11072,
+        -3789,
+        1524,
+        -5202,
+        -543,
+        4849,
+        2493
+      ],
+      "wins": 4,
+      "first_evac_median": 108
+    },
+    "relay": {
+      "total": 30905,
+      "median": 354.5,
+      "success": 30,
+      "n": 50,
+      "coins": 2087,
+      "kills": 0,
+      "loss": 775,
+      "seen": 33,
+      "invalid": 0,
+      "map_diffs": [
+        -6553,
+        -5732,
+        -4113,
+        6077,
+        -4236,
+        3121,
+        -5202,
+        -2652,
+        2654,
+        4864
+      ],
+      "wins": 4,
+      "first_evac_median": 159.5
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "accepted_total": 1980,
+  "bots": [
+    {
+      "bot": "bot-00-harvest",
+      "errors": 0,
+      "missed_ticks": 0,
+      "net_errors": 0,
+      "post_ms_p95": 0.846807,
+      "sent": 180
+    },
+    {
+      "bot": "bot-01-sentry",
+      "errors": 0,
+      "missed_ticks": 0,
+      "net_errors": 0,
+      "post_ms_p95": 0.929598,
+      "sent": 180
+    },
+    {
+      "bot": "bot-02-raider",
+      "errors": 0,
+      "missed_ticks": 0,
+      "net_errors": 0,
+      "post_ms_p95": 1.12408,
+      "sent": 180
+    },
+    {
+      "bot": "bot-03-survey",
+      "errors": 0,
+      "missed_ticks": 0,
+      "net_errors": 0,
+      "post_ms_p95": 1.056219,
+      "sent": 180
+    },
+    {
+      "bot": "bot-04-harvest",
+      "errors": 0,
+      "missed_ticks": 0,
+      "net_errors": 0,
+      "post_ms_p95": 1.02651,
+      "sent": 180
+    },
+    {
+      "bot": "bot-05-sentry",
+      "errors": 0,
+      "missed_ticks": 0,
+      "net_errors": 0,
+      "post_ms_p95": 1.4136360000000001,
+      "sent": 180
+    },
+    {
+      "bot": "bot-06-raider",
+      "errors": 0,
+      "missed_ticks": 0,
+      "net_errors": 0,
+      "post_ms_p95": 0.9724160000000001,
+      "sent": 180
+    },
+    {
+      "bot": "bot-07-survey",
+      "errors": 0,
+      "missed_ticks": 0,
+      "net_errors": 0,
+      "post_ms_p95": 1.0870229999999999,
+      "sent": 180
+    },
+    {
+      "bot": "bot-08-harvest",
+      "errors": 0,
+      "missed_ticks": 0,
+      "net_errors": 0,
+      "post_ms_p95": 0.977484,
+      "sent": 180
+    },
+    {
+      "bot": "bot-09-sentry",
+      "errors": 0,
+      "missed_ticks": 0,
+      "net_errors": 0,
+      "post_ms_p95": 1.077597,
+      "sent": 180
+    },
+    {
+      "bot": "bot-10-raider",
+      "errors": 0,
+      "missed_ticks": 0,
+      "net_errors": 0,
+      "post_ms_p95": 1.023721,
+      "sent": 180
+    }
+  ],
+  "clock": "Real",
+  "close_lateness_ms_max": 0.46134000000000003,
+  "close_lateness_ms_p95": 0.195312,
+  "final_scores": {
+    "bot-00-harvest": 5901,
+    "bot-01-sentry": 2017,
+    "bot-02-raider": 6279,
+    "bot-03-survey": 6090,
+    "bot-04-harvest": 5901,
+    "bot-05-sentry": 2191,
+    "bot-06-raider": 5901,
+    "bot-07-survey": 6270,
+    "bot-08-harvest": 6810,
+    "bot-09-sentry": 2017,
+    "bot-10-raider": 5901
+  },
+  "players": 11,
+  "possible": 1980,
+  "rejections": 0,
+  "ticks_with_all_plans": 180,
+  "turns": 180,
+  "wall_s": 108.051694256
+}

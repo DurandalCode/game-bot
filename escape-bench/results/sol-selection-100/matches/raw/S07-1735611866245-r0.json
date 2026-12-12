@@ -1,0 +1,203 @@
+{
+  "elapsed_ms": 19164,
+  "engine_us": [
+    154,
+    152,
+    202,
+    299
+  ],
+  "initial_zones": [
+    0,
+    3,
+    7,
+    2,
+    5,
+    10,
+    9
+  ],
+  "observe_us": [
+    206,
+    197,
+    272,
+    369
+  ],
+  "rotation": 0,
+  "seed": 1735611866245,
+  "squad_size": 10,
+  "teams": [
+    {
+      "coins": 134,
+      "evac": 34,
+      "first_close": 83,
+      "first_evac": 85,
+      "first_seen": 82,
+      "invalid": 0,
+      "invalid_sample": [],
+      "kills": 0,
+      "live_frames": 875,
+      "losses": 16,
+      "penalties": 63,
+      "profile": "surveyor",
+      "score": 1981,
+      "seat": 0,
+      "think_us": [
+        272,
+        253,
+        370,
+        483
+      ]
+    },
+    {
+      "coins": 0,
+      "evac": 0,
+      "first_close": null,
+      "first_evac": null,
+      "first_seen": null,
+      "invalid": 0,
+      "invalid_sample": [],
+      "kills": 0,
+      "live_frames": 900,
+      "losses": 8,
+      "penalties": 0,
+      "profile": "raider",
+      "score": 0,
+      "seat": 1,
+      "think_us": [
+        31,
+        28,
+        62,
+        81
+      ]
+    },
+    {
+      "coins": 69,
+      "evac": 16,
+      "first_close": 33,
+      "first_evac": 52,
+      "first_seen": 51,
+      "invalid": 0,
+      "invalid_sample": [],
+      "kills": 0,
+      "live_frames": 865,
+      "losses": 54,
+      "penalties": 124,
+      "profile": "courier-trail",
+      "score": 927,
+      "seat": 2,
+      "think_us": [
+        406,
+        443,
+        473,
+        520
+      ]
+    },
+    {
+      "coins": 0,
+      "evac": 0,
+      "first_close": null,
+      "first_evac": null,
+      "first_seen": null,
+      "invalid": 0,
+      "invalid_sample": [],
+      "kills": 0,
+      "live_frames": 900,
+      "losses": 7,
+      "penalties": 0,
+      "profile": "expedition-global",
+      "score": 0,
+      "seat": 3,
+      "think_us": [
+        77,
+        33,
+        209,
+        223
+      ]
+    },
+    {
+      "coins": 0,
+      "evac": 0,
+      "first_close": null,
+      "first_evac": null,
+      "first_seen": null,
+      "invalid": 0,
+      "invalid_sample": [],
+      "kills": 0,
+      "live_frames": 900,
+      "losses": 3,
+      "penalties": 0,
+      "profile": "hybrid",
+      "score": 0,
+      "seat": 4,
+      "think_us": [
+        4663,
+        4684,
+        4970,
+        5282
+      ]
+    },
+    {
+      "coins": 0,
+      "evac": 0,
+      "first_close": null,
+      "first_evac": null,
+      "first_seen": null,
+      "invalid": 0,
+      "invalid_sample": [],
+      "kills": 0,
+      "live_frames": 900,
+      "losses": 4,
+      "penalties": 0,
+      "profile": "pairs",
+      "score": 0,
+      "seat": 5,
+      "think_us": [
+        7951,
+        8200,
+        8454,
+        8694
+      ]
+    },
+    {
+      "coins": 0,
+      "evac": 0,
+      "first_close": null,
+      "first_evac": null,
+      "first_seen": null,
+      "invalid": 0,
+      "invalid_sample": [],
+      "kills": 2,
+      "live_frames": 900,
+      "losses": 0,
+      "penalties": 0,
+      "profile": "pirates",
+      "score": 2,
+      "seat": 6,
+      "think_us": [
+        7534,
+        7661,
+        8041,
+        8278
+      ]
+    }
+  ],
+  "turn_us": [
+    21291,
+    21711,
+    22354,
+    22915
+  ],
+  "turns": 900,
+  "block": "S07",
+  "binary_sha256": "6aa3a29c1d76029565041b650bb80688fc384d84fa3f49695d29947df126a8aa",
+  "args": [
+    "1735611866245",
+    "0",
+    "surveyor",
+    "raider",
+    "courier-trail",
+    "expedition-global",
+    "hybrid",
+    "pairs",
+    "pirates"
+  ]
+}

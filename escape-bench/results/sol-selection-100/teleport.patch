@@ -1,0 +1,22 @@
+--- a/escape-engine/src/engine.rs
++++ b/escape-engine/src/engine.rs
+@@ -741,6 +741,9 @@
+             if let Some(pl) = plans.iter_mut().find(|p| p.m == m) {
+                 pl.done = done.clone();
+             }
++        }
++        // A teleport must see every resolved dash endpoint as occupied.
++        for &(m, ref done) in &dashers {
+             if let Some(ti) = self.active_trap_at(self.mice[m].pos).filter(|_| !done.is_empty()) {
+                 self.fire_trap(ti, m);
+                 dash_reasons.insert(m, if self.traps[ti].kind == TrapKind::Hatch { "trap" } else { "teleport" });
+@@ -863,6 +866,9 @@
+             }
+             self.walked(m, done);
+             traveled.entry(m).or_default().extend(done.iter().copied());
++        }
++        // A teleport must see every resolved movement endpoint as occupied.
++        for &(m, ref done) in &movers {
+             if let Some(ti) = self.active_trap_at(self.mice[m].pos).filter(|_| !done.is_empty()) {
+                 let kind = self.fire_trap(ti, m);
+                 move_reasons.insert(m, if kind == TrapKind::Hatch { "trap" } else { "teleport" });

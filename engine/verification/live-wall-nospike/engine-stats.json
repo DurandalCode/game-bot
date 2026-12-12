@@ -1,0 +1,59 @@
+{
+  "directory": "/home/claude/data/rsl2/live-rs/rs-2027-ef03a5273943",
+  "journal": "/home/claude/data/rsl2/live-rs/rs-2027-ef03a5273943/match.jsonl.gz",
+  "url": "http://127.0.0.1:46773",
+  "build_ms": 11.923183,
+  "peak_rss_mb": 47.63671875,
+  "engine": {
+    "ticks": 600,
+    "prepare_ms": {
+      "p50": 1.991,
+      "p95": 3.102,
+      "max": 6.034
+    },
+    "resolve_ms": {
+      "p50": 0.147,
+      "p95": 0.228,
+      "max": 0.357
+    },
+    "tick_ms": {
+      "p50": 2.141,
+      "p95": 3.2510000000000003,
+      "max": 6.242
+    }
+  },
+  "report": {
+    "commands_accepted": 14400,
+    "commands_missing": 0,
+    "rejected": {},
+    "close_overrun_p95_ms": 1.258,
+    "median_remaining_ms": 247.993,
+    "collisions": 0,
+    "successful_wraps": 0,
+    "rule_changes": 5,
+    "winner": {
+      "bot": "sentinel",
+      "family": "adaptive",
+      "points": 152,
+      "backend": "python",
+      "model": null,
+      "collisions": 0,
+      "lives_left": 8,
+      "survived": true,
+      "on_board": true,
+      "eliminated_tick": null,
+      "active_ticks": 600,
+      "accepted": 600,
+      "missed": 0,
+      "food_points": 152,
+      "before_change": 0,
+      "after_change": 0,
+      "wrapped_moves": 0,
+      "successful_wraps": 0,
+      "learned": 3,
+      "rejected_late": 0,
+      "native_failures": 0,
+      "rank": 1
+    }
+  }
+}

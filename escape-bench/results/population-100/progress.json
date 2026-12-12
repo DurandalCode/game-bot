@@ -1,0 +1,380 @@
+{
+  "rosters": [
+    [
+      "1,8,7,3,4,8",
+      "4,5,8,4,2,6",
+      "8,3,4,2,6,9",
+      "3,9,2,5,8,3"
+    ],
+    [
+      "1,8,7,3,4,8",
+      "4,5,8,4,2,6",
+      "1,8,4,5,7,7",
+      "6,5,8,2,0,6"
+    ],
+    [
+      "4,5,8,4,2,6",
+      "6,5,8,2,0,6",
+      "4,1,10,3,0,6",
+      "8,5,8,2,1,6"
+    ],
+    [
+      "4,1,10,3,0,6",
+      "4,5,8,4,2,6",
+      "6,5,8,2,0,6",
+      "8,5,8,2,1,6"
+    ]
+  ],
+  "series": [
+    {
+      "1,8,7,3,4,8": {
+        "mean": 1153.36,
+        "total": 28834,
+        "maps_w_evac": 5,
+        "games_w_evac": 13,
+        "coins": 2095,
+        "evac": 464,
+        "seen": 14,
+        "close": 15,
+        "invalid": 0,
+        "median": 638
+      },
+      "4,5,8,4,2,6": {
+        "mean": 776.84,
+        "total": 19421,
+        "maps_w_evac": 5,
+        "games_w_evac": 11,
+        "coins": 1413,
+        "evac": 314,
+        "seen": 14,
+        "close": 15,
+        "invalid": 0,
+        "median": 0
+      },
+      "8,3,4,2,6,9": {
+        "mean": 360.84,
+        "total": 9021,
+        "maps_w_evac": 4,
+        "games_w_evac": 5,
+        "coins": 675,
+        "evac": 164,
+        "seen": 16,
+        "close": 17,
+        "invalid": 0,
+        "median": 0
+      },
+      "3,9,2,5,8,3": {
+        "mean": 567.8,
+        "total": 14195,
+        "maps_w_evac": 4,
+        "games_w_evac": 7,
+        "coins": 1014,
+        "evac": 242,
+        "seen": 13,
+        "close": 13,
+        "invalid": 0,
+        "median": 0
+      },
+      "free-scout": {
+        "mean": 0.0,
+        "total": 0,
+        "maps_w_evac": 0,
+        "games_w_evac": 0,
+        "coins": 0,
+        "evac": 0,
+        "seen": 15,
+        "close": 16,
+        "invalid": 0,
+        "median": 0
+      },
+      "pairs": {
+        "mean": 0.0,
+        "total": 0,
+        "maps_w_evac": 0,
+        "games_w_evac": 0,
+        "coins": 0,
+        "evac": 0,
+        "seen": 11,
+        "close": 10,
+        "invalid": 0,
+        "median": 0
+      },
+      "raider": {
+        "mean": 1.36,
+        "total": 34,
+        "maps_w_evac": 0,
+        "games_w_evac": 0,
+        "coins": 0,
+        "evac": 0,
+        "seen": 4,
+        "close": 3,
+        "invalid": 0,
+        "median": 0
+      }
+    },
+    {
+      "1,8,7,3,4,8": {
+        "mean": 659.72,
+        "total": 16493,
+        "maps_w_evac": 4,
+        "games_w_evac": 8,
+        "coins": 1201,
+        "evac": 279,
+        "seen": 15,
+        "close": 14,
+        "invalid": 0,
+        "median": 0
+      },
+      "4,5,8,4,2,6": {
+        "mean": 884.36,
+        "total": 22109,
+        "maps_w_evac": 5,
+        "games_w_evac": 10,
+        "coins": 1599,
+        "evac": 385,
+        "seen": 15,
+        "close": 16,
+        "invalid": 0,
+        "median": 0
+      },
+      "1,8,4,5,7,7": {
+        "mean": 334.88,
+        "total": 8372,
+        "maps_w_evac": 4,
+        "games_w_evac": 10,
+        "coins": 582,
+        "evac": 124,
+        "seen": 12,
+        "close": 12,
+        "invalid": 0,
+        "median": 0
+      },
+      "6,5,8,2,0,6": {
+        "mean": 741.64,
+        "total": 18541,
+        "maps_w_evac": 5,
+        "games_w_evac": 12,
+        "coins": 1348,
+        "evac": 325,
+        "seen": 17,
+        "close": 17,
+        "invalid": 0,
+        "median": 0
+      },
+      "free-scout": {
+        "mean": 137.4,
+        "total": 3435,
+        "maps_w_evac": 1,
+        "games_w_evac": 1,
+        "coins": 260,
+        "evac": 56,
+        "seen": 9,
+        "close": 10,
+        "invalid": 0,
+        "median": 0
+      },
+      "pairs": {
+        "mean": 0.0,
+        "total": 0,
+        "maps_w_evac": 0,
+        "games_w_evac": 0,
+        "coins": 0,
+        "evac": 0,
+        "seen": 9,
+        "close": 8,
+        "invalid": 0,
+        "median": 0
+      },
+      "raider": {
+        "mean": 0.92,
+        "total": 23,
+        "maps_w_evac": 0,
+        "games_w_evac": 0,
+        "coins": 0,
+        "evac": 0,
+        "seen": 1,
+        "close": 2,
+        "invalid": 0,
+        "median": 0
+      }
+    },
+    {
+      "4,5,8,4,2,6": {
+        "mean": 794.84,
+        "total": 19871,
+        "maps_w_evac": 5,
+        "games_w_evac": 12,
+        "coins": 1391,
+        "evac": 314,
+        "seen": 17,
+        "close": 17,
+        "invalid": 0,
+        "median": 0
+      },
+      "6,5,8,2,0,6": {
+        "mean": 576.72,
+        "total": 14418,
+        "maps_w_evac": 4,
+        "games_w_evac": 9,
+        "coins": 1034,
+        "evac": 290,
+        "seen": 16,
+        "close": 15,
+        "invalid": 0,
+        "median": 0
+      },
+      "4,1,10,3,0,6": {
+        "mean": 1206.48,
+        "total": 30162,
+        "maps_w_evac": 5,
+        "games_w_evac": 11,
+        "coins": 2145,
+        "evac": 498,
+        "seen": 19,
+        "close": 20,
+        "invalid": 0,
+        "median": 0
+      },
+      "8,5,8,2,1,6": {
+        "mean": 454.6,
+        "total": 11365,
+        "maps_w_evac": 5,
+        "games_w_evac": 9,
+        "coins": 875,
+        "evac": 186,
+        "seen": 17,
+        "close": 18,
+        "invalid": 0,
+        "median": 0
+      },
+      "free-scout": {
+        "mean": 0.0,
+        "total": 0,
+        "maps_w_evac": 0,
+        "games_w_evac": 0,
+        "coins": 0,
+        "evac": 0,
+        "seen": 14,
+        "close": 15,
+        "invalid": 0,
+        "median": 0
+      },
+      "pairs": {
+        "mean": 0.0,
+        "total": 0,
+        "maps_w_evac": 0,
+        "games_w_evac": 0,
+        "coins": 0,
+        "evac": 0,
+        "seen": 8,
+        "close": 8,
+        "invalid": 0,
+        "median": 0
+      },
+      "raider": {
+        "mean": 0.36,
+        "total": 9,
+        "maps_w_evac": 0,
+        "games_w_evac": 0,
+        "coins": 0,
+        "evac": 0,
+        "seen": 6,
+        "close": 6,
+        "invalid": 0,
+        "median": 0
+      }
+    },
+    {
+      "4,1,10,3,0,6": {
+        "mean": 1735.4,
+        "total": 43385,
+        "maps_w_evac": 5,
+        "games_w_evac": 14,
+        "coins": 3022,
+        "evac": 696,
+        "seen": 24,
+        "close": 23,
+        "invalid": 0,
+        "median": 441
+      },
+      "4,5,8,4,2,6": {
+        "mean": 950.0,
+        "total": 23750,
+        "maps_w_evac": 5,
+        "games_w_evac": 13,
+        "coins": 1741,
+        "evac": 380,
+        "seen": 19,
+        "close": 19,
+        "invalid": 0,
+        "median": 45
+      },
+      "6,5,8,2,0,6": {
+        "mean": 1549.16,
+        "total": 38729,
+        "maps_w_evac": 5,
+        "games_w_evac": 14,
+        "coins": 2810,
+        "evac": 725,
+        "seen": 21,
+        "close": 23,
+        "invalid": 0,
+        "median": 1141
+      },
+      "8,5,8,2,1,6": {
+        "mean": 276.6,
+        "total": 6915,
+        "maps_w_evac": 3,
+        "games_w_evac": 4,
+        "coins": 491,
+        "evac": 118,
+        "seen": 16,
+        "close": 17,
+        "invalid": 0,
+        "median": 0
+      },
+      "free-scout": {
+        "mean": 117.12,
+        "total": 2928,
+        "maps_w_evac": 1,
+        "games_w_evac": 3,
+        "coins": 219,
+        "evac": 59,
+        "seen": 11,
+        "close": 12,
+        "invalid": 0,
+        "median": 0
+      },
+      "pairs": {
+        "mean": 0.0,
+        "total": 0,
+        "maps_w_evac": 0,
+        "games_w_evac": 0,
+        "coins": 0,
+        "evac": 0,
+        "seen": 9,
+        "close": 8,
+        "invalid": 0,
+        "median": 0
+      },
+      "raider": {
+        "mean": 0.8,
+        "total": 20,
+        "maps_w_evac": 0,
+        "games_w_evac": 0,
+        "coins": 0,
+        "evac": 0,
+        "seen": 5,
+        "close": 7,
+        "invalid": 0,
+        "median": 0
+      }
+    }
+  ],
+  "seconds": [
+    33.24573858291842,
+    30.50804129196331,
+    33.93266783305444,
+    23.60993525001686
+  ]
+}

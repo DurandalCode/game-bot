@@ -1,0 +1,360 @@
+//! Perimeter patrol with short-lived traffic observations and coordinated pursuit.
+use crate::{
+    api::{Arena, MouseDto, P2},
+    engine::TeamCmd,
+    model::Dir,
+    pack::Patrol,
+    params::Params,
+};
+use std::collections::{HashMap, HashSet};
+
+#[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Variant {
+    #[default]
+    Customs2,
+    Pursuit,
+    Traffic,
+}
+
+#[derive(Default)]
+pub struct CustomsV2 {
+    patrol: Patrol,
+    watch: Watch,
+}
+
+impl CustomsV2 {
+    pub fn decide(&mut self, a: &Arena, size: Option<P2>) -> TeamCmd {
+        self.run(a, size, Variant::Customs2)
+    }
+
+    pub fn run(&mut self, a: &Arena, size: Option<P2>, variant: Variant) -> TeamCmd {
+        self.watch.observe(a, variant);
+        self.patrol.checkpoint(a, size, &mut self.watch)
+    }
+}
+
+fn dist(a: P2, b: P2) -> i32 {
+    (a[0] - b[0]).abs() + (a[1] - b[1]).abs()
+}
+
+#[derive(Default)]
+pub(crate) struct Watch {
+    round: Option<String>,
+    variant: Variant,
+    // Each 8 x 8 sector stores (weight, last update). Quiet sectors expire.
+    traffic: HashMap<P2, (u32, u32)>,
+    attacked: HashMap<String, u32>,
+}
+
+#[derive(Clone, Copy)]
+pub(crate) struct Aim {
+    position: P2,
+    // None marks a traffic sector with no specific mouse to follow.
+    facing: Option<Dir>,
+}
+
+impl Watch {
+    fn observe(&mut self, a: &Arena, variant: Variant) {
+        if self.round.as_ref() != Some(&a.round_id) {
+            *self = Self {
+                round: Some(a.round_id.clone()),
+                ..Default::default()
+            };
+        }
+        self.variant = variant;
+        let now = a.turn_no;
+        self.attacked
+            .retain(|_, t| !a.mice.is_empty() && now.saturating_sub(*t) <= 4);
+        self.traffic
+            .retain(|_, (weight, t)| now.saturating_sub(*t) < *weight);
+        if variant == Variant::Pursuit {
+            return;
+        }
+        for e in &a.enemy {
+            let key = e.position.map(|x| x.div_euclid(8));
+            let (weight, t) = self.traffic.entry(key).or_insert((0, now));
+            *weight = (weight.saturating_sub(now.saturating_sub(*t)) + 3).min(20);
+            *t = now;
+        }
+    }
+
+    // Only assign idle mice. Immediate attacks, occupied cells and recall
+    // are handled by the same planner as Ring.
+    pub(crate) fn assign(
+        &mut self,
+        a: &Arena,
+        cmd: &TeamCmd,
+        center: P2,
+        radius: i32,
+    ) -> HashMap<String, Aim> {
+        let mut orders = HashMap::new();
+        if self.variant == Variant::Traffic {
+            return orders;
+        }
+        let rules = Params::default();
+        let mut pairs = Vec::new();
+        for (i, e) in a.enemy.iter().enumerate() {
+            if e.immunity_turns > 0 {
+                continue;
+            }
+            let Some(facing) = Dir::parse(&e.facing) else {
+                continue;
+            };
+            let mut hp = e.hp;
+            let mut shield = e.equipment.armor > 0;
+            for hit in cmd.mice.iter().filter(|c| c.target.as_ref() == Some(&e.id)) {
+                self.attacked.insert(e.id.clone(), a.turn_no);
+                if shield {
+                    shield = false;
+                    continue;
+                }
+                let Some(dir) = a
+                    .mice
+                    .iter()
+                    .find(|m| m.id == hit.id)
+                    .and_then(|m| Dir::parse(&m.facing))
+                else {
+                    continue;
+                };
+                hp -= if dir == facing {
+                    rules.dmg_back
+                } else if dir == facing.opposite() {
+                    rules.dmg_front
+                } else {
+                    rules.dmg_side
+                };
+            }
+            if hp <= 0 || shield {
+                continue;
+            }
+            let recent = self.attacked.contains_key(&e.id);
+            if hp > 50 && !recent {
+                continue;
+            }
+            let [x, y] = e.position;
+            let distance = ((x - center[0]) as f64).hypot((y - center[1]) as f64);
+            // Do not chase down a deep branch or into an enemy spawn.
+            if distance.round() as i32 > radius + 2 || distance < (radius - 7) as f64 {
+                continue;
+            }
+            for (j, m) in a.mice.iter().enumerate() {
+                if cmd.mice.iter().any(|c| c.id == m.id) {
+                    continue;
+                }
+                let d = dist(e.position, m.position);
+                if d > 14 {
+                    continue;
+                }
+                let cost = d + 4 * (m.dash_cooldown.saturating_sub(1) as i32);
+                pairs.push(((hp <= 50, recent, -hp, -cost, -d), i, j, facing));
+            }
+        }
+        pairs.sort_by_key(|x| std::cmp::Reverse(x.0));
+        let mut taken = HashSet::new();
+        for (_, i, j, facing) in pairs {
+            let m = &a.mice[j];
+            if orders.contains_key(&m.id) || !taken.insert(i) {
+                continue;
+            }
+            orders.insert(
+                m.id.clone(),
+                Aim {
+                    position: a.enemy[i].position,
+                    facing: Some(facing),
+                },
+            );
+        }
+        orders
+    }
+
+    pub(crate) fn aim(&self, m: &MouseDto, now: u32, chase: Option<Aim>) -> Option<Aim> {
+        if chase.is_some() {
+            return chase;
+        }
+        self.traffic
+            .iter()
+            .filter_map(|(&key, &(weight, t))| {
+                let pos = key.map(|x| x * 8 + 4);
+                let d = dist(m.position, pos);
+                let heat = weight.saturating_sub(now.saturating_sub(t));
+                if d > 24 || heat < 6 {
+                    return None;
+                }
+                Some((heat as i32 * 2 - d, pos))
+            })
+            .max()
+            .map(|(_, position)| Aim {
+                position,
+                facing: None,
+            })
+    }
+}
+
+impl Aim {
+    pub(crate) fn bonus(self, q: P2, prev: P2) -> u32 {
+        let d = dist(q, self.position);
+        let Some(facing) = self.facing else {
+            return (24 - d.max(5)).max(0) as u32 * 12;
+        };
+        // A regular move sets facing to the last step. Keep the target in
+        // the next turn's forward half-plane and favor a rear approach.
+        let step = (q[0] - prev[0], q[1] - prev[1]);
+        let forward = (self.position[0] - q[0]) * step.0 + (self.position[1] - q[1]) * step.1;
+        let align = if step == facing.delta() { 120 } else { 0 };
+        (18 - (d - 3).abs()).max(0) as u32 * 70 + if forward >= 0 { 240 + align } else { 0 }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::api::MouseCmd;
+    fn mouse(id: &str, x: i32) -> MouseDto {
+        MouseDto {
+            id: id.into(),
+            position: [x, 18],
+            speed: 5,
+            facing: "right".into(),
+            hp: 100,
+            ..Default::default()
+        }
+    }
+    fn scene() -> Arena {
+        let mut enemy = mouse("runner", 415);
+        enemy.seen_by = Some(vec!["first".into()]);
+        let mut slow = mouse("slow", 412);
+        slow.dash_cooldown = 3;
+        let mut support = mouse("support", 406);
+        support.facing = "left".into();
+        Arena {
+            round_id: "A".into(),
+            turn_no: 12,
+            mice: vec![mouse("first", 411), slow, support],
+            enemy: vec![enemy],
+            cells: (396..430).map(|x| [x, 18]).collect(),
+            ..Default::default()
+        }
+    }
+
+    #[test]
+    fn assigns_one_ready_partner_to_finish_after_ally_dash() {
+        let a = scene();
+        let mut bot = CustomsV2::default();
+        let cmd = bot.decide(&a, Some([823; 2]));
+        assert!(!cmd.recall);
+        assert_eq!(cmd.mice.len(), 3);
+        assert_eq!(cmd.mice[0].target.as_deref(), Some("runner"));
+        let mut attacks = cmd.clone();
+        attacks.mice.retain(|c| c.target.is_some());
+        let orders = Watch::default().assign(&a, &attacks, [411, 411], 393);
+        assert_eq!(orders.len(), 1);
+        assert!(orders.contains_key("support"));
+        let mut landings = HashSet::new();
+        for order in &cmd.mice {
+            let path = order.path.as_ref().unwrap();
+            let landing = path[path.len() - 1 - usize::from(order.target.is_some())];
+            assert!(landings.insert(landing));
+            if order.id == "support" {
+                assert!(order.target.is_none());
+                assert!(landing[0] > 406);
+            }
+        }
+        let mut next = a.clone();
+        next.turn_no += 1;
+        next.mice[0].position = [414, 18];
+        next.mice[0].dash_cooldown = 3;
+        next.mice[2].position = *cmd
+            .mice
+            .iter()
+            .find(|c| c.id == "support")
+            .unwrap()
+            .path
+            .as_ref()
+            .unwrap()
+            .last()
+            .unwrap();
+        next.mice[2].facing = "right".into();
+        next.enemy[0].position = [418, 18];
+        next.enemy[0].hp = 50;
+        next.enemy[0].seen_by = Some(vec!["support".into()]);
+        let follow = bot.decide(&next, Some([823; 2]));
+        assert!(follow
+            .mice
+            .iter()
+            .any(|c| c.id == "support" && c.target.as_deref() == Some("runner")));
+    }
+
+    #[test]
+    fn ignores_immune_armored_lethal_and_distant_targets() {
+        let mut a = scene();
+        let mut w = Watch::default();
+        a.enemy[0].hp = 40;
+        a.enemy[0].immunity_turns = 1;
+        assert!(w
+            .assign(&a, &TeamCmd::default(), [411, 411], 393)
+            .is_empty());
+        a.enemy[0].immunity_turns = 0;
+        a.enemy[0].equipment.armor = 1;
+        assert!(w
+            .assign(&a, &TeamCmd::default(), [411, 411], 393)
+            .is_empty());
+        a.enemy[0].equipment.armor = 0;
+        let lethal = TeamCmd {
+            mice: vec![MouseCmd {
+                id: "first".into(),
+                target: Some("runner".into()),
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+        assert!(w.assign(&a, &lethal, [411, 411], 393).is_empty());
+        a.enemy[0].position = [415, 31];
+        assert!(w
+            .assign(&a, &TeamCmd::default(), [411, 411], 393)
+            .is_empty());
+    }
+
+    #[test]
+    fn traffic_decays_and_round_change_clears_all_memory() {
+        let mut a = scene();
+        let mut w = Watch::default();
+        for turn in 1..=4 {
+            a.turn_no = turn;
+            w.observe(&a, Variant::Customs2);
+        }
+        assert!(w.aim(&a.mice[0], 4, None).is_some());
+        a.enemy.clear();
+        a.turn_no = 25;
+        w.observe(&a, Variant::Customs2);
+        assert!(w.traffic.is_empty());
+        a = scene();
+        w.observe(&a, Variant::Customs2);
+        w.attacked.insert("runner".into(), 12);
+        a.round_id = "B".into();
+        a.enemy.clear();
+        a.turn_no = 1;
+        w.observe(&a, Variant::Customs2);
+        assert!(w.traffic.is_empty() && w.attacked.is_empty());
+    }
+
+    #[test]
+    fn no_contacts_matches_ring_and_recall_threshold() {
+        let mut a = scene();
+        a.enemy.clear();
+        let mut bot = CustomsV2::default();
+        let mut ring = Patrol::default();
+        let cmd = bot.decide(&a, Some([823; 2]));
+        assert!(!cmd.recall);
+        assert_eq!(
+            serde_json::to_value(cmd.mice).unwrap(),
+            serde_json::to_value(ring.ring(&a, Some([823; 2])).mice).unwrap()
+        );
+        a.turn_no += 1;
+        a.mice.pop();
+        assert!(bot.decide(&a, Some([823; 2])).recall);
+        a.mice.clear();
+        a.turn_no += 1;
+        let wait = bot.decide(&a, Some([823; 2]));
+        assert!(!wait.recall && wait.mice.is_empty());
+    }
+}

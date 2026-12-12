@@ -31,6 +31,8 @@ def parser() -> argparse.ArgumentParser:
 
     serve = commands.add_parser("serve", help="Serve local MCP controls.")
     serve.add_argument("--port", type=int, default=8765)
+    serve.add_argument("--rust-bot", type=Path, help="Run matches in the Rust bot (bot/ binary game-bot-harness). "
+                       "Also set by GAME_BOT_RUST_BOT.")
 
     run = commands.add_parser("run", help="Play one simulated match.")
     run.add_argument("--seed", type=int, default=1)
@@ -135,7 +137,7 @@ def main() -> None:
         if args.command == "serve":
             if not 1024 <= args.port <= 65535:
                 root.error("--port must be between 1024 and 65535")
-            uvicorn.run(create_app(args.data_dir, args.port), host="127.0.0.1", port=args.port)
+            uvicorn.run(create_app(args.data_dir, args.port, args.rust_bot), host="127.0.0.1", port=args.port)
             return
         if args.command == "run":
             result = asyncio.run(run_match(args))

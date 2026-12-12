@@ -1,0 +1,21 @@
+{
+  "engine_step_us_max": 172.23100000000002,
+  "engine_step_us_p50": 75.56,
+  "engine_step_us_p95": 131.188,
+  "match_ms": 31.785534999999996,
+  "peak_rss_kb": 14604,
+  "peak_rss_kb_after_create": 3524,
+  "players": 11,
+  "relay_cap": 9,
+  "relays_at_end": 81,
+  "size": [
+    24,
+    18
+  ],
+  "tick_us_max": 305.255,
+  "tick_us_p50": 165.092,
+  "tick_us_p95": 246.02,
+  "turns": 180,
+  "world_create_ms": 0.28371100000000005,
+  "world_heap_bytes_est": 7056
+}

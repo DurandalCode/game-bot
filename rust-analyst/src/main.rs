@@ -3,12 +3,9 @@ use std::io::{self, BufReader};
 
 mod agent;
 mod contract;
-mod live;
-mod model;
 mod movement;
-mod numeric;
-mod selector;
-mod strategy;
+
+use game_bot_rust_analyst::{live, numeric, selector, strategy};
 
 struct Pickup<'a> {
     tick: u64,

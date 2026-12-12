@@ -1,0 +1,22 @@
+{
+  "service_cost": 2,
+  "disrupt_cost": 3,
+  "charge_cap": 18,
+  "regen_base": 2,
+  "regen_per_relays": 4,
+  "relay_cap": 9,
+  "durability": {
+    "hp_base": 4,
+    "hp_per_a": 1,
+    "cap_base": 4,
+    "cap_per_a": 1,
+    "heal": 3,
+    "damage": 4,
+    "idle_wear": 0,
+    "idle_grace_base": 0,
+    "idle_grace_per_a": 0,
+    "phase_wear": 0,
+    "phase_period": 12,
+    "phase_offset": 0
+  }
+}

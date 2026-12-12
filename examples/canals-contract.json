@@ -1,0 +1,34 @@
+{
+  "observe_path": "/api/arena",
+  "after_query": null,
+  "submit_path": "/api/command",
+  "auth_header": "X-Auth-Token",
+  "auth_prefix": "",
+  "deadline_unit_ms": 1000,
+  "observation": {
+    "round": null,
+    "tick": "/turnNo",
+    "state": "",
+    "remaining": "/nextTurnIn",
+    "last": null,
+    "end_tick": "/turns"
+  },
+  "action_json": true,
+  "command": {
+    "flatten_action": true
+  },
+  "reply": {
+    "accepted": "/code",
+    "tick": null,
+    "error": "/errors/0",
+    "errors": "/errors"
+  },
+  "accepted_value": 0,
+  "rejected_status": 200,
+  "rejection_reasons": {
+    "command already submitted this turn": true,
+    "stale tick": false,
+    "turn window closed": false,
+    "game is over": false
+  }
+}

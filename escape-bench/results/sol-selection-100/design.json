@@ -1,0 +1,271 @@
+{
+  "workers": 8,
+  "rotations": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "incumbent": "surveyor",
+  "candidates": [
+    "adaptive",
+    "convoy",
+    "courier-trail",
+    "customs",
+    "exit-queue",
+    "expedition",
+    "expedition-global",
+    "fan_in",
+    "free-scout",
+    "hit-and-loot",
+    "hybrid",
+    "navigator-v0",
+    "navigator-v1",
+    "navigator-v3",
+    "navigator-v4",
+    "opportunist",
+    "pairs",
+    "pirates",
+    "raider",
+    "relay",
+    "scavengers",
+    "score-risk",
+    "speedrun",
+    "swarm",
+    "teleport-scout",
+    "v2"
+  ],
+  "selection": [
+    {
+      "id": "S01",
+      "seed": 1423710515541,
+      "rotating": [
+        "surveyor",
+        "v2",
+        "score-risk",
+        "opportunist",
+        "courier-trail"
+      ],
+      "fixed": [
+        "pairs",
+        "raider"
+      ]
+    },
+    {
+      "id": "S02",
+      "seed": 1423710515541,
+      "rotating": [
+        "surveyor",
+        "teleport-scout",
+        "navigator-v0",
+        "hit-and-loot",
+        "navigator-v4"
+      ],
+      "fixed": [
+        "pairs",
+        "raider"
+      ]
+    },
+    {
+      "id": "S03",
+      "seed": 1423710515541,
+      "rotating": [
+        "surveyor",
+        "relay",
+        "fan_in",
+        "raider",
+        "free-scout"
+      ],
+      "fixed": [
+        "pairs",
+        "pirates"
+      ]
+    },
+    {
+      "id": "S04",
+      "seed": 1423710515541,
+      "rotating": [
+        "surveyor",
+        "pirates",
+        "navigator-v1",
+        "adaptive",
+        "convoy"
+      ],
+      "fixed": [
+        "pairs",
+        "raider"
+      ]
+    },
+    {
+      "id": "S05",
+      "seed": 1423710515541,
+      "rotating": [
+        "surveyor",
+        "customs",
+        "navigator-v3",
+        "pairs",
+        "hybrid"
+      ],
+      "fixed": [
+        "swarm",
+        "raider"
+      ]
+    },
+    {
+      "id": "S06",
+      "seed": 1735611866245,
+      "rotating": [
+        "surveyor",
+        "customs",
+        "pirates",
+        "free-scout",
+        "exit-queue"
+      ],
+      "fixed": [
+        "pairs",
+        "raider"
+      ]
+    },
+    {
+      "id": "S07",
+      "seed": 1735611866245,
+      "rotating": [
+        "surveyor",
+        "raider",
+        "courier-trail",
+        "expedition-global",
+        "hybrid"
+      ],
+      "fixed": [
+        "pairs",
+        "pirates"
+      ]
+    },
+    {
+      "id": "S08",
+      "seed": 1735611866245,
+      "rotating": [
+        "surveyor",
+        "fan_in",
+        "speedrun",
+        "expedition",
+        "v2"
+      ],
+      "fixed": [
+        "pairs",
+        "raider"
+      ]
+    },
+    {
+      "id": "S09",
+      "seed": 1735611866245,
+      "rotating": [
+        "surveyor",
+        "score-risk",
+        "swarm",
+        "navigator-v3",
+        "navigator-v1"
+      ],
+      "fixed": [
+        "pairs",
+        "raider"
+      ]
+    },
+    {
+      "id": "S10",
+      "seed": 1735611866245,
+      "rotating": [
+        "surveyor",
+        "convoy",
+        "navigator-v0",
+        "adaptive",
+        "scavengers"
+      ],
+      "fixed": [
+        "pairs",
+        "raider"
+      ]
+    }
+  ],
+  "final": [
+    {
+      "id": "F01",
+      "seed": 1376155607444,
+      "rivals": "эвакуация"
+    },
+    {
+      "id": "F02",
+      "seed": 2045316554611,
+      "rivals": "агрессия"
+    },
+    {
+      "id": "F03",
+      "seed": 2161253204216,
+      "rivals": "смешанный"
+    },
+    {
+      "id": "F04",
+      "seed": 1412786524698,
+      "rivals": "эвакуация"
+    },
+    {
+      "id": "F05",
+      "seed": 1883319708709,
+      "rivals": "агрессия"
+    },
+    {
+      "id": "F06",
+      "seed": 1765554546440,
+      "rivals": "смешанный"
+    },
+    {
+      "id": "F07",
+      "seed": 1880282079730,
+      "rivals": "эвакуация"
+    },
+    {
+      "id": "F08",
+      "seed": 1742935195796,
+      "rivals": "агрессия"
+    },
+    {
+      "id": "F09",
+      "seed": 1864219420455,
+      "rivals": "смешанный"
+    },
+    {
+      "id": "F10",
+      "seed": 1742946567771,
+      "rivals": "эвакуация"
+    }
+  ],
+  "rival_pools": {
+    "эвакуация": [
+      "exit-queue",
+      "v2",
+      "adaptive",
+      "score-risk",
+      "pairs",
+      "free-scout"
+    ],
+    "агрессия": [
+      "customs",
+      "hit-and-loot",
+      "opportunist",
+      "raider",
+      "pirates",
+      "pairs"
+    ],
+    "смешанный": [
+      "exit-queue",
+      "score-risk",
+      "opportunist",
+      "raider",
+      "pairs",
+      "relay"
+    ]
+  },
+  "bootstrap_seed": 129223,
+  "bootstrap_replicates": 100000
+}

@@ -1,0 +1,28 @@
+     Locking 12 packages to latest compatible versions
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling escape-strategy v0.1.0 (/private/var/folders/4q/b2gw1ypn6hv686jwmz1555pc0000gn/T/datsescape-customs.QZfPzT/escape-strategy)
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.230
+   Compiling escape-bench v0.1.0 (/private/var/folders/4q/b2gw1ypn6hv686jwmz1555pc0000gn/T/datsescape-customs.QZfPzT/escape-bench)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.35s
+     Running unittests src/lib.rs (target/debug/deps/escape_bench-75a59f45243cd2b4)
+
+running 7 tests
+test navigator::tactics::tests::scout_waits_for_rearm_attempts_once_then_resets ... ok
+test navigator::tactics::tests::queue_banks_rich_mouse_while_second_takes_a_coin ... ok
+test navigator::tactics::tests::watch_releases_after_four_turns_and_never_uses_loaded_guard ... ok
+test navigator::tactics::tests::score_changes_choice_on_the_same_observation ... ok
+test navigator::tactics::tests::trail_needs_two_distinct_couriers_then_probes_extension ... ok
+test navigator::tactics::tests::hit_and_loot_can_operate_before_exit_and_rejects_armored_targets ... ok
+test navigator::tactics::tests::customs_kills_collects_then_banks_in_the_engine ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 42 filtered out; finished in 0.02s
+

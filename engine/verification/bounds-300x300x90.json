@@ -1,0 +1,29 @@
+{
+  "size": [
+    300,
+    300,
+    90
+  ],
+  "all_as_expected": true,
+  "z_layers_checked": [
+    0,
+    1,
+    45,
+    88,
+    89
+  ],
+  "summary": [
+    {
+      "horizontal_wrap": false,
+      "moves_checked": 270,
+      "wall_collisions": 78,
+      "edge_wraps": 0
+    },
+    {
+      "horizontal_wrap": true,
+      "moves_checked": 270,
+      "wall_collisions": 18,
+      "edge_wraps": 60
+    }
+  ]
+}

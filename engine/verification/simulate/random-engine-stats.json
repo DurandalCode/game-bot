@@ -1,0 +1,71 @@
+{
+  "map": [
+    300,
+    300,
+    90
+  ],
+  "seed": 7,
+  "turns": 600,
+  "participants": 24,
+  "fingerprint": "130ea14fcf5a149945fa6b4955022db15503e09e5ebfb44479a4a748c4f959dd",
+  "build_ms": 15.456967,
+  "peak_rss_mb_after_build": 7.203125,
+  "peak_rss_mb": 45.3828125,
+  "elapsed_s": 2.127707306,
+  "engine": {
+    "ticks": 600,
+    "prepare_ms": {
+      "p50": 1.606,
+      "p95": 1.793,
+      "max": 3.711
+    },
+    "resolve_ms": {
+      "p50": 0.053,
+      "p95": 0.102,
+      "max": 0.216
+    },
+    "tick_ms": {
+      "p50": 1.663,
+      "p95": 1.855,
+      "max": 3.811
+    }
+  },
+  "scores": {
+    "orchard": 0,
+    "sugar": 0,
+    "forager": 0,
+    "rush": 0,
+    "sentry": 0,
+    "bastion": 0,
+    "keeper": 0,
+    "tortoise": 0,
+    "pincer": 0,
+    "shadow": 0,
+    "cutoff": 0,
+    "raider": 0,
+    "survey": 0,
+    "coast": 0,
+    "wander": 0,
+    "perimeter": 0,
+    "horizon": 0,
+    "ledger": 0,
+    "lookout": 0,
+    "deep": 0,
+    "tuner": 0,
+    "auditor": 0,
+    "reactor": 0,
+    "sentinel": 0
+  },
+  "progress": {
+    "tick": 600,
+    "turns": 600,
+    "alive_now": 23,
+    "eliminated": 0,
+    "rule_revision": 5
+  },
+  "report": {
+    "collisions": 81,
+    "rule_changes": 5,
+    "successful_wraps": 0
+  }
+}

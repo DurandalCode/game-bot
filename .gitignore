@@ -3,9 +3,13 @@ __pycache__/
 .pytest_cache/
 .game-bot/
 .env
+.env.*
+!.env.example
 rust-analyst/target/
 
 __pycache__/
 *.py[cod]
 /.local-runs/
 /examples/reliable/vendor/
+bot/target/
+escape-engine/target/

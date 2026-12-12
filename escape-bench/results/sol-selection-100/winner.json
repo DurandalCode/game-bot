@@ -1,0 +1,29 @@
+{
+  "profile": "surveyor",
+  "rust_entrypoint": "escape_bench::surveyor::Policy::decide",
+  "constructor": "escape_bench::surveyor::Policy::default",
+  "invocation": "policy.decide(&arena, remaining)",
+  "parameters": {
+    "navigator_variant": 2,
+    "navigator_genes": [
+      4,
+      1,
+      10,
+      3,
+      0,
+      6
+    ],
+    "search_limit": 28,
+    "spawn_buffer": 6
+  },
+  "source": "source/escape-bench/src/surveyor.rs",
+  "state_lifetime": "one instance per team per round",
+  "game_parameters": {
+    "turns": 900,
+    "teams": 7,
+    "initial_squad_size": 10,
+    "engine": "Params::default()"
+  },
+  "population_sha256": "6aa3a29c1d76029565041b650bb80688fc384d84fa3f49695d29947df126a8aa",
+  "scope": "local emulator"
+}

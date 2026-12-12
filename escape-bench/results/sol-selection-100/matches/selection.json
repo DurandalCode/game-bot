@@ -1,0 +1,503 @@
+[
+  {
+    "profile": "surveyor",
+    "delta": 0,
+    "map_deltas": {
+      "1423710515541": 0,
+      "1735611866245": 0
+    },
+    "maps": 2,
+    "fixed_maps": 0,
+    "all_maps": 2,
+    "games": 50,
+    "score": 1006.84,
+    "evac": 912,
+    "coins": 3571,
+    "kills": 0,
+    "losses": 1175,
+    "invalid": 0,
+    "penalties": 4135
+  },
+  {
+    "profile": "navigator-v3",
+    "delta": 905.7,
+    "map_deltas": {
+      "1423710515541": 1498.4,
+      "1735611866245": 313
+    },
+    "maps": 2,
+    "fixed_maps": 0,
+    "all_maps": 2,
+    "games": 10,
+    "score": 1566.6,
+    "evac": 295,
+    "coins": 1144,
+    "kills": 0,
+    "losses": 355,
+    "invalid": 0,
+    "penalties": 1789
+  },
+  {
+    "profile": "exit-queue",
+    "delta": 418.4,
+    "map_deltas": {
+      "1735611866245": 418.4
+    },
+    "maps": 1,
+    "fixed_maps": 0,
+    "all_maps": 1,
+    "games": 5,
+    "score": 1129,
+    "evac": 112,
+    "coins": 402,
+    "kills": 0,
+    "losses": 95,
+    "invalid": 0,
+    "penalties": 497
+  },
+  {
+    "profile": "adaptive",
+    "delta": -4.199999999999989,
+    "map_deltas": {
+      "1423710515541": -718.6,
+      "1735611866245": 710.2
+    },
+    "maps": 2,
+    "fixed_maps": 0,
+    "all_maps": 2,
+    "games": 10,
+    "score": 852.1,
+    "evac": 188,
+    "coins": 611,
+    "kills": 0,
+    "losses": 256,
+    "invalid": 0,
+    "penalties": 832
+  },
+  {
+    "profile": "opportunist",
+    "delta": -59.6,
+    "map_deltas": {
+      "1423710515541": -59.6
+    },
+    "maps": 1,
+    "fixed_maps": 0,
+    "all_maps": 1,
+    "games": 5,
+    "score": 1060.2,
+    "evac": 86,
+    "coins": 373,
+    "kills": 0,
+    "losses": 174,
+    "invalid": 0,
+    "penalties": 380
+  },
+  {
+    "profile": "relay",
+    "delta": -94.4,
+    "map_deltas": {
+      "1423710515541": -94.4
+    },
+    "maps": 1,
+    "fixed_maps": 0,
+    "all_maps": 1,
+    "games": 5,
+    "score": 661.4,
+    "evac": 60,
+    "coins": 225,
+    "kills": 0,
+    "losses": 89,
+    "invalid": 0,
+    "penalties": 128
+  },
+  {
+    "profile": "scavengers",
+    "delta": -107,
+    "map_deltas": {
+      "1735611866245": -107
+    },
+    "maps": 1,
+    "fixed_maps": 0,
+    "all_maps": 1,
+    "games": 5,
+    "score": 0,
+    "evac": 0,
+    "coins": 0,
+    "kills": 0,
+    "losses": 21,
+    "invalid": 0,
+    "penalties": 0
+  },
+  {
+    "profile": "navigator-v0",
+    "delta": -107.19999999999999,
+    "map_deltas": {
+      "1423710515541": -951,
+      "1735611866245": 736.6
+    },
+    "maps": 2,
+    "fixed_maps": 0,
+    "all_maps": 2,
+    "games": 10,
+    "score": 935.1,
+    "evac": 182,
+    "coins": 645,
+    "kills": 0,
+    "losses": 231,
+    "invalid": 0,
+    "penalties": 506
+  },
+  {
+    "profile": "courier-trail",
+    "delta": -331.9,
+    "map_deltas": {
+      "1423710515541": -598.8,
+      "1735611866245": -65
+    },
+    "maps": 2,
+    "fixed_maps": 0,
+    "all_maps": 2,
+    "games": 10,
+    "score": 774,
+    "evac": 136,
+    "coins": 555,
+    "kills": 0,
+    "losses": 360,
+    "invalid": 0,
+    "penalties": 721
+  },
+  {
+    "profile": "v2",
+    "delta": -346.5,
+    "map_deltas": {
+      "1423710515541": 620.2,
+      "1735611866245": -1313.2
+    },
+    "maps": 2,
+    "fixed_maps": 0,
+    "all_maps": 2,
+    "games": 10,
+    "score": 902.5,
+    "evac": 145,
+    "coins": 670,
+    "kills": 0,
+    "losses": 357,
+    "invalid": 0,
+    "penalties": 1170
+  },
+  {
+    "profile": "navigator-v1",
+    "delta": -382.4,
+    "map_deltas": {
+      "1423710515541": -1605.6,
+      "1735611866245": 840.8
+    },
+    "maps": 2,
+    "fixed_maps": 0,
+    "all_maps": 2,
+    "games": 10,
+    "score": 663.5,
+    "evac": 122,
+    "coins": 461,
+    "kills": 0,
+    "losses": 137,
+    "invalid": 0,
+    "penalties": 402
+  },
+  {
+    "profile": "swarm",
+    "delta": -486.2,
+    "map_deltas": {
+      "1735611866245": -486.2
+    },
+    "maps": 1,
+    "fixed_maps": 1,
+    "all_maps": 2,
+    "games": 5,
+    "score": 0,
+    "evac": 0,
+    "coins": 0,
+    "kills": 0,
+    "losses": 13,
+    "invalid": 0,
+    "penalties": 0
+  },
+  {
+    "profile": "customs",
+    "delta": -522.1,
+    "map_deltas": {
+      "1423710515541": -419.6,
+      "1735611866245": -624.6
+    },
+    "maps": 2,
+    "fixed_maps": 0,
+    "all_maps": 2,
+    "games": 10,
+    "score": 251,
+    "evac": 35,
+    "coins": 173,
+    "kills": 0,
+    "losses": 142,
+    "invalid": 0,
+    "penalties": 120
+  },
+  {
+    "profile": "score-risk",
+    "delta": -702.0999999999999,
+    "map_deltas": {
+      "1423710515541": -1030.8,
+      "1735611866245": -373.4
+    },
+    "maps": 2,
+    "fixed_maps": 0,
+    "all_maps": 2,
+    "games": 10,
+    "score": 100.9,
+    "evac": 12,
+    "coins": 70,
+    "kills": 0,
+    "losses": 319,
+    "invalid": 0,
+    "penalties": 53
+  },
+  {
+    "profile": "free-scout",
+    "delta": -733.2,
+    "map_deltas": {
+      "1423710515541": -755.8,
+      "1735611866245": -710.6
+    },
+    "maps": 2,
+    "fixed_maps": 0,
+    "all_maps": 2,
+    "games": 10,
+    "score": 0,
+    "evac": 0,
+    "coins": 0,
+    "kills": 0,
+    "losses": 333,
+    "invalid": 0,
+    "penalties": 0
+  },
+  {
+    "profile": "pairs",
+    "delta": -835.6,
+    "map_deltas": {
+      "1423710515541": -835.6
+    },
+    "maps": 1,
+    "fixed_maps": 2,
+    "all_maps": 2,
+    "games": 5,
+    "score": 0,
+    "evac": 0,
+    "coins": 0,
+    "kills": 0,
+    "losses": 29,
+    "invalid": 0,
+    "penalties": 0
+  },
+  {
+    "profile": "convoy",
+    "delta": -856.3,
+    "map_deltas": {
+      "1423710515541": -1605.6,
+      "1735611866245": -107
+    },
+    "maps": 2,
+    "fixed_maps": 0,
+    "all_maps": 2,
+    "games": 10,
+    "score": 0,
+    "evac": 0,
+    "coins": 0,
+    "kills": 0,
+    "losses": 41,
+    "invalid": 0,
+    "penalties": 0
+  },
+  {
+    "profile": "teleport-scout",
+    "delta": -875.8,
+    "map_deltas": {
+      "1423710515541": -875.8
+    },
+    "maps": 1,
+    "fixed_maps": 0,
+    "all_maps": 1,
+    "games": 5,
+    "score": 1101.8,
+    "evac": 81,
+    "coins": 392,
+    "kills": 0,
+    "losses": 246,
+    "invalid": 0,
+    "penalties": 452
+  },
+  {
+    "profile": "raider",
+    "delta": -923.7,
+    "map_deltas": {
+      "1423710515541": -755.4,
+      "1735611866245": -1092
+    },
+    "maps": 2,
+    "fixed_maps": 2,
+    "all_maps": 2,
+    "games": 10,
+    "score": 0.2,
+    "evac": 0,
+    "coins": 0,
+    "kills": 9,
+    "losses": 80,
+    "invalid": 0,
+    "penalties": 7
+  },
+  {
+    "profile": "hybrid",
+    "delta": -963.8,
+    "map_deltas": {
+      "1423710515541": -835.6,
+      "1735611866245": -1092
+    },
+    "maps": 2,
+    "fixed_maps": 0,
+    "all_maps": 2,
+    "games": 10,
+    "score": 0,
+    "evac": 0,
+    "coins": 0,
+    "kills": 0,
+    "losses": 38,
+    "invalid": 0,
+    "penalties": 0
+  },
+  {
+    "profile": "fan_in",
+    "delta": -1067.0,
+    "map_deltas": {
+      "1423710515541": -755.8,
+      "1735611866245": -1378.2
+    },
+    "maps": 2,
+    "fixed_maps": 0,
+    "all_maps": 2,
+    "games": 10,
+    "score": 0,
+    "evac": 0,
+    "coins": 0,
+    "kills": 0,
+    "losses": 134,
+    "invalid": 0,
+    "penalties": 0
+  },
+  {
+    "profile": "expedition-global",
+    "delta": -1092,
+    "map_deltas": {
+      "1735611866245": -1092
+    },
+    "maps": 1,
+    "fixed_maps": 0,
+    "all_maps": 1,
+    "games": 5,
+    "score": 0,
+    "evac": 0,
+    "coins": 0,
+    "kills": 0,
+    "losses": 35,
+    "invalid": 0,
+    "penalties": 0
+  },
+  {
+    "profile": "pirates",
+    "delta": -1158.1,
+    "map_deltas": {
+      "1423710515541": -1605.6,
+      "1735611866245": -710.6
+    },
+    "maps": 2,
+    "fixed_maps": 2,
+    "all_maps": 2,
+    "games": 10,
+    "score": 0,
+    "evac": 0,
+    "coins": 0,
+    "kills": 2,
+    "losses": 45,
+    "invalid": 0,
+    "penalties": 2
+  },
+  {
+    "profile": "hit-and-loot",
+    "delta": -1268.4,
+    "map_deltas": {
+      "1423710515541": -1268.4
+    },
+    "maps": 1,
+    "fixed_maps": 0,
+    "all_maps": 1,
+    "games": 5,
+    "score": 709.2,
+    "evac": 51,
+    "coins": 243,
+    "kills": 0,
+    "losses": 196,
+    "invalid": 0,
+    "penalties": 150
+  },
+  {
+    "profile": "expedition",
+    "delta": -1378.2,
+    "map_deltas": {
+      "1735611866245": -1378.2
+    },
+    "maps": 1,
+    "fixed_maps": 0,
+    "all_maps": 1,
+    "games": 5,
+    "score": 0,
+    "evac": 0,
+    "coins": 0,
+    "kills": 0,
+    "losses": 45,
+    "invalid": 0,
+    "penalties": 0
+  },
+  {
+    "profile": "speedrun",
+    "delta": -1378.2,
+    "map_deltas": {
+      "1735611866245": -1378.2
+    },
+    "maps": 1,
+    "fixed_maps": 0,
+    "all_maps": 1,
+    "games": 5,
+    "score": 0,
+    "evac": 0,
+    "coins": 0,
+    "kills": 0,
+    "losses": 19,
+    "invalid": 0,
+    "penalties": 0
+  },
+  {
+    "profile": "navigator-v4",
+    "delta": -1900.6,
+    "map_deltas": {
+      "1423710515541": -1900.6
+    },
+    "maps": 1,
+    "fixed_maps": 0,
+    "all_maps": 1,
+    "games": 5,
+    "score": 77,
+    "evac": 6,
+    "coins": 27,
+    "kills": 0,
+    "losses": 183,
+    "invalid": 0,
+    "penalties": 26
+  }
+]

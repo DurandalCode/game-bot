@@ -1,0 +1,55 @@
+{
+ "files": 2,
+ "files_with_mismatch": 0,
+ "totals": {
+  "ticks": 1200,
+  "transitions": 28800,
+  "collisions": 1,
+  "rewards": 1293,
+  "respawns": 1,
+  "wraps": 0,
+  "redirects": 0,
+  "rule_activations": 10,
+  "observations_compared": 28800,
+  "worlds_compared": 1202,
+  "mismatch_count": 0
+ },
+ "results": [
+  {
+   "file": "/home/claude/data/rsl/live-rs/rs-2026-eeb90ae87148/match.jsonl.gz",
+   "kind": "live",
+   "layout": "sparse",
+   "initial_world_reproduced": true,
+   "ticks": 600,
+   "transitions": 14400,
+   "collisions": 1,
+   "rewards": 588,
+   "respawns": 1,
+   "wraps": 0,
+   "redirects": 0,
+   "rule_activations": 5,
+   "observations_compared": 14400,
+   "worlds_compared": 601,
+   "mismatch_count": 0,
+   "mismatch_fields": {}
+  },
+  {
+   "file": "/home/claude/data/rsl2/live-rs/rs-2027-ef03a5273943/match.jsonl.gz",
+   "kind": "live",
+   "layout": "sparse",
+   "initial_world_reproduced": true,
+   "ticks": 600,
+   "transitions": 14400,
+   "collisions": 0,
+   "rewards": 705,
+   "respawns": 0,
+   "wraps": 0,
+   "redirects": 0,
+   "rule_activations": 5,
+   "observations_compared": 14400,
+   "worlds_compared": 601,
+   "mismatch_count": 0,
+   "mismatch_fields": {}
+  }
+ ]
+}

@@ -1,0 +1,942 @@
+{
+ "api_move": {
+  "checked": 826,
+  "examples": [
+   {
+    "body": {
+     "mice": [
+      {
+       "id": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+       "path": [
+        [
+         680,
+         697
+        ]
+       ]
+      },
+      {
+       "id": "3c918349-14f3-4369-bf64-c9e2d3c6321c",
+       "path": [
+        [
+         707,
+         658
+        ],
+        [
+         707,
+         657
+        ],
+        [
+         707,
+         656
+        ],
+        [
+         706,
+         656
+        ]
+       ]
+      },
+      {
+       "id": "46aafd21-5416-4ab4-bf40-ae92f06b88c7",
+       "path": [
+        [
+         675,
+         695
+        ],
+        [
+         674,
+         695
+        ],
+        [
+         673,
+         695
+        ],
+        [
+         672,
+         695
+        ]
+       ]
+      },
+      {
+       "id": "eb9d1627-eaec-42cb-a1ba-f1fc290a70a1",
+       "path": [
+        [
+         687,
+         691
+        ],
+        [
+         687,
+         692
+        ],
+        [
+         686,
+         692
+        ],
+        [
+         685,
+         692
+        ],
+        [
+         684,
+         692
+        ]
+       ]
+      }
+     ],
+     "roundId": "18519-9cf716",
+     "turnNo": 14
+    },
+    "ours": {
+     "code": 0,
+     "errors": []
+    },
+    "server": {
+     "code": 0,
+     "errors": [
+      "command is for turn 14, the current turn is 15"
+     ]
+    },
+    "turn": 14
+   },
+   {
+    "body": {
+     "mice": [
+      {
+       "id": "eb9d1627-eaec-42cb-a1ba-f1fc290a70a1",
+       "path": [
+        [
+         671,
+         708
+        ]
+       ]
+      },
+      {
+       "id": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+       "path": [
+        [
+         676,
+         695
+        ],
+        [
+         677,
+         695
+        ],
+        [
+         678,
+         695
+        ],
+        [
+         679,
+         695
+        ],
+        [
+         680,
+         695
+        ]
+       ]
+      },
+      {
+       "id": "3c918349-14f3-4369-bf64-c9e2d3c6321c",
+       "path": [
+        [
+         687,
+         644
+        ],
+        [
+         687,
+         645
+        ],
+        [
+         687,
+         646
+        ],
+        [
+         687,
+         647
+        ],
+        [
+         687,
+         648
+        ]
+       ]
+      },
+      {
+       "id": "46aafd21-5416-4ab4-bf40-ae92f06b88c7",
+       "path": [
+        [
+         672,
+         699
+        ],
+        [
+         671,
+         699
+        ]
+       ]
+      }
+     ],
+     "roundId": "18519-9cf716",
+     "turnNo": 31
+    },
+    "ours": {
+     "code": 0,
+     "errors": []
+    },
+    "server": {
+     "code": 0,
+     "errors": [
+      "command is for turn 31, the current turn is 32"
+     ]
+    },
+    "turn": 31
+   },
+   {
+    "body": {
+     "mice": [
+      {
+       "id": "eb9d1627-eaec-42cb-a1ba-f1fc290a70a1",
+       "path": [
+        [
+         669,
+         110
+        ],
+        [
+         669,
+         111
+        ],
+        [
+         669,
+         112
+        ],
+        [
+         669,
+         113
+        ],
+        [
+         669,
+         114
+        ]
+       ]
+      },
+      {
+       "facing": "up",
+       "id": "203a2a57-7900-4c4f-b84a-f194b5ec8a97"
+      },
+      {
+       "facing": "right",
+       "id": "3c918349-14f3-4369-bf64-c9e2d3c6321c"
+      },
+      {
+       "facing": "left",
+       "id": "46aafd21-5416-4ab4-bf40-ae92f06b88c7"
+      },
+      {
+       "facing": "left",
+       "id": "aaa6f6fe-6091-40ac-95dd-d42612aa5d4f"
+      }
+     ],
+     "roundId": "18519-9cf716",
+     "turnNo": 252
+    },
+    "ours": {
+     "code": 0,
+     "errors": []
+    },
+    "server": {
+     "code": 0,
+     "errors": [
+      "command is for turn 252, the current turn is 253"
+     ]
+    },
+    "turn": 252
+   },
+   {
+    "body": {
+     "mice": [
+      {
+       "id": "eb9d1627-eaec-42cb-a1ba-f1fc290a70a1",
+       "path": [
+        [
+         648,
+         96
+        ]
+       ]
+      }
+     ],
+     "roundId": "18519-9cf716",
+     "turnNo": 296
+    },
+    "ours": {
+     "code": 0,
+     "errors": []
+    },
+    "server": {
+     "code": 0,
+     "errors": [
+      "command is for turn 296, the current turn is 297"
+     ]
+    },
+    "turn": 296
+   },
+   {
+    "body": {
+     "mice": [
+      {
+       "id": "eb9d1627-eaec-42cb-a1ba-f1fc290a70a1",
+       "path": [
+        [
+         805,
+         395
+        ]
+       ]
+      },
+      {
+       "id": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+       "path": [
+        [
+         810,
+         413
+        ],
+        [
+         809,
+         413
+        ]
+       ]
+      },
+      {
+       "id": "3c918349-14f3-4369-bf64-c9e2d3c6321c",
+       "path": [
+        [
+         810,
+         412
+        ]
+       ]
+      },
+      {
+       "id": "46aafd21-5416-4ab4-bf40-ae92f06b88c7",
+       "path": [
+        [
+         811,
+         412
+        ]
+       ]
+      },
+      {
+       "id": "aaa6f6fe-6091-40ac-95dd-d42612aa5d4f",
+       "path": [
+        [
+         810,
+         412
+        ],
+        [
+         811,
+         412
+        ],
+        [
+         811,
+         411
+        ]
+       ]
+      }
+     ],
+     "roundId": "18519-9cf716",
+     "turnNo": 327
+    },
+    "ours": {
+     "code": 0,
+     "errors": []
+    },
+    "server": {
+     "code": 0,
+     "errors": [
+      "command is for turn 327, the current turn is 328"
+     ]
+    },
+    "turn": 327
+   }
+  ],
+  "matched": 817
+ },
+ "fields": {
+  "alive": {
+   "checked": 1838,
+   "examples": [],
+   "explained_by_fog": 17,
+   "fog_causes": {
+    "enemy_dash": 11,
+    "hatch_unknown": 5,
+    "spawn_cell_unknown": 1
+   },
+   "fog_without_concrete_cause": 8,
+   "matched": 1813,
+   "unexplained": 0,
+   "unspecific_causes": {
+    "enemy_in_view": 2,
+    "unseen_attacker": 6
+   }
+  },
+  "dashCooldown": {
+   "checked": 1799,
+   "examples": [],
+   "explained_by_fog": 0,
+   "fog_causes": {},
+   "fog_without_concrete_cause": 0,
+   "matched": 1799,
+   "unexplained": 0,
+   "unspecific_causes": {}
+  },
+  "equipment": {
+   "checked": 1799,
+   "examples": [],
+   "explained_by_fog": 1,
+   "fog_causes": {
+    "hidden_bag": 1
+   },
+   "fog_without_concrete_cause": 0,
+   "matched": 1798,
+   "unexplained": 0,
+   "unspecific_causes": {}
+  },
+  "facing": {
+   "checked": 1799,
+   "examples": [
+    {
+     "actual": "down",
+     "command": {
+      "id": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+      "path": [
+       [
+        84,
+        257
+       ],
+       [
+        84,
+        258
+       ],
+       [
+        84,
+        259
+       ],
+       [
+        84,
+        260
+       ],
+       [
+        84,
+        261
+       ]
+      ]
+     },
+     "expected": "right",
+     "field": "facing",
+     "mouse": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+     "round_id": "18519-9cf716",
+     "turn": 206
+    }
+   ],
+   "explained_by_fog": 16,
+   "fog_causes": {
+    "enemy_collision": 4,
+    "hatch_unknown": 1,
+    "spawn_cell_unknown": 11
+   },
+   "fog_without_concrete_cause": 27,
+   "matched": 1755,
+   "unexplained": 1,
+   "unspecific_causes": {
+    "collision_with_unseen": 18,
+    "enemy_in_view": 3,
+    "revealed_without_witness": 6
+   }
+  },
+  "hp": {
+   "checked": 1799,
+   "examples": [],
+   "explained_by_fog": 27,
+   "fog_causes": {
+    "enemy_dash": 21,
+    "hatch_unknown": 6
+   },
+   "fog_without_concrete_cause": 20,
+   "matched": 1752,
+   "unexplained": 0,
+   "unspecific_causes": {
+    "collision_with_unseen": 1,
+    "enemy_in_view": 10,
+    "unseen_attacker": 9
+   }
+  },
+  "immunityTurns": {
+   "checked": 1799,
+   "examples": [],
+   "explained_by_fog": 27,
+   "fog_causes": {
+    "spawn_cell_unknown": 27
+   },
+   "fog_without_concrete_cause": 7,
+   "matched": 1765,
+   "unexplained": 0,
+   "unspecific_causes": {
+    "revealed_without_witness": 7
+   }
+  },
+  "moves.action": {
+   "checked": 1824,
+   "examples": [],
+   "explained_by_fog": 0,
+   "fog_causes": {},
+   "fog_without_concrete_cause": 0,
+   "matched": 1824,
+   "unexplained": 0,
+   "unspecific_causes": {}
+  },
+  "moves.completed": {
+   "checked": 1824,
+   "examples": [
+    {
+     "actual": true,
+     "command": {
+      "id": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+      "path": [
+       [
+        80,
+        256
+       ],
+       [
+        81,
+        256
+       ],
+       [
+        82,
+        256
+       ],
+       [
+        83,
+        256
+       ],
+       [
+        84,
+        256
+       ]
+      ]
+     },
+     "expected": false,
+     "field": "moves.completed",
+     "mouse": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+     "turn": 205
+    },
+    {
+     "actual": true,
+     "command": {
+      "id": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+      "path": [
+       [
+        84,
+        257
+       ],
+       [
+        84,
+        258
+       ],
+       [
+        84,
+        259
+       ],
+       [
+        84,
+        260
+       ],
+       [
+        84,
+        261
+       ]
+      ]
+     },
+     "expected": false,
+     "field": "moves.completed",
+     "mouse": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+     "turn": 206
+    }
+   ],
+   "explained_by_fog": 71,
+   "fog_causes": {
+    "enemy_collision": 7,
+    "enemy_moved": 1,
+    "hatch_unknown": 11,
+    "spawn_cell_unknown": 43,
+    "teleport_unknown": 9
+   },
+   "fog_without_concrete_cause": 50,
+   "matched": 1701,
+   "unexplained": 2,
+   "unspecific_causes": {
+    "collision_with_unseen": 18,
+    "enemy_in_view": 19,
+    "revealed_without_witness": 7,
+    "unseen_attacker": 6
+   }
+  },
+  "moves.reason": {
+   "checked": 1824,
+   "examples": [
+    {
+     "actual": "",
+     "command": {
+      "id": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+      "path": [
+       [
+        80,
+        256
+       ],
+       [
+        81,
+        256
+       ],
+       [
+        82,
+        256
+       ],
+       [
+        83,
+        256
+       ],
+       [
+        84,
+        256
+       ]
+      ]
+     },
+     "expected": "teleport",
+     "field": "moves.reason",
+     "mouse": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+     "turn": 205
+    },
+    {
+     "actual": "",
+     "command": {
+      "id": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+      "path": [
+       [
+        84,
+        257
+       ],
+       [
+        84,
+        258
+       ],
+       [
+        84,
+        259
+       ],
+       [
+        84,
+        260
+       ],
+       [
+        84,
+        261
+       ]
+      ]
+     },
+     "expected": "teleport",
+     "field": "moves.reason",
+     "mouse": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+     "turn": 206
+    }
+   ],
+   "explained_by_fog": 72,
+   "fog_causes": {
+    "enemy_collision": 7,
+    "enemy_moved": 1,
+    "hatch_unknown": 11,
+    "spawn_cell_unknown": 44,
+    "teleport_unknown": 9
+   },
+   "fog_without_concrete_cause": 50,
+   "matched": 1700,
+   "unexplained": 2,
+   "unspecific_causes": {
+    "collision_with_unseen": 18,
+    "enemy_in_view": 19,
+    "revealed_without_witness": 7,
+    "unseen_attacker": 6
+   }
+  },
+  "moves.requested": {
+   "checked": 1824,
+   "examples": [],
+   "explained_by_fog": 0,
+   "fog_causes": {},
+   "fog_without_concrete_cause": 0,
+   "matched": 1824,
+   "unexplained": 0,
+   "unspecific_causes": {}
+  },
+  "moves.steps": {
+   "checked": 1824,
+   "examples": [
+    {
+     "actual": 5,
+     "command": {
+      "id": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+      "path": [
+       [
+        84,
+        257
+       ],
+       [
+        84,
+        258
+       ],
+       [
+        84,
+        259
+       ],
+       [
+        84,
+        260
+       ],
+       [
+        84,
+        261
+       ]
+      ]
+     },
+     "expected": 0,
+     "field": "moves.steps",
+     "mouse": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+     "turn": 206
+    }
+   ],
+   "explained_by_fog": 66,
+   "fog_causes": {
+    "enemy_collision": 7,
+    "enemy_moved": 1,
+    "hatch_unknown": 10,
+    "spawn_cell_unknown": 43,
+    "teleport_unknown": 5
+   },
+   "fog_without_concrete_cause": 50,
+   "matched": 1707,
+   "unexplained": 1,
+   "unspecific_causes": {
+    "collision_with_unseen": 18,
+    "enemy_in_view": 19,
+    "revealed_without_witness": 7,
+    "unseen_attacker": 6
+   }
+  },
+  "pocket": {
+   "checked": 1799,
+   "examples": [],
+   "explained_by_fog": 1,
+   "fog_causes": {
+    "loot_cell_unseen": 1
+   },
+   "fog_without_concrete_cause": 0,
+   "matched": 1798,
+   "unexplained": 0,
+   "unspecific_causes": {}
+  },
+  "position": {
+   "checked": 1799,
+   "examples": [
+    {
+     "actual": [
+      84,
+      256
+     ],
+     "command": {
+      "id": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+      "path": [
+       [
+        80,
+        256
+       ],
+       [
+        81,
+        256
+       ],
+       [
+        82,
+        256
+       ],
+       [
+        83,
+        256
+       ],
+       [
+        84,
+        256
+       ]
+      ]
+     },
+     "expected": [
+      84,
+      257
+     ],
+     "field": "position",
+     "mouse": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+     "round_id": "18519-9cf716",
+     "turn": 205
+    },
+    {
+     "actual": [
+      84,
+      261
+     ],
+     "command": {
+      "id": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+      "path": [
+       [
+        84,
+        257
+       ],
+       [
+        84,
+        258
+       ],
+       [
+        84,
+        259
+       ],
+       [
+        84,
+        260
+       ],
+       [
+        84,
+        261
+       ]
+      ]
+     },
+     "expected": [
+      84,
+      257
+     ],
+     "field": "position",
+     "mouse": "203a2a57-7900-4c4f-b84a-f194b5ec8a97",
+     "round_id": "18519-9cf716",
+     "turn": 206
+    }
+   ],
+   "explained_by_fog": 67,
+   "fog_causes": {
+    "enemy_collision": 7,
+    "enemy_moved": 1,
+    "hatch_unknown": 5,
+    "spawn_cell_unknown": 42,
+    "teleport_destination": 12
+   },
+   "fog_without_concrete_cause": 31,
+   "matched": 1699,
+   "unexplained": 2,
+   "unspecific_causes": {
+    "collision_with_unseen": 18,
+    "enemy_in_view": 6,
+    "revealed_without_witness": 7
+   }
+  },
+  "speed": {
+   "checked": 1799,
+   "examples": [],
+   "explained_by_fog": 0,
+   "fog_causes": {},
+   "fog_without_concrete_cause": 0,
+   "matched": 1799,
+   "unexplained": 0,
+   "unspecific_causes": {}
+  }
+ },
+ "fog_without_concrete_cause": 243,
+ "note": "predictions use world_hypothetical (never-seen cells as floor); enemies assumed to wait; explained_by_fog needs a concrete unseen cell or object (fog_witnesses), broad blind spots without one are counted in fog_without_concrete_cause",
+ "pairs": 814,
+ "skipped": 27,
+ "skipped_examples": [
+  {
+   "reason": "command_unconfirmed",
+   "turn": 1
+  },
+  {
+   "reason": "command_unconfirmed",
+   "turn": 8
+  },
+  {
+   "reason": "command_unconfirmed",
+   "turn": 9
+  },
+  {
+   "reason": "command_unconfirmed",
+   "turn": 15
+  },
+  {
+   "reason": "command_unconfirmed",
+   "turn": 32
+  },
+  {
+   "next_seen": 50,
+   "reason": "next_turn_missing",
+   "turn": 48
+  },
+  {
+   "reason": "command_unconfirmed",
+   "turn": 75
+  },
+  {
+   "reason": "command_unconfirmed",
+   "turn": 143
+  },
+  {
+   "reason": "command_unconfirmed",
+   "turn": 174
+  },
+  {
+   "reason": "command_unconfirmed",
+   "turn": 253
+  },
+  {
+   "reason": "command_unconfirmed",
+   "turn": 297
+  },
+  {
+   "reason": "command_unconfirmed",
+   "turn": 358
+  },
+  {
+   "reason": "command_unconfirmed",
+   "turn": 374
+  },
+  {
+   "reason": "command_unconfirmed",
+   "turn": 377
+  },
+  {
+   "reason": "command_unconfirmed",
+   "turn": 395
+  },
+  {
+   "reason": "command_unconfirmed",
+   "turn": 494
+  },
+  {
+   "next_seen": 523,
+   "reason": "next_turn_missing",
+   "turn": 520
+  },
+  {
+   "reason": "command_unconfirmed",
+   "turn": 553
+  },
+  {
+   "reason": "command_unconfirmed",
+   "turn": 599
+  },
+  {
+   "next_seen": 628,
+   "reason": "next_turn_missing",
+   "turn": 626
+  }
+ ],
+ "skipped_reasons": {
+  "command_unconfirmed": 24,
+  "next_turn_missing": 3
+ }
+}

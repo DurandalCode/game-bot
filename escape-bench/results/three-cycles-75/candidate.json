@@ -1,0 +1,16 @@
+{
+  "policy": "Navigator",
+  "implementation": "src/navigator.rs",
+  "entrypoint": "Navigator::decide_variant",
+  "variant": 2,
+  "genes": [
+    4,
+    1,
+    10,
+    3,
+    0,
+    6
+  ],
+  "scope": "local recommendation; not deployed",
+  "series_binary_sha256": "780667a01d343475104ca7a826fb9d43286626a0d5120579a6331c0be4ad337b"
+}

@@ -1,0 +1,120 @@
+//! Replay player-visible observations without contacting the arena.
+//! This checks order legality, never counterfactual kills or score.
+use game_bot_harness::{policy::Policy, surveyor::Surveyor};
+use serde_json::{json, Value};
+use std::{
+    collections::HashSet,
+    io::{BufRead, BufReader},
+    time::Instant,
+};
+
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn customs_replay() {
+    let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
+    let policy = Surveyor::customs2();
+    let config = policy.normalize_strategy(&json!({})).unwrap();
+    let mut elapsed = Vec::new();
+    let mut rounds = HashSet::new();
+    let mut attacks = 0;
+    let mut recalls = 0;
+    let mut orders = 0;
+    let mut stream = BufReader::new(file);
+    let mut line = String::new();
+    loop {
+        line.clear();
+        if stream.read_line(&mut line).unwrap() == 0 || !line.ends_with('\n') {
+            break;
+        }
+        let record: Value = serde_json::from_str(&line).unwrap();
+        if record["event"] != "turn" {
+            continue;
+        }
+        let a = &record["observation"];
+        if a["size"] != json!([823, 823]) {
+            continue;
+        }
+        let start = Instant::now();
+        let cmd = policy.turn(a, &config);
+        elapsed.push(start.elapsed().as_micros());
+        rounds.insert(a["roundId"].as_str().unwrap().to_owned());
+        let Some(mice) = a["mice"].as_array().filter(|v| !v.is_empty()) else {
+            assert!(!cmd.should_submit);
+            continue;
+        };
+        assert!(
+            cmd.should_submit,
+            "{} / {}: {}",
+            a["roundId"], a["turnNo"], cmd.fallback
+        );
+        let body: Value = serde_json::from_str(&cmd.fallback).unwrap();
+        let moves = body["mice"].as_array().unwrap();
+        if body["recall"] == true {
+            assert!(moves.is_empty() && mice.len() <= 2);
+            recalls += 1;
+            continue;
+        }
+        let mut ids = HashSet::new();
+        assert_eq!(moves.len(), mice.len());
+        for m in moves {
+            orders += 1;
+            assert!(ids.insert(m["id"].as_str().unwrap()));
+            let own = mice.iter().find(|x| x["id"] == m["id"]).unwrap();
+            let Some(path) = m["path"].as_array() else {
+                assert!(m["facing"].is_string());
+                continue;
+            };
+            let mut last = &own["position"];
+            for q in path {
+                assert_eq!(
+                    (0..2)
+                        .map(|i| q[i].as_i64().unwrap().abs_diff(last[i].as_i64().unwrap()))
+                        .sum::<u64>(),
+                    1
+                );
+                last = q;
+            }
+            if m["target"].is_string() {
+                attacks += 1;
+                let enemy = a["enemy"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .find(|e| e["id"] == m["target"])
+                    .unwrap();
+                assert!(enemy["seenBy"].as_array().unwrap().contains(&m["id"]));
+                assert_eq!(enemy["immunityTurns"], 0);
+                assert_eq!(own["dashCooldown"], 0);
+                assert_eq!(*last, enemy["position"]);
+                let range = if m["boost"] == true {
+                    assert!(own["pocket"]["cheese"].as_u64().unwrap() >= 1);
+                    11
+                } else {
+                    8
+                };
+                assert!(path.len() - 1 <= range + 2 * usize::from(own["equipment"]["boots"] == 1));
+                let prev = if path.len() == 1 {
+                    &own["position"]
+                } else {
+                    &path[path.len() - 2]
+                };
+                let step = |i: usize| last[i].as_i64().unwrap() - prev[i].as_i64().unwrap();
+                assert_eq!(
+                    own["facing"],
+                    match (step(0), step(1)) {
+                        (1, 0) => "right",
+                        (-1, 0) => "left",
+                        (0, 1) => "down",
+                        (0, -1) => "up",
+                        _ => unreachable!(),
+                    }
+                );
+            } else {
+                assert!(path.len() <= own["speed"].as_u64().unwrap() as usize);
+            }
+        }
+    }
+    assert!(orders > 0 && attacks > 0);
+    elapsed.sort_unstable();
+    println!("rounds={} frames={} orders={orders} attacks={attacks} recalls={recalls} p99_us={} max_us={}",rounds.len(),elapsed.len(),elapsed[elapsed.len()*99/100],elapsed.last().unwrap());
+}

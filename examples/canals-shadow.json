@@ -1,0 +1,9 @@
+[
+  {
+    "name": "hold_regenerates_charge_with_only_home_connected",
+    "when_action": {"action": "hold"},
+    "path": "/charge",
+    "delta": 2,
+    "cap": 18
+  }
+]

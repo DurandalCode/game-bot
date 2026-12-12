@@ -1,0 +1,3119 @@
+[
+  {
+    "file": "series-absolute-clock/seed-101.json",
+    "seed": 101,
+    "exact_start": false,
+    "unknown_cells": 4,
+    "ticks": 180,
+    "matched_ticks": 10,
+    "first_divergence": 10,
+    "cells_compared": 5940,
+    "cells_matched": 3755,
+    "final_journal": {
+      "canals-ledger": 5325,
+      "canals-orchard": 5980,
+      "canals-raider": 5408,
+      "canals-sentry": 4598,
+      "canals-survey": 5215,
+      "canals-tuner": 7385,
+      "meta-fixed": 5967,
+      "meta-luna": 6489,
+      "meta-rust": 6646,
+      "meta-sol": 5115,
+      "meta-terra": 6422
+    },
+    "final_engine": {
+      "canals-ledger": 5946,
+      "canals-orchard": 6132,
+      "canals-raider": 5716,
+      "canals-sentry": 4977,
+      "canals-survey": 5721,
+      "canals-tuner": 5721,
+      "meta-fixed": 6135,
+      "meta-luna": 5821,
+      "meta-rust": 5947,
+      "meta-sol": 5702,
+      "meta-terra": 5596
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 10,
+        "player": "meta-sol",
+        "field": "points",
+        "journal": 300,
+        "engine": 305
+      },
+      {
+        "tick": 10,
+        "player": "meta-sol",
+        "field": "relays",
+        "journal": 6,
+        "engine": 7
+      },
+      {
+        "tick": 10,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 280,
+        "engine": 275
+      },
+      {
+        "tick": 10,
+        "player": "canals-sentry",
+        "field": "relays",
+        "journal": 6,
+        "engine": 5
+      },
+      {
+        "tick": 11,
+        "player": "meta-sol",
+        "field": "points",
+        "journal": 335,
+        "engine": 345
+      },
+      {
+        "tick": 11,
+        "player": "meta-sol",
+        "field": "charge",
+        "journal": 6,
+        "engine": 7
+      },
+      {
+        "tick": 11,
+        "player": "meta-sol",
+        "field": "relays",
+        "journal": 7,
+        "engine": 8
+      },
+      {
+        "tick": 11,
+        "player": "meta-terra",
+        "field": "charge",
+        "journal": 3,
+        "engine": 6
+      },
+      {
+        "tick": 11,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 305,
+        "engine": 300
+      },
+      {
+        "tick": 11,
+        "player": "canals-sentry",
+        "field": "charge",
+        "journal": 10,
+        "engine": 12
+      },
+      {
+        "tick": 12,
+        "player": "meta-sol",
+        "field": "points",
+        "journal": 370,
+        "engine": 385
+      },
+      {
+        "tick": 12,
+        "player": "meta-sol",
+        "field": "charge",
+        "journal": 9,
+        "engine": 11
+      }
+    ],
+    "engine_deaths": [
+      [
+        10,
+        "canals-sentry",
+        [
+          18,
+          2
+        ],
+        "disrupt"
+      ],
+      [
+        20,
+        "meta-sol",
+        [
+          16,
+          15
+        ],
+        "disrupt"
+      ]
+    ]
+  },
+  {
+    "file": "series-absolute-clock/seed-102.json",
+    "seed": 102,
+    "exact_start": false,
+    "unknown_cells": 2,
+    "ticks": 180,
+    "matched_ticks": 26,
+    "first_divergence": 26,
+    "cells_compared": 5940,
+    "cells_matched": 3811,
+    "final_journal": {
+      "canals-ledger": 5069,
+      "canals-orchard": 5025,
+      "canals-raider": 4576,
+      "canals-sentry": 5054,
+      "canals-survey": 5821,
+      "canals-tuner": 7349,
+      "meta-fixed": 4594,
+      "meta-luna": 4432,
+      "meta-rust": 7005,
+      "meta-sol": 5446,
+      "meta-terra": 5287
+    },
+    "final_engine": {
+      "canals-ledger": 6087,
+      "canals-orchard": 5766,
+      "canals-raider": 5766,
+      "canals-sentry": 5741,
+      "canals-survey": 5964,
+      "canals-tuner": 5952,
+      "meta-fixed": 5758,
+      "meta-luna": 5766,
+      "meta-rust": 5970,
+      "meta-sol": 5766,
+      "meta-terra": 5532
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 26,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 976,
+        "engine": 981
+      },
+      {
+        "tick": 26,
+        "player": "canals-survey",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 27,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1018,
+        "engine": 1023
+      },
+      {
+        "tick": 28,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1060,
+        "engine": 1065
+      },
+      {
+        "tick": 29,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1102,
+        "engine": 1107
+      },
+      {
+        "tick": 30,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1144,
+        "engine": 1149
+      },
+      {
+        "tick": 31,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1186,
+        "engine": 1191
+      },
+      {
+        "tick": 32,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1228,
+        "engine": 1233
+      },
+      {
+        "tick": 33,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1270,
+        "engine": 1275
+      },
+      {
+        "tick": 34,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1285,
+        "engine": 1290
+      },
+      {
+        "tick": 35,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1300,
+        "engine": 1305
+      },
+      {
+        "tick": 36,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1315,
+        "engine": 1320
+      }
+    ],
+    "engine_deaths": [
+      [
+        10,
+        "canals-ledger",
+        [
+          1,
+          5
+        ],
+        "disrupt"
+      ],
+      [
+        10,
+        "meta-fixed",
+        [
+          1,
+          6
+        ],
+        "disrupt"
+      ],
+      [
+        10,
+        "canals-ledger",
+        [
+          2,
+          5
+        ],
+        "disconnected"
+      ],
+      [
+        10,
+        "meta-fixed",
+        [
+          0,
+          6
+        ],
+        "disconnected"
+      ],
+      [
+        17,
+        "meta-terra",
+        [
+          21,
+          11
+        ],
+        "disrupt"
+      ],
+      [
+        36,
+        "canals-ledger",
+        [
+          1,
+          5
+        ],
+        "disrupt"
+      ],
+      [
+        36,
+        "canals-ledger",
+        [
+          2,
+          5
+        ],
+        "disconnected"
+      ],
+      [
+        97,
+        "meta-fixed",
+        [
+          1,
+          6
+        ],
+        "disrupt"
+      ],
+      [
+        97,
+        "meta-terra",
+        [
+          20,
+          12
+        ],
+        "disrupt"
+      ],
+      [
+        97,
+        "meta-terra",
+        [
+          19,
+          12
+        ],
+        "disconnected"
+      ],
+      [
+        130,
+        "meta-fixed",
+        [
+          1,
+          6
+        ],
+        "disrupt"
+      ]
+    ]
+  },
+  {
+    "file": "series-absolute-clock/seed-103.json",
+    "seed": 103,
+    "exact_start": false,
+    "unknown_cells": 2,
+    "ticks": 180,
+    "matched_ticks": 9,
+    "first_divergence": 8,
+    "cells_compared": 5940,
+    "cells_matched": 4118,
+    "final_journal": {
+      "canals-ledger": 5324,
+      "canals-orchard": 5831,
+      "canals-raider": 5224,
+      "canals-sentry": 4373,
+      "canals-survey": 5253,
+      "canals-tuner": 5962,
+      "meta-fixed": 4997,
+      "meta-luna": 5534,
+      "meta-rust": 6140,
+      "meta-sol": 5424,
+      "meta-terra": 4719
+    },
+    "final_engine": {
+      "canals-ledger": 6210,
+      "canals-orchard": 5839,
+      "canals-raider": 5809,
+      "canals-sentry": 4577,
+      "canals-survey": 6021,
+      "canals-tuner": 5829,
+      "meta-fixed": 5829,
+      "meta-luna": 5829,
+      "meta-rust": 5829,
+      "meta-sol": 6192,
+      "meta-terra": 6218
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 8,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 224,
+        "engine": 231
+      },
+      {
+        "tick": 8,
+        "player": "meta-terra",
+        "field": "charge",
+        "journal": 3,
+        "engine": 4
+      },
+      {
+        "tick": 8,
+        "player": "meta-terra",
+        "field": "relays",
+        "journal": 6,
+        "engine": 8
+      },
+      {
+        "tick": 9,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 254,
+        "engine": 268
+      },
+      {
+        "tick": 9,
+        "player": "meta-terra",
+        "field": "charge",
+        "journal": 4,
+        "engine": 6
+      },
+      {
+        "tick": 9,
+        "player": "meta-terra",
+        "field": "relays",
+        "journal": 6,
+        "engine": 8
+      },
+      {
+        "tick": 10,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 284,
+        "engine": 305
+      },
+      {
+        "tick": 10,
+        "player": "meta-terra",
+        "field": "charge",
+        "journal": 5,
+        "engine": 8
+      },
+      {
+        "tick": 10,
+        "player": "meta-terra",
+        "field": "relays",
+        "journal": 6,
+        "engine": 8
+      },
+      {
+        "tick": 11,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 316,
+        "engine": 344
+      },
+      {
+        "tick": 11,
+        "player": "meta-terra",
+        "field": "charge",
+        "journal": 4,
+        "engine": 8
+      },
+      {
+        "tick": 11,
+        "player": "meta-terra",
+        "field": "relays",
+        "journal": 7,
+        "engine": 9
+      }
+    ],
+    "engine_deaths": []
+  },
+  {
+    "file": "series-absolute-clock/seed-104.json",
+    "seed": 104,
+    "exact_start": false,
+    "unknown_cells": 4,
+    "ticks": 180,
+    "matched_ticks": 20,
+    "first_divergence": 20,
+    "cells_compared": 5940,
+    "cells_matched": 3913,
+    "final_journal": {
+      "canals-ledger": 5281,
+      "canals-orchard": 6154,
+      "canals-raider": 4589,
+      "canals-sentry": 3659,
+      "canals-survey": 5475,
+      "canals-tuner": 7066,
+      "meta-fixed": 5264,
+      "meta-luna": 6646,
+      "meta-rust": 6623,
+      "meta-sol": 6781,
+      "meta-terra": 5500
+    },
+    "final_engine": {
+      "canals-ledger": 5649,
+      "canals-orchard": 6807,
+      "canals-raider": 5649,
+      "canals-sentry": 3826,
+      "canals-survey": 6330,
+      "canals-tuner": 6108,
+      "meta-fixed": 5629,
+      "meta-luna": 6555,
+      "meta-rust": 5649,
+      "meta-sol": 5880,
+      "meta-terra": 5649
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 20,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 775,
+        "engine": 780
+      },
+      {
+        "tick": 20,
+        "player": "meta-terra",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 21,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 820,
+        "engine": 825
+      },
+      {
+        "tick": 22,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 865,
+        "engine": 870
+      },
+      {
+        "tick": 23,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 910,
+        "engine": 915
+      },
+      {
+        "tick": 24,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 955,
+        "engine": 960
+      },
+      {
+        "tick": 25,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 1000,
+        "engine": 1005
+      },
+      {
+        "tick": 26,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 1045,
+        "engine": 1050
+      },
+      {
+        "tick": 27,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 1090,
+        "engine": 1095
+      },
+      {
+        "tick": 28,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 1135,
+        "engine": 1140
+      },
+      {
+        "tick": 29,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 1144,
+        "engine": 1149
+      },
+      {
+        "tick": 30,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 1153,
+        "engine": 1158
+      }
+    ],
+    "engine_deaths": [
+      [
+        15,
+        "meta-fixed",
+        [
+          18,
+          4
+        ],
+        "disrupt"
+      ]
+    ]
+  },
+  {
+    "file": "series-absolute-clock/seed-105.json",
+    "seed": 105,
+    "exact_start": false,
+    "unknown_cells": 0,
+    "ticks": 180,
+    "matched_ticks": 48,
+    "first_divergence": 48,
+    "cells_compared": 5940,
+    "cells_matched": 4106,
+    "final_journal": {
+      "canals-ledger": 4631,
+      "canals-orchard": 6211,
+      "canals-raider": 5408,
+      "canals-sentry": 4951,
+      "canals-survey": 5281,
+      "canals-tuner": 6434,
+      "meta-fixed": 5087,
+      "meta-luna": 4892,
+      "meta-rust": 6756,
+      "meta-sol": 5032,
+      "meta-terra": 4977
+    },
+    "final_engine": {
+      "canals-ledger": 5658,
+      "canals-orchard": 6337,
+      "canals-raider": 5658,
+      "canals-sentry": 5633,
+      "canals-survey": 5658,
+      "canals-tuner": 5871,
+      "meta-fixed": 5658,
+      "meta-luna": 5658,
+      "meta-rust": 5658,
+      "meta-sol": 5658,
+      "meta-terra": 5658
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 48,
+        "player": "canals-ledger",
+        "field": "points",
+        "journal": 1391,
+        "engine": 1392
+      },
+      {
+        "tick": 48,
+        "player": "canals-ledger",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 49,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 1375,
+        "engine": 1376
+      },
+      {
+        "tick": 49,
+        "player": "canals-sentry",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 49,
+        "player": "canals-ledger",
+        "field": "points",
+        "journal": 1399,
+        "engine": 1401
+      },
+      {
+        "tick": 49,
+        "player": "canals-ledger",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 50,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 1409,
+        "engine": 1410
+      },
+      {
+        "tick": 50,
+        "player": "meta-fixed",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 50,
+        "player": "meta-sol",
+        "field": "points",
+        "journal": 1407,
+        "engine": 1410
+      },
+      {
+        "tick": 50,
+        "player": "meta-sol",
+        "field": "relays",
+        "journal": 6,
+        "engine": 9
+      },
+      {
+        "tick": 50,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 1383,
+        "engine": 1385
+      },
+      {
+        "tick": 50,
+        "player": "canals-sentry",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      }
+    ],
+    "engine_deaths": []
+  },
+  {
+    "file": "series-absolute-clock/seed-106.json",
+    "seed": 106,
+    "exact_start": false,
+    "unknown_cells": 3,
+    "ticks": 180,
+    "matched_ticks": 28,
+    "first_divergence": 28,
+    "cells_compared": 5940,
+    "cells_matched": 3877,
+    "final_journal": {
+      "canals-ledger": 5727,
+      "canals-orchard": 5715,
+      "canals-raider": 4974,
+      "canals-sentry": 4509,
+      "canals-survey": 5354,
+      "canals-tuner": 7042,
+      "meta-fixed": 5614,
+      "meta-luna": 5654,
+      "meta-rust": 6844,
+      "meta-sol": 5698,
+      "meta-terra": 5723
+    },
+    "final_engine": {
+      "canals-ledger": 5883,
+      "canals-orchard": 6261,
+      "canals-raider": 5883,
+      "canals-sentry": 4624,
+      "canals-survey": 6078,
+      "canals-tuner": 5878,
+      "meta-fixed": 5883,
+      "meta-luna": 5878,
+      "meta-rust": 5883,
+      "meta-sol": 5868,
+      "meta-terra": 5883
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 28,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1130,
+        "engine": 1135
+      },
+      {
+        "tick": 28,
+        "player": "canals-tuner",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 29,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1175,
+        "engine": 1180
+      },
+      {
+        "tick": 30,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1220,
+        "engine": 1225
+      },
+      {
+        "tick": 31,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1265,
+        "engine": 1270
+      },
+      {
+        "tick": 32,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1274,
+        "engine": 1279
+      },
+      {
+        "tick": 33,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1283,
+        "engine": 1288
+      },
+      {
+        "tick": 34,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1292,
+        "engine": 1297
+      },
+      {
+        "tick": 35,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1301,
+        "engine": 1306
+      },
+      {
+        "tick": 36,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1310,
+        "engine": 1315
+      },
+      {
+        "tick": 37,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1319,
+        "engine": 1324
+      },
+      {
+        "tick": 38,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1328,
+        "engine": 1333
+      }
+    ],
+    "engine_deaths": [
+      [
+        14,
+        "meta-sol",
+        [
+          2,
+          13
+        ],
+        "disrupt"
+      ],
+      [
+        23,
+        "meta-luna",
+        [
+          22,
+          11
+        ],
+        "disrupt"
+      ]
+    ]
+  },
+  {
+    "file": "series-absolute-clock/seed-107.json",
+    "seed": 107,
+    "exact_start": false,
+    "unknown_cells": 2,
+    "ticks": 180,
+    "matched_ticks": 15,
+    "first_divergence": 15,
+    "cells_compared": 5940,
+    "cells_matched": 4037,
+    "final_journal": {
+      "canals-ledger": 5762,
+      "canals-orchard": 6058,
+      "canals-raider": 6020,
+      "canals-sentry": 4114,
+      "canals-survey": 5559,
+      "canals-tuner": 6171,
+      "meta-fixed": 6162,
+      "meta-luna": 6012,
+      "meta-rust": 6598,
+      "meta-sol": 5853,
+      "meta-terra": 6264
+    },
+    "final_engine": {
+      "canals-ledger": 6036,
+      "canals-orchard": 6513,
+      "canals-raider": 6495,
+      "canals-sentry": 4738,
+      "canals-survey": 6195,
+      "canals-tuner": 6036,
+      "meta-fixed": 6487,
+      "meta-luna": 6204,
+      "meta-rust": 6195,
+      "meta-sol": 6183,
+      "meta-terra": 6357
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 15,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 459,
+        "engine": 454
+      },
+      {
+        "tick": 15,
+        "player": "meta-fixed",
+        "field": "relays",
+        "journal": 9,
+        "engine": 8
+      },
+      {
+        "tick": 16,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 490,
+        "engine": 485
+      },
+      {
+        "tick": 16,
+        "player": "canals-survey",
+        "field": "charge",
+        "journal": 11,
+        "engine": 14
+      },
+      {
+        "tick": 17,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 521,
+        "engine": 516
+      },
+      {
+        "tick": 17,
+        "player": "canals-survey",
+        "field": "charge",
+        "journal": 13,
+        "engine": 16
+      },
+      {
+        "tick": 18,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 552,
+        "engine": 547
+      },
+      {
+        "tick": 18,
+        "player": "canals-survey",
+        "field": "charge",
+        "journal": 15,
+        "engine": 18
+      },
+      {
+        "tick": 19,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 588,
+        "engine": 583
+      },
+      {
+        "tick": 19,
+        "player": "canals-survey",
+        "field": "charge",
+        "journal": 17,
+        "engine": 18
+      },
+      {
+        "tick": 20,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 624,
+        "engine": 619
+      },
+      {
+        "tick": 21,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 660,
+        "engine": 655
+      }
+    ],
+    "engine_deaths": [
+      [
+        15,
+        "meta-fixed",
+        [
+          18,
+          2
+        ],
+        "disrupt"
+      ]
+    ]
+  },
+  {
+    "file": "series-absolute-clock/seed-108.json",
+    "seed": 108,
+    "exact_start": false,
+    "unknown_cells": 2,
+    "ticks": 180,
+    "matched_ticks": 15,
+    "first_divergence": 15,
+    "cells_compared": 5940,
+    "cells_matched": 3979,
+    "final_journal": {
+      "canals-ledger": 5034,
+      "canals-orchard": 5893,
+      "canals-raider": 5033,
+      "canals-sentry": 5279,
+      "canals-survey": 5846,
+      "canals-tuner": 7299,
+      "meta-fixed": 4801,
+      "meta-luna": 5935,
+      "meta-rust": 6573,
+      "meta-sol": 5729,
+      "meta-terra": 5782
+    },
+    "final_engine": {
+      "canals-ledger": 5937,
+      "canals-orchard": 5937,
+      "canals-raider": 5937,
+      "canals-sentry": 5892,
+      "canals-survey": 6486,
+      "canals-tuner": 6300,
+      "meta-fixed": 5926,
+      "meta-luna": 6126,
+      "meta-rust": 5937,
+      "meta-sol": 5937,
+      "meta-terra": 5937
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 15,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 550,
+        "engine": 555
+      },
+      {
+        "tick": 15,
+        "player": "meta-fixed",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 16,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 590,
+        "engine": 600
+      },
+      {
+        "tick": 16,
+        "player": "meta-fixed",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 17,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 630,
+        "engine": 645
+      },
+      {
+        "tick": 17,
+        "player": "meta-fixed",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 18,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 670,
+        "engine": 690
+      },
+      {
+        "tick": 18,
+        "player": "meta-fixed",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 19,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 710,
+        "engine": 735
+      },
+      {
+        "tick": 19,
+        "player": "meta-fixed",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 20,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 750,
+        "engine": 780
+      },
+      {
+        "tick": 20,
+        "player": "meta-fixed",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      }
+    ],
+    "engine_deaths": [
+      [
+        30,
+        "meta-fixed",
+        [
+          5,
+          14
+        ],
+        "disrupt"
+      ]
+    ]
+  },
+  {
+    "file": "series-absolute-clock/seed-109.json",
+    "seed": 109,
+    "exact_start": false,
+    "unknown_cells": 1,
+    "ticks": 180,
+    "matched_ticks": 10,
+    "first_divergence": 10,
+    "cells_compared": 5940,
+    "cells_matched": 3583,
+    "final_journal": {
+      "canals-ledger": 5430,
+      "canals-orchard": 5155,
+      "canals-raider": 5167,
+      "canals-sentry": 4423,
+      "canals-survey": 4508,
+      "canals-tuner": 6603,
+      "meta-fixed": 4726,
+      "meta-luna": 5973,
+      "meta-rust": 7275,
+      "meta-sol": 5729,
+      "meta-terra": 5544
+    },
+    "final_engine": {
+      "canals-ledger": 6756,
+      "canals-orchard": 5757,
+      "canals-raider": 6156,
+      "canals-sentry": 5431,
+      "canals-survey": 5949,
+      "canals-tuner": 5757,
+      "meta-fixed": 5958,
+      "meta-luna": 6604,
+      "meta-rust": 6159,
+      "meta-sol": 6169,
+      "meta-terra": 5757
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 10,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 280,
+        "engine": 275
+      },
+      {
+        "tick": 10,
+        "player": "canals-sentry",
+        "field": "relays",
+        "journal": 6,
+        "engine": 5
+      },
+      {
+        "tick": 11,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 305,
+        "engine": 300
+      },
+      {
+        "tick": 11,
+        "player": "canals-sentry",
+        "field": "charge",
+        "journal": 10,
+        "engine": 12
+      },
+      {
+        "tick": 11,
+        "player": "canals-ledger",
+        "field": "charge",
+        "journal": 3,
+        "engine": 6
+      },
+      {
+        "tick": 12,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 330,
+        "engine": 325
+      },
+      {
+        "tick": 12,
+        "player": "canals-sentry",
+        "field": "charge",
+        "journal": 11,
+        "engine": 13
+      },
+      {
+        "tick": 12,
+        "player": "canals-ledger",
+        "field": "charge",
+        "journal": 4,
+        "engine": 7
+      },
+      {
+        "tick": 13,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 355,
+        "engine": 350
+      },
+      {
+        "tick": 13,
+        "player": "canals-sentry",
+        "field": "charge",
+        "journal": 12,
+        "engine": 14
+      },
+      {
+        "tick": 13,
+        "player": "canals-ledger",
+        "field": "charge",
+        "journal": 3,
+        "engine": 6
+      },
+      {
+        "tick": 14,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 380,
+        "engine": 375
+      }
+    ],
+    "engine_deaths": [
+      [
+        10,
+        "canals-sentry",
+        [
+          17,
+          3
+        ],
+        "disrupt"
+      ]
+    ]
+  },
+  {
+    "file": "series-absolute-clock/seed-110.json",
+    "seed": 110,
+    "exact_start": false,
+    "unknown_cells": 1,
+    "ticks": 180,
+    "matched_ticks": 49,
+    "first_divergence": 49,
+    "cells_compared": 5940,
+    "cells_matched": 3819,
+    "final_journal": {
+      "canals-ledger": 5430,
+      "canals-orchard": 5067,
+      "canals-raider": 5349,
+      "canals-sentry": 4489,
+      "canals-survey": 4613,
+      "canals-tuner": 6792,
+      "meta-fixed": 5649,
+      "meta-luna": 5248,
+      "meta-rust": 6316,
+      "meta-sol": 4938,
+      "meta-terra": 5541
+    },
+    "final_engine": {
+      "canals-ledger": 6108,
+      "canals-orchard": 5928,
+      "canals-raider": 6264,
+      "canals-sentry": 5271,
+      "canals-survey": 5928,
+      "canals-tuner": 6243,
+      "meta-fixed": 5928,
+      "meta-luna": 5928,
+      "meta-rust": 5928,
+      "meta-sol": 6081,
+      "meta-terra": 5928
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 49,
+        "player": "meta-rust",
+        "field": "points",
+        "journal": 1544,
+        "engine": 1545
+      },
+      {
+        "tick": 49,
+        "player": "meta-rust",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 49,
+        "player": "meta-sol",
+        "field": "points",
+        "journal": 1527,
+        "engine": 1530
+      },
+      {
+        "tick": 49,
+        "player": "meta-sol",
+        "field": "relays",
+        "journal": 6,
+        "engine": 9
+      },
+      {
+        "tick": 50,
+        "player": "meta-rust",
+        "field": "points",
+        "journal": 1552,
+        "engine": 1554
+      },
+      {
+        "tick": 50,
+        "player": "meta-rust",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 50,
+        "player": "meta-sol",
+        "field": "points",
+        "journal": 1538,
+        "engine": 1545
+      },
+      {
+        "tick": 50,
+        "player": "meta-sol",
+        "field": "relays",
+        "journal": 5,
+        "engine": 9
+      },
+      {
+        "tick": 50,
+        "player": "meta-luna",
+        "field": "points",
+        "journal": 1553,
+        "engine": 1554
+      },
+      {
+        "tick": 50,
+        "player": "meta-luna",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 50,
+        "player": "canals-orchard",
+        "field": "points",
+        "journal": 1551,
+        "engine": 1554
+      },
+      {
+        "tick": 50,
+        "player": "canals-orchard",
+        "field": "relays",
+        "journal": 6,
+        "engine": 9
+      }
+    ],
+    "engine_deaths": []
+  },
+  {
+    "file": "series-final/seed-101.json",
+    "seed": 101,
+    "exact_start": false,
+    "unknown_cells": 2,
+    "ticks": 180,
+    "matched_ticks": 10,
+    "first_divergence": 10,
+    "cells_compared": 5940,
+    "cells_matched": 5216,
+    "final_journal": {
+      "canals-ledger": 5946,
+      "canals-orchard": 6132,
+      "canals-raider": 5716,
+      "canals-sentry": 4897,
+      "canals-survey": 5721,
+      "canals-tuner": 5721,
+      "meta-fixed": 6135,
+      "meta-luna": 5954,
+      "meta-rust": 5893,
+      "meta-sol": 5298,
+      "meta-terra": 5540
+    },
+    "final_engine": {
+      "canals-ledger": 5946,
+      "canals-orchard": 6132,
+      "canals-raider": 5716,
+      "canals-sentry": 4897,
+      "canals-survey": 5721,
+      "canals-tuner": 5721,
+      "meta-fixed": 6135,
+      "meta-luna": 5839,
+      "meta-rust": 5947,
+      "meta-sol": 5660,
+      "meta-terra": 5596
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 10,
+        "player": "meta-sol",
+        "field": "points",
+        "journal": 300,
+        "engine": 305
+      },
+      {
+        "tick": 10,
+        "player": "meta-sol",
+        "field": "relays",
+        "journal": 6,
+        "engine": 7
+      },
+      {
+        "tick": 10,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 280,
+        "engine": 275
+      },
+      {
+        "tick": 10,
+        "player": "canals-sentry",
+        "field": "relays",
+        "journal": 6,
+        "engine": 5
+      },
+      {
+        "tick": 11,
+        "player": "meta-sol",
+        "field": "points",
+        "journal": 335,
+        "engine": 345
+      },
+      {
+        "tick": 11,
+        "player": "meta-sol",
+        "field": "charge",
+        "journal": 6,
+        "engine": 7
+      },
+      {
+        "tick": 11,
+        "player": "meta-sol",
+        "field": "relays",
+        "journal": 7,
+        "engine": 8
+      },
+      {
+        "tick": 11,
+        "player": "meta-terra",
+        "field": "charge",
+        "journal": 3,
+        "engine": 6
+      },
+      {
+        "tick": 11,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 305,
+        "engine": 300
+      },
+      {
+        "tick": 11,
+        "player": "canals-sentry",
+        "field": "charge",
+        "journal": 10,
+        "engine": 12
+      },
+      {
+        "tick": 12,
+        "player": "meta-sol",
+        "field": "points",
+        "journal": 370,
+        "engine": 385
+      },
+      {
+        "tick": 12,
+        "player": "meta-sol",
+        "field": "charge",
+        "journal": 9,
+        "engine": 11
+      }
+    ],
+    "engine_deaths": [
+      [
+        10,
+        "canals-sentry",
+        [
+          18,
+          2
+        ],
+        "disrupt"
+      ],
+      [
+        20,
+        "meta-sol",
+        [
+          16,
+          15
+        ],
+        "disrupt"
+      ],
+      [
+        154,
+        "canals-sentry",
+        [
+          18,
+          2
+        ],
+        "disrupt"
+      ],
+      [
+        166,
+        "meta-sol",
+        [
+          16,
+          16
+        ],
+        "disrupt"
+      ],
+      [
+        166,
+        "meta-sol",
+        [
+          17,
+          16
+        ],
+        "disconnected"
+      ],
+      [
+        166,
+        "meta-sol",
+        [
+          16,
+          17
+        ],
+        "disconnected"
+      ],
+      [
+        177,
+        "meta-luna",
+        [
+          16,
+          15
+        ],
+        "disrupt"
+      ]
+    ]
+  },
+  {
+    "file": "series-final/seed-102.json",
+    "seed": 102,
+    "exact_start": false,
+    "unknown_cells": 1,
+    "ticks": 180,
+    "matched_ticks": 26,
+    "first_divergence": 26,
+    "cells_compared": 5940,
+    "cells_matched": 5294,
+    "final_journal": {
+      "canals-ledger": 5929,
+      "canals-orchard": 5766,
+      "canals-raider": 5766,
+      "canals-sentry": 5741,
+      "canals-survey": 5959,
+      "canals-tuner": 5952,
+      "meta-fixed": 5080,
+      "meta-luna": 5766,
+      "meta-rust": 5970,
+      "meta-sol": 5766,
+      "meta-terra": 5761
+    },
+    "final_engine": {
+      "canals-ledger": 6061,
+      "canals-orchard": 5766,
+      "canals-raider": 5766,
+      "canals-sentry": 5741,
+      "canals-survey": 5964,
+      "canals-tuner": 5952,
+      "meta-fixed": 5832,
+      "meta-luna": 5766,
+      "meta-rust": 5970,
+      "meta-sol": 5766,
+      "meta-terra": 5761
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 26,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 976,
+        "engine": 981
+      },
+      {
+        "tick": 26,
+        "player": "canals-survey",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 27,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1018,
+        "engine": 1023
+      },
+      {
+        "tick": 28,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1060,
+        "engine": 1065
+      },
+      {
+        "tick": 29,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1102,
+        "engine": 1107
+      },
+      {
+        "tick": 30,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1144,
+        "engine": 1149
+      },
+      {
+        "tick": 31,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1186,
+        "engine": 1191
+      },
+      {
+        "tick": 32,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1228,
+        "engine": 1233
+      },
+      {
+        "tick": 33,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1270,
+        "engine": 1275
+      },
+      {
+        "tick": 34,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1285,
+        "engine": 1290
+      },
+      {
+        "tick": 35,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1300,
+        "engine": 1305
+      },
+      {
+        "tick": 36,
+        "player": "canals-survey",
+        "field": "points",
+        "journal": 1315,
+        "engine": 1320
+      }
+    ],
+    "engine_deaths": [
+      [
+        10,
+        "canals-ledger",
+        [
+          1,
+          5
+        ],
+        "disrupt"
+      ],
+      [
+        10,
+        "meta-fixed",
+        [
+          1,
+          6
+        ],
+        "disrupt"
+      ],
+      [
+        10,
+        "canals-ledger",
+        [
+          2,
+          5
+        ],
+        "disconnected"
+      ],
+      [
+        10,
+        "meta-fixed",
+        [
+          0,
+          6
+        ],
+        "disconnected"
+      ],
+      [
+        17,
+        "meta-terra",
+        [
+          21,
+          11
+        ],
+        "disrupt"
+      ],
+      [
+        36,
+        "canals-ledger",
+        [
+          1,
+          5
+        ],
+        "disrupt"
+      ],
+      [
+        36,
+        "canals-ledger",
+        [
+          2,
+          5
+        ],
+        "disconnected"
+      ],
+      [
+        112,
+        "canals-ledger",
+        [
+          1,
+          5
+        ],
+        "disrupt"
+      ],
+      [
+        179,
+        "canals-ledger",
+        [
+          1,
+          5
+        ],
+        "disrupt"
+      ]
+    ]
+  },
+  {
+    "file": "series-final/seed-103.json",
+    "seed": 103,
+    "exact_start": false,
+    "unknown_cells": 1,
+    "ticks": 180,
+    "matched_ticks": 9,
+    "first_divergence": 8,
+    "cells_compared": 5940,
+    "cells_matched": 5752,
+    "final_journal": {
+      "canals-ledger": 6210,
+      "canals-orchard": 5839,
+      "canals-raider": 5809,
+      "canals-sentry": 4577,
+      "canals-survey": 6021,
+      "canals-tuner": 5829,
+      "meta-fixed": 5829,
+      "meta-luna": 5829,
+      "meta-rust": 5829,
+      "meta-sol": 6192,
+      "meta-terra": 5975
+    },
+    "final_engine": {
+      "canals-ledger": 6210,
+      "canals-orchard": 5839,
+      "canals-raider": 5809,
+      "canals-sentry": 4577,
+      "canals-survey": 6021,
+      "canals-tuner": 5829,
+      "meta-fixed": 5829,
+      "meta-luna": 5829,
+      "meta-rust": 5829,
+      "meta-sol": 6192,
+      "meta-terra": 6218
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 8,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 224,
+        "engine": 231
+      },
+      {
+        "tick": 8,
+        "player": "meta-terra",
+        "field": "charge",
+        "journal": 3,
+        "engine": 4
+      },
+      {
+        "tick": 8,
+        "player": "meta-terra",
+        "field": "relays",
+        "journal": 6,
+        "engine": 8
+      },
+      {
+        "tick": 9,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 254,
+        "engine": 268
+      },
+      {
+        "tick": 9,
+        "player": "meta-terra",
+        "field": "charge",
+        "journal": 4,
+        "engine": 6
+      },
+      {
+        "tick": 9,
+        "player": "meta-terra",
+        "field": "relays",
+        "journal": 6,
+        "engine": 8
+      },
+      {
+        "tick": 10,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 284,
+        "engine": 305
+      },
+      {
+        "tick": 10,
+        "player": "meta-terra",
+        "field": "charge",
+        "journal": 5,
+        "engine": 8
+      },
+      {
+        "tick": 10,
+        "player": "meta-terra",
+        "field": "relays",
+        "journal": 6,
+        "engine": 8
+      },
+      {
+        "tick": 11,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 316,
+        "engine": 344
+      },
+      {
+        "tick": 11,
+        "player": "meta-terra",
+        "field": "charge",
+        "journal": 4,
+        "engine": 8
+      },
+      {
+        "tick": 11,
+        "player": "meta-terra",
+        "field": "relays",
+        "journal": 7,
+        "engine": 9
+      }
+    ],
+    "engine_deaths": []
+  },
+  {
+    "file": "series-final/seed-104.json",
+    "seed": 104,
+    "exact_start": false,
+    "unknown_cells": 0,
+    "ticks": 180,
+    "matched_ticks": 20,
+    "first_divergence": 20,
+    "cells_compared": 5940,
+    "cells_matched": 5779,
+    "final_journal": {
+      "canals-ledger": 5649,
+      "canals-orchard": 6807,
+      "canals-raider": 5649,
+      "canals-sentry": 3826,
+      "canals-survey": 6330,
+      "canals-tuner": 6108,
+      "meta-fixed": 5629,
+      "meta-luna": 6555,
+      "meta-rust": 5649,
+      "meta-sol": 5880,
+      "meta-terra": 5644
+    },
+    "final_engine": {
+      "canals-ledger": 5649,
+      "canals-orchard": 6807,
+      "canals-raider": 5649,
+      "canals-sentry": 3826,
+      "canals-survey": 6330,
+      "canals-tuner": 6108,
+      "meta-fixed": 5629,
+      "meta-luna": 6555,
+      "meta-rust": 5649,
+      "meta-sol": 5880,
+      "meta-terra": 5649
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 20,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 775,
+        "engine": 780
+      },
+      {
+        "tick": 20,
+        "player": "meta-terra",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 21,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 820,
+        "engine": 825
+      },
+      {
+        "tick": 22,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 865,
+        "engine": 870
+      },
+      {
+        "tick": 23,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 910,
+        "engine": 915
+      },
+      {
+        "tick": 24,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 955,
+        "engine": 960
+      },
+      {
+        "tick": 25,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 1000,
+        "engine": 1005
+      },
+      {
+        "tick": 26,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 1045,
+        "engine": 1050
+      },
+      {
+        "tick": 27,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 1090,
+        "engine": 1095
+      },
+      {
+        "tick": 28,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 1135,
+        "engine": 1140
+      },
+      {
+        "tick": 29,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 1144,
+        "engine": 1149
+      },
+      {
+        "tick": 30,
+        "player": "meta-terra",
+        "field": "points",
+        "journal": 1153,
+        "engine": 1158
+      }
+    ],
+    "engine_deaths": [
+      [
+        15,
+        "meta-fixed",
+        [
+          18,
+          4
+        ],
+        "disrupt"
+      ]
+    ]
+  },
+  {
+    "file": "series-final/seed-105.json",
+    "seed": 105,
+    "exact_start": false,
+    "unknown_cells": 0,
+    "ticks": 180,
+    "matched_ticks": 180,
+    "first_divergence": null,
+    "cells_compared": 5940,
+    "cells_matched": 5940,
+    "final_journal": {
+      "canals-ledger": 5658,
+      "canals-orchard": 6337,
+      "canals-raider": 5658,
+      "canals-sentry": 5633,
+      "canals-survey": 5658,
+      "canals-tuner": 5871,
+      "meta-fixed": 5658,
+      "meta-luna": 5658,
+      "meta-rust": 5658,
+      "meta-sol": 5658,
+      "meta-terra": 5658
+    },
+    "final_engine": {
+      "canals-ledger": 5658,
+      "canals-orchard": 6337,
+      "canals-raider": 5658,
+      "canals-sentry": 5633,
+      "canals-survey": 5658,
+      "canals-tuner": 5871,
+      "meta-fixed": 5658,
+      "meta-luna": 5658,
+      "meta-rust": 5658,
+      "meta-sol": 5658,
+      "meta-terra": 5658
+    },
+    "outcomes_match": true,
+    "first_mismatches": [],
+    "engine_deaths": []
+  },
+  {
+    "file": "series-final/seed-106.json",
+    "seed": 106,
+    "exact_start": false,
+    "unknown_cells": 0,
+    "ticks": 180,
+    "matched_ticks": 28,
+    "first_divergence": 28,
+    "cells_compared": 5940,
+    "cells_matched": 5787,
+    "final_journal": {
+      "canals-ledger": 5883,
+      "canals-orchard": 6261,
+      "canals-raider": 5883,
+      "canals-sentry": 4624,
+      "canals-survey": 6078,
+      "canals-tuner": 5873,
+      "meta-fixed": 5883,
+      "meta-luna": 5878,
+      "meta-rust": 5883,
+      "meta-sol": 5868,
+      "meta-terra": 5883
+    },
+    "final_engine": {
+      "canals-ledger": 5883,
+      "canals-orchard": 6261,
+      "canals-raider": 5883,
+      "canals-sentry": 4624,
+      "canals-survey": 6078,
+      "canals-tuner": 5878,
+      "meta-fixed": 5883,
+      "meta-luna": 5878,
+      "meta-rust": 5883,
+      "meta-sol": 5868,
+      "meta-terra": 5883
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 28,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1130,
+        "engine": 1135
+      },
+      {
+        "tick": 28,
+        "player": "canals-tuner",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 29,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1175,
+        "engine": 1180
+      },
+      {
+        "tick": 30,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1220,
+        "engine": 1225
+      },
+      {
+        "tick": 31,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1265,
+        "engine": 1270
+      },
+      {
+        "tick": 32,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1274,
+        "engine": 1279
+      },
+      {
+        "tick": 33,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1283,
+        "engine": 1288
+      },
+      {
+        "tick": 34,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1292,
+        "engine": 1297
+      },
+      {
+        "tick": 35,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1301,
+        "engine": 1306
+      },
+      {
+        "tick": 36,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1310,
+        "engine": 1315
+      },
+      {
+        "tick": 37,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1319,
+        "engine": 1324
+      },
+      {
+        "tick": 38,
+        "player": "canals-tuner",
+        "field": "points",
+        "journal": 1328,
+        "engine": 1333
+      }
+    ],
+    "engine_deaths": [
+      [
+        14,
+        "meta-sol",
+        [
+          2,
+          13
+        ],
+        "disrupt"
+      ],
+      [
+        23,
+        "meta-luna",
+        [
+          22,
+          11
+        ],
+        "disrupt"
+      ]
+    ]
+  },
+  {
+    "file": "series-final/seed-107.json",
+    "seed": 107,
+    "exact_start": false,
+    "unknown_cells": 0,
+    "ticks": 180,
+    "matched_ticks": 15,
+    "first_divergence": 15,
+    "cells_compared": 5940,
+    "cells_matched": 5770,
+    "final_journal": {
+      "canals-ledger": 6036,
+      "canals-orchard": 6513,
+      "canals-raider": 6495,
+      "canals-sentry": 4738,
+      "canals-survey": 6195,
+      "canals-tuner": 6036,
+      "meta-fixed": 6492,
+      "meta-luna": 6204,
+      "meta-rust": 6195,
+      "meta-sol": 6183,
+      "meta-terra": 6357
+    },
+    "final_engine": {
+      "canals-ledger": 6036,
+      "canals-orchard": 6513,
+      "canals-raider": 6495,
+      "canals-sentry": 4738,
+      "canals-survey": 6195,
+      "canals-tuner": 6036,
+      "meta-fixed": 6487,
+      "meta-luna": 6204,
+      "meta-rust": 6195,
+      "meta-sol": 6183,
+      "meta-terra": 6357
+    },
+    "outcomes_match": true,
+    "first_mismatches": [
+      {
+        "tick": 15,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 459,
+        "engine": 454
+      },
+      {
+        "tick": 15,
+        "player": "meta-fixed",
+        "field": "relays",
+        "journal": 9,
+        "engine": 8
+      },
+      {
+        "tick": 16,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 490,
+        "engine": 485
+      },
+      {
+        "tick": 16,
+        "player": "canals-survey",
+        "field": "charge",
+        "journal": 11,
+        "engine": 14
+      },
+      {
+        "tick": 17,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 521,
+        "engine": 516
+      },
+      {
+        "tick": 17,
+        "player": "canals-survey",
+        "field": "charge",
+        "journal": 13,
+        "engine": 16
+      },
+      {
+        "tick": 18,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 552,
+        "engine": 547
+      },
+      {
+        "tick": 18,
+        "player": "canals-survey",
+        "field": "charge",
+        "journal": 15,
+        "engine": 18
+      },
+      {
+        "tick": 19,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 588,
+        "engine": 583
+      },
+      {
+        "tick": 19,
+        "player": "canals-survey",
+        "field": "charge",
+        "journal": 17,
+        "engine": 18
+      },
+      {
+        "tick": 20,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 624,
+        "engine": 619
+      },
+      {
+        "tick": 21,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 660,
+        "engine": 655
+      }
+    ],
+    "engine_deaths": [
+      [
+        15,
+        "meta-fixed",
+        [
+          18,
+          2
+        ],
+        "disrupt"
+      ]
+    ]
+  },
+  {
+    "file": "series-final/seed-108.json",
+    "seed": 108,
+    "exact_start": false,
+    "unknown_cells": 0,
+    "ticks": 180,
+    "matched_ticks": 15,
+    "first_divergence": 15,
+    "cells_compared": 5940,
+    "cells_matched": 5713,
+    "final_journal": {
+      "canals-ledger": 5937,
+      "canals-orchard": 5937,
+      "canals-raider": 5937,
+      "canals-sentry": 5892,
+      "canals-survey": 6486,
+      "canals-tuner": 6300,
+      "meta-fixed": 5661,
+      "meta-luna": 6104,
+      "meta-rust": 5937,
+      "meta-sol": 5937,
+      "meta-terra": 5937
+    },
+    "final_engine": {
+      "canals-ledger": 5937,
+      "canals-orchard": 5937,
+      "canals-raider": 5937,
+      "canals-sentry": 5892,
+      "canals-survey": 6486,
+      "canals-tuner": 6300,
+      "meta-fixed": 5790,
+      "meta-luna": 6126,
+      "meta-rust": 5937,
+      "meta-sol": 5937,
+      "meta-terra": 5937
+    },
+    "outcomes_match": true,
+    "first_mismatches": [
+      {
+        "tick": 15,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 550,
+        "engine": 555
+      },
+      {
+        "tick": 15,
+        "player": "meta-fixed",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 16,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 590,
+        "engine": 600
+      },
+      {
+        "tick": 16,
+        "player": "meta-fixed",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 17,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 630,
+        "engine": 645
+      },
+      {
+        "tick": 17,
+        "player": "meta-fixed",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 18,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 670,
+        "engine": 690
+      },
+      {
+        "tick": 18,
+        "player": "meta-fixed",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 19,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 710,
+        "engine": 735
+      },
+      {
+        "tick": 19,
+        "player": "meta-fixed",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      },
+      {
+        "tick": 20,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 750,
+        "engine": 780
+      },
+      {
+        "tick": 20,
+        "player": "meta-fixed",
+        "field": "relays",
+        "journal": 8,
+        "engine": 9
+      }
+    ],
+    "engine_deaths": [
+      [
+        30,
+        "meta-fixed",
+        [
+          5,
+          14
+        ],
+        "disrupt"
+      ],
+      [
+        157,
+        "meta-fixed",
+        [
+          5,
+          14
+        ],
+        "disrupt"
+      ]
+    ]
+  },
+  {
+    "file": "series-final/seed-109.json",
+    "seed": 109,
+    "exact_start": false,
+    "unknown_cells": 0,
+    "ticks": 180,
+    "matched_ticks": 10,
+    "first_divergence": 10,
+    "cells_compared": 5940,
+    "cells_matched": 5612,
+    "final_journal": {
+      "canals-ledger": 6756,
+      "canals-orchard": 5757,
+      "canals-raider": 6156,
+      "canals-sentry": 5436,
+      "canals-survey": 5949,
+      "canals-tuner": 5757,
+      "meta-fixed": 5958,
+      "meta-luna": 6604,
+      "meta-rust": 6344,
+      "meta-sol": 6169,
+      "meta-terra": 5757
+    },
+    "final_engine": {
+      "canals-ledger": 6756,
+      "canals-orchard": 5757,
+      "canals-raider": 6156,
+      "canals-sentry": 5431,
+      "canals-survey": 5949,
+      "canals-tuner": 5757,
+      "meta-fixed": 5958,
+      "meta-luna": 6604,
+      "meta-rust": 6159,
+      "meta-sol": 6169,
+      "meta-terra": 5757
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 10,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 280,
+        "engine": 275
+      },
+      {
+        "tick": 10,
+        "player": "canals-sentry",
+        "field": "relays",
+        "journal": 6,
+        "engine": 5
+      },
+      {
+        "tick": 11,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 305,
+        "engine": 300
+      },
+      {
+        "tick": 11,
+        "player": "canals-sentry",
+        "field": "charge",
+        "journal": 10,
+        "engine": 12
+      },
+      {
+        "tick": 11,
+        "player": "canals-ledger",
+        "field": "charge",
+        "journal": 3,
+        "engine": 6
+      },
+      {
+        "tick": 12,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 330,
+        "engine": 325
+      },
+      {
+        "tick": 12,
+        "player": "canals-sentry",
+        "field": "charge",
+        "journal": 11,
+        "engine": 13
+      },
+      {
+        "tick": 12,
+        "player": "canals-ledger",
+        "field": "charge",
+        "journal": 4,
+        "engine": 7
+      },
+      {
+        "tick": 13,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 355,
+        "engine": 350
+      },
+      {
+        "tick": 13,
+        "player": "canals-sentry",
+        "field": "charge",
+        "journal": 12,
+        "engine": 14
+      },
+      {
+        "tick": 13,
+        "player": "canals-ledger",
+        "field": "charge",
+        "journal": 3,
+        "engine": 6
+      },
+      {
+        "tick": 14,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 380,
+        "engine": 375
+      }
+    ],
+    "engine_deaths": [
+      [
+        10,
+        "canals-sentry",
+        [
+          17,
+          3
+        ],
+        "disrupt"
+      ]
+    ]
+  },
+  {
+    "file": "series-final/seed-110.json",
+    "seed": 110,
+    "exact_start": false,
+    "unknown_cells": 0,
+    "ticks": 180,
+    "matched_ticks": 180,
+    "first_divergence": null,
+    "cells_compared": 5940,
+    "cells_matched": 5940,
+    "final_journal": {
+      "canals-ledger": 6108,
+      "canals-orchard": 5928,
+      "canals-raider": 6264,
+      "canals-sentry": 5271,
+      "canals-survey": 5928,
+      "canals-tuner": 6243,
+      "meta-fixed": 5928,
+      "meta-luna": 5928,
+      "meta-rust": 5928,
+      "meta-sol": 6081,
+      "meta-terra": 5928
+    },
+    "final_engine": {
+      "canals-ledger": 6108,
+      "canals-orchard": 5928,
+      "canals-raider": 6264,
+      "canals-sentry": 5271,
+      "canals-survey": 5928,
+      "canals-tuner": 6243,
+      "meta-fixed": 5928,
+      "meta-luna": 5928,
+      "meta-rust": 5928,
+      "meta-sol": 6081,
+      "meta-terra": 5928
+    },
+    "outcomes_match": true,
+    "first_mismatches": [],
+    "engine_deaths": []
+  },
+  {
+    "file": "smoke-window/seed-101.json",
+    "seed": 101,
+    "exact_start": false,
+    "unknown_cells": 9,
+    "ticks": 52,
+    "matched_ticks": 4,
+    "first_divergence": 4,
+    "cells_compared": 1716,
+    "cells_matched": 1388,
+    "final_journal": {
+      "canals-ledger": 2234,
+      "canals-orchard": 2183,
+      "canals-raider": 2316,
+      "canals-sentry": 1982,
+      "canals-survey": 2318,
+      "canals-tuner": 2318,
+      "meta-fixed": 2186,
+      "meta-luna": 1969,
+      "meta-rust": 2220,
+      "meta-sol": 1876,
+      "meta-terra": 2287
+    },
+    "final_engine": {
+      "canals-ledger": 2234,
+      "canals-orchard": 2183,
+      "canals-raider": 2316,
+      "canals-sentry": 1973,
+      "canals-survey": 2318,
+      "canals-tuner": 2318,
+      "meta-fixed": 2246,
+      "meta-luna": 1861,
+      "meta-rust": 2144,
+      "meta-sol": 2021,
+      "meta-terra": 2289
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 4,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 76,
+        "engine": 70
+      },
+      {
+        "tick": 5,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 94,
+        "engine": 82
+      },
+      {
+        "tick": 6,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 113,
+        "engine": 95
+      },
+      {
+        "tick": 7,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 132,
+        "engine": 108
+      },
+      {
+        "tick": 8,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 152,
+        "engine": 122
+      },
+      {
+        "tick": 9,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 173,
+        "engine": 137
+      },
+      {
+        "tick": 10,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 194,
+        "engine": 152
+      },
+      {
+        "tick": 10,
+        "player": "meta-sol",
+        "field": "points",
+        "journal": 116,
+        "engine": 117
+      },
+      {
+        "tick": 10,
+        "player": "meta-sol",
+        "field": "relays",
+        "journal": 6,
+        "engine": 7
+      },
+      {
+        "tick": 10,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 112,
+        "engine": 111
+      },
+      {
+        "tick": 10,
+        "player": "canals-sentry",
+        "field": "relays",
+        "journal": 6,
+        "engine": 5
+      },
+      {
+        "tick": 11,
+        "player": "meta-fixed",
+        "field": "points",
+        "journal": 215,
+        "engine": 167
+      }
+    ],
+    "engine_deaths": [
+      [
+        10,
+        "canals-sentry",
+        [
+          18,
+          2
+        ],
+        "disrupt"
+      ],
+      [
+        43,
+        "canals-sentry",
+        [
+          18,
+          2
+        ],
+        "disrupt"
+      ],
+      [
+        45,
+        "meta-sol",
+        [
+          16,
+          15
+        ],
+        "disrupt"
+      ],
+      [
+        49,
+        "meta-sol",
+        [
+          17,
+          16
+        ],
+        "disrupt"
+      ]
+    ]
+  },
+  {
+    "file": "steady-final/seed-101.json",
+    "seed": 101,
+    "exact_start": false,
+    "unknown_cells": 0,
+    "ticks": 60,
+    "matched_ticks": 10,
+    "first_divergence": 10,
+    "cells_compared": 1980,
+    "cells_matched": 1751,
+    "final_journal": {
+      "canals-ledger": 2379,
+      "canals-orchard": 2184,
+      "canals-raider": 2530,
+      "canals-sentry": 2090,
+      "canals-survey": 2535,
+      "canals-tuner": 2535,
+      "meta-fixed": 2187,
+      "meta-luna": 2040,
+      "meta-rust": 2380,
+      "meta-sol": 1955,
+      "meta-terra": 2410
+    },
+    "final_engine": {
+      "canals-ledger": 2379,
+      "canals-orchard": 2184,
+      "canals-raider": 2530,
+      "canals-sentry": 2080,
+      "canals-survey": 2535,
+      "canals-tuner": 2535,
+      "meta-fixed": 2187,
+      "meta-luna": 1990,
+      "meta-rust": 2380,
+      "meta-sol": 2065,
+      "meta-terra": 2410
+    },
+    "outcomes_match": false,
+    "first_mismatches": [
+      {
+        "tick": 10,
+        "player": "meta-sol",
+        "field": "points",
+        "journal": 300,
+        "engine": 305
+      },
+      {
+        "tick": 10,
+        "player": "meta-sol",
+        "field": "relays",
+        "journal": 6,
+        "engine": 7
+      },
+      {
+        "tick": 10,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 280,
+        "engine": 275
+      },
+      {
+        "tick": 10,
+        "player": "canals-sentry",
+        "field": "relays",
+        "journal": 6,
+        "engine": 5
+      },
+      {
+        "tick": 11,
+        "player": "meta-sol",
+        "field": "points",
+        "journal": 335,
+        "engine": 345
+      },
+      {
+        "tick": 11,
+        "player": "meta-sol",
+        "field": "charge",
+        "journal": 6,
+        "engine": 7
+      },
+      {
+        "tick": 11,
+        "player": "meta-sol",
+        "field": "relays",
+        "journal": 7,
+        "engine": 8
+      },
+      {
+        "tick": 11,
+        "player": "meta-terra",
+        "field": "charge",
+        "journal": 3,
+        "engine": 6
+      },
+      {
+        "tick": 11,
+        "player": "canals-sentry",
+        "field": "points",
+        "journal": 305,
+        "engine": 300
+      },
+      {
+        "tick": 11,
+        "player": "canals-sentry",
+        "field": "charge",
+        "journal": 10,
+        "engine": 12
+      },
+      {
+        "tick": 12,
+        "player": "meta-sol",
+        "field": "points",
+        "journal": 370,
+        "engine": 385
+      },
+      {
+        "tick": 12,
+        "player": "meta-sol",
+        "field": "charge",
+        "journal": 9,
+        "engine": 11
+      }
+    ],
+    "engine_deaths": [
+      [
+        10,
+        "canals-sentry",
+        [
+          18,
+          2
+        ],
+        "disrupt"
+      ],
+      [
+        20,
+        "meta-sol",
+        [
+          16,
+          15
+        ],
+        "disrupt"
+      ],
+      [
+        43,
+        "canals-sentry",
+        [
+          18,
+          2
+        ],
+        "disrupt"
+      ]
+    ]
+  },
+  {
+    "file": "steady-final/seed-105.json",
+    "seed": 105,
+    "exact_start": false,
+    "unknown_cells": 0,
+    "ticks": 60,
+    "matched_ticks": 60,
+    "first_divergence": null,
+    "cells_compared": 1980,
+    "cells_matched": 1980,
+    "final_journal": {
+      "canals-ledger": 2535,
+      "canals-orchard": 2035,
+      "canals-raider": 2535,
+      "canals-sentry": 2510,
+      "canals-survey": 2535,
+      "canals-tuner": 2355,
+      "meta-fixed": 2535,
+      "meta-luna": 2535,
+      "meta-rust": 2535,
+      "meta-sol": 2535,
+      "meta-terra": 2535
+    },
+    "final_engine": {
+      "canals-ledger": 2535,
+      "canals-orchard": 2035,
+      "canals-raider": 2535,
+      "canals-sentry": 2510,
+      "canals-survey": 2535,
+      "canals-tuner": 2355,
+      "meta-fixed": 2535,
+      "meta-luna": 2535,
+      "meta-rust": 2535,
+      "meta-sol": 2535,
+      "meta-terra": 2535
+    },
+    "outcomes_match": true,
+    "first_mismatches": [],
+    "engine_deaths": []
+  },
+  {
+    "file": "steady-final/seed-110.json",
+    "seed": 110,
+    "exact_start": false,
+    "unknown_cells": 0,
+    "ticks": 60,
+    "matched_ticks": 60,
+    "first_divergence": null,
+    "cells_compared": 1980,
+    "cells_matched": 1980,
+    "final_journal": {
+      "canals-ledger": 2382,
+      "canals-orchard": 2535,
+      "canals-raider": 2205,
+      "canals-sentry": 2255,
+      "canals-survey": 2535,
+      "canals-tuner": 2184,
+      "meta-fixed": 2535,
+      "meta-luna": 2535,
+      "meta-rust": 2535,
+      "meta-sol": 2355,
+      "meta-terra": 2535
+    },
+    "final_engine": {
+      "canals-ledger": 2382,
+      "canals-orchard": 2535,
+      "canals-raider": 2205,
+      "canals-sentry": 2255,
+      "canals-survey": 2535,
+      "canals-tuner": 2184,
+      "meta-fixed": 2535,
+      "meta-luna": 2535,
+      "meta-rust": 2535,
+      "meta-sol": 2355,
+      "meta-terra": 2535
+    },
+    "outcomes_match": true,
+    "first_mismatches": [],
+    "engine_deaths": []
+  }
+]

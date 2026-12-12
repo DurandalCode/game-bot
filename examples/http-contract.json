@@ -1,0 +1,48 @@
+{
+  "observe_path": "/arena",
+  "observe_method": "GET",
+  "after_query": "after",
+  "submit_path": "/move",
+  "submit_method": "POST",
+  "auth_header": "Authorization",
+  "auth_prefix": "Bearer ",
+  "observation": {
+    "round": "/match_id",
+    "tick": "/tick",
+    "state": "/state",
+    "remaining": "/remaining_ms",
+    "last": "/last",
+    "finished": "/finished",
+    "eliminated": "/eliminated"
+  },
+  "deadline_unit_ms": 1,
+  "command": {
+    "tick": "tick",
+    "action": "action",
+    "body": {}
+  },
+  "action_json": false,
+  "observe_status": 200,
+  "accepted_status": 200,
+  "accepted_value": true,
+  "rejected_status": 409,
+  "rejection_reasons": {
+    "duplicate": true,
+    "late": false,
+    "future": false,
+    "illegal": false,
+    "malformed": false
+  },
+  "reply": {
+    "accepted": "/accepted",
+    "tick": "/tick",
+    "error": "/error",
+    "outcome": null
+  },
+  "last": {
+    "tick": "/tick",
+    "action": "/action",
+    "outcome": "/outcome",
+    "accepted": "/accepted"
+  }
+}

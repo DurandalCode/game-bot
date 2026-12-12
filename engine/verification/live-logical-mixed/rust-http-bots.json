@@ -1,0 +1,30 @@
+{
+  "rust-onestep-0": {
+    "sent": 300,
+    "accepted": 300,
+    "rejected": 0,
+    "points": 32,
+    "think_ms_max": 1.816177
+  },
+  "rust-onestep-1": {
+    "sent": 300,
+    "accepted": 300,
+    "rejected": 0,
+    "points": 81,
+    "think_ms_max": 0.028223
+  },
+  "rust-onestep-2": {
+    "sent": 300,
+    "accepted": 300,
+    "rejected": 0,
+    "points": 119,
+    "think_ms_max": 0.058124
+  },
+  "rust-onestep-3": {
+    "sent": 300,
+    "accepted": 300,
+    "rejected": 0,
+    "points": 98,
+    "think_ms_max": 0.062393
+  }
+}
