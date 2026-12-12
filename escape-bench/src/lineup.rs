@@ -44,7 +44,7 @@ pub const EXPERIMENTS: &[&str] = &[
     "tide-stock", "tide-lane", "tide-march", "tide-drive", "tide-drive26",
     "tide-express",
     "tide-clinic", "tide-basket", "tide-column", "tide-sustain",
-    "tide-prospect", "tide-topup",
+    "tide-prospect", "tide-topup", "tide-harvest", "tide-scout", "tide-shield", "tide-flex", "tide-chart", "tide-beacon", "tide-swing", "tide-rescue",
     "tide-cove", "tide-haven",
     "tide-ferry", "tide-late", "tide-orbit", "tide-freight", "tide-flow",
     "tide-cure", "tide-phase", "tide-peek", "tide-prism",
@@ -52,14 +52,14 @@ pub const EXPERIMENTS: &[&str] = &[
 ];
 
 /// Names accepted by `Bot::by_name`.
-pub const NAMES: [&str; 100] = [
+pub const NAMES: [&str; 108] = [
     "tide-open", "tide-route310", "tide-open310", "tide-medic", "tide-shelter",
     "tide-trace", "tide-window", "tide-guide", "tide-screen", "tide-guard", "tide-near",
     "tide-freight25", "tide-first", "tide-rich", "tide-cache",
     "tide-stock", "tide-lane", "tide-march", "tide-drive", "tide-drive26",
     "tide-express",
     "tide-clinic", "tide-basket", "tide-column", "tide-sustain",
-    "tide-prospect", "tide-topup",
+    "tide-prospect", "tide-topup", "tide-harvest", "tide-scout", "tide-shield", "tide-flex", "tide-chart", "tide-beacon", "tide-swing", "tide-rescue",
     "tide-cove", "tide-haven",
     "tide-ferry", "tide-late", "tide-orbit", "tide-freight", "tide-flow",
     "tide-cure", "tide-phase", "tide-peek", "tide-prism",
@@ -114,6 +114,14 @@ impl Bot {
             "tide-column" => speed(Dispatch::Column),
             "tide-sustain" => speed(Dispatch::Sustain),
             "tide-prospect" => speed(Dispatch::Prospect),
+            "tide-harvest" => speed(Dispatch::Harvest),
+            "tide-scout" => speed(Dispatch::Scout),
+            "tide-shield" => speed(Dispatch::Shield),
+            "tide-rescue" => Some(Bot::Tide(Box::new(Tide::new(Timing::Rescue)))),
+            "tide-swing" => Some(Bot::Tide(Box::new(Tide::new(Timing::Swing)))),
+            "tide-chart" => Some(Bot::Tide(Box::new(Tide::new(Timing::Chart)))),
+            "tide-beacon" => Some(Bot::Tide(Box::new(Tide::new(Timing::Beacon)))),
+            "tide-flex" => Some(Bot::Tide(Box::new(Tide::new(Timing::Flex)))),
             "tide-topup" => speed(Dispatch::Topup),
             "tide-cove" => speed(Dispatch::Cove),
             "tide-haven" => speed(Dispatch::Haven),

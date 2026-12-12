@@ -1,5 +1,6 @@
 """313 teams per arena. The same eight rooms rotate across four contenders."""
 import argparse
+import os
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import csv
@@ -92,7 +93,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path)
     p.add_argument("--jobs", type=int, default=8)
-    p.add_argument("--binary", type=Path, default=run.league.BENCH / "target/release/arena")
+    p.add_argument("--binary", type=Path, default=run.league.BENCH / "target/release" / ("arena.exe" if os.name == "nt" else "arena"))
     args = p.parse_args()
     if args.out:
         simulate(args.binary, args.jobs, args.out)

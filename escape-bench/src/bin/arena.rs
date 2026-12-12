@@ -12,6 +12,8 @@
 mod crowd;
 #[path = "arena/cargo.rs"]
 mod cargo;
+#[path = "arena/pc54.rs"]
+mod pc54;
 use escape_bench::{
     api::Command,
     engine::{TeamCmd, World},
@@ -177,7 +179,10 @@ fn parse_args() -> Config {
 /// The engine profile, resized when `size` is given (radii keep the
 /// test-server offsets: rooms 6 and ring 12 cells inside the wall radius).
 fn params(c: &Config) -> Params {
-    let mut p = Params::profile(&c.engine).unwrap_or_else(|| panic!("unknown engine profile {}", c.engine));
+    let mut p = match c.engine.as_str() {
+        "pc54" => pc54::params(),
+        _ => Params::profile(&c.engine).unwrap_or_else(|| panic!("unknown engine profile {}", c.engine)),
+    };
     if let Some(n) = c.size {
         assert!(n >= 61 && n % 2 == 1, "size must be odd and at least 61");
         p.map_size = n;
@@ -235,7 +240,17 @@ fn main() {
     let p = params(&c);
     let world_seed = c.world_seed.unwrap_or(c.map_seed);
     let rival_seed = c.rival_seed.unwrap_or(c.map_seed);
-    let g = generate(&p, &mut Rng::new(c.map_seed));
+    let mut g = generate(&p, &mut Rng::new(c.map_seed));
+    if c.engine == "pc54" {
+        pc54::open_corners(&mut g.grid, c.map_seed);
+        // Keep the generator RNG and all locations intact. The early live
+        // samples around r=165..395 paid one coin per non-bag pickup.
+        for (pos, n) in &mut g.coins {
+            if g.grid.dist_c(*pos) >= 160.0 {
+                *n = 1;
+            }
+        }
+    }
     let mut w = World::new(p.clone(), g.grid, world_seed ^ 0xA5A5, format!("m{}", c.map_seed));
     w.coins.extend(g.coins);
     w.cheese.extend(g.cheese);
@@ -300,11 +315,15 @@ fn main() {
     let mut seen: [std::collections::HashSet<[i32; 2]>; 6] = Default::default();
     let mut traces: Vec<cargo::Trace> = (0..k).map(|_| cargo::Trace::default()).collect();
     let mut decide_s = 0.0;
+    let mut decision_ns = vec![0u128; k];
     while w.turn < p.turns {
         let mut cmds: Vec<Option<TeamCmd>> = vec![None; c.teams];
         let t0 = Instant::now();
         for i in 0..strategies {
-            let a = observe(&w, i);
+            let mut a = observe(&w, i);
+            if c.engine == "pc54" {
+                a.trap_events.clear();
+            }
             stats[i].active_turns += u32::from(!a.mice.is_empty());
             stats[i].encounters += u32::from(!a.enemy.is_empty());
             if i == 0 && c.seen_dump.is_some() {
@@ -334,7 +353,11 @@ fn main() {
                     view.last.insert((i, e.id.clone()), e.position);
                 }
             }
+            let start = Instant::now();
             let order = bots[i].decide(&a, p.turns - w.turn, p.map_size);
+            if i < k {
+                decision_ns[i] += start.elapsed().as_nanos();
+            }
             if i < k && matches!(&bots[i], Bot::Tide(tide) if tide.exploring()) {
                 traces[i].observe(&a, p.map_size);
                 traces[i].before(&a, &w);
@@ -373,7 +396,13 @@ fn main() {
     }
     w.finish();
 
-    let order = ranked_seats(&w.teams.iter().map(|t| t.score).collect::<Vec<_>>(), c.map_seed);
+    let mut order = ranked_seats(&w.teams.iter().map(|t| t.score).collect::<Vec<_>>(), c.map_seed);
+    if c.engine == "pc54" {
+        order.sort_by_key(|&i| {
+            let t = &w.teams[i];
+            (std::cmp::Reverse(t.score), std::cmp::Reverse(t.kills), t.lost, t.distance)
+        });
+    }
     let mut places = vec![0; c.teams];
     for (i, &t) in order.iter().enumerate() {
         places[t] = if !c.player_table && i > 0 && w.teams[order[i - 1]].score == w.teams[t].score {
@@ -430,6 +459,7 @@ fn main() {
                     v["probes"] = json!({"attempts":attempts, "committed":committed, "returned":returned});
                 }
             }
+            v["decision_us"] = json!(decision_ns[i] as f64 / (1000. * p.turns as f64));
             v["seat"] = json!(i);
             v["strategy"] = json!(names[i]);
             if c.player_table {
@@ -545,7 +575,11 @@ fn main() {
         }
         out["players"] = Value::Array(players);
         out["speed"] = json!(p.speed);
-        out["unreliable"]["rank"] = json!("unique places, tied scores ordered by seeded seat lottery; server tie-break unknown");
+        out["unreliable"]["rank"] = if c.engine == "pc54" {
+            json!("ties by kills, lost incl. recalls, distance, seeded lottery")
+        } else {
+            json!("unique places, tied scores ordered by seeded seat lottery; server tie-break unknown")
+        };
     }
     println!("{out}");
 }

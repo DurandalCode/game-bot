@@ -737,6 +737,35 @@ mod tests {
     }
 
     #[test]
+    fn topup_resets_the_search_deadline_for_a_respawned_mouse_with_the_same_id() {
+        let policy = Surveyor::experiment("tide-topup").unwrap();
+        let config = policy.normalize_strategy(&json!({})).unwrap();
+        // One unexplored branch immediately next to the known exit.
+        let mut state = json!({
+            "roundId":"same", "size":[31,31], "cells":[[14,15],[15,15]],
+            "walls":[[13,15],[14,16]],
+            "mice":[{"id":"carrier","position":[14,15],"hp":100,"speed":8,"pocket":{"coins":2}}]
+        });
+        for i in 1..=4 {
+            state["mice"].as_array_mut().unwrap().push(json!({
+                "id":format!("other{i}"),"position":[i,1],"hp":100,"speed":8
+            }));
+        }
+        let path = |turn: u32| {
+            let mut s = state.clone();
+            s["turnNo"] = json!(turn);
+            let cmd: Value = serde_json::from_str(&policy.turn(&s, &config).fallback).unwrap();
+            let mice = cmd["mice"].as_array().unwrap();
+            mice.iter().find(|m| m["id"] == "carrier").unwrap()["path"].clone()
+        };
+        assert_eq!(path(1), json!([[14,14]]));
+        assert_eq!(path(5), json!([[15,15]]));
+        let empty = json!({"roundId":"same","turnNo":6,"size":[31,31]});
+        assert!(!policy.turn(&empty, &config).should_submit);
+        assert_eq!(path(12), json!([[14,14]]));
+    }
+
+    #[test]
     fn handles_reports_without_an_alive_flag_and_checks_config() {
         let mut state = frame("r1", 2);
         state["moves"] = json!([{"mouseId":"other","completed":true,"position":[5,9]}]);

@@ -19,11 +19,23 @@ pub enum Dispatch {
     Sustain,
     Prospect,
     Topup,
+    Scout,
+    Shield,
+    Harvest,
+    Beacon,
+    Rescue,
     Cove,
     Haven,
 }
 
 impl Dispatch {
+    pub(super) fn topup(self) -> bool {
+        matches!(
+            self,
+            Self::Topup | Self::Scout | Self::Shield | Self::Harvest | Self::Beacon | Self::Rescue
+        )
+    }
+
     pub(super) fn rich(self) -> bool {
         matches!(self, Self::Rich | Self::Cache | Self::Express)
     }

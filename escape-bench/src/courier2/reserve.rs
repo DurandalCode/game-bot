@@ -4,18 +4,18 @@ use super::*;
 
 impl Dispatch {
     pub(crate) fn long_run(self) -> bool {
-        matches!(
-            self,
-            Self::Drive
-                | Self::Clinic
-                | Self::Basket
-                | Self::Column
-                | Self::Sustain
-                | Self::Prospect
-                | Self::Topup
-                | Self::Cove
-                | Self::Haven
-        )
+        self.topup()
+            || matches!(
+                self,
+                Self::Drive
+                    | Self::Clinic
+                    | Self::Basket
+                    | Self::Column
+                    | Self::Sustain
+                    | Self::Prospect
+                    | Self::Cove
+                    | Self::Haven
+            )
     }
     pub(super) fn clinic(self) -> bool {
         matches!(self, Self::Clinic | Self::Sustain)
@@ -70,7 +70,9 @@ impl Courier2 {
     // current cell is known except for the single probe into fog.
     pub(super) fn prospect(&mut self, m: &MouseDto, now: u32, exit: usize) -> Option<usize> {
         let empty = m.pocket.coins == 0;
-        if !empty && (self.dispatch != Some(Dispatch::Topup) || m.pocket.coins > 3 || m.hp <= 50) {
+        if !empty
+            && (!self.dispatch.is_some_and(Dispatch::topup) || m.pocket.coins > 3 || m.hp <= 50)
+        {
             return None;
         }
         let speed = m.speed.max(1);

@@ -27,6 +27,11 @@ pub enum Timing {
     Ball(BallRule),
     Speed(Dispatch),
     Drive26,
+    Flex,
+    Chart,
+    Beacon,
+    Swing,
+    Rescue,
     Late,
     Relay,
     Salvage,
@@ -65,7 +70,15 @@ impl Tide {
             delivered: false,
             loaded: vec![],
             attempts: 0,
-            customs: if matches!(timing, Timing::Drive26) {
+            customs: if matches!(
+                timing,
+                Timing::Drive26
+                    | Timing::Flex
+                    | Timing::Chart
+                    | Timing::Beacon
+                    | Timing::Swing
+                    | Timing::Rescue
+            ) {
                 CustomsV2::customs26()
             } else if matches!(timing, Timing::Speed(_)) {
                 CustomsV2::customs25()
@@ -82,6 +95,10 @@ impl Tide {
                 Timing::Guide => Cartographer::escorted(Escort::Guide),
                 Timing::Late => Cartographer::ball_rule(BallRule::Freight),
                 Timing::Speed(policy) => Cartographer::dispatch(policy),
+                Timing::Chart | Timing::Swing => Cartographer::fallback(Dispatch::Topup),
+                Timing::Rescue => Cartographer::fallback(Dispatch::Rescue),
+                Timing::Beacon => Cartographer::fallback(Dispatch::Beacon),
+                Timing::Flex => Cartographer::dispatch(Dispatch::Topup),
                 Timing::Drive26 => Cartographer::dispatch(Dispatch::Drive),
                 Timing::Ball(rule) => Cartographer::ball_rule(rule),
                 Timing::Near => Cartographer::escorted(Escort::Near),
@@ -114,7 +131,11 @@ impl Tide {
             // One more opportunity to score when there is no evidence of
             // any payout yet. Never cut a journey short to switch modes.
             Timing::Speed(Dispatch::Express) if !self.delivered => left >= 145,
-            Timing::Drive26 => left >= 145,
+            // Bank early PvP. Open multiple courier trips, preferentially
+            // from short rooms, without recalling a party for the transition.
+            Timing::Swing => (145..=570).contains(&left),
+            Timing::Flex => left >= 120,
+            Timing::Drive26 | Timing::Chart | Timing::Beacon | Timing::Rescue => left >= 145,
             Timing::Speed(policy) if policy.long_run() => left >= 145,
             Timing::Finale
             | Timing::Open
@@ -206,7 +227,31 @@ impl Tide {
                     })
                     .count()
                     >= 5;
-            self.exploring = a.mice.len() >= 5 && self.send(remaining) && gate;
+            // Allow two walking steps per unit of Manhattan progress, plus
+            // 20 turns for exploration and congestion. Commit only at spawn.
+            let timely = !matches!(self.timing, Timing::Flex)
+                || a.mice
+                    .iter()
+                    .filter(|m| {
+                        let distance = m.position[0].abs_diff(size[0] / 2)
+                            + m.position[1].abs_diff(size[1] / 2);
+                        (2 * distance).div_ceil(m.speed.max(1)) + 20 <= remaining
+                    })
+                    .count()
+                    >= 5;
+            let window = !matches!(self.timing, Timing::Swing)
+                || self.attempts > 0
+                || remaining <= 450
+                || a.mice
+                    .iter()
+                    .filter(|m| {
+                        let distance = m.position[0].abs_diff(size[0] / 2)
+                            + m.position[1].abs_diff(size[1] / 2);
+                        distance <= m.speed.saturating_mul(61)
+                    })
+                    .count()
+                    >= 5;
+            self.exploring = a.mice.len() >= 5 && self.send(remaining) && gate && timely && window;
             self.attempts += u32::from(self.exploring);
         }
         self.squad.clear();
@@ -225,6 +270,10 @@ impl Tide {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "tide_audit.rs"]
+mod audit;
 
 #[cfg(test)]
 mod tests {
