@@ -26,3 +26,6 @@ mod server_v2_tests;
 
 #[cfg(test)]
 mod balance_tests;
+
+#[cfg(test)]
+mod speed8_tests;

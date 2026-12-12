@@ -1,0 +1,415 @@
+{
+ "18557-a11840": {
+  "round": 48,
+  "frames": 897,
+  "first_last_turn": [
+   1,
+   899
+  ],
+  "nextTurnIn": {
+   "1.0": 591,
+   "1.1": 126,
+   "0.9": 99,
+   "0.8": 38,
+   "0.7": 21
+  },
+  "paired": {
+   "paired_turns": 799
+  },
+  "speed": {
+   "enemy boots=0 speed=5": 4961,
+   "enemy boots=1 speed=7": 38,
+   "own boots=0 speed=5": 4646,
+   "own boots=1 speed=7": 1
+  },
+  "enemy_walked_cells": {
+   "boots=0 cells=0": 399,
+   "boots=0 cells=1": 361,
+   "boots=0 cells=2": 430,
+   "boots=0 cells=3": 2511,
+   "boots=1 cells=0": 4,
+   "boots=1 cells=1": 1,
+   "boots=1 cells=3": 17
+  },
+  "max_enemy_walked_no_boots": 3,
+  "max_enemy_walked_boots": 3,
+  "moves": {
+   "len=1 boots=0 move steps=0 completed=False reason=collision": 26,
+   "len=1 boots=0 move steps=0 completed=False reason=dead": 7,
+   "len=1 boots=0 move steps=1 completed=True reason=None": 373,
+   "len=2 boots=0 move steps=0 completed=False reason=collision": 2,
+   "len=2 boots=0 move steps=0 completed=False reason=dead": 8,
+   "len=2 boots=0 move steps=0 completed=False reason=spawn": 1,
+   "len=2 boots=0 move steps=1 completed=False reason=collision": 12,
+   "len=2 boots=0 move steps=2 completed=True reason=None": 465,
+   "len=3 boots=0 move steps=0 completed=False reason=collision": 3,
+   "len=3 boots=0 move steps=0 completed=False reason=dead": 15,
+   "len=3 boots=0 move steps=1 completed=False reason=collision": 1,
+   "len=3 boots=0 move steps=2 completed=False reason=collision": 8,
+   "len=3 boots=0 move steps=2 completed=False reason=spawn": 2,
+   "len=3 boots=0 move steps=3 completed=True reason=None": 526,
+   "len=4 boots=0 move steps=0 completed=False reason=collision": 1,
+   "len=4 boots=0 move steps=0 completed=False reason=dead": 18,
+   "len=4 boots=0 move steps=0 completed=False reason=spawn": 2,
+   "len=4 boots=0 move steps=1 completed=False reason=collision": 4,
+   "len=4 boots=0 move steps=1 completed=False reason=spawn": 1,
+   "len=4 boots=0 move steps=2 completed=False reason=collision": 3,
+   "len=4 boots=0 move steps=2 completed=False reason=spawn": 1,
+   "len=4 boots=0 move steps=3 completed=False reason=collision": 20,
+   "len=4 boots=0 move steps=3 completed=False reason=spawn": 2,
+   "len=4 boots=0 move steps=4 completed=True reason=None": 623,
+   "len=5 boots=0 move steps=0 completed=False reason=collision": 2,
+   "len=5 boots=0 move steps=0 completed=False reason=dead": 13,
+   "len=5 boots=0 move steps=0 completed=False reason=spawn": 7,
+   "len=5 boots=0 move steps=1 completed=False reason=collision": 3,
+   "len=5 boots=0 move steps=1 completed=False reason=spawn": 5,
+   "len=5 boots=0 move steps=2 completed=False reason=spawn": 3,
+   "len=5 boots=0 move steps=3 completed=False reason=collision": 3,
+   "len=5 boots=0 move steps=4 completed=False reason=collision": 28,
+   "len=5 boots=0 move steps=4 completed=False reason=spawn": 3,
+   "len=5 boots=0 move steps=5 completed=True reason=None": 1713,
+   "len=6 boots=1 move steps=0 completed=False reason=dead": 1
+  },
+  "max_move_completed_no_boots": 5,
+  "orders_longer_than_speed": {},
+  "dashes": {
+   "cells=0 boots=0 dash completed=True reason=None": 55,
+   "cells=1 boots=0 dash completed=False reason=collision": 4,
+   "cells=1 boots=0 dash completed=True reason=None": 84,
+   "cells=2 boots=0 dash completed=False reason=collision": 2,
+   "cells=2 boots=0 dash completed=False reason=spawn": 2,
+   "cells=2 boots=0 dash completed=True reason=None": 87,
+   "cells=3 boots=0 dash completed=False reason=collision": 2,
+   "cells=3 boots=0 dash completed=False reason=spawn": 1,
+   "cells=3 boots=0 dash completed=True reason=None": 87,
+   "cells=4 boots=0 dash completed=False reason=collision": 1,
+   "cells=4 boots=0 dash completed=True reason=None": 52,
+   "cells=5 boots=0 dash completed=False reason=collision": 2,
+   "cells=5 boots=0 dash completed=True reason=None": 33,
+   "cells=6 boots=0 dash completed=True reason=None": 42,
+   "cells=7 boots=0 dash completed=False reason=spawn": 1,
+   "cells=7 boots=0 dash completed=True reason=None": 30,
+   "cells=8 boots=0 dash completed=False reason=spawn": 2,
+   "cells=8 boots=0 dash completed=True reason=None": 23
+  },
+  "max_dash_completed": 8,
+  "dash_cooldown_back_to_0_after_turns": {
+   "4": 425
+  },
+  "immunity_max": 7,
+  "immunity_first_value_after_exit": {
+   "7": 98
+  },
+  "hits_expected_vs_drop": {
+   "expected=20 drop=0 armor=0": 3,
+   "expected=20 drop=10 armor=0": 2,
+   "expected=20 drop=20 armor=0": 12,
+   "expected=20 drop=30 armor=0": 9,
+   "expected=20 drop=50 armor=0": 3,
+   "expected=20 drop=80 armor=0": 1,
+   "expected=30 drop=-20 armor=0": 1,
+   "expected=30 drop=0 armor=0": 8,
+   "expected=30 drop=10 armor=0": 8,
+   "expected=30 drop=20 armor=0": 26,
+   "expected=30 drop=30 armor=0": 24,
+   "expected=30 drop=50 armor=0": 6,
+   "expected=30 drop=70 armor=0": 2,
+   "expected=30 drop=80 armor=0": 1,
+   "expected=50 drop=0 armor=0": 2,
+   "expected=50 drop=10 armor=0": 5,
+   "expected=50 drop=20 armor=0": 14,
+   "expected=50 drop=30 armor=0": 13,
+   "expected=50 drop=50 armor=0": 16
+  },
+  "recall_orders_by_squad": {
+   "mice=1 recalled=True": 2,
+   "mice=2 recalled=True": 11
+  },
+  "squad_sizes_in_frames": {
+   "1": 2,
+   "2": 20,
+   "3": 74,
+   "4": 169,
+   "5": 68,
+   "6": 126,
+   "7": 373
+  }
+ },
+ "18558-993201": {
+  "round": 49,
+  "frames": 886,
+  "first_last_turn": [
+   1,
+   898
+  ],
+  "nextTurnIn": {
+   "1.0": 407,
+   "0.9": 164,
+   "1.1": 117,
+   "0.8": 79,
+   "0.7": 41
+  },
+  "paired": {
+   "paired_turns": 684
+  },
+  "speed": {
+   "enemy boots=0 speed=8": 5768,
+   "enemy boots=1 speed=10": 11,
+   "own boots=0 speed=8": 4476
+  },
+  "enemy_walked_cells": {
+   "boots=0 cells=0": 575,
+   "boots=0 cells=1": 352,
+   "boots=0 cells=2": 325,
+   "boots=0 cells=3": 3098,
+   "boots=1 cells=2": 1,
+   "boots=1 cells=3": 10
+  },
+  "max_enemy_walked_no_boots": 3,
+  "max_enemy_walked_boots": 3,
+  "moves": {
+   "len=1 boots=0 move steps=0 completed=False reason=collision": 12,
+   "len=1 boots=0 move steps=0 completed=False reason=dead": 7,
+   "len=1 boots=0 move steps=1 completed=True reason=None": 291,
+   "len=2 boots=0 move steps=0 completed=False reason=dead": 11,
+   "len=2 boots=0 move steps=1 completed=False reason=collision": 10,
+   "len=2 boots=0 move steps=2 completed=True reason=None": 304,
+   "len=3 boots=0 move steps=0 completed=False reason=dead": 9,
+   "len=3 boots=0 move steps=0 completed=False reason=spawn": 1,
+   "len=3 boots=0 move steps=2 completed=False reason=collision": 9,
+   "len=3 boots=0 move steps=3 completed=True reason=None": 325,
+   "len=4 boots=0 move steps=0 completed=False reason=dead": 13,
+   "len=4 boots=0 move steps=2 completed=False reason=collision": 2,
+   "len=4 boots=0 move steps=3 completed=False reason=collision": 8,
+   "len=4 boots=0 move steps=3 completed=False reason=spawn": 1,
+   "len=4 boots=0 move steps=4 completed=True reason=None": 293,
+   "len=5 boots=0 move steps=0 completed=False reason=dead": 6,
+   "len=5 boots=0 move steps=0 completed=False reason=spawn": 1,
+   "len=5 boots=0 move steps=3 completed=False reason=collision": 1,
+   "len=5 boots=0 move steps=4 completed=False reason=collision": 11,
+   "len=5 boots=0 move steps=4 completed=False reason=spawn": 1,
+   "len=5 boots=0 move steps=5 completed=True reason=None": 281,
+   "len=6 boots=0 move steps=0 completed=False reason=dead": 7,
+   "len=6 boots=0 move steps=2 completed=False reason=spawn": 2,
+   "len=6 boots=0 move steps=3 completed=False reason=spawn": 1,
+   "len=6 boots=0 move steps=4 completed=False reason=spawn": 1,
+   "len=6 boots=0 move steps=5 completed=False reason=collision": 4,
+   "len=6 boots=0 move steps=6 completed=True reason=None": 257,
+   "len=7 boots=0 move steps=0 completed=False reason=dead": 4,
+   "len=7 boots=0 move steps=1 completed=False reason=collision": 2,
+   "len=7 boots=0 move steps=2 completed=False reason=collision": 1,
+   "len=7 boots=0 move steps=2 completed=False reason=spawn": 3,
+   "len=7 boots=0 move steps=3 completed=False reason=spawn": 1,
+   "len=7 boots=0 move steps=4 completed=False reason=spawn": 2,
+   "len=7 boots=0 move steps=5 completed=False reason=collision": 1,
+   "len=7 boots=0 move steps=5 completed=False reason=spawn": 1,
+   "len=7 boots=0 move steps=6 completed=False reason=collision": 6,
+   "len=7 boots=0 move steps=6 completed=False reason=spawn": 1,
+   "len=7 boots=0 move steps=7 completed=True reason=None": 305,
+   "len=8 boots=0 move steps=0 completed=False reason=dead": 11,
+   "len=8 boots=0 move steps=1 completed=False reason=collision": 3,
+   "len=8 boots=0 move steps=1 completed=False reason=spawn": 2,
+   "len=8 boots=0 move steps=2 completed=False reason=collision": 1,
+   "len=8 boots=0 move steps=2 completed=False reason=spawn": 3,
+   "len=8 boots=0 move steps=3 completed=False reason=collision": 2,
+   "len=8 boots=0 move steps=3 completed=False reason=spawn": 3,
+   "len=8 boots=0 move steps=4 completed=False reason=collision": 1,
+   "len=8 boots=0 move steps=4 completed=False reason=spawn": 2,
+   "len=8 boots=0 move steps=5 completed=False reason=collision": 1,
+   "len=8 boots=0 move steps=6 completed=False reason=collision": 3,
+   "len=8 boots=0 move steps=7 completed=False reason=collision": 19,
+   "len=8 boots=0 move steps=8 completed=True reason=None": 995
+  },
+  "max_move_completed_no_boots": 8,
+  "orders_longer_than_speed": {},
+  "dashes": {
+   "cells=0 boots=0 dash completed=False reason=dead": 1,
+   "cells=0 boots=0 dash completed=True reason=None": 45,
+   "cells=1 boots=0 dash completed=False reason=collision": 3,
+   "cells=1 boots=0 dash completed=True reason=None": 87,
+   "cells=2 boots=0 dash completed=False reason=collision": 2,
+   "cells=2 boots=0 dash completed=True reason=None": 98,
+   "cells=3 boots=0 dash completed=False reason=spawn": 1,
+   "cells=3 boots=0 dash completed=True reason=None": 66,
+   "cells=4 boots=0 dash completed=False reason=collision": 2,
+   "cells=4 boots=0 dash completed=False reason=spawn": 2,
+   "cells=4 boots=0 dash completed=True reason=None": 50,
+   "cells=5 boots=0 dash completed=False reason=spawn": 2,
+   "cells=5 boots=0 dash completed=True reason=None": 45,
+   "cells=6 boots=0 dash completed=False reason=collision": 1,
+   "cells=6 boots=0 dash completed=False reason=spawn": 2,
+   "cells=6 boots=0 dash completed=True reason=None": 28,
+   "cells=7 boots=0 dash completed=False reason=collision": 1,
+   "cells=7 boots=0 dash completed=False reason=spawn": 2,
+   "cells=7 boots=0 dash completed=True reason=None": 31,
+   "cells=8 boots=0 dash completed=False reason=collision": 1,
+   "cells=8 boots=0 dash completed=False reason=spawn": 1,
+   "cells=8 boots=0 dash completed=True reason=None": 38
+  },
+  "max_dash_completed": 8,
+  "dash_cooldown_back_to_0_after_turns": {
+   "4": 387
+  },
+  "immunity_max": 7,
+  "immunity_first_value_after_exit": {
+   "7": 126
+  },
+  "hits_expected_vs_drop": {
+   "expected=20 drop=10 armor=0": 1,
+   "expected=20 drop=20 armor=0": 11,
+   "expected=20 drop=30 armor=0": 1,
+   "expected=20 drop=50 armor=0": 2,
+   "expected=20 drop=80 armor=0": 1,
+   "expected=30 drop=0 armor=0": 3,
+   "expected=30 drop=0 armor=1": 1,
+   "expected=30 drop=10 armor=0": 4,
+   "expected=30 drop=20 armor=0": 16,
+   "expected=30 drop=30 armor=0": 14,
+   "expected=30 drop=50 armor=0": 4,
+   "expected=50 drop=0 armor=0": 2,
+   "expected=50 drop=10 armor=0": 2,
+   "expected=50 drop=20 armor=0": 21,
+   "expected=50 drop=30 armor=0": 8,
+   "expected=50 drop=50 armor=0": 21
+  },
+  "recall_orders_by_squad": {
+   "mice=1 recalled=False": 1,
+   "mice=1 recalled=True": 1,
+   "mice=2 recalled=True": 15
+  },
+  "squad_sizes_in_frames": {
+   "1": 3,
+   "2": 35,
+   "3": 70,
+   "4": 87,
+   "5": 129,
+   "6": 146,
+   "7": 332
+  }
+ },
+ "18559-03e935": {
+  "round": 50,
+  "frames": 197,
+  "first_last_turn": [
+   1,
+   200
+  ],
+  "nextTurnIn": {
+   "1.0": 99,
+   "0.9": 32,
+   "1.1": 20,
+   "0.8": 20,
+   "0.7": 6
+  },
+  "paired": {
+   "paired_turns": 151
+  },
+  "speed": {
+   "enemy boots=0 speed=8": 1241,
+   "enemy boots=1 speed=10": 3,
+   "own boots=0 speed=8": 1004
+  },
+  "enemy_walked_cells": {
+   "boots=0 cells=0": 72,
+   "boots=0 cells=1": 99,
+   "boots=0 cells=2": 92,
+   "boots=0 cells=3": 726,
+   "boots=1 cells=3": 3
+  },
+  "max_enemy_walked_no_boots": 3,
+  "max_enemy_walked_boots": 3,
+  "moves": {
+   "len=1 boots=0 move steps=0 completed=False reason=collision": 6,
+   "len=1 boots=0 move steps=0 completed=False reason=dead": 1,
+   "len=1 boots=0 move steps=1 completed=True reason=None": 58,
+   "len=2 boots=0 move steps=0 completed=False reason=collision": 1,
+   "len=2 boots=0 move steps=0 completed=False reason=dead": 4,
+   "len=2 boots=0 move steps=1 completed=False reason=collision": 2,
+   "len=2 boots=0 move steps=2 completed=True reason=None": 68,
+   "len=3 boots=0 move steps=0 completed=False reason=dead": 3,
+   "len=3 boots=0 move steps=2 completed=False reason=collision": 5,
+   "len=3 boots=0 move steps=3 completed=True reason=None": 73,
+   "len=4 boots=0 move steps=0 completed=False reason=dead": 1,
+   "len=4 boots=0 move steps=0 completed=False reason=spawn": 1,
+   "len=4 boots=0 move steps=1 completed=False reason=collision": 1,
+   "len=4 boots=0 move steps=3 completed=False reason=collision": 2,
+   "len=4 boots=0 move steps=4 completed=True reason=None": 70,
+   "len=5 boots=0 move steps=0 completed=False reason=collision": 1,
+   "len=5 boots=0 move steps=0 completed=False reason=dead": 2,
+   "len=5 boots=0 move steps=3 completed=False reason=collision": 1,
+   "len=5 boots=0 move steps=4 completed=False reason=collision": 2,
+   "len=5 boots=0 move steps=4 completed=False reason=spawn": 1,
+   "len=5 boots=0 move steps=5 completed=True reason=None": 67,
+   "len=6 boots=0 move steps=0 completed=False reason=dead": 2,
+   "len=6 boots=0 move steps=3 completed=False reason=collision": 1,
+   "len=6 boots=0 move steps=4 completed=False reason=collision": 1,
+   "len=6 boots=0 move steps=5 completed=False reason=collision": 1,
+   "len=6 boots=0 move steps=5 completed=False reason=spawn": 1,
+   "len=6 boots=0 move steps=6 completed=True reason=None": 42,
+   "len=7 boots=0 move steps=0 completed=False reason=dead": 2,
+   "len=7 boots=0 move steps=2 completed=False reason=spawn": 1,
+   "len=7 boots=0 move steps=5 completed=False reason=spawn": 1,
+   "len=7 boots=0 move steps=6 completed=False reason=spawn": 2,
+   "len=7 boots=0 move steps=7 completed=True reason=None": 62,
+   "len=8 boots=0 move steps=0 completed=False reason=dead": 2,
+   "len=8 boots=0 move steps=0 completed=False reason=spawn": 1,
+   "len=8 boots=0 move steps=1 completed=False reason=spawn": 1,
+   "len=8 boots=0 move steps=5 completed=False reason=collision": 1,
+   "len=8 boots=0 move steps=5 completed=False reason=spawn": 1,
+   "len=8 boots=0 move steps=7 completed=False reason=collision": 1,
+   "len=8 boots=0 move steps=8 completed=True reason=None": 229
+  },
+  "max_move_completed_no_boots": 8,
+  "orders_longer_than_speed": {},
+  "dashes": {
+   "cells=0 boots=0 dash completed=False reason=dead": 1,
+   "cells=0 boots=0 dash completed=True reason=None": 21,
+   "cells=1 boots=0 dash completed=True reason=None": 19,
+   "cells=2 boots=0 dash completed=False reason=collision": 1,
+   "cells=2 boots=0 dash completed=True reason=None": 29,
+   "cells=3 boots=0 dash completed=True reason=None": 12,
+   "cells=4 boots=0 dash completed=True reason=None": 7,
+   "cells=5 boots=0 dash completed=False reason=collision": 1,
+   "cells=5 boots=0 dash completed=False reason=spawn": 1,
+   "cells=5 boots=0 dash completed=True reason=None": 10,
+   "cells=6 boots=0 dash completed=False reason=collision": 1,
+   "cells=6 boots=0 dash completed=True reason=None": 8,
+   "cells=7 boots=0 dash completed=True reason=None": 8,
+   "cells=8 boots=0 dash completed=False reason=collision": 1,
+   "cells=8 boots=0 dash completed=True reason=None": 5
+  },
+  "max_dash_completed": 8,
+  "dash_cooldown_back_to_0_after_turns": {
+   "4": 95
+  },
+  "immunity_max": 7,
+  "immunity_first_value_after_exit": {
+   "7": 35
+  },
+  "hits_expected_vs_drop": {
+   "expected=20 drop=20 armor=0": 3,
+   "expected=30 drop=20 armor=0": 5,
+   "expected=30 drop=30 armor=0": 4,
+   "expected=30 drop=50 armor=0": 1,
+   "expected=50 drop=0 armor=0": 1,
+   "expected=50 drop=20 armor=0": 12,
+   "expected=50 drop=50 armor=0": 4
+  },
+  "recall_orders_by_squad": {
+   "mice=2 recalled=True": 3
+  },
+  "squad_sizes_in_frames": {
+   "1": 1,
+   "2": 6,
+   "3": 20,
+   "4": 19,
+   "5": 23,
+   "6": 16,
+   "7": 92
+  }
+ },
+ "excluded": {
+  "policy_switch": 2,
+  "gap_next_frame": 8
+ }
+}

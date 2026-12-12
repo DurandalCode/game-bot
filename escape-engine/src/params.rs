@@ -242,7 +242,11 @@ impl Default for Params {
 
 /// Names accepted by `Params::profile` and the CLIs.
 pub const CURRENT_BALANCE: &str = "test-server-7x8";
-pub const PROFILES: [&str; 7] = [
+/// The speed-8 balance of training rounds 49+ (2026-12-12). Not the
+/// default: CURRENT_BALANCE stays `test-server-7x8` so tools that read it keep
+/// their behaviour until their owners switch.
+pub const SPEED8_BALANCE: &str = "test-server-7x8-speed8";
+pub const PROFILES: [&str; 8] = [
     "local-123",
     "test-server",
     "test-server-911",
@@ -250,6 +254,7 @@ pub const PROFILES: [&str; 7] = [
     "test-server-v2-optimistic",
     "test-server-v2-pessimistic",
     CURRENT_BALANCE,
+    SPEED8_BALANCE,
 ];
 
 impl Params {
@@ -353,6 +358,17 @@ impl Params {
         Params { squad_size: 7, immunity_turns: 8, ..Params::test_server_v2() }
     }
 
+    /// Balance of training round 49 (18558, 2026-12-12) on:
+    /// CONFIRMED `speed` 8 for every mouse without boots in rounds 49 and 50
+    /// (rounds up to 48: 5), squads of up to 7, immunityTurns at most 7 after
+    /// the exit (8 with the exit turn counted), 823×823 map. What boots, dash
+    /// ranges and the rest became is in
+    /// escape-bench/results/balance-speed8/report.md; values not measured
+    /// there are kept from `test_server_7x8` (boots +2 is ASSUMED).
+    pub fn test_server_7x8_speed8() -> Params {
+        Params { speed: 8, ..Params::test_server_7x8() }
+    }
+
     /// Centre scenarios around test-server-v2. Nobody of ours got deeper than
     /// radius 302 of 405, so the centre is ASSUMED: `optimistic` halves the
     /// hidden traps and balls and widens the exit to a 5×5 plaza,
@@ -372,6 +388,7 @@ impl Params {
             "test-server-v2-optimistic" => Params::test_server_v2_centre("optimistic"),
             "test-server-v2-pessimistic" => Params::test_server_v2_centre("pessimistic"),
             CURRENT_BALANCE => Some(Params::test_server_7x8()),
+            SPEED8_BALANCE => Some(Params::test_server_7x8_speed8()),
             "test-server-v2" => Some(Params::test_server_v2()),
             "local-123" | "default" => Some(Params::local_123()),
             "test-server" => Some(Params::test_server()),
