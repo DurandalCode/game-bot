@@ -63,3 +63,5 @@ holdout,customs26,tide-drive26,8,3.333,-5.972,13.333,4,0
 holdout,tide-flex,tide-drive26,8,6.042,-0.972,11.736,7,0
 holdout,tide-flex,customs26,8,2.708,-8.653,12.708,5,1
 final,tide-drive26,tide-blind26,6,18.611,9.25,26.722,5,1
+reflect,tide-reflect,tide-flex,3,-11.056,-19.167,5.0,1,0
+pilot,tide-pilot,tide-flex,3,12.278,-3.5,25.0,2,0
