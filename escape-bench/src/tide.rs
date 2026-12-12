@@ -14,6 +14,14 @@ pub enum Timing {
     Early,
     Route,
     Open,
+    Route310,
+    Open310,
+    Medic,
+    Shelter,
+    Trace,
+    Relay,
+    Salvage,
+    Gate,
     Supply,
     Cash,
     UntilPaid,
@@ -50,14 +58,23 @@ impl Tide {
             attempts: 0,
             customs: CustomsV2::customs24(),
             courier: match timing {
-                Timing::Open => Cartographer::open24(),
-                Timing::Route => Cartographer::route24(),
+                Timing::Open | Timing::Open310 => Cartographer::open24(),
+                Timing::Medic => Cartographer::routed(Trail::Medic),
+                Timing::Shelter => Cartographer::routed(Trail::Shelter),
+                Timing::Relay => Cartographer::routed(Trail::Relay),
+                Timing::Salvage => Cartographer::routed(Trail::Salvage),
+                Timing::Trace => Cartographer::routed(Trail::Trace),
+                Timing::Gate | Timing::Route | Timing::Route310 => Cartographer::route24(),
                 Timing::Supply => Cartographer::trail(Trail::Supply24),
                 Timing::Bank => Cartographer::trail(Trail::Raid),
                 Timing::UntilPaid | Timing::Weak => Cartographer::trail(Trail::Forage),
                 Timing::Finale | Timing::Early | Timing::Cash => Cartographer::default(),
             },
         }
+    }
+
+    pub fn exploring(&self) -> bool {
+        self.exploring
     }
 
     pub fn attempts(&self) -> u32 {
@@ -67,12 +84,26 @@ impl Tide {
     fn send(&self, left: u32) -> bool {
         match self.timing {
             // A late spawn cannot use a partially completed route in another sector.
-            Timing::Finale | Timing::Open | Timing::Route | Timing::Supply => left >= 210,
-            Timing::Early => left >= 310,
+            Timing::Finale
+            | Timing::Open
+            | Timing::Route
+            | Timing::Supply
+            | Timing::Medic
+            | Timing::Shelter
+            | Timing::Relay
+            | Timing::Salvage
+            | Timing::Trace => left >= 210,
+            Timing::Early | Timing::Open310 | Timing::Route310 => left >= 310,
             Timing::Cash => !self.delivered && left >= 210,
             _ if self.delivered || left < 240 => false,
             Timing::Bank => self.attempts < 2 && left >= 470,
             Timing::UntilPaid => left >= 310,
+            Timing::Gate => {
+                self.attempts == 0
+                    && left >= 430
+                    && self.active >= 130
+                    && self.completed * 100 < self.active * 55
+            }
             Timing::Weak => {
                 self.attempts == 0 && self.active >= 190 && self.completed * 100 < self.active * 49
             }
@@ -121,7 +152,19 @@ impl Tide {
         self.previous = Some(a.turn_no);
         let fresh = !a.mice.is_empty() && a.mice.iter().all(|m| !self.squad.contains(&m.id));
         if fresh {
-            self.exploring = a.mice.len() >= 5 && self.send(remaining);
+            // The ring is circular but movement is orthogonal. Prefer spawns
+            // near one of the axes for a single early rescue expedition.
+            let gate = !matches!(self.timing, Timing::Gate)
+                || a.mice
+                    .iter()
+                    .filter(|m| {
+                        let distance = m.position[0].abs_diff(size[0] / 2)
+                            + m.position[1].abs_diff(size[1] / 2);
+                        distance <= m.speed.saturating_mul(96)
+                    })
+                    .count()
+                    >= 5;
+            self.exploring = a.mice.len() >= 5 && self.send(remaining) && gate;
             self.attempts += u32::from(self.exploring);
         }
         self.squad.clear();
@@ -213,10 +256,17 @@ mod tests {
     #[test]
     fn new_modes_keep_live_runs_and_agree_on_new_squad_deadlines() {
         for (mode, cutoff) in [
+            (Timing::Medic, 210),
+            (Timing::Trace, 210),
+            (Timing::Relay, 210),
+            (Timing::Salvage, 210),
+            (Timing::Shelter, 210),
             (Timing::Route, 210),
             (Timing::Supply, 210),
             (Timing::Open, 210),
             (Timing::Early, 310),
+            (Timing::Open310, 310),
+            (Timing::Route310, 310),
         ] {
             let mut bot = Tide::new(mode);
             bot.decide(&squad("a", 1), SIZE, cutoff);
@@ -225,6 +275,30 @@ mod tests {
             bot.decide(&squad("b", 3), SIZE, cutoff - 2);
             assert!(!bot.exploring);
         }
+    }
+
+    #[test]
+    fn gate_requires_a_short_start_and_a_slow_squad_and_only_launches_once() {
+        let mut bot = Tide::new(Timing::Gate);
+        let size = [823; 2];
+        bot.decide(&squad("a", 1), size, 900);
+        bot.active = 200;
+        bot.completed = 110;
+        assert!(!bot.send(430));
+        bot.completed = 109;
+        assert!(bot.send(430));
+        assert!(!bot.send(429));
+        bot.decide(&squad("b", 201), size, 700);
+        assert!(!bot.exploring());
+        let mut short = squad("c", 220);
+        for m in &mut short.mice {
+            m.position[0] += 360;
+        }
+        bot.decide(&short, size, 681);
+        assert!(bot.exploring());
+        bot.decide(&short, size, 130);
+        assert!(bot.exploring());
+        assert!(!bot.send(500));
     }
 
     #[test]

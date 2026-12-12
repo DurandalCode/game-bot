@@ -38,12 +38,12 @@ pub enum Bot {
 pub const EXPERIMENTS: &[&str] = &[
     "cartographer", "caravan", "economist", "economist-pvp", "atlas-raid", "atlas-rescue",
     "tide-cash", "tide-finale", "tide-weak", "tide-paid", "tide-bank", "tide-early",
-    "tide-route", "tide-supply", "tide-open", "switch24", "adaptive",
+    "tide-route", "tide-supply", "tide-open", "tide-route310", "tide-open310", "tide-medic", "tide-shelter", "tide-trace", "tide-relay", "tide-salvage", "tide-gate", "switch24", "adaptive",
 ];
 
 /// Names accepted by `Bot::by_name`.
-pub const NAMES: [&str; 58] = [
-    "tide-open", "switch24", "tide-route", "tide-supply", "tide-early", "tide-cash", "tide-finale",
+pub const NAMES: [&str; 66] = [
+    "tide-open", "tide-route310", "tide-open310", "tide-medic", "tide-shelter", "tide-trace", "tide-relay", "tide-salvage", "tide-gate", "switch24", "tide-route", "tide-supply", "tide-early", "tide-cash", "tide-finale",
     "tide-weak", "tide-paid", "tide-bank", "atlas-raid", "atlas-rescue",
     "customs24",
     "finish24", "cover24", "pivot24", "flank24", "joint24",
@@ -65,6 +65,14 @@ impl Bot {
             return Some(Bot::Convoy(Box::new(Convoy::new(style))));
         }
         match name {
+            "tide-medic" => Some(Bot::Tide(Box::new(Tide::new(Timing::Medic)))),
+            "tide-shelter" => Some(Bot::Tide(Box::new(Tide::new(Timing::Shelter)))),
+            "tide-relay" => Some(Bot::Tide(Box::new(Tide::new(Timing::Relay)))),
+            "tide-salvage" => Some(Bot::Tide(Box::new(Tide::new(Timing::Salvage)))),
+            "tide-trace" => Some(Bot::Tide(Box::new(Tide::new(Timing::Trace)))),
+            "tide-gate" => Some(Bot::Tide(Box::new(Tide::new(Timing::Gate)))),
+            "tide-open310" => Some(Bot::Tide(Box::new(Tide::new(Timing::Open310)))),
+            "tide-route310" => Some(Bot::Tide(Box::new(Tide::new(Timing::Route310)))),
             "tide-open" => Some(Bot::Tide(Box::new(Tide::new(Timing::Open)))),
             "switch24" => Some(Bot::Switch24(Box::default())),
             "tide-route" => Some(Bot::Tide(Box::new(Tide::new(Timing::Route)))),
@@ -164,6 +172,7 @@ fn late_pvp_inherits_customs24_pivot() {
         .into_iter().find(|m| m.id == "0").unwrap().facing;
     assert_ne!(facing("customs22").as_deref(), Some("up"));
     for name in ["customs24", "adaptive", "split", "economist", "economist-pvp",
+                 "tide-route310", "tide-open310", "tide-gate", "tide-medic", "tide-shelter", "tide-trace", "tide-relay", "tide-salvage",
                  "convoy", "tide-finale", "tide-early", "tide-open", "tide-route",
                  "tide-supply", "tide-weak", "tide-cash", "tide-bank", "tide-paid", "switch24"] {
         assert_eq!(facing(name).as_deref(), Some("up"), "{name}");

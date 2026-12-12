@@ -102,6 +102,13 @@ impl Cartographer {
         }
     }
 
+    pub(crate) fn routed(trail: Trail) -> Self {
+        Self {
+            trail: Some(trail),
+            ..Self::route24()
+        }
+    }
+
     pub(crate) fn trail(trail: Trail) -> Self {
         Self {
             trail: Some(trail),
@@ -156,6 +163,12 @@ impl Cartographer {
             self.annotate(a);
         }
         let role = self.trail.map_or(Route::Atlas, Route::Trail);
+        if self.trail == Some(Trail::Salvage) {
+            if reset {
+                self.map.init(a, size);
+            }
+            self.map.remember_spills(a);
+        }
         self.map.supply_remaining = remaining;
         let cmd = self.map.plan(a, size, &[], |_| Some(role));
         if let Some(lattice) = &mut self.lattice {

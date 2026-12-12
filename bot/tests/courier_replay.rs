@@ -53,6 +53,15 @@ fn evac_next_replay() {
     }
 }
 
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn cargo_replay() {
+    for name in ["tide-route310", "tide-open310", "tide-gate", "tide-medic", "tide-shelter", "tide-trace", "tide-relay", "tide-salvage"] {
+        println!("checking {name}");
+        replay(Surveyor::experiment(name).unwrap(), true, true);
+    }
+}
+
 fn replay(policy: Surveyor, combat: bool, may_recall: bool) {
     let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
     let mut attacks = 0;

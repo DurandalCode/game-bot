@@ -10,6 +10,8 @@
 //! /api/arena shape the server sends; they never get the World.
 #[path = "server_profile/crowd.rs"]
 mod crowd;
+#[path = "arena/cargo.rs"]
+mod cargo;
 use escape_bench::{
     api::Command,
     engine::{TeamCmd, World},
@@ -259,6 +261,7 @@ fn main() {
     let mut stats = vec![SeatStats::default(); strategies];
     let mut view = View::default();
     let mut seen: [std::collections::HashSet<[i32; 2]>; 6] = Default::default();
+    let mut traces: Vec<cargo::Trace> = (0..k).map(|_| cargo::Trace::default()).collect();
     let mut decide_s = 0.0;
     while w.turn < p.turns {
         let mut cmds: Vec<Option<TeamCmd>> = vec![None; c.teams];
@@ -295,6 +298,9 @@ fn main() {
                 }
             }
             let order = bots[i].decide(&a, p.turns - w.turn, p.map_size);
+            if i < k && matches!(&bots[i], Bot::Tide(tide) if tide.exploring()) {
+                traces[i].observe(&a, p.map_size);
+            }
             if !order.mice.is_empty() || order.recall {
                 let (reply, cmd) = w.submit(i, &Command { mice: order.mice, recall: order.recall, ..Default::default() });
                 stats[i].submitted += 1;
@@ -357,6 +363,7 @@ fn main() {
                 v["probes"] = json!({"attempts":bot.attempts(), "committed":bot.attempts(), "returned":0});
             }
             if let Bot::Tide(bot) = &bots[i] {
+                v["courier_loads"] = json!(traces[i].finish(&w, i));
                 v["probes"] = json!({"attempts":bot.attempts(), "committed":bot.attempts(), "returned":0});
             }
             if let Bot::Economist(bot) = &bots[i] {

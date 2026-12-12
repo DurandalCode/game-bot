@@ -5,6 +5,7 @@ use crate::{
     model::Dir,
 };
 use std::collections::HashMap;
+mod safety;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Route {
@@ -22,6 +23,27 @@ pub(crate) enum Trail {
     Raid,
     Forage,
     Supply24,
+    Medic,
+    Shelter,
+    Trace,
+    Relay,
+    Salvage,
+}
+
+impl Route {
+    fn shelter(self) -> bool {
+        matches!(
+            self,
+            Self::Trail(Trail::Shelter | Trail::Relay | Trail::Salvage)
+        )
+    }
+
+    fn trace(self) -> bool {
+        matches!(
+            self,
+            Self::Trail(Trail::Trace | Trail::Relay | Trail::Salvage)
+        )
+    }
 }
 
 const UNKNOWN: u8 = 0;
@@ -61,6 +83,9 @@ pub struct Courier2 {
     last: Option<u32>,
     doors: Vec<usize>,
     supply_remaining: u32,
+    forecast: Vec<P2>,
+    loads: HashMap<String, u32>,
+    spills: HashMap<P2, (u32, u32)>,
 }
 
 impl Courier2 {
@@ -349,7 +374,31 @@ impl Courier2 {
                     self.value(c.loot, m)
                 };
                 let pickup = match role {
-                    Route::Trail(Trail::Supply24) => pickup,
+                    Route::Trail(Trail::Salvage) if c.loot & BAG != 0 && m.pocket.coins < 7 => {
+                        pickup
+                            + self
+                                .spills
+                                .get(&self.pos(i))
+                                .map_or(0, |&(coins, _)| 55 * coins.min(7 - m.pocket.coins) as i32)
+                    }
+                    Route::Trail(Trail::Medic) if c.loot & CHEESE != 0 && m.pocket.cheese < 2 => {
+                        if m.hp <= 75 {
+                            460
+                        } else if m.pocket.cheese == 0 {
+                            260
+                        } else {
+                            120
+                        }
+                    }
+                    Route::Trail(Trail::Medic) if c.loot & CAP != 0 && m.equipment.cap == 0 => 350,
+                    Route::Trail(
+                        Trail::Supply24
+                        | Trail::Medic
+                        | Trail::Trace
+                        | Trail::Shelter
+                        | Trail::Relay
+                        | Trail::Salvage,
+                    ) => pickup,
                     Route::Trail(Trail::Forage) => {
                         let cash = if c.loot & (BAG | COIN) != 0 && m.pocket.coins < 7 {
                             195
@@ -379,9 +428,15 @@ impl Courier2 {
                     // of cells no teammate has yet traversed successfully.
                     let score = match role {
                         Route::Rim => -6 * gain - d - 3 * risk,
-                        Route::Atlas | Route::Trail(Trail::Supply24) => {
-                            9 * gain - d - 2 * risk + pickup
-                        }
+                        Route::Atlas
+                        | Route::Trail(
+                            Trail::Supply24
+                            | Trail::Medic
+                            | Trail::Trace
+                            | Trail::Shelter
+                            | Trail::Relay
+                            | Trail::Salvage,
+                        ) => 9 * gain - d - 2 * risk + pickup,
                         Route::Trail(Trail::Raid) => 8 * gain - d - 2 * risk + pickup,
                         Route::Trail(_) => 10 * gain - d - 3 * risk + pickup,
 
@@ -402,7 +457,15 @@ impl Courier2 {
                     best = Some(best.map_or(candidate, |v| candidate.max(v)));
                     // Look beyond the nearest frontier to reuse shared routes.
                     let horizon = match role {
-                        Route::Atlas | Route::Trail(Trail::Supply24) => 140,
+                        Route::Atlas
+                        | Route::Trail(
+                            Trail::Supply24
+                            | Trail::Medic
+                            | Trail::Trace
+                            | Trail::Shelter
+                            | Trail::Relay
+                            | Trail::Salvage,
+                        ) => 140,
                         Route::Trail(_) => 240,
                         _ => 72,
                     };
@@ -442,6 +505,9 @@ impl Courier2 {
                 i = self.cells[i].prev as usize;
             }
             path.reverse();
+            if role.trace() && m.pocket.coins > 0 && m.equipment.cap == 0 {
+                self.detour(start, &mut path);
+            }
             path.truncate(m.speed as usize);
             if matches!(role, Route::Atlas | Route::Trail(_)) {
                 if let Some(k) = path.iter().position(|&q| {
@@ -459,7 +525,10 @@ impl Courier2 {
                     path.truncate(k + 1);
                 }
             }
-            while path.last().is_some_and(|&p| self.cells[self.idx(p)].busy) {
+            let shelter = role.shelter() && m.equipment.cap == 0;
+            while path.last().is_some_and(|&p| {
+                self.cells[self.idx(p)].busy || (shelter && self.forecast.contains(&p))
+            }) {
                 path.pop();
             }
         }
@@ -493,6 +562,8 @@ impl Courier2 {
             self.init(a, size);
         }
         self.observe(a);
+        self.forecast.clear();
+        let mut forecasted = false;
         // Reserve stationary endpoints, not entire paths. Teammates
         // are allowed to follow the same tested corridor in a column.
         let mut busy = Vec::new();
@@ -511,6 +582,10 @@ impl Courier2 {
         }
         for m in &a.mice {
             let Some(role) = role_of(m) else { continue };
+            if !forecasted && role.shelter() {
+                self.forecast = self.forecast(a);
+                forecasted = true;
+            }
             let start = self.idx(m.position);
             self.cells[start].busy = false;
             let mut order = MouseCmd {
@@ -519,7 +594,7 @@ impl Courier2 {
             };
             if m.hp <= 75
                 && m.pocket.cheese > 0
-                && self.cells[start].lane != a.turn_no.saturating_add(1)
+                && (role.shelter() || self.cells[start].lane != a.turn_no.saturating_add(1))
             {
                 order.heal = Some(1);
             } else {
