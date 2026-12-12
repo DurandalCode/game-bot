@@ -23,7 +23,7 @@ use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
 
 const USAGE: &str = "usage: game-bot-harness run --data DIR [--env-file FILE] [--api-file FILE] [--arena URL] [--match-id ID] [--contract live|datsescape]
-  [--token-env VAR] [--policy snake|fixed|escape|surveyor|pack|ring|customs2|customs21|customs22|customs23|customs24|courier|courier2|convoy|convoy-fast|convoy-pulse|convoy-raid|convoy-wave] [--strategy-file FILE] [--control-port N] [--no-control] [--analyst] [--review-every N]
+  [--token-env VAR] [--policy snake|fixed|escape|surveyor|pack|ring|customs2|customs21|customs22|customs23|customs24|customs25|courier|courier2|convoy|convoy-fast|convoy-pulse|convoy-raid|convoy-wave] [--strategy-file FILE] [--control-port N] [--no-control] [--analyst] [--review-every N]
   [--review-timeout-s S] [--depth N] [--width N] [--budget-ms MS] [--workers N] [--send-margin-ms MS]
   [--seed N] [--turns N]
 Test-only faults: GAME_BOT_HARNESS_FAULT=planner_fail@T,crash_after_send@T,stop_before_report";
@@ -234,7 +234,7 @@ fn run() -> Result<ExitCode, String> {
     let convoy = Style::named(&args.policy);
     let squad_policy = convoy.is_some() || matches!(
         args.policy.as_str(),
-        "surveyor" | "pack" | "ring" | "customs2" | "customs21" | "customs22" | "customs23" | "customs24" | "courier" | "courier2"
+        "surveyor" | "pack" | "ring" | "customs2" | "customs21" | "customs22" | "customs23" | "customs24" | "customs25" | "courier" | "courier2"
     );
     if squad_policy && args.arena.starts_with("https://") && token.is_none() {
         return Err(format!("set {token_env} before launching {} on the server", args.policy));
@@ -287,6 +287,7 @@ fn run() -> Result<ExitCode, String> {
                 "customs22" => Surveyor::customs22(),
                 "customs23" => Surveyor::customs23(),
                 "customs24" => Surveyor::customs24(),
+                "customs25" => Surveyor::customs25(),
                 "ring" => Surveyor::ring(),
                 "pack" => Surveyor::pack(),
                 "surveyor" => Surveyor::default(),
@@ -295,7 +296,7 @@ fn run() -> Result<ExitCode, String> {
             let initial = policy.normalize_strategy(&initial)?;
             (Box::new(policy), initial)
         }
-        other => return Err(format!("unknown policy {other}; use snake, fixed, escape, surveyor, pack, ring, customs2, customs21, customs22, customs23, customs24, courier, courier2 or a convoy policy")),
+        other => return Err(format!("unknown policy {other}; use snake, fixed, escape, surveyor, pack, ring, customs2, customs21, customs22, customs23, customs24, customs25, courier, courier2 or a convoy policy")),
     };
 
     let events = store::read_events(&paths.file(".jsonl")).map_err(|e| e.to_string())?;

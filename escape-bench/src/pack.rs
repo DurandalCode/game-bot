@@ -138,6 +138,7 @@ impl Patrol {
             .filter(|q| !self.spawn.contains(q))
             .collect();
         let experiment = watch.as_deref().map(|w| w.opts24).unwrap_or_default();
+        let close = watch.as_deref().is_some_and(|w| w.close25);
         let opts = watch.as_deref().map(|w| w.opts23).unwrap_or_default();
         let tactics = watch.as_deref().map(|w| w.tactics).unwrap_or_default();
         let genes = watch.as_deref().map(|w| w.genes).unwrap_or_default();
@@ -256,6 +257,9 @@ impl Patrol {
                     }
                     if experiment.flank && m.dash_cooldown <= 1 {
                         score += crate::customs_v24::flank(a, q, parent[&q], &cells, &busy);
+                    }
+                    if close && m.dash_cooldown <= 1 {
+                        score += crate::customs_v25::contact(a, m, q, parent[&q], &cells, &busy);
                     }
                     best = best.max((score, q));
                 }

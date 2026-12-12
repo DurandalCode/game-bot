@@ -83,6 +83,11 @@ impl CustomsV2 {
         self.watch.genes
     }
 
+    pub(crate) fn mutate24(mut self, edit: impl FnOnce(&mut Watch)) -> Self {
+        edit(&mut self.watch);
+        self
+    }
+
     pub fn run(&mut self, a: &Arena, size: Option<P2>, variant: Variant) -> TeamCmd {
         self.watch.observe(a, variant);
         self.patrol.checkpoint(a, size, &mut self.watch, true)
@@ -115,6 +120,7 @@ pub(crate) struct Watch {
     pub(crate) tactics: crate::customs_v22::Tactics,
     pub(crate) opts23: crate::customs_v23::Options,
     pub(crate) opts24: crate::customs_v24::Options,
+    pub(crate) close25: bool,
     pub(crate) floor: crate::customs_v21::FloorMemory,
     // Each 8 x 8 sector stores (weight, last update). Quiet sectors expire.
     traffic: HashMap<P2, (u32, u32)>,
@@ -137,6 +143,7 @@ impl Watch {
                 tactics: self.tactics,
                 opts23: self.opts23,
                 opts24: self.opts24,
+                close25: self.close25,
                 ..Default::default()
             };
         }
