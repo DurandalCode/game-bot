@@ -92,6 +92,7 @@ pub struct Courier2 {
     queue: Vec<usize>,
     orders: HashMap<String, Vec<P2>>,
     prior_hp: HashMap<String, i32>,
+    avoid_loops: bool,
     inspected: HashMap<(String, P2), u32>,
     last: Option<u32>,
     doors: Vec<usize>,
@@ -117,6 +118,7 @@ impl Courier2 {
             supply_remaining: self.supply_remaining,
             guide: guide::Guidance::with_mode(self.guide.mode),
             dispatch: self.dispatch,
+            avoid_loops: self.avoid_loops,
             paid: self.paid,
             balls: balls::BallMemory::with_rule(self.balls.rule),
             side: size,
@@ -263,9 +265,17 @@ impl Courier2 {
         for p in &a.cheese {
             self.loot(p.position, CHEESE);
         }
-        if self.dispatch == Some(Dispatch::Rescue) {
+        if self.avoid_loops || self.dispatch == Some(Dispatch::Rescue) {
             // Bags can retain duplicate equipment after pickup. Suppress only
             // this collector, and forget the mark if the bag disappears.
+            if self.avoid_loops {
+                // A new casualty may have replenished the bag. Mouse IDs
+                // can also be reused once an expedition ends.
+                self.inspected.retain(|(id, q), _| {
+                    a.mice.iter().any(|m| m.id == *id)
+                        && !a.moves.iter().any(|r| !r.alive && r.position == *q)
+                });
+            }
             self.inspected.retain(|(_, q), until| {
                 *until > a.turn_no
                     && (!a.cells.contains(q) || a.bags.iter().any(|b| b.position == *q))
@@ -425,7 +435,7 @@ impl Courier2 {
         let origin = self.radius(m.position);
         let w = self.stride;
         let mut suppressed = Vec::new();
-        if self.dispatch == Some(Dispatch::Rescue) {
+        if self.avoid_loops || self.dispatch == Some(Dispatch::Rescue) {
             for (id, pos) in self.inspected.keys() {
                 if id == &m.id {
                     let i = self.idx(*pos);

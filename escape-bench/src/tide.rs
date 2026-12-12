@@ -30,6 +30,7 @@ pub enum Timing {
     Flex,
     Reflect,
     Pilot,
+    Porter,
     Chart,
     Beacon,
     Swing,
@@ -82,6 +83,7 @@ impl Tide {
                     | Timing::Flex
                     | Timing::Reflect
                     | Timing::Pilot
+                    | Timing::Porter
                     | Timing::Chart
                     | Timing::Beacon
                     | Timing::Swing
@@ -109,6 +111,7 @@ impl Tide {
                 Timing::Flex => Cartographer::dispatch(Dispatch::Topup),
                 Timing::Reflect => Cartographer::reflect(),
                 Timing::Pilot => Cartographer::pilot(),
+                Timing::Porter => Cartographer::porter(),
                 Timing::Drive26 => Cartographer::dispatch(Dispatch::Drive),
                 Timing::Ball(rule) => Cartographer::ball_rule(rule),
                 Timing::Near => Cartographer::escorted(Escort::Near),
@@ -144,7 +147,7 @@ impl Tide {
             // Bank early PvP. Open multiple courier trips, preferentially
             // from short rooms, without recalling a party for the transition.
             Timing::Swing => (145..=570).contains(&left),
-            Timing::Flex | Timing::Reflect | Timing::Pilot => left >= 120,
+            Timing::Flex | Timing::Reflect | Timing::Pilot | Timing::Porter => left >= 120,
             Timing::Drive26 | Timing::Chart | Timing::Beacon | Timing::Rescue => left >= 145,
             Timing::Speed(policy) if policy.long_run() => left >= 145,
             Timing::Finale
@@ -230,7 +233,7 @@ impl Tide {
         }
         let resumed = self.previous.is_none()
             && a.turn_no > 1
-            && matches!(self.timing, Timing::Flex | Timing::Pilot)
+            && matches!(self.timing, Timing::Flex | Timing::Pilot | Timing::Porter)
             && a.mice.iter().any(|m| m.pocket.coins != 0)
             && a.mice.len() < 5
             && remaining >= 145;
@@ -251,16 +254,19 @@ impl Tide {
                     >= 5;
             // Allow two walking steps per unit of Manhattan progress, plus
             // 20 turns for exploration and congestion. Commit only at spawn.
-            let timely = !matches!(self.timing, Timing::Flex | Timing::Reflect | Timing::Pilot)
-                || a.mice
-                    .iter()
-                    .filter(|m| {
-                        let distance = m.position[0].abs_diff(size[0] / 2)
-                            + m.position[1].abs_diff(size[1] / 2);
-                        (2 * distance).div_ceil(m.speed.max(1)) + 20 <= remaining
-                    })
-                    .count()
-                    >= 5;
+            let timely = !matches!(
+                self.timing,
+                Timing::Flex | Timing::Reflect | Timing::Pilot | Timing::Porter
+            ) || a
+                .mice
+                .iter()
+                .filter(|m| {
+                    let distance =
+                        m.position[0].abs_diff(size[0] / 2) + m.position[1].abs_diff(size[1] / 2);
+                    (2 * distance).div_ceil(m.speed.max(1)) + 20 <= remaining
+                })
+                .count()
+                >= 5;
             let window = !matches!(self.timing, Timing::Swing)
                 || self.attempts > 0
                 || remaining <= 450
@@ -289,7 +295,7 @@ impl Tide {
         }
         if self.exploring {
             self.courier.set_paid(self.delivered);
-            let flex = matches!(self.timing, Timing::Flex | Timing::Pilot);
+            let flex = matches!(self.timing, Timing::Flex | Timing::Pilot | Timing::Porter);
             if flex {
                 // A short ball corridor can be permanently closed by five
                 // historical lanes. Only release the history, never today's

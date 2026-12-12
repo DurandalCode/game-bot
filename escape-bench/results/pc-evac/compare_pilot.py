@@ -14,7 +14,8 @@ def compare(base, shadow):
         t = int(r["t"])
         p = ast.literal_eval(r["position"])
         key = t, int(r["slot"])
-        if key not in choices:
+        # An alternative route on this turn cannot change its origin.
+        if key not in choices or int(r["step"]) == 0:
             continue
         proposed = choices[key]
         if r["prior_hit"] == "50" and int(r["last_hit"]) >= 5:

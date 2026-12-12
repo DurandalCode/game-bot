@@ -133,6 +133,7 @@ fn shadow_drive() {
     let mut flex = Tide::new(Timing::Flex);
     let mut reflect = Tide::new(Timing::Reflect);
     let mut pilot = Tide::new(Timing::Pilot);
+    let mut porter = Tide::new(Timing::Porter);
     let mut changes = 0;
     let mut chart = Tide::new(Timing::Chart);
     let mut rescue = Tide::new(Timing::Rescue);
@@ -143,7 +144,7 @@ fn shadow_drive() {
     let (mut mismatch, mut ball, mut topup, mut early) = (0, 0, 0, 0);
     let (mut seen, mut missed, mut extra) = (0, 0, 0);
     let mut walls = HashSet::new();
-    let mut totals = [0; 9];
+    let mut totals = [0; 10];
     for (&turn, (a, b, actual)) in &frames {
         let left = 901 - turn;
         let baseline = old.decide(a, [823; 2], left);
@@ -153,6 +154,13 @@ fn shadow_drive() {
         let ordinary = flex.decide(b, [823; 2], left);
         let robust = reflect.decide(b, [823; 2], left);
         let tested = pilot.decide(b, [823; 2], left);
+        let carried = porter.decide(b, [823; 2], left);
+        for (i, m) in b.mice.iter().enumerate() {
+            let path = order(&carried.mice, &m.id)
+                .and_then(|o| o.path.as_deref())
+                .unwrap_or_default();
+            println!("PORTER {turn} {} {path:?}", i + 1);
+        }
         for (i, m) in b.mice.iter().enumerate() {
             let path = order(&tested.mice, &m.id)
                 .and_then(|o| o.path.as_deref())
@@ -205,7 +213,7 @@ fn shadow_drive() {
             }
             for (i, cmd) in [
                 &baseline, &patched, &candidate, &inferred, &protected, &saved, &ordinary, &robust,
-                &tested,
+                &tested, &carried,
             ]
             .into_iter()
             .enumerate()
@@ -291,6 +299,7 @@ fn shadow_drive() {
             &mut flex,
             &mut reflect,
             &mut pilot,
+            &mut porter,
         ] {
             // Otherwise a result with an equal requested length could mark
             // an alternative's untraversed cells as safe.
@@ -335,6 +344,6 @@ fn shadow_drive() {
             occ[i] = 0;
         }
     }
-    println!("PATHS crossing current predicted lanes [unpatched, fix, topup, chart, beacon, rescue, flex, reflect, pilot] {totals:?}");
+    println!("PATHS crossing current predicted lanes [unpatched, fix, topup, chart, beacon, rescue, flex, reflect, pilot, porter] {totals:?}");
     println!("AUDIT frames={} active_escape={early} mismatch={mismatch} flex_from={flex_from:?} reflect_changed={changes} ball_changed={ball} topup_changed={topup} chart={charts} beacon={beacons} vision={seen} missed={missed} extra={extra}",frames.len());
 }

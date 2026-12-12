@@ -184,6 +184,12 @@ impl Cartographer {
         bot
     }
 
+    pub(crate) fn porter() -> Self {
+        let mut bot = Self::pilot();
+        bot.map.avoid_loops = true;
+        bot
+    }
+
     pub(crate) fn release_history(&mut self, release: bool) {
         if self.map.balls.rule == Some(BallRule::Reflect) {
             self.map.balls.release = release;
@@ -379,9 +385,17 @@ mod tests {
     }
 
     #[test]
-    fn rescue_only_ignores_the_leftover_for_its_collector() {
+    fn only_the_collector_ignores_the_leftover() {
+        for bot in [
+            Cartographer::fallback(Dispatch::Rescue),
+            Cartographer::porter(),
+        ] {
+            check_leftover(bot);
+        }
+    }
+
+    fn check_leftover(mut bot: Cartographer) {
         use crate::api::BagDto;
-        let mut bot = Cartographer::fallback(Dispatch::Rescue);
         let mut a = Arena {
             round_id: "bag".into(),
             turn_no: 1,

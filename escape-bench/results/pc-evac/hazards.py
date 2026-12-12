@@ -29,10 +29,15 @@ def analyze(rows, out):
                 continue
             n = r.get("steps", 0)
             path = list(map(tuple, cmds.get(mid, {}).get("path", [])))
-            if not (0 < n <= len(path) == r.get("requested")):
+            if not (0 <= n <= len(path) == r.get("requested")):
                 continue
             m = before[mid]
-            for i, p in enumerate(path[:n], 1):
+            # A rearmed trap can stop a mouse before step one. This is
+            # exposure at the initial position, not a traversed path cell.
+            if not n and (r.get("reason") != "trap" or m["position"] != r["position"]):
+                continue
+            visited = path[:n] if n else [tuple(m["position"])]
+            for i, p in enumerate(visited, int(n > 0)):
                 hit = i == n and r.get("reason") == "trap" and p == tuple(r["position"])
                 age = t - history[p][0] if p in history else None
                 label = (
@@ -40,11 +45,11 @@ def analyze(rows, out):
                     if age
                     else ("tracked" if p in prior else "new")
                 )
-                counts[label] += 1
+                counts[label if n else "start"] += 1
                 if hit:
                     drop = m["hp"] - after[mid]["hp"] if mid in after else None
                     kind = "fatal" if drop is None else str(drop)
-                    counts["trap_" + label] += 1
+                    counts["trap_" + (label if n else "start")] += 1
                     prev = history.get(p)
                     events.append(
                         dict(
