@@ -83,6 +83,26 @@ def main(source):
         rounds.append(r)
     save("rounds.csv", rounds)
     save("rates.csv", ball_rates)
+    # Descriptive subgroup. A failed courier can also have kills and no payout.
+    comparison = []
+    for summary, table in zip(rounds, tables):
+        ps = list(table.values())
+        group = [p for p in ps if p["kills"] > 0 and p["coins"] == 0]
+        comparison.append(
+            dict(
+                round=summary["round"],
+                top3=sum(p["rank"] <= 3 for p in group),
+                top10=sum(p["rank"] <= 10 for p in group),
+                top50=sum(p["rank"] <= 50 for p in group),
+                best=group[0]["team"] if group else "",
+                best_place=group[0]["rank"] if group else "",
+                best_tournament=group[0]["tournament"] if group else "",
+                # Replace our actual entry with our 88 game points from round 53.
+                rank88_first=1 + sum(p["points"] > 88 for p in ps if p["team"] != US),
+                rank88_last=1 + sum(p["points"] >= 88 for p in ps if p["team"] != US),
+            )
+        )
+    save("perimeter.csv", comparison)
     teams = set.union(*(set(t) for t in tables))
     standings = []
     for name in sorted(teams):
