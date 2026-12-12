@@ -43,15 +43,20 @@ def load(path, rid):
     policy = resumed = None
     with path.open("rb") as f:
         for line in f:
-            if rid.encode() not in line and not (rows and b'"event":"resumed"' in line):
+            if rid.encode() not in line and not any(
+                event in line for event in (b'"event":"resumed"', b'"event":"started"')
+            ):
                 continue
             try:
                 r = json.loads(line)
             except json.JSONDecodeError:
                 counts["malformed"] += 1
                 continue
-            if r.get("event") == "resumed" and rows and r.get("policy"):
-                resumed = r["policy"]
+            if r.get("event") in ("started", "resumed") and r.get("policy"):
+                if rows:
+                    resumed = r["policy"]
+                else:
+                    policy = r["policy"]
                 continue
             if r.get("round_id") != rid:
                 continue
@@ -61,7 +66,7 @@ def load(path, rid):
                 continue
             t = r["observation"]["turnNo"]
             if resumed:
-                policy = f"{policy} -> {resumed} @ {t}"
+                policy = f"{policy or '?'} -> {resumed} @ {t}"
                 resumed = None
             if t in rows:
                 counts["duplicates"] += 1

@@ -26,6 +26,8 @@ SCHEDULE = {
     "holdout": (92201, 10, 3),
     "check": (92301, 3, 3),
     "final": (92401, 8, 3),
+    "reflect": (92501, 3, 3),
+    "pilot": (92601, 3, 3),
 }
 COLS = "seat initial_room strategy rank tournament_points score kills deaths ball_deaths distance evacuated coins_delivered invalid_commands".split()
 
@@ -40,7 +42,7 @@ def save(path, rows):
 def run(phase, names, jobs, exe, count=None, cached=False):
     first, n, copies = SCHEDULE[phase]
     plan = crowd.run.series(first, count or n, names, copies)
-    if phase in ("check", "final"):
+    if phase in ("check", "final", "reflect", "pilot"):
         from dataclasses import replace
 
         plan = replace(plan, engine="pc54")
@@ -60,7 +62,7 @@ def run(phase, names, jobs, exe, count=None, cached=False):
         # Same fixed field as crowd, replacing duplicate escape bots by ambient rivals.
         # For small holdouts keep ~16 courier seats including fixed rivals.
         n = 5
-        if phase in ("holdout", "final"):
+        if phase in ("holdout", "final", "reflect", "pilot"):
             n += max(0, 16 - copies * sum(s.startswith("tide-") for s in names.split()))
         extra = crowd.EXTRA[:n]
         cmd += ["--field", ",".join(extra)]
@@ -70,7 +72,8 @@ def run(phase, names, jobs, exe, count=None, cached=False):
             if cached:
                 raise FileNotFoundError(f"No completed arena for {job}")
             data = subprocess.check_output(
-                cmd + ["--seen-dump", str(path.with_suffix(".seen"))]
+                cmd + ["--seen-dump", str(path.with_suffix(".seen"))],
+                creationflags=getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0),
             )
             tmp = path.with_suffix(".part")
             tmp.write_bytes(data)

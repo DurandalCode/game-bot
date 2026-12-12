@@ -9,6 +9,7 @@ import sys
 import tempfile
 from math import hypot
 import navigation
+import hazards
 from digest import digest
 
 HERE = Path(__file__).resolve().parent
@@ -93,6 +94,7 @@ def audit(log, rid, out, field):
                 stdout=subprocess.DEVNULL,
             )
     compare(rows, out, field)
+    hazards.analyze(rows, out / "hazards.csv")
 
     def read(name):
         with (out / (name + ".csv")).open(encoding="utf8") as f:

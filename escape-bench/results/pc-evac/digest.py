@@ -55,7 +55,7 @@ def digest(out):
         f'\nПри смерти {econ["dead_coins"]}, при отзыве {econ["recall_coins"]}, при исчезновении без отчёта {econ["missing_coins"]}, в последнем кадре {econ["last_frame_coins"]}, доставлено по наблюдениям {econ["exit_coins"]}.'
     )
     add(
-        "\n[Интерактивная карта](map.html) · [Все метрики](lives.csv) · [Каждый ход](steps.csv) · [Остановки у ресурсов](economy_stops.csv) · [Все контакты](survival_events.csv) · [Шары](ball_risk.csv) · [Движение шаров](ball_pairs.csv)"
+        "\n[Интерактивная карта](map.html) · [Все метрики](lives.csv) · [Каждый ход](steps.csv) · [Остановки у ресурсов](economy_stops.csv) · [Все контакты](survival_events.csv) · [Шары](ball_risk.csv) · [Движение шаров](ball_pairs.csv) · [История срабатываний](hazards.csv)"
     )
     add("\n## Отряды")
     add(

@@ -33,6 +33,24 @@ def audit(rows, out):
     full = {tuple(q) for a in obs.values() for q in a.get("walls", [])}
     samples = []
     victims = []
+    # Reconstruct only fully known corridors. Forget a disproved prediction,
+    # even if a fresh sighting happens to coincide later on.
+    tracks = []
+
+    def confirmed(b):
+        dx, dy = DELTA[b["facing"]]
+        x, y = position(b)
+        for side in (-1, 1):
+            for i in range(1, 73):
+                q = x + dx * i * side, y + dy * i * side
+                if q in walls:
+                    break
+                if q not in floor:
+                    return False
+            else:
+                return False
+        return True
+
     prev = set()
     floor = set()
     proposals = Counter()
@@ -46,6 +64,22 @@ def audit(rows, out):
         )
         floor.update(map(tuple, a.get("cells", [])))
         here = balls[t]
+        if t - 1 not in obs:
+            tracks.clear()
+        visible = set(map(tuple, a.get("cells", []))) | {position(b) for b in here}
+        tracks = [
+            (first, path)
+            for first, path in tracks
+            if t - first <= 12 and path[(t - first) * 6] not in visible
+        ]
+        for b in here:
+            if confirmed(b) and b.get("active") is not False:
+                tracks.append((t, roll(b, walls, 78)[0]))
+        closed = {}
+        for first, path in tracks:
+            i = 6 * (t - first)
+            for cell in path[i : i + 7]:
+                closed[cell] = t - first
 
         def alternatives(b):
             path, d, k = roll(b, walls, 6)
@@ -160,6 +194,7 @@ def audit(rows, out):
                     submission=rows[t]["submission"],
                     status=status,
                     age=age,
+                    confirmed_age=closed.get(end),
                     prev_end_forecast=int(start in prior),
                     end_in_lane=int(end in seen),
                     entered=int(bool(set(order) & seen)),
