@@ -38,6 +38,12 @@ struct Config {
     world_seed: Option<u64>,
     /// side of the square map; default from the engine profile
     size: Option<i32>,
+    /// Scenario override for normal movement only, never dash distance.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    speed: Option<usize>,
+    /// Return a unique leaderboard while preserving legacy JSON by default.
+    #[serde(skip_serializing_if = "is_false")]
+    player_table: bool,
     /// all teams on the map, seats and rivals together
     teams: usize,
     /// rivals: a `rivals::Profile` name or JSON file, or "crowd" (the old
@@ -70,6 +76,8 @@ impl Default for Config {
             rival_seed: None,
             world_seed: None,
             size: None,
+            speed: None,
+            player_table: false,
             teams: 250,
             population: "server-v2".into(),
             aggression: 0.3,
@@ -83,6 +91,29 @@ impl Default for Config {
             seen_dump: None,
         }
     }
+}
+
+fn is_false(value: &bool) -> bool {
+    !value
+}
+
+/// Identity belongs to the entry in the unrotated lineup, not the mouse,
+/// strategy name or spawn. Field and population seats are never rotated.
+fn player_id(seat: usize, ranked: usize, rotation: usize) -> usize {
+    if seat < ranked {
+        1 + (seat + rotation % ranked) % ranked
+    } else {
+        1 + seat
+    }
+}
+
+/// Use a separate deterministic lottery per map and physical seat for
+/// tied scores. It does not consume any randomness from the simulation.
+fn ranked_seats(scores: &[i64], seed: u64) -> Vec<usize> {
+    let mut order: Vec<_> = (0..scores.len()).collect();
+    Rng::new(seed ^ 0xDAD5_25).shuffle(&mut order);
+    order.sort_by_key(|&i| std::cmp::Reverse(scores[i]));
+    order
 }
 
 /// CONFIRMED on the training scoreboard (rounds 20–39, all 20 identical):
@@ -119,6 +150,8 @@ fn parse_args() -> Config {
             "--rival-seed" => c.rival_seed = Some(val(&mut i).parse().unwrap()),
             "--world-seed" => c.world_seed = Some(val(&mut i).parse().unwrap()),
             "--size" => c.size = Some(val(&mut i).parse().unwrap()),
+            "--speed" => c.speed = Some(val(&mut i).parse().unwrap()),
+            "--player-table" => c.player_table = true,
             "--teams" => c.teams = val(&mut i).parse().unwrap(),
             "--population" => c.population = val(&mut i),
             "--aggression" => c.aggression = val(&mut i).parse().unwrap(),
@@ -156,6 +189,10 @@ fn params(c: &Config) -> Params {
     }
     if let Some(t) = c.turns {
         p.turns = t;
+    }
+    if let Some(speed) = c.speed {
+        assert!(speed > 0 && speed <= p.map_size as usize, "invalid movement speed");
+        p.speed = speed;
     }
     p
 }
@@ -215,7 +252,7 @@ fn main() {
         seats.extend(c.lineup.iter().cloned());
     }
     let k = seats.len();
-    let names: Vec<String> = (0..k).map(|i| seats[(i + c.rotation) % k].clone()).collect();
+    let names: Vec<String> = (0..k).map(|i| seats[player_id(i, k, c.rotation) - 1].clone()).collect();
     let mut field_names: Vec<String> = Vec::new();
     // the population's elite layer plays as field strategies
     let profile = if c.population == "crowd" { None } else { Some(Profile::load(&c.population).unwrap_or_else(|e| panic!("{e}"))) };
@@ -336,8 +373,15 @@ fn main() {
     }
     w.finish();
 
-    // places among all teams on the map (competition ranking by score)
-    let place = |t: usize| 1 + w.teams.iter().filter(|o| o.score > w.teams[t].score).count();
+    let order = ranked_seats(&w.teams.iter().map(|t| t.score).collect::<Vec<_>>(), c.map_seed);
+    let mut places = vec![0; c.teams];
+    for (i, &t) in order.iter().enumerate() {
+        places[t] = if !c.player_table && i > 0 && w.teams[order[i - 1]].score == w.teams[t].score {
+            places[order[i - 1]]
+        } else {
+            i + 1
+        };
+    }
     let counters = |t: usize| {
         let x = &w.teams[t];
         json!({
@@ -347,7 +391,7 @@ fn main() {
             "successful_hits": x.hits, "damage_dealt": x.damage_dealt, "damage_received": x.damage_received,
             "damage_other": x.damage_other, "trap_hits": x.trap_hits, "ball_hits": x.ball_hits,
             "ball_deaths": x.ball_deaths, "expeditions": x.expedition,
-            "rank": place(t), "tournament_points": tournament_points(place(t)),
+            "rank": places[t], "tournament_points": tournament_points(places[t]),
         })
     };
     // Post-match only. A team's spawn turn identifies one expedition.
@@ -388,6 +432,9 @@ fn main() {
             }
             v["seat"] = json!(i);
             v["strategy"] = json!(names[i]);
+            if c.player_table {
+                v["player_id"] = json!(player_id(i, k, c.rotation));
+            }
             v["submitted_orders"] = json!(stats[i].submitted);
             v["invalid_orders"] = json!(stats[i].rejected);
             v["invalid_commands"] = json!(stats[i].invalid);
@@ -404,6 +451,9 @@ fn main() {
             let mut v = counters(i);
             v["team"] = json!(i);
             v["strategy"] = json!(field_names[i - k]);
+            if c.player_table {
+                v["player_id"] = json!(player_id(i, k, c.rotation));
+            }
             v
         })
         .collect();
@@ -473,5 +523,60 @@ fn main() {
     if c.dump_field {
         out["all_teams"] = (0..c.teams).map(counters).collect::<Vec<_>>().into();
     }
+    if c.player_table {
+        let mut models = names.clone();
+        models.extend(field_names);
+        models.resize(c.teams, "crowd".to_owned());
+        if let Field::Rivals(pop) = &field {
+            for rival in &pop.rivals {
+                models[rival.team] = format!("{:?}", rival.kind);
+            }
+        }
+        let mut players = Vec::with_capacity(c.teams);
+        for i in order {
+            let id = player_id(i, k, c.rotation);
+            let mut row = if i < k { out["seats"][i].clone() } else { counters(i) };
+            row["seat"] = json!(i);
+            row["player_id"] = json!(id);
+            row["player"] = json!(format!("P{id:03} · {}", models[i]));
+            row["strategy"] = json!(models[i]);
+            row["source"] = json!(if i < k { "lineup" } else if i < strategies { "field" } else { "population" });
+            players.push(row);
+        }
+        out["players"] = Value::Array(players);
+        out["speed"] = json!(p.speed);
+        out["unreliable"]["rank"] = json!("unique places, tied scores ordered by seeded seat lottery; server tie-break unknown");
+    }
     println!("{out}");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn identity_rotates_and_each_player_gets_a_place() {
+        let ids = |r| (0..6).map(|i| player_id(i, 4, r)).collect::<Vec<_>>();
+        assert_eq!(ids(0), [1, 2, 3, 4, 5, 6]);
+        assert_eq!(ids(2), [3, 4, 1, 2, 5, 6]);
+        assert_eq!(ids(6), ids(2));
+        assert_eq!(player_id(0, 0, 0), 1);
+        let scores = [8, 8, 10, 8, 3, 9];
+        let order = ranked_seats(&scores, 25);
+        assert_eq!(order, ranked_seats(&scores, 25));
+        assert_eq!(order.iter().map(|&i| scores[i]).collect::<Vec<_>>(), [10, 9, 8, 8, 8, 3]);
+        let mut sorted = order;
+        sorted.sort_unstable();
+        assert_eq!(sorted, [0, 1, 2, 3, 4, 5]);
+    }
+
+    #[test]
+    fn isolated_speed_scenario() {
+        let c = Config { engine: "test-server-7x8".into(), ..Config::default() };
+        let before = params(&c);
+        let after = params(&Config { speed: Some(8), ..c });
+        assert_eq!((before.speed, after.speed), (5,8));
+        assert_eq!((after.squad_size, after.immunity_turns), (7,8));
+        assert_eq!(before.dash_range, after.dash_range);
+    }
 }

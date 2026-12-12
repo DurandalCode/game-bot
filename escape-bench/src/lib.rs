@@ -49,6 +49,7 @@ mod customs_v21;
 mod customs_v22;
 mod customs_v23;
 mod customs_v24;
+mod customs_v25;
 mod customs_finish24;
 mod customs_survival24;
 pub mod rivals;

@@ -1,0 +1,3 @@
+strategy,n,tournament_points,tournament_points_median,tournament_points_q25,score,score_median,score_q25,kills,deaths,recalled,lost,penalties,distance,top10,top20,invalid_orders,submitted_orders,invalid_share
+customs24,10,93.4,79.0,60.75,126.5,128.5,117.5,166.7,68.3,23.6,91.9,40.2,15954.8,10,10,0,8359,0.0
+m25-128,10,104.2,114.0,89.0,128,127.0,126.0,171.1,75.2,24,99.2,43.1,15535.4,10,10,0,8310,0.0

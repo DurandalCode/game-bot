@@ -1,0 +1,3 @@
+player_id,player,n,total,tournament_points,tournament_points_median,tournament_points_q25,score,score_median,score_q25,kills,deaths,recalled,lost,penalties,distance,top10,top20,invalid_orders,submitted_orders,invalid_share
+2,P002 · customs25,20,2098,104.9,114.0,58.0,126.75,125.0,116.0,172.85,78.9,25.75,104.65,46.1,20580.3,20,20,0,16530,0.0
+1,P001 · customs24,20,1534,76.7,69.0,50.0,120.9,120.0,113.75,166.35,80.85,26.8,107.65,45.45,20882.3,19,20,0,16495,0.0

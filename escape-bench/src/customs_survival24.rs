@@ -9,7 +9,7 @@ use std::collections::HashSet;
 
 /// Require a clear segment through known floor. The moving mouse's origin
 /// will be vacated. Walls and intervening mice can screen the destination.
-fn clear(mut p: P2, q: P2, open: impl Fn(P2) -> bool) -> bool {
+pub(crate) fn clear(mut p: P2, q: P2, open: impl Fn(P2) -> bool) -> bool {
     let (x, y) = (q[0] - p[0], q[1] - p[1]);
     let (sx, sy) = (x.signum(), y.signum());
     let (nx, ny) = (x.abs(), y.abs());

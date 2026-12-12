@@ -108,6 +108,10 @@ impl Surveyor {
         Self::frozen_customs(Controller::FrozenCustoms(Box::new(CustomsV2::customs24())))
     }
 
+    pub fn customs25() -> Self {
+        Self::frozen_customs(Controller::FrozenCustoms(Box::new(CustomsV2::customs25())))
+    }
+
     fn frozen_customs(policy: Controller) -> Self {
         Self {
             session: Mutex::new(Session {
@@ -422,6 +426,7 @@ mod tests {
             Surveyor::customs22(),
             Surveyor::customs23(),
             Surveyor::customs24(),
+            Surveyor::customs25(),
         ] {
             check_customs_frames(policy);
         }
@@ -473,7 +478,12 @@ mod tests {
 
     #[test]
     fn frozen_customs_reset_and_check_personal_attack_and_team_recall() {
-        for p in [Surveyor::customs22(), Surveyor::customs23(), Surveyor::customs24()] {
+        for p in [
+            Surveyor::customs22(),
+            Surveyor::customs23(),
+            Surveyor::customs24(),
+            Surveyor::customs25(),
+        ] {
             check_frozen_customs(p);
         }
     }

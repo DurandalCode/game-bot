@@ -10,7 +10,7 @@ fn usage() -> ! {
   escape shadow [--params P.json|--profile NAME] JOURNAL.jsonl[.gz]...   replay accepted turns,
                 compare per mouse (bot journal, {{arena, command}} rows, or a raw request log);
                 default profile test-server
-  escape profile NAME                       print a profile as JSON (local-123, test-server, test-server-911, test-server-v2, test-server-7x8)
+  escape profile NAME                       print a profile as JSON (local-123, test-server, test-server-911, test-server-v2, test-server-7x8, test-server-7x8-speed8)
   escape map    [--profile NAME] [--seed N] [--window X,Y,W,H]   generated map: stats and an ASCII window
   escape play   [--params P.json] [--seed N] [--turns N] [--policies collector,raider,...] [--out DIR]
   escape league [--params P.json] [--seeds A..B] [--turns N] --policies a,b,...   (parallel matches)"

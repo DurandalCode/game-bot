@@ -46,13 +46,14 @@ pub const EXPERIMENTS: &[&str] = &[
 ];
 
 /// Names accepted by `Bot::by_name`.
-pub const NAMES: [&str; 80] = [
+pub const NAMES: [&str; 81] = [
     "tide-open", "tide-route310", "tide-open310", "tide-medic", "tide-shelter",
     "tide-trace", "tide-window", "tide-guide", "tide-screen", "tide-guard", "tide-near",
     "tide-ferry", "tide-late", "tide-orbit", "tide-freight", "tide-flow",
     "tide-cure", "tide-phase", "tide-peek", "tide-prism",
     "tide-relay", "tide-salvage", "tide-gate", "switch24", "tide-route", "tide-supply", "tide-early", "tide-cash", "tide-finale",
     "tide-weak", "tide-paid", "tide-bank", "atlas-raid", "atlas-rescue",
+    "customs25",
     "customs24",
     "finish24", "cover24", "pivot24", "flank24", "joint24",
     "customs23",
@@ -114,6 +115,10 @@ impl Bot {
             "economist-pvp" => Some(Bot::Checkpoint(
                 Variant::Customs21, Box::new(Economist::pvp_control()),
             )),
+            n if n.starts_with("m25-") => Some(Bot::Checkpoint(
+                Variant::Customs21,
+                Box::new(CustomsV2::trial25(n)?),
+            )),
             "courier" => Some(Bot::Courier(Box::default())),
             "courier2" => Some(Bot::Courier2(Box::default())),
             "customs2" => cp(Variant::Customs2),
@@ -126,6 +131,7 @@ impl Bot {
             "finish24" | "cover24" | "pivot24" | "flank24" | "joint24" =>
                 Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::trial24(name)?))),
             "customs24" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs24()))),
+            "customs25" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs25()))),
             "customs23" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs23()))),
             "customs22" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs22()))),
             "evade22" | "support22" | "immune22" | "experiment-50" | "all22" =>
