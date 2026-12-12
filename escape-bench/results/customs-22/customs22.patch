@@ -1,0 +1,510 @@
+diff --git a/bot/src/main.rs b/bot/src/main.rs
+index bb123db..1db078a 100644
+--- a/bot/src/main.rs
++++ b/bot/src/main.rs
+@@ -23,7 +23,7 @@ use std::sync::{Arc, Condvar, Mutex};
+ use std::time::Duration;
+
+ const USAGE: &str = "usage: game-bot-harness run --data DIR [--env-file FILE] [--api-file FILE] [--arena URL] [--match-id ID] [--contract live|datsescape]
+-  [--token-env VAR] [--policy snake|fixed|escape|surveyor|pack|ring|customs2|customs21|courier|courier2|convoy|convoy-fast|convoy-pulse|convoy-raid|convoy-wave] [--strategy-file FILE] [--control-port N] [--no-control] [--analyst] [--review-every N]
++  [--token-env VAR] [--policy snake|fixed|escape|surveyor|pack|ring|customs2|customs21|customs22|courier|courier2|convoy|convoy-fast|convoy-pulse|convoy-raid|convoy-wave] [--strategy-file FILE] [--control-port N] [--no-control] [--analyst] [--review-every N]
+   [--review-timeout-s S] [--depth N] [--width N] [--budget-ms MS] [--workers N] [--send-margin-ms MS]
+   [--seed N] [--turns N]
+ Test-only faults: GAME_BOT_HARNESS_FAULT=planner_fail@T,crash_after_send@T,stop_before_report";
+@@ -234,7 +234,7 @@ fn run() -> Result<ExitCode, String> {
+     let convoy = Style::named(&args.policy);
+     let squad_policy = convoy.is_some() || matches!(
+         args.policy.as_str(),
+-        "surveyor" | "pack" | "ring" | "customs2" | "customs21" | "courier" | "courier2"
++        "surveyor" | "pack" | "ring" | "customs2" | "customs21" | "customs22" | "courier" | "courier2"
+     );
+     if squad_policy && args.arena.starts_with("https://") && token.is_none() {
+         return Err(format!("set {token_env} before launching {} on the server", args.policy));
+@@ -284,6 +284,7 @@ fn run() -> Result<ExitCode, String> {
+                 "courier2" => Surveyor::courier2(),
+                 "customs2" => Surveyor::customs2(),
+                 "customs21" => Surveyor::customs21(),
++                "customs22" => Surveyor::customs22(),
+                 "ring" => Surveyor::ring(),
+                 "pack" => Surveyor::pack(),
+                 "surveyor" => Surveyor::default(),
+@@ -292,7 +293,7 @@ fn run() -> Result<ExitCode, String> {
+             let initial = policy.normalize_strategy(&initial)?;
+             (Box::new(policy), initial)
+         }
+-        other => return Err(format!("unknown policy {other}; use snake, fixed, escape, surveyor, pack, ring, customs2, customs21, courier, courier2 or a convoy policy")),
++        other => return Err(format!("unknown policy {other}; use snake, fixed, escape, surveyor, pack, ring, customs2, customs21, customs22, courier, courier2 or a convoy policy")),
+     };
+
+     let events = store::read_events(&paths.file(".jsonl")).map_err(|e| e.to_string())?;
+diff --git a/bot/src/surveyor.rs b/bot/src/surveyor.rs
+index 89b0c82..77dbc8f 100644
+--- a/bot/src/surveyor.rs
++++ b/bot/src/surveyor.rs
+@@ -32,6 +32,7 @@ enum Controller {
+     Pack(pack::Patrol),
+     Ring(pack::Patrol),
+     Customs(Box<CustomsV2>, Variant),
++    Customs22(Box<CustomsV2>),
+     Courier(Box<Courier>),
+     Courier2(Box<Courier2>),
+     Convoy(Box<Convoy>),
+@@ -79,6 +80,15 @@ impl Surveyor {
+         Self::customs(Variant::Customs21)
+     }
+
++    pub fn customs22() -> Self {
++        Self {
++            session: Mutex::new(Session {
++                policy: Controller::Customs22(Box::new(CustomsV2::customs22())),
++                last_frame: None,
++            }),
++        }
++    }
++
+     fn customs(variant: Variant) -> Self {
+         Self {
+             session: Mutex::new(Session {
+@@ -208,6 +218,7 @@ impl Policy for Surveyor {
+                     Controller::Convoy(p) => p.decide(&arena, size()?, remaining),
+                     Controller::Pack(p) => p.decide(&arena, remaining),
+                     Controller::Ring(p) => p.ring(&arena, size()),
++                    Controller::Customs22(p) => p.decide(&arena, size()),
+                     Controller::Customs(p, variant) => {
+                         if *variant == Variant::Customs21 {
+                             let genes = match strategy.get("genome") {
+@@ -348,7 +359,7 @@ mod tests {
+
+     #[test]
+     fn customs_accepts_live_size_and_repeated_frames() {
+-        for policy in [Surveyor::customs2(), Surveyor::customs21()] {
++        for policy in [Surveyor::customs2(), Surveyor::customs21(), Surveyor::customs22()] {
+             check_customs_frames(policy);
+         }
+     }
+@@ -374,6 +385,44 @@ mod tests {
+         );
+     }
+
++    #[test]
++    fn customs22_resets_and_checks_personal_attack_and_team_recall() {
++        let p = Surveyor::customs22();
++        assert!(p.normalize_strategy(&json!({"genome": Genome::default()})).is_err());
++        let config = p.normalize_strategy(&json!({})).unwrap();
++        let mut a = frame("one", 90);
++        a["size"] = json!([823, 823]);
++        a["enemy"] = json!([{"id":"e","position":[5,7],"facing":"up","hp":30,"seenBy":["m1"]}]);
++        let decide = |a: &Value| -> Value {
++            serde_json::from_str(&p.turn(a, &config).fallback).unwrap()
++        };
++        let hit = decide(&a);
++        assert_eq!(hit["mice"][0]["target"], "e");
++        a["enemy"][0]["immunityTurns"] = json!(1);
++        assert_eq!(decide(&a), hit);
++        a["roundId"] = json!("two");
++        a["turnNo"] = json!(1);
++        assert_eq!(decide(&a)["recall"], true);
++        a["turnNo"] = json!(2);
++        a["enemy"][0]["immunityTurns"] = json!(0);
++        a["enemy"][0]["seenBy"] = json!(["m2"]);
++        assert_eq!(decide(&a)["recall"], true);
++        a["turnNo"] = json!(3);
++        a["enemy"][0]["seenBy"] = json!(["m1"]);
++        a["mice"][0]["dashCooldown"] = json!(1);
++        assert_eq!(decide(&a)["recall"], true);
++        a["enemy"] = json!([]);
++        for n in 2..=7 {
++            a["turnNo"] = json!(n + 2);
++            a["mice"].as_array_mut().unwrap().push(json!({
++                "id":format!("m{n}"),"position":[n+10,9],"facing":"up","hp":100,"speed":5
++            }));
++            let cmd = decide(&a);
++            assert_eq!(cmd["recall"] == true, n == 2);
++            assert_eq!(cmd["mice"].as_array().unwrap().len(), if n == 2 { 0 } else { n });
++        }
++    }
++
+     #[test]
+     fn genome_is_opt_in_for_customs21_and_applies_on_the_next_frame() {
+         let policy = Surveyor::customs21();
+diff --git a/bot/tests/customs_replay.rs b/bot/tests/customs_replay.rs
+index 953cdc5..b93049b 100644
+--- a/bot/tests/customs_replay.rs
++++ b/bot/tests/customs_replay.rs
+@@ -26,6 +26,12 @@ fn customs21_replay() {
+     }
+ }
+
++#[test]
++#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
++fn customs22_replay() {
++    replay(Surveyor::customs22(), json!({}));
++}
++
+ fn replay(policy: Surveyor, strategy: Value) {
+     let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
+     let config = policy.normalize_strategy(&strategy).unwrap();
+@@ -34,6 +40,9 @@ fn replay(policy: Surveyor, strategy: Value) {
+     let mut attacks = 0;
+     let mut recalls = 0;
+     let mut orders = 0;
++    let mut fingerprint = 0xcbf29ce484222325u64;
++    let mut start_round = std::env::var("ESCAPE_START_ROUND").ok();
++    let stop = std::env::var("ESCAPE_STOP_BEFORE_ROUND").ok();
+     let mut stream = BufReader::new(file);
+     let mut line = String::new();
+     loop {
+@@ -46,12 +55,27 @@ fn replay(policy: Surveyor, strategy: Value) {
+             continue;
+         }
+         let a = &record["observation"];
++        if stop.is_some() && stop.as_deref() == a["roundId"].as_str() {
++            break;
++        }
++        if start_round.is_some() {
++            if start_round.as_deref() != a["roundId"].as_str() {
++                continue;
++            }
++            start_round = None;
++        }
+         if a["size"] != json!([823, 823]) {
+             continue;
+         }
+         let start = Instant::now();
+         let cmd = policy.turn(a, &config);
+         elapsed.push(start.elapsed().as_micros());
++        let repeated = policy.turn(a, &config);
++        assert_eq!(cmd.should_submit, repeated.should_submit);
++        assert_eq!(cmd.fallback, repeated.fallback);
++        for b in cmd.fallback.bytes().chain([u8::from(cmd.should_submit)]) {
++            fingerprint = (fingerprint ^ u64::from(b)).wrapping_mul(0x100000001b3);
++        }
+         rounds.insert(a["roundId"].as_str().unwrap().to_owned());
+         let Some(mice) = a["mice"].as_array().filter(|v| !v.is_empty()) else {
+             assert!(!cmd.should_submit);
+@@ -134,6 +158,7 @@ fn replay(policy: Surveyor, strategy: Value) {
+         }
+     }
+     assert!(orders > 0 && attacks > 0);
++    println!("fnv1a64={fingerprint:016x}");
+     elapsed.sort_unstable();
+     println!("rounds={} frames={} orders={orders} attacks={attacks} recalls={recalls} p99_us={} max_us={}",rounds.len(),elapsed.len(),elapsed[elapsed.len()*99/100],elapsed.last().unwrap());
+ }
+diff --git a/escape-bench/src/bin/arena.rs b/escape-bench/src/bin/arena.rs
+index 5ac0cc8..8d5b45c 100644
+--- a/escape-bench/src/bin/arena.rs
++++ b/escape-bench/src/bin/arena.rs
+@@ -161,6 +161,8 @@ fn params(c: &Config) -> Params {
+ #[derive(Default, Clone)]
+ struct SeatStats {
+     invalid: u32,
++    submitted: u32,
++    rejected: u32,
+     active_turns: u32,
+     encounters: u32,
+ }
+@@ -294,6 +296,8 @@ fn main() {
+             let order = bots[i].decide(&a, p.turns - w.turn, p.map_size);
+             if !order.mice.is_empty() || order.recall {
+                 let (reply, cmd) = w.submit(i, &Command { mice: order.mice, recall: order.recall, ..Default::default() });
++                stats[i].submitted += 1;
++                stats[i].rejected += u32::from(!reply.errors.is_empty());
+                 stats[i].invalid += reply.errors.len() as u32;
+                 cmds[i] = cmd;
+             }
+@@ -310,6 +314,9 @@ fn main() {
+         }
+         w.step(&cmds);
+         for (i, s) in stats.iter_mut().enumerate() {
++            if cmds[i].is_some() && w.teams[i].last_moves.iter().any(|r| r.reason == "invalid") {
++                s.rejected += 1;
++            }
+             s.invalid += w.teams[i].last_moves.iter().filter(|r| r.reason == "invalid").count() as u32;
+         }
+     }
+@@ -334,6 +341,8 @@ fn main() {
+             let mut v = counters(i);
+             v["seat"] = json!(i);
+             v["strategy"] = json!(names[i]);
++            v["submitted_orders"] = json!(stats[i].submitted);
++            v["invalid_orders"] = json!(stats[i].rejected);
+             v["invalid_commands"] = json!(stats[i].invalid);
+             v["active_turns"] = json!(stats[i].active_turns);
+             v["encounters"] = json!(stats[i].encounters);
+diff --git a/escape-bench/src/customs_v2.rs b/escape-bench/src/customs_v2.rs
+index 09bafb0..20d5bcb 100644
+--- a/escape-bench/src/customs_v2.rs
++++ b/escape-bench/src/customs_v2.rs
+@@ -61,6 +61,12 @@ impl CustomsV2 {
+         }
+     }
+
++    pub(crate) fn with_tactics(genes: Genome, tactics: crate::customs_v22::Tactics) -> Self {
++        let mut bot = Self::with_genome(genes);
++        bot.watch.tactics = tactics;
++        bot
++    }
++
+     pub fn genome(&self) -> Genome {
+         self.watch.genes
+     }
+@@ -94,6 +100,7 @@ pub(crate) struct Watch {
+     round: Option<String>,
+     pub(crate) variant: Variant,
+     pub(crate) genes: Genome,
++    pub(crate) tactics: crate::customs_v22::Tactics,
+     pub(crate) floor: crate::customs_v21::FloorMemory,
+     // Each 8 x 8 sector stores (weight, last update). Quiet sectors expire.
+     traffic: HashMap<P2, (u32, u32)>,
+@@ -113,6 +120,7 @@ impl Watch {
+             *self = Self {
+                 round: Some(a.round_id.clone()),
+                 genes: self.genes,
++                tactics: self.tactics,
+                 ..Default::default()
+             };
+         }
+@@ -274,6 +282,12 @@ impl Watch {
+ }
+
+ impl Aim {
++    pub(crate) fn setup(self, q: P2, prev: P2, cells: &HashSet<P2>, busy: &HashSet<P2>) -> u32 {
++        self.facing.map_or(0, |facing| {
++            crate::customs_v22::setup(q, prev, self.position, facing, cells, busy)
++        })
++    }
++
+     pub(crate) fn bonus(self, q: P2, prev: P2, genes: &Genome) -> u32 {
+         let d = dist(q, self.position);
+         let Some(facing) = self.facing else {
+diff --git a/escape-bench/src/lib.rs b/escape-bench/src/lib.rs
+index 890900a..cc997cf 100644
+--- a/escape-bench/src/lib.rs
++++ b/escape-bench/src/lib.rs
+@@ -43,5 +43,6 @@ pub mod hybrid;
+ pub mod customs_genome;
+ pub mod customs_v2;
+ mod customs_v21;
++mod customs_v22;
+ pub mod rivals;
+ pub mod lineup;
+diff --git a/escape-bench/src/lineup.rs b/escape-bench/src/lineup.rs
+index c1b9be7..b9c9a04 100644
+--- a/escape-bench/src/lineup.rs
++++ b/escape-bench/src/lineup.rs
+@@ -26,7 +26,8 @@ pub enum Bot {
+ }
+
+ /// Names accepted by `Bot::by_name`.
+-pub const NAMES: [&str; 24] = [
++pub const NAMES: [&str; 30] = [
++    "customs22", "evade22", "support22", "immune22", "experiment-50", "all22",
+     "convoy", "convoy-fast", "convoy-pulse", "convoy-raid", "convoy-wave",
+     "courier", "courier2",
+     "customs2", "core21", "lead21", "guard21", "customs21", "pursuit", "traffic", "pack", "ring", "split", "adaptive", "rush",
+@@ -48,6 +49,9 @@ impl Bot {
+             "lead21" => cp(Variant::Lead21),
+             "guard21" => cp(Variant::Guard21),
+             "customs21" => cp(Variant::Customs21),
++            "customs22" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs22()))),
++            "evade22" | "support22" | "immune22" | "experiment-50" | "all22" =>
++                Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::trial(name)?))),
+             "pursuit" => cp(Variant::Pursuit),
+             "traffic" => cp(Variant::Traffic),
+             "pack" => hy(Mode::Pack),
+diff --git a/escape-bench/src/pack.rs b/escape-bench/src/pack.rs
+index fec7988..5e818fd 100644
+--- a/escape-bench/src/pack.rs
++++ b/escape-bench/src/pack.rs
+@@ -137,6 +137,7 @@ impl Patrol {
+             .copied()
+             .filter(|q| !self.spawn.contains(q))
+             .collect();
++        let tactics = watch.as_deref().map(|w| w.tactics).unwrap_or_default();
+         let genes = watch.as_deref().map(|w| w.genes).unwrap_or_default();
+         if fight {
+             if let Some((w, (center, radius))) = watch
+@@ -187,7 +188,7 @@ impl Patrol {
+             let aim = watch
+                 .as_deref()
+                 .and_then(|w| w.aim(m, a.turn_no, assignments.get(&m.id).copied()));
+-            let evade = m.hp <= genes.evade_hp as i32
++            let evade = (m.hp <= genes.evade_hp as i32 || (tactics.evade && m.immunity_turns == 0))
+                 && m.dash_cooldown > 0
+                 && watch.as_deref().is_some_and(|w| w.variant.upgraded());
+             let avoid = self.yield_cell.get(&m.id).map(|v| v.0);
+@@ -208,7 +209,14 @@ impl Patrol {
+                     } else {
+                         span.saturating_sub(18) * 20
+                     };
+-                    let bonus = aim.map_or(0, |goal| goal.bonus(q, parent[&q], &genes));
++                    let bonus = aim.map_or(0, |goal| {
++                        goal.bonus(q, parent[&q], &genes)
++                            + if tactics.support && m.dash_cooldown <= 1 {
++                                goal.setup(q, parent[&q], &cells, &busy)
++                            } else {
++                                0
++                            }
++                    });
+                     let penalty = penalty
+                         + if evade {
+                             crate::customs_v21::exposure(&a.enemy, m.hp, q, parent[&q])
+diff --git a/escape-bench/src/customs_v22.rs b/escape-bench/src/customs_v22.rs
+new file mode 100644
+index 0000000..b175016
+--- /dev/null
++++ b/escape-bench/src/customs_v22.rs
+@@ -0,0 +1,153 @@
++//! Opt-in Customs 2.2 experiments. No World state or opponent observations.
++use crate::{api::P2, customs_genome::Genome, customs_v2::CustomsV2, model::Dir};
++use std::collections::HashSet;
++
++#[derive(Clone, Copy, Default)]
++pub(crate) struct Tactics {
++    pub evade: bool,
++    pub support: bool,
++}
++
++fn experiment_50() -> Genome {
++    Genome {
++        chase_hp: 70,
++        stand_off: 2,
++        traffic_weight: 24,
++        floor_turns: 24,
++        immune_min_damage: 50,
++        ..Genome::default()
++    }
++}
++
++impl CustomsV2 {
++    pub fn customs22() -> Self {
++        Self::with_tactics(
++            experiment_50(),
++            Tactics {
++                support: true,
++                ..Default::default()
++            },
++        )
++    }
++
++    pub(crate) fn trial(name: &str) -> Option<Self> {
++        let mut genes = Genome::default();
++        let mut tactics = Tactics::default();
++        match name {
++            "evade22" => tactics.evade = true,
++            "support22" => tactics.support = true,
++            "immune22" => genes.immune_min_damage = 50,
++            "experiment-50" => genes = experiment_50(),
++            "all22" => {
++                tactics = Tactics {
++                    evade: true,
++                    support: true,
++                };
++                genes.immune_min_damage = 50;
++            }
++            _ => return None,
++        }
++        Some(Self::with_tactics(genes, tactics))
++    }
++}
++
++/// A helper's last step determines the next dash direction. Prefer a
++/// reachable, unoccupied landing behind the predicted target. This does
++/// not authorize a dash: personal visibility is checked on the next frame.
++pub(crate) fn setup(
++    q: P2,
++    prev: P2,
++    target: P2,
++    facing: Dir,
++    cells: &HashSet<P2>,
++    busy: &HashSet<P2>,
++) -> u32 {
++    let step = (q[0] - prev[0], q[1] - prev[1]);
++    let end = [target[0] - step.0, target[1] - step.1];
++    let (x, y) = (end[0] - q[0], end[1] - q[1]);
++    if x * step.0 + y * step.1 < 0
++        || x.abs() + y.abs() > 8
++        || !cells.contains(&end)
++        || busy.contains(&end)
++    {
++        return 0;
++    }
++    if facing.delta() == step {
++        700
++    } else {
++        360
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::api::{Arena, MouseDto};
++
++    #[test]
++    fn experiment_matches_saved_genome() {
++        let data: serde_json::Value = serde_json::from_str(include_str!(
++            "../results/customs-genome/balance-7x8/experiment-50.json"
++        ))
++        .unwrap();
++        let bot = CustomsV2::trial("experiment-50").unwrap();
++        assert_eq!(serde_json::to_value(bot.genome()).unwrap(), data["genome"]);
++    }
++
++    #[test]
++    fn helper_requires_a_forward_free_landing() {
++        let bonus = |target, busy: &HashSet<P2>| {
++            setup(
++                [2, 0],
++                [1, 0],
++                target,
++                Dir::Right,
++                &HashSet::from([[4, 0], [0, 0], [14, 0]]),
++                busy,
++            )
++        };
++        assert_eq!(bonus([5, 0], &HashSet::new()), 700);
++        assert_eq!(bonus([5, 0], &HashSet::from([[4, 0]])), 0);
++        assert_eq!(bonus([1, 0], &HashSet::new()), 0);
++        assert_eq!(bonus([15, 0], &HashSet::new()), 0);
++        assert_eq!(bonus([6, 0], &HashSet::new()), 0);
++    }
++
++    #[test]
++    fn immune_trial_keeps_lethal_dash_and_resets_round_memory() {
++        let mut a = Arena {
++            round_id: "a".into(),
++            turn_no: 30,
++            mice: vec![MouseDto {
++                id: "m".into(),
++                hp: 100,
++                position: [410, 18],
++                facing: "right".into(),
++                immunity_turns: 4,
++                ..Default::default()
++            }],
++            enemy: vec![MouseDto {
++                id: "e".into(),
++                hp: 100,
++                position: [414, 18],
++                facing: "left".into(),
++                seen_by: Some(vec!["m".into()]),
++                ..Default::default()
++            }],
++            cells: (409..418).map(|x| [x, 18]).collect(),
++            ..Default::default()
++        };
++        let mut bot = CustomsV2::trial("immune22").unwrap();
++        assert!(bot.decide(&a, Some([823; 2])).recall);
++        a.enemy[0].hp = 20;
++        a.turn_no += 1;
++        assert_eq!(
++            bot.decide(&a, Some([823; 2])).mice[0].target.as_deref(),
++            Some("e")
++        );
++        a.round_id = "b".into();
++        a.turn_no = 1;
++        a.enemy[0].hp = 100;
++        assert!(bot.decide(&a, Some([823; 2])).recall);
++    }
++}

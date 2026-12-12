@@ -32,6 +32,7 @@ enum Controller {
     Pack(pack::Patrol),
     Ring(pack::Patrol),
     Customs(Box<CustomsV2>, Variant),
+    Customs22(Box<CustomsV2>),
     Courier(Box<Courier>),
     Courier2(Box<Courier2>),
     Convoy(Box<Convoy>),
@@ -77,6 +78,15 @@ impl Surveyor {
 
     pub fn customs21() -> Self {
         Self::customs(Variant::Customs21)
+    }
+
+    pub fn customs22() -> Self {
+        Self {
+            session: Mutex::new(Session {
+                policy: Controller::Customs22(Box::new(CustomsV2::customs22())),
+                last_frame: None,
+            }),
+        }
     }
 
     fn customs(variant: Variant) -> Self {
@@ -208,6 +218,7 @@ impl Policy for Surveyor {
                     Controller::Convoy(p) => p.decide(&arena, size()?, remaining),
                     Controller::Pack(p) => p.decide(&arena, remaining),
                     Controller::Ring(p) => p.ring(&arena, size()),
+                    Controller::Customs22(p) => p.decide(&arena, size()),
                     Controller::Customs(p, variant) => {
                         if *variant == Variant::Customs21 {
                             let genes = match strategy.get("genome") {
@@ -348,7 +359,7 @@ mod tests {
 
     #[test]
     fn customs_accepts_live_size_and_repeated_frames() {
-        for policy in [Surveyor::customs2(), Surveyor::customs21()] {
+        for policy in [Surveyor::customs2(), Surveyor::customs21(), Surveyor::customs22()] {
             check_customs_frames(policy);
         }
     }
@@ -372,6 +383,44 @@ mod tests {
                 .turn(&json!({"roundId":"new","turnNo":1}), &config)
                 .should_submit
         );
+    }
+
+    #[test]
+    fn customs22_resets_and_checks_personal_attack_and_team_recall() {
+        let p = Surveyor::customs22();
+        assert!(p.normalize_strategy(&json!({"genome": Genome::default()})).is_err());
+        let config = p.normalize_strategy(&json!({})).unwrap();
+        let mut a = frame("one", 90);
+        a["size"] = json!([823, 823]);
+        a["enemy"] = json!([{"id":"e","position":[5,7],"facing":"up","hp":30,"seenBy":["m1"]}]);
+        let decide = |a: &Value| -> Value {
+            serde_json::from_str(&p.turn(a, &config).fallback).unwrap()
+        };
+        let hit = decide(&a);
+        assert_eq!(hit["mice"][0]["target"], "e");
+        a["enemy"][0]["immunityTurns"] = json!(1);
+        assert_eq!(decide(&a), hit);
+        a["roundId"] = json!("two");
+        a["turnNo"] = json!(1);
+        assert_eq!(decide(&a)["recall"], true);
+        a["turnNo"] = json!(2);
+        a["enemy"][0]["immunityTurns"] = json!(0);
+        a["enemy"][0]["seenBy"] = json!(["m2"]);
+        assert_eq!(decide(&a)["recall"], true);
+        a["turnNo"] = json!(3);
+        a["enemy"][0]["seenBy"] = json!(["m1"]);
+        a["mice"][0]["dashCooldown"] = json!(1);
+        assert_eq!(decide(&a)["recall"], true);
+        a["enemy"] = json!([]);
+        for n in 2..=7 {
+            a["turnNo"] = json!(n + 2);
+            a["mice"].as_array_mut().unwrap().push(json!({
+                "id":format!("m{n}"),"position":[n+10,9],"facing":"up","hp":100,"speed":5
+            }));
+            let cmd = decide(&a);
+            assert_eq!(cmd["recall"] == true, n == 2);
+            assert_eq!(cmd["mice"].as_array().unwrap().len(), if n == 2 { 0 } else { n });
+        }
     }
 
     #[test]

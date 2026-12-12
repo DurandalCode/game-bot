@@ -26,7 +26,8 @@ pub enum Bot {
 }
 
 /// Names accepted by `Bot::by_name`.
-pub const NAMES: [&str; 24] = [
+pub const NAMES: [&str; 30] = [
+    "customs22", "evade22", "support22", "immune22", "experiment-50", "all22",
     "convoy", "convoy-fast", "convoy-pulse", "convoy-raid", "convoy-wave",
     "courier", "courier2",
     "customs2", "core21", "lead21", "guard21", "customs21", "pursuit", "traffic", "pack", "ring", "split", "adaptive", "rush",
@@ -48,6 +49,9 @@ impl Bot {
             "lead21" => cp(Variant::Lead21),
             "guard21" => cp(Variant::Guard21),
             "customs21" => cp(Variant::Customs21),
+            "customs22" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs22()))),
+            "evade22" | "support22" | "immune22" | "experiment-50" | "all22" =>
+                Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::trial(name)?))),
             "pursuit" => cp(Variant::Pursuit),
             "traffic" => cp(Variant::Traffic),
             "pack" => hy(Mode::Pack),

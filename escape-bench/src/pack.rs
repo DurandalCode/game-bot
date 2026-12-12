@@ -137,6 +137,7 @@ impl Patrol {
             .copied()
             .filter(|q| !self.spawn.contains(q))
             .collect();
+        let tactics = watch.as_deref().map(|w| w.tactics).unwrap_or_default();
         let genes = watch.as_deref().map(|w| w.genes).unwrap_or_default();
         if fight {
             if let Some((w, (center, radius))) = watch
@@ -187,7 +188,7 @@ impl Patrol {
             let aim = watch
                 .as_deref()
                 .and_then(|w| w.aim(m, a.turn_no, assignments.get(&m.id).copied()));
-            let evade = m.hp <= genes.evade_hp as i32
+            let evade = (m.hp <= genes.evade_hp as i32 || (tactics.evade && m.immunity_turns == 0))
                 && m.dash_cooldown > 0
                 && watch.as_deref().is_some_and(|w| w.variant.upgraded());
             let avoid = self.yield_cell.get(&m.id).map(|v| v.0);
@@ -208,7 +209,14 @@ impl Patrol {
                     } else {
                         span.saturating_sub(18) * 20
                     };
-                    let bonus = aim.map_or(0, |goal| goal.bonus(q, parent[&q], &genes));
+                    let bonus = aim.map_or(0, |goal| {
+                        goal.bonus(q, parent[&q], &genes)
+                            + if tactics.support && m.dash_cooldown <= 1 {
+                                goal.setup(q, parent[&q], &cells, &busy)
+                            } else {
+                                0
+                            }
+                    });
                     let penalty = penalty
                         + if evade {
                             crate::customs_v21::exposure(&a.enemy, m.hp, q, parent[&q])

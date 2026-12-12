@@ -26,6 +26,12 @@ fn customs21_replay() {
     }
 }
 
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn customs22_replay() {
+    replay(Surveyor::customs22(), json!({}));
+}
+
 fn replay(policy: Surveyor, strategy: Value) {
     let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
     let config = policy.normalize_strategy(&strategy).unwrap();
@@ -34,6 +40,9 @@ fn replay(policy: Surveyor, strategy: Value) {
     let mut attacks = 0;
     let mut recalls = 0;
     let mut orders = 0;
+    let mut fingerprint = 0xcbf29ce484222325u64;
+    let mut start_round = std::env::var("ESCAPE_START_ROUND").ok();
+    let stop = std::env::var("ESCAPE_STOP_BEFORE_ROUND").ok();
     let mut stream = BufReader::new(file);
     let mut line = String::new();
     loop {
@@ -46,12 +55,27 @@ fn replay(policy: Surveyor, strategy: Value) {
             continue;
         }
         let a = &record["observation"];
+        if stop.is_some() && stop.as_deref() == a["roundId"].as_str() {
+            break;
+        }
+        if start_round.is_some() {
+            if start_round.as_deref() != a["roundId"].as_str() {
+                continue;
+            }
+            start_round = None;
+        }
         if a["size"] != json!([823, 823]) {
             continue;
         }
         let start = Instant::now();
         let cmd = policy.turn(a, &config);
         elapsed.push(start.elapsed().as_micros());
+        let repeated = policy.turn(a, &config);
+        assert_eq!(cmd.should_submit, repeated.should_submit);
+        assert_eq!(cmd.fallback, repeated.fallback);
+        for b in cmd.fallback.bytes().chain([u8::from(cmd.should_submit)]) {
+            fingerprint = (fingerprint ^ u64::from(b)).wrapping_mul(0x100000001b3);
+        }
         rounds.insert(a["roundId"].as_str().unwrap().to_owned());
         let Some(mice) = a["mice"].as_array().filter(|v| !v.is_empty()) else {
             assert!(!cmd.should_submit);
@@ -134,6 +158,7 @@ fn replay(policy: Surveyor, strategy: Value) {
         }
     }
     assert!(orders > 0 && attacks > 0);
+    println!("fnv1a64={fingerprint:016x}");
     elapsed.sort_unstable();
     println!("rounds={} frames={} orders={orders} attacks={attacks} recalls={recalls} p99_us={} max_us={}",rounds.len(),elapsed.len(),elapsed[elapsed.len()*99/100],elapsed.last().unwrap());
 }

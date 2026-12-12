@@ -1,0 +1,4 @@
+strategy,n,tournament_points,tournament_points_median,tournament_points_q25,score,score_median,score_q25,kills,deaths,recalled,lost,penalties,distance,top10,top20,invalid_orders,submitted_orders,invalid_share
+customs21,90,49.533,39.0,34.25,111.067,112.0,103.25,154.378,81.956,27.4,109.356,43.311,15901.811,38,83,0,74083,0.0
+customs22,90,69.878,58.0,40.25,119.111,119.0,111.25,163.5,79.544,26.344,105.889,44.389,16002.878,67,90,0,74298,0.0
+experiment-50,90,61.722,44.0,39.25,117.389,117.0,110.0,160.267,77.956,26.156,104.111,42.878,16139.967,61,87,0,74400,0.0

@@ -61,6 +61,12 @@ impl CustomsV2 {
         }
     }
 
+    pub(crate) fn with_tactics(genes: Genome, tactics: crate::customs_v22::Tactics) -> Self {
+        let mut bot = Self::with_genome(genes);
+        bot.watch.tactics = tactics;
+        bot
+    }
+
     pub fn genome(&self) -> Genome {
         self.watch.genes
     }
@@ -94,6 +100,7 @@ pub(crate) struct Watch {
     round: Option<String>,
     pub(crate) variant: Variant,
     pub(crate) genes: Genome,
+    pub(crate) tactics: crate::customs_v22::Tactics,
     pub(crate) floor: crate::customs_v21::FloorMemory,
     // Each 8 x 8 sector stores (weight, last update). Quiet sectors expire.
     traffic: HashMap<P2, (u32, u32)>,
@@ -113,6 +120,7 @@ impl Watch {
             *self = Self {
                 round: Some(a.round_id.clone()),
                 genes: self.genes,
+                tactics: self.tactics,
                 ..Default::default()
             };
         }
@@ -274,6 +282,12 @@ impl Watch {
 }
 
 impl Aim {
+    pub(crate) fn setup(self, q: P2, prev: P2, cells: &HashSet<P2>, busy: &HashSet<P2>) -> u32 {
+        self.facing.map_or(0, |facing| {
+            crate::customs_v22::setup(q, prev, self.position, facing, cells, busy)
+        })
+    }
+
     pub(crate) fn bonus(self, q: P2, prev: P2, genes: &Genome) -> u32 {
         let d = dist(q, self.position);
         let Some(facing) = self.facing else {

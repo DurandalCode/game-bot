@@ -161,6 +161,8 @@ fn params(c: &Config) -> Params {
 #[derive(Default, Clone)]
 struct SeatStats {
     invalid: u32,
+    submitted: u32,
+    rejected: u32,
     active_turns: u32,
     encounters: u32,
 }
@@ -294,6 +296,8 @@ fn main() {
             let order = bots[i].decide(&a, p.turns - w.turn, p.map_size);
             if !order.mice.is_empty() || order.recall {
                 let (reply, cmd) = w.submit(i, &Command { mice: order.mice, recall: order.recall, ..Default::default() });
+                stats[i].submitted += 1;
+                stats[i].rejected += u32::from(!reply.errors.is_empty());
                 stats[i].invalid += reply.errors.len() as u32;
                 cmds[i] = cmd;
             }
@@ -310,6 +314,9 @@ fn main() {
         }
         w.step(&cmds);
         for (i, s) in stats.iter_mut().enumerate() {
+            if cmds[i].is_some() && w.teams[i].last_moves.iter().any(|r| r.reason == "invalid") {
+                s.rejected += 1;
+            }
             s.invalid += w.teams[i].last_moves.iter().filter(|r| r.reason == "invalid").count() as u32;
         }
     }
@@ -334,6 +341,8 @@ fn main() {
             let mut v = counters(i);
             v["seat"] = json!(i);
             v["strategy"] = json!(names[i]);
+            v["submitted_orders"] = json!(stats[i].submitted);
+            v["invalid_orders"] = json!(stats[i].rejected);
             v["invalid_commands"] = json!(stats[i].invalid);
             v["active_turns"] = json!(stats[i].active_turns);
             v["encounters"] = json!(stats[i].encounters);
