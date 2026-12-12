@@ -32,6 +32,18 @@ fn customs22_replay() {
     replay(Surveyor::customs22(), json!({}));
 }
 
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn customs23_replay() {
+    replay(Surveyor::customs23(), json!({}));
+}
+
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn customs24_replay() {
+    replay(Surveyor::customs24(), json!({}));
+}
+
 fn replay(policy: Surveyor, strategy: Value) {
     let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
     let config = policy.normalize_strategy(&strategy).unwrap();

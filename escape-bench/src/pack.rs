@@ -137,6 +137,8 @@ impl Patrol {
             .copied()
             .filter(|q| !self.spawn.contains(q))
             .collect();
+        let experiment = watch.as_deref().map(|w| w.opts24).unwrap_or_default();
+        let opts = watch.as_deref().map(|w| w.opts23).unwrap_or_default();
         let tactics = watch.as_deref().map(|w| w.tactics).unwrap_or_default();
         let genes = watch.as_deref().map(|w| w.genes).unwrap_or_default();
         if fight {
@@ -157,7 +159,13 @@ impl Patrol {
                 if !w.variant.guard() {
                     combat.risk_percent = 0;
                 }
-                crate::hunt::engage_with(a, &mut c, false, &cells, Some(&extra), Some(&combat));
+                if experiment.finish {
+                    crate::customs_finish24::engage(a, &mut c, &cells, &extra, &combat);
+                } else {
+                    crate::hunt::engage_timed(
+                        a, &mut c, false, &cells, Some(&extra), Some(&combat), opts.tempo,
+                    );
+                }
             } else {
                 engage_on(a, &mut c, false, &cells);
             }
@@ -185,10 +193,22 @@ impl Patrol {
             if c.mice.iter().any(|cmd| cmd.id == m.id) {
                 continue;
             }
+            if experiment.pivot {
+                if let Some(dir) = crate::customs_v24::pivot(a, m, &cells, &busy) {
+                    c.mice.push(MouseCmd {
+                        id: m.id.clone(),
+                        facing: Some(dir.name().into()),
+                        ..Default::default()
+                    });
+                    continue;
+                }
+            }
             let aim = watch
                 .as_deref()
                 .and_then(|w| w.aim(m, a.turn_no, assignments.get(&m.id).copied()));
-            let evade = (m.hp <= genes.evade_hp as i32 || (tactics.evade && m.immunity_turns == 0))
+            let approach = opts.approach && m.dash_cooldown <= 1 && !assignments.contains_key(&m.id);
+            let evade = ((opts.recover && m.dash_cooldown > 1 && m.hp <= 70)
+                || m.hp <= genes.evade_hp as i32 || (tactics.evade && m.immunity_turns == 0))
                 && m.dash_cooldown > 0
                 && watch.as_deref().is_some_and(|w| w.variant.upgraded());
             let avoid = self.yield_cell.get(&m.id).map(|v| v.0);
@@ -217,13 +237,27 @@ impl Patrol {
                                 0
                             }
                     });
+                    let bonus = if approach {
+                        bonus + crate::customs_v23::approach(a, q, parent[&q], &cells, &busy)
+                    } else {
+                        bonus
+                    };
                     let penalty = penalty
                         + if evade {
                             crate::customs_v21::exposure(&a.enemy, m.hp, q, parent[&q])
                         } else {
                             0
                         };
-                    best = best.max(((10000 + age * 8 + d + bonus).saturating_sub(penalty), q));
+                    let mut score = (10000 + age * 8 + d + bonus).saturating_sub(penalty);
+                    if experiment.cover {
+                        score = score.saturating_add_signed(crate::customs_survival24::bonus(
+                            a, m, q, parent[&q], &cells, &busy,
+                        ));
+                    }
+                    if experiment.flank && m.dash_cooldown <= 1 {
+                        score += crate::customs_v24::flank(a, q, parent[&q], &cells, &busy);
+                    }
+                    best = best.max((score, q));
                 }
                 if d >= m.speed {
                     continue;

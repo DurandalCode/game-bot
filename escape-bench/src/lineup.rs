@@ -26,7 +26,11 @@ pub enum Bot {
 }
 
 /// Names accepted by `Bot::by_name`.
-pub const NAMES: [&str; 30] = [
+pub const NAMES: [&str; 41] = [
+    "customs24",
+    "finish24", "cover24", "pivot24", "flank24", "joint24",
+    "customs23",
+    "tempo23", "recover23", "approach23", "all23",
     "customs22", "evade22", "support22", "immune22", "experiment-50", "all22",
     "convoy", "convoy-fast", "convoy-pulse", "convoy-raid", "convoy-wave",
     "courier", "courier2",
@@ -49,6 +53,12 @@ impl Bot {
             "lead21" => cp(Variant::Lead21),
             "guard21" => cp(Variant::Guard21),
             "customs21" => cp(Variant::Customs21),
+            "tempo23" | "recover23" | "approach23" | "all23" =>
+                Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::trial23(name)?))),
+            "finish24" | "cover24" | "pivot24" | "flank24" | "joint24" =>
+                Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::trial24(name)?))),
+            "customs24" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs24()))),
+            "customs23" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs23()))),
             "customs22" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs22()))),
             "evade22" | "support22" | "immune22" | "experiment-50" | "all22" =>
                 Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::trial(name)?))),

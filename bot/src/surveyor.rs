@@ -33,6 +33,7 @@ enum Controller {
     Ring(pack::Patrol),
     Customs(Box<CustomsV2>, Variant),
     Customs22(Box<CustomsV2>),
+    FrozenCustoms(Box<CustomsV2>),
     Courier(Box<Courier>),
     Courier2(Box<Courier2>),
     Convoy(Box<Convoy>),
@@ -81,9 +82,21 @@ impl Surveyor {
     }
 
     pub fn customs22() -> Self {
+        Self::frozen_customs(Controller::Customs22(Box::new(CustomsV2::customs22())))
+    }
+
+    pub fn customs23() -> Self {
+        Self::frozen_customs(Controller::FrozenCustoms(Box::new(CustomsV2::customs23())))
+    }
+
+    pub fn customs24() -> Self {
+        Self::frozen_customs(Controller::FrozenCustoms(Box::new(CustomsV2::customs24())))
+    }
+
+    fn frozen_customs(policy: Controller) -> Self {
         Self {
             session: Mutex::new(Session {
-                policy: Controller::Customs22(Box::new(CustomsV2::customs22())),
+                policy,
                 last_frame: None,
             }),
         }
@@ -221,7 +234,7 @@ impl Policy for Surveyor {
                     Controller::Convoy(p) => p.decide(&arena, size()?, remaining),
                     Controller::Pack(p) => p.decide(&arena, remaining),
                     Controller::Ring(p) => p.ring(&arena, size()),
-                    Controller::Customs22(p) => p.decide(&arena, size()),
+                    Controller::Customs22(p) | Controller::FrozenCustoms(p) => p.decide(&arena, size()),
                     Controller::Customs(p, variant) => {
                         if *variant == Variant::Customs21 {
                             let genes = match strategy.get("genome") {
@@ -362,7 +375,13 @@ mod tests {
 
     #[test]
     fn customs_accepts_live_size_and_repeated_frames() {
-        for policy in [Surveyor::customs2(), Surveyor::customs21(), Surveyor::customs22()] {
+        for policy in [
+            Surveyor::customs2(),
+            Surveyor::customs21(),
+            Surveyor::customs22(),
+            Surveyor::customs23(),
+            Surveyor::customs24(),
+        ] {
             check_customs_frames(policy);
         }
     }
@@ -412,8 +431,13 @@ mod tests {
     }
 
     #[test]
-    fn customs22_resets_and_checks_personal_attack_and_team_recall() {
-        let p = Surveyor::customs22();
+    fn frozen_customs_reset_and_check_personal_attack_and_team_recall() {
+        for p in [Surveyor::customs22(), Surveyor::customs23(), Surveyor::customs24()] {
+            check_frozen_customs(p);
+        }
+    }
+
+    fn check_frozen_customs(p: Surveyor) {
         assert!(p.normalize_strategy(&json!({"genome": Genome::default()})).is_err());
         let config = p.normalize_strategy(&json!({})).unwrap();
         let mut a = frame("one", 90);

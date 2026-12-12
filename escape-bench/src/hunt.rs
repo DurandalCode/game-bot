@@ -8,7 +8,7 @@ use crate::{
 };
 use std::collections::{HashMap, HashSet, VecDeque};
 
-fn route(cells: &HashSet<P2>, start: P2, end: P2, target: P2, limit: usize) -> Option<Vec<P2>> {
+pub(crate) fn route(cells: &HashSet<P2>, start: P2, end: P2, target: P2, limit: usize) -> Option<Vec<P2>> {
     let mut parent = HashMap::from([(start, start)]);
     let mut todo = VecDeque::from([(start, 0)]);
     while let Some((q, d)) = todo.pop_front() {
@@ -58,6 +58,18 @@ pub(crate) fn engage_with(
     cells: &HashSet<P2>,
     remembered: Option<&HashSet<P2>>,
     genes: Option<&Genome>,
+) {
+    engage_timed(a, c, finish, cells, remembered, genes, false)
+}
+
+pub(crate) fn engage_timed(
+    a: &Arena,
+    c: &mut TeamCmd,
+    finish: bool,
+    cells: &HashSet<P2>,
+    remembered: Option<&HashSet<P2>>,
+    genes: Option<&Genome>,
+    tempo: bool,
 ) {
     if a.enemy.is_empty() || c.recall {
         return;
@@ -136,7 +148,8 @@ pub(crate) fn engage_with(
                 };
                 let priority = (
                     kill,
-                    dmg - hp[i] - risk,
+                    // A ready target can dash away before hits resolve.
+                    dmg - hp[i] - risk + if tempo && e.dash_cooldown > 0 { 35 } else { 0 },
                     e.dash_cooldown > 0,
                     std::cmp::Reverse(path.len()),
                 );

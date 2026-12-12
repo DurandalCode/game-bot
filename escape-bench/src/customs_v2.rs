@@ -67,6 +67,18 @@ impl CustomsV2 {
         bot
     }
 
+    pub(crate) fn with_options23(opts: crate::customs_v23::Options) -> Self {
+        let mut bot = Self::customs22();
+        bot.watch.opts23 = opts;
+        bot
+    }
+
+    pub(crate) fn with_options24(opts: crate::customs_v24::Options) -> Self {
+        let mut bot = Self::customs22();
+        bot.watch.opts24 = opts;
+        bot
+    }
+
     pub fn genome(&self) -> Genome {
         self.watch.genes
     }
@@ -101,6 +113,8 @@ pub(crate) struct Watch {
     pub(crate) variant: Variant,
     pub(crate) genes: Genome,
     pub(crate) tactics: crate::customs_v22::Tactics,
+    pub(crate) opts23: crate::customs_v23::Options,
+    pub(crate) opts24: crate::customs_v24::Options,
     pub(crate) floor: crate::customs_v21::FloorMemory,
     // Each 8 x 8 sector stores (weight, last update). Quiet sectors expire.
     traffic: HashMap<P2, (u32, u32)>,
@@ -121,6 +135,8 @@ impl Watch {
                 round: Some(a.round_id.clone()),
                 genes: self.genes,
                 tactics: self.tactics,
+                opts23: self.opts23,
+                opts24: self.opts24,
                 ..Default::default()
             };
         }
@@ -204,6 +220,9 @@ impl Watch {
                 continue;
             }
             for (j, m) in a.mice.iter().enumerate() {
+                if self.opts23.recover && m.dash_cooldown > 1 {
+                    continue;
+                }
                 if cmd.mice.iter().any(|c| c.id == m.id) {
                     continue;
                 }
@@ -460,6 +479,31 @@ mod tests {
 #[cfg(test)]
 mod pursuit_tests {
     use super::*;
+    #[test]
+    fn recovering_mouse_yields_primary_to_a_ready_helper() {
+        let mouse = |id: &str, x, cd| MouseDto {
+            id: id.into(),
+            position: [x, 18],
+            facing: "right".into(),
+            dash_cooldown: cd,
+            hp: 50,
+            ..Default::default()
+        };
+        let a = Arena {
+            mice: vec![mouse("tired", 411, 2), mouse("ready", 403, 0)],
+            enemy: vec![mouse("target", 413, 0)],
+            ..Default::default()
+        };
+        let assign = |mut bot: CustomsV2| {
+            bot.watch.observe(&a, Variant::Customs21);
+            bot.watch.assign(&a, &TeamCmd::default(), [411; 2], 393)
+        };
+        assert!(assign(CustomsV2::customs22()).contains_key("tired"));
+        let orders = assign(CustomsV2::trial23("recover23").unwrap());
+        assert!(!orders.contains_key("tired"));
+        assert!(orders.contains_key("ready"));
+    }
+
     #[test]
     fn secondary_intercepts_when_ready_and_does_not_steal_a_primary_slot() {
         let m = |x: i32| MouseDto {
