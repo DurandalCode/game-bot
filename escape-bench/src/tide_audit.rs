@@ -53,6 +53,9 @@ fn order<'a>(cmd: &'a [MouseCmd], id: &str) -> Option<&'a MouseCmd> {
 fn shadow_drive() {
     let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
     let id = std::env::var("ESCAPE_ROUND").unwrap();
+    let flex_from = std::env::var("ESCAPE_FLEX_FROM")
+        .ok()
+        .map(|t| t.parse::<u32>().unwrap());
     let mut frames = std::collections::BTreeMap::new();
     for line in BufReader::new(file).lines().map_while(Result::ok) {
         if !line.contains(&id) || !line.contains("\"turn\"") {
@@ -118,23 +121,52 @@ fn shadow_drive() {
         }
     }
     let mut occ = vec![0; 823 * 823];
-    let mut old = Tide::new(Timing::Drive26);
+    if let Some(first) = flex_from {
+        frames.retain(|&t, _| t >= first);
+    }
+    let timing = if flex_from.is_some() {
+        Timing::Flex
+    } else {
+        Timing::Drive26
+    };
+    let mut old = Tide::new(timing);
+    let mut flex = Tide::new(Timing::Flex);
+    let mut reflect = Tide::new(Timing::Reflect);
+    let mut changes = 0;
     let mut chart = Tide::new(Timing::Chart);
     let mut rescue = Tide::new(Timing::Rescue);
     let mut beacon = Tide::new(Timing::Beacon);
     let (mut charts, mut beacons) = (0, 0);
-    let mut drive = Tide::new(Timing::Drive26);
+    let mut drive = Tide::new(timing);
     let mut top = Tide::new(Timing::Speed(Dispatch::Topup));
     let (mut mismatch, mut ball, mut topup, mut early) = (0, 0, 0, 0);
     let (mut seen, mut missed, mut extra) = (0, 0, 0);
     let mut walls = HashSet::new();
-    let mut totals = [0; 6];
+    let mut totals = [0; 8];
     for (&turn, (a, b, actual)) in &frames {
         let left = 901 - turn;
         let baseline = old.decide(a, [823; 2], left);
         let patched = drive.decide(b, [823; 2], left);
         let candidate = top.decide(b, [823; 2], left);
         let inferred = chart.decide(b, [823; 2], left);
+        let ordinary = flex.decide(b, [823; 2], left);
+        let robust = reflect.decide(b, [823; 2], left);
+        if ordinary.mice != robust.mice || ordinary.recall != robust.recall {
+            changes += 1;
+            for (i, m) in b.mice.iter().enumerate() {
+                let x = order(&ordinary.mice, &m.id);
+                let y = order(&robust.mice, &m.id);
+                if x != y {
+                    println!(
+                        "REFLECT t={turn} mouse={} pos={:?} old={:?} new={:?}",
+                        i + 1,
+                        m.position,
+                        x.and_then(|m| m.path.as_ref()),
+                        y.and_then(|m| m.path.as_ref())
+                    );
+                }
+            }
+        }
         let saved = rescue.decide(b, [823; 2], left);
         let protected = beacon.decide(b, [823; 2], left);
         if drive.exploring() {
@@ -164,7 +196,7 @@ fn shadow_drive() {
                 }
             }
             for (i, cmd) in [
-                &baseline, &patched, &candidate, &inferred, &protected, &saved,
+                &baseline, &patched, &candidate, &inferred, &protected, &saved, &ordinary, &robust,
             ]
             .into_iter()
             .enumerate()
@@ -191,7 +223,12 @@ fn shadow_drive() {
                 protected.mice.first().and_then(|m| m.path.as_ref())
             );
         }
-        if baseline.mice != actual.mice || baseline.recall != actual.recall {
+        let replay = if flex_from.is_some() {
+            &patched
+        } else {
+            &baseline
+        };
+        if replay.mice != actual.mice || replay.recall != actual.recall {
             mismatch += 1;
         }
         if patched.mice != baseline.mice || patched.recall != baseline.recall {
@@ -242,6 +279,8 @@ fn shadow_drive() {
             &mut chart,
             &mut beacon,
             &mut rescue,
+            &mut flex,
+            &mut reflect,
         ] {
             // Otherwise a result with an equal requested length could mark
             // an alternative's untraversed cells as safe.
@@ -286,6 +325,6 @@ fn shadow_drive() {
             occ[i] = 0;
         }
     }
-    println!("PATHS crossing current predicted lanes [live, fix, topup, chart, beacon, rescue] {totals:?}");
-    println!("AUDIT frames={} active_escape={early} legacy_mismatch={mismatch} ball_changed={ball} topup_changed={topup} chart={charts} beacon={beacons} vision={seen} missed={missed} extra={extra}",frames.len());
+    println!("PATHS crossing current predicted lanes [unpatched, fix, topup, chart, beacon, rescue, flex, reflect] {totals:?}");
+    println!("AUDIT frames={} active_escape={early} mismatch={mismatch} flex_from={flex_from:?} reflect_changed={changes} ball_changed={ball} topup_changed={topup} chart={charts} beacon={beacons} vision={seen} missed={missed} extra={extra}",frames.len());
 }

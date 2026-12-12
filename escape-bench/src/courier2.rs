@@ -605,6 +605,12 @@ impl Courier2 {
                 now
             };
             for j in [i - w, i + 1, i + w, i - 1] {
+                if self.balls.rule == Some(BallRule::Reflect)
+                    && (d as u32) < m.speed
+                    && self.balls.incoming(self.pos(j))
+                {
+                    continue;
+                }
                 let n = &mut self.cells[j];
                 if n.terrain >= WALL
                     || (n.hatch != 0 && n.hatch <= arrival)

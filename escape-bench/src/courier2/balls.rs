@@ -10,6 +10,7 @@ pub enum BallRule {
     Prism,
     Orbit,
     Freight,
+    Reflect,
     Flow,
     Ferry,
 }
@@ -18,6 +19,7 @@ pub enum BallRule {
 pub(super) struct BallMemory {
     pub(super) rule: Option<BallRule>,
     pub(super) seen: HashSet<P2>,
+    observed: HashSet<P2>,
     tracks: HashMap<(P2, Dir), u32>,
     danger: HashSet<P2>,
     next: HashSet<P2>,
@@ -33,7 +35,10 @@ impl BallMemory {
     }
 
     pub(super) fn freight(&self) -> bool {
-        matches!(self.rule, Some(BallRule::Freight | BallRule::Ferry))
+        matches!(
+            self.rule,
+            Some(BallRule::Freight | BallRule::Ferry | BallRule::Reflect)
+        )
     }
     fn flow(&self) -> bool {
         matches!(self.rule, Some(BallRule::Flow | BallRule::Ferry))
@@ -69,7 +74,11 @@ impl BallMemory {
     }
 
     pub(super) fn limit(&self, m: &MouseDto, path: &mut Vec<P2>) {
-        if self.rule.is_none() || (!self.flow() && (m.equipment.cap > 0 || m.hp > 75)) {
+        if self.rule.is_none()
+            || (self.rule != Some(BallRule::Reflect)
+                && !self.flow()
+                && (m.equipment.cap > 0 || m.hp > 75))
+        {
             return;
         }
         if let Some(i) = path.iter().position(|p| self.danger.contains(p)) {
@@ -97,6 +106,39 @@ impl Courier2 {
         None
     }
 
+    // If the first unobserved tile is a wall, reflection can take the ball
+    // behind its starting position. After three steps the reverse path cannot
+    // reach new cells in this turn. Never propagate speculative tracks.
+    fn observed_bounces(&mut self, a: &Arena) {
+        self.balls.observed.extend(a.cells.iter().copied());
+        for b in a.traps.iter().filter(|b| b.kind == "ball" && b.active) {
+            let Some(d) = Dir::parse(&b.facing) else {
+                continue;
+            };
+            let (dx, dy) = d.delta();
+            let [x, y] = b.position;
+            if !self.inside([x, y]) {
+                continue;
+            }
+            for k in 0..3 {
+                let next = [x + (k + 1) * dx, y + (k + 1) * dy];
+                if !self.inside(next) || next == self.center() {
+                    break;
+                }
+                if !self.balls.observed.contains(&next) {
+                    for j in 1..=6 - 2 * k {
+                        let q = [x - j * dx, y - j * dy];
+                        if !self.inside(q) || q == self.center() || a.walls.contains(&q) {
+                            break;
+                        }
+                        self.balls.danger.insert(q);
+                    }
+                    break;
+                }
+            }
+        }
+    }
+
     pub(super) fn track_balls(&mut self, a: &Arena) {
         let rule = self.balls.rule;
         if matches!(rule, None | Some(BallRule::Cure)) {
@@ -109,6 +151,9 @@ impl Courier2 {
         }
         self.balls.danger.clear();
         self.balls.next.clear();
+        if rule == Some(BallRule::Reflect) {
+            self.observed_bounces(a);
+        }
         let mut tracks = std::mem::take(&mut self.balls.tracks);
         if self.balls.turn.and_then(|t| t.checked_add(1)) != Some(a.turn_no) {
             tracks.clear();
@@ -196,6 +241,26 @@ mod tests {
             bot.track_balls(&a);
             assert!(bot.balls.danger.is_empty());
         }
+    }
+
+    #[test]
+    fn hidden_wall_is_a_hypothesis_only_for_this_turn() {
+        let (mut bot, mut a) = start(BallRule::Reflect);
+        a.traps[0].position = [20, 10];
+        a.cells = vec![[21, 10]];
+        bot.track_balls(&a);
+        assert!(bot.balls.incoming([16, 10]));
+        assert!(!bot.balls.incoming([15, 10]));
+        assert!(bot.balls.incoming([26, 10]));
+        assert_eq!(bot.balls.tracks.len(), 1);
+        a.turn_no += 1;
+        a.cells = vec![[22, 10], [23, 10]];
+        bot.track_balls(&a);
+        assert!(!bot.balls.incoming([19, 10]));
+        a.turn_no += 1;
+        a.traps.clear();
+        bot.track_balls(&a);
+        assert!(!bot.balls.incoming([16, 10]));
     }
 
     #[test]

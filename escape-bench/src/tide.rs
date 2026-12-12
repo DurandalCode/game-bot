@@ -28,6 +28,7 @@ pub enum Timing {
     Speed(Dispatch),
     Drive26,
     Flex,
+    Reflect,
     Chart,
     Beacon,
     Swing,
@@ -74,6 +75,7 @@ impl Tide {
                 timing,
                 Timing::Drive26
                     | Timing::Flex
+                    | Timing::Reflect
                     | Timing::Chart
                     | Timing::Beacon
                     | Timing::Swing
@@ -99,6 +101,7 @@ impl Tide {
                 Timing::Rescue => Cartographer::fallback(Dispatch::Rescue),
                 Timing::Beacon => Cartographer::fallback(Dispatch::Beacon),
                 Timing::Flex => Cartographer::dispatch(Dispatch::Topup),
+                Timing::Reflect => Cartographer::reflect(),
                 Timing::Drive26 => Cartographer::dispatch(Dispatch::Drive),
                 Timing::Ball(rule) => Cartographer::ball_rule(rule),
                 Timing::Near => Cartographer::escorted(Escort::Near),
@@ -134,7 +137,7 @@ impl Tide {
             // Bank early PvP. Open multiple courier trips, preferentially
             // from short rooms, without recalling a party for the transition.
             Timing::Swing => (145..=570).contains(&left),
-            Timing::Flex => left >= 120,
+            Timing::Flex | Timing::Reflect => left >= 120,
             Timing::Drive26 | Timing::Chart | Timing::Beacon | Timing::Rescue => left >= 145,
             Timing::Speed(policy) if policy.long_run() => left >= 145,
             Timing::Finale
@@ -229,7 +232,7 @@ impl Tide {
                     >= 5;
             // Allow two walking steps per unit of Manhattan progress, plus
             // 20 turns for exploration and congestion. Commit only at spawn.
-            let timely = !matches!(self.timing, Timing::Flex)
+            let timely = !matches!(self.timing, Timing::Flex | Timing::Reflect)
                 || a.mice
                     .iter()
                     .filter(|m| {

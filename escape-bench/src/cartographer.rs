@@ -156,6 +156,12 @@ impl Cartographer {
         bot
     }
 
+    pub(crate) fn reflect() -> Self {
+        let mut bot = Self::dispatch(Dispatch::Topup);
+        bot.map.balls.rule = Some(BallRule::Reflect);
+        bot
+    }
+
     pub(crate) fn dispatch(policy: Dispatch) -> Self {
         let mut bot = Self::ball_rule(BallRule::Freight);
         bot.map.dispatch = Some(policy);

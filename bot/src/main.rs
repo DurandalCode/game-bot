@@ -23,7 +23,7 @@ use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
 
 const USAGE: &str = "usage: game-bot-harness run --data DIR [--env-file FILE] [--api-file FILE] [--arena URL] [--match-id ID] [--contract live|datsescape]
-  [--token-env VAR] [--policy snake|fixed|escape|surveyor|pack|ring|customs2|customs21|customs22|customs23|customs24|customs25|customs26|rotate25|rotate26|tide-topup|tide-scout|tide-harvest|tide-shield|tide-flex|tide-chart|tide-beacon|tide-swing|tide-rescue|tide-drive26|tide-drive|tide-express|tide-cache|tide-freight25|tide-stock|tide-lane|tide-march|tide-first|tide-rich|tide-freight|tide-phase|tide-screen|courier|courier2|convoy|convoy-fast|convoy-pulse|convoy-raid|convoy-wave] [--strategy-file FILE] [--control-port N] [--no-control] [--analyst] [--review-every N]
+  [--token-env VAR] [--policy snake|fixed|escape|surveyor|pack|ring|customs2|customs21|customs22|customs23|customs24|customs25|customs26|rotate25|rotate26|tide-topup|tide-scout|tide-harvest|tide-shield|tide-flex|tide-reflect|tide-chart|tide-beacon|tide-swing|tide-rescue|tide-drive26|tide-drive|tide-express|tide-cache|tide-freight25|tide-stock|tide-lane|tide-march|tide-first|tide-rich|tide-freight|tide-phase|tide-screen|courier|courier2|convoy|convoy-fast|convoy-pulse|convoy-raid|convoy-wave] [--strategy-file FILE] [--control-port N] [--no-control] [--analyst] [--review-every N]
   [--review-timeout-s S] [--depth N] [--width N] [--budget-ms MS] [--workers N] [--send-margin-ms MS]
   [--seed N] [--turns N]
 Test-only faults: GAME_BOT_HARNESS_FAULT=planner_fail@T,crash_after_send@T,stop_before_report";
