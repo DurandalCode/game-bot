@@ -108,6 +108,16 @@ impl Cartographer {
         bot
     }
 
+    pub(crate) fn dispatch(policy: Dispatch) -> Self {
+        let mut bot = Self::ball_rule(BallRule::Freight);
+        bot.map.dispatch = Some(policy);
+        bot
+    }
+
+    pub(crate) fn set_paid(&mut self, paid: bool) {
+        self.map.paid = paid;
+    }
+
     pub(crate) fn escorted(mode: Escort) -> Self {
         let mut bot = Self::routed(Trail::Trace);
         bot.map.guide.mode = Some(mode);
@@ -198,8 +208,14 @@ impl Cartographer {
             *best = r;
             *since = a.turn_no;
         }
-        if a.mice.len() <= 2 && remaining > 220 && r > 25 && a.turn_no.saturating_sub(*since) >= 45
-        {
+        let stalled = r > 25 && a.turn_no.saturating_sub(*since) >= 45;
+        // Don't spend half an expedition crossing the outer maze with only
+        // empty pockets when a full replacement can still reach the exit.
+        let empty = self.map.dispatch == Some(Dispatch::March)
+            && remaining >= 245
+            && r * 2 > size[0] / 2
+            && a.mice.iter().all(|m| m.pocket.coins == 0);
+        if a.mice.len() <= 2 && remaining > 220 && (stalled || empty) {
             self.map.orders.clear();
             return TeamCmd {
                 recall: true,

@@ -10,7 +10,7 @@ use crate::{
     economist::Economist,
     convoy::{Convoy, Style},
     courier::Courier,
-    courier2::{BallRule, Courier2, Trail},
+    courier2::{BallRule, Courier2, Dispatch, Trail},
     customs_v2::{CustomsV2, Variant},
     engine::TeamCmd,
     hybrid::{Hybrid, Mode},
@@ -40,15 +40,21 @@ pub const EXPERIMENTS: &[&str] = &[
     "tide-cash", "tide-finale", "tide-weak", "tide-paid", "tide-bank", "tide-early",
     "tide-route", "tide-supply", "tide-open", "tide-route310", "tide-open310", "tide-medic", "tide-shelter",
     "tide-trace", "tide-window", "tide-guide", "tide-screen", "tide-guard", "tide-near",
+    "tide-freight25", "tide-first", "tide-rich", "tide-cache",
+    "tide-stock", "tide-lane", "tide-march", "tide-drive",
+    "tide-express",
     "tide-ferry", "tide-late", "tide-orbit", "tide-freight", "tide-flow",
     "tide-cure", "tide-phase", "tide-peek", "tide-prism",
     "tide-relay", "tide-salvage", "tide-gate", "switch24", "adaptive",
 ];
 
 /// Names accepted by `Bot::by_name`.
-pub const NAMES: [&str; 81] = [
+pub const NAMES: [&str; 90] = [
     "tide-open", "tide-route310", "tide-open310", "tide-medic", "tide-shelter",
     "tide-trace", "tide-window", "tide-guide", "tide-screen", "tide-guard", "tide-near",
+    "tide-freight25", "tide-first", "tide-rich", "tide-cache",
+    "tide-stock", "tide-lane", "tide-march", "tide-drive",
+    "tide-express",
     "tide-ferry", "tide-late", "tide-orbit", "tide-freight", "tide-flow",
     "tide-cure", "tide-phase", "tide-peek", "tide-prism",
     "tide-relay", "tide-salvage", "tide-gate", "switch24", "tide-route", "tide-supply", "tide-early", "tide-cash", "tide-finale",
@@ -68,6 +74,7 @@ pub const NAMES: [&str; 81] = [
 
 impl Bot {
     pub fn by_name(name: &str) -> Option<Bot> {
+        let speed = |policy| Some(Bot::Tide(Box::new(Tide::new(Timing::Speed(policy)))));
         let ball = |rule| Some(Bot::Tide(Box::new(Tide::new(Timing::Ball(rule)))));
         let cp = |v| Some(Bot::Checkpoint(v, Box::default()));
         let hy = |m| Some(Bot::Hybrid(m, Box::default()));
@@ -86,6 +93,15 @@ impl Bot {
             "tide-peek" => ball(BallRule::Peek),
             "tide-prism" => ball(BallRule::Prism),
             "tide-orbit" => ball(BallRule::Orbit),
+            "tide-freight25" => speed(Dispatch::Freight25),
+            "tide-first" => speed(Dispatch::First),
+            "tide-rich" => speed(Dispatch::Rich),
+            "tide-cache" => speed(Dispatch::Cache),
+            "tide-stock" => speed(Dispatch::Stock),
+            "tide-lane" => speed(Dispatch::Lane),
+            "tide-march" => speed(Dispatch::March),
+            "tide-drive" => speed(Dispatch::Drive),
+            "tide-express" => speed(Dispatch::Express),
             "tide-freight" => ball(BallRule::Freight),
             "tide-flow" => ball(BallRule::Flow),
             "tide-ferry" => ball(BallRule::Ferry),

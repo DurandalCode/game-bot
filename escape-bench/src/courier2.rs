@@ -7,6 +7,8 @@ use crate::{
 use std::collections::HashMap;
 mod balls;
 pub use balls::BallRule;
+mod dispatch;
+pub use dispatch::Dispatch;
 mod guide;
 mod safety;
 pub(crate) use guide::Escort;
@@ -91,6 +93,9 @@ pub struct Courier2 {
     forecast: Vec<P2>,
     guide: guide::Guidance,
     balls: balls::BallMemory,
+    dispatch: Option<Dispatch>,
+    runner: Option<String>,
+    paid: bool,
     loads: HashMap<String, u32>,
     spills: HashMap<P2, (u32, u32)>,
 }
@@ -104,6 +109,8 @@ impl Courier2 {
             round: a.round_id.clone(),
             supply_remaining: self.supply_remaining,
             guide: guide::Guidance::with_mode(self.guide.mode),
+            dispatch: self.dispatch,
+            paid: self.paid,
             balls: balls::BallMemory::with_rule(self.balls.rule),
             side: size,
             stride: w,
@@ -317,6 +324,11 @@ impl Courier2 {
             1..=4 => 10,
             _ => 4,
         };
+        let max_side = if self.dispatch.is_some_and(Dispatch::rich) {
+            max_side * 2
+        } else {
+            max_side
+        };
         let mut trunk = vec![exit];
         while self.cells[exit].depth > 1 {
             exit = self.cells[exit].prev as usize;
@@ -393,6 +405,11 @@ impl Courier2 {
                 } else {
                     pickup
                 };
+                let pickup = if c.loot == 0 {
+                    0
+                } else {
+                    self.dispatch_value(m, i, pickup)
+                };
                 let pickup = match role {
                     Route::Trail(Trail::Salvage) if c.loot & BAG != 0 && m.pocket.coins < 7 => {
                         pickup
@@ -444,6 +461,18 @@ impl Courier2 {
                 if goal || c.terrain == UNKNOWN || (pickup > 0 && role != Route::Rim) {
                     let gain = origin - self.radius(self.pos(i));
                     let risk = c.risk as i32;
+                    let caution = if self.dispatch == Some(Dispatch::Lane)
+                        && m.pocket.coins > 0
+                        && m.equipment.cap == 0
+                    {
+                        if m.hp <= 75 {
+                            6
+                        } else {
+                            4
+                        }
+                    } else {
+                        2
+                    };
                     // Progress toward the exit competes with length and the number
                     // of cells no teammate has yet traversed successfully.
                     let score = match role {
@@ -456,7 +485,7 @@ impl Courier2 {
                             | Trail::Shelter
                             | Trail::Relay
                             | Trail::Salvage,
-                        ) => 9 * gain - d - 2 * risk + pickup,
+                        ) => 9 * gain - d - caution * risk + pickup,
                         Route::Trail(Trail::Raid) => 8 * gain - d - 2 * risk + pickup,
                         Route::Trail(_) => 10 * gain - d - 3 * risk + pickup,
 
@@ -525,7 +554,10 @@ impl Courier2 {
         }
         let mut path = vec![];
         if let Some((goal, _, _, mut i)) = best {
-            if goal && (role == Route::Trail(Trail::Supply24) || self.balls.freight()) {
+            if goal
+                && self.runner.as_ref() != Some(&m.id)
+                && (role == Route::Trail(Trail::Supply24) || self.balls.freight())
+            {
                 i = self.supply_stop(m, i).unwrap_or(i);
             }
             while i != start {
@@ -545,7 +577,9 @@ impl Courier2 {
             if matches!(role, Route::Atlas | Route::Trail(_)) {
                 if let Some(k) = path.iter().position(|&q| {
                     let c = self.cells[self.idx(q)];
-                    !c.busy && c.loot != 0 && self.value(c.loot, m) > 0
+                    !c.busy
+                        && c.loot != 0
+                        && self.dispatch_value(m, self.idx(q), self.value(c.loot, m)) > 0
                 }) {
                     path.truncate(k + 1);
                 }
@@ -603,6 +637,7 @@ impl Courier2 {
         }
         self.observe(a);
         self.track_balls(a);
+        self.select_runner(a);
         self.forecast.clear();
         let mut forecasted = false;
         // Reserve stationary endpoints, not entire paths. Teammates
@@ -694,6 +729,20 @@ mod tests {
     }
 
     #[test]
+    fn first_runner_skips_the_detour_until_a_confirmed_delivery() {
+        let mut a = frame();
+        a.cells.push([3, 4]);
+        a.coins.push(Pile::at(3, 4));
+        for (coins, paid, end) in [(3, false, [3, 4]), (4, false, [5, 5]), (4, true, [3, 4])] {
+            a.mice[0].pocket.coins = coins;
+            let mut bot = cartographer::Cartographer::dispatch(Dispatch::First);
+            bot.set_paid(paid);
+            let cmd = bot.decide(&a, [11; 2], 30);
+            assert_eq!(cmd.mice[0].path.as_ref().unwrap().last(), Some(&end));
+        }
+    }
+
+    #[test]
     fn supply_only_tops_up_with_slack_and_healthy_cargo() {
         let mut a = frame();
         a.cells.push([3, 4]);
@@ -711,6 +760,9 @@ mod tests {
                 cartographer::Cartographer::trail(Trail::Supply24),
                 cartographer::Cartographer::ball_rule(BallRule::Freight),
                 cartographer::Cartographer::ball_rule(BallRule::Ferry),
+                cartographer::Cartographer::dispatch(Dispatch::Freight25),
+                cartographer::Cartographer::dispatch(Dispatch::Rich),
+                cartographer::Cartographer::dispatch(Dispatch::Stock),
             ] {
                 let cmd = bot.decide(&a, [11; 2], left);
                 assert_eq!(cmd.mice[0].path.as_ref().unwrap().last(), Some(&end));

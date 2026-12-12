@@ -73,6 +73,18 @@ fn guide_replay() {
 
 #[test]
 #[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn dispatch_replay() {
+    for name in [
+        "tide-freight25", "tide-first", "tide-rich", "tide-cache",
+        "tide-stock", "tide-lane", "tide-march", "tide-drive", "tide-express",
+    ] {
+        println!("checking {name}");
+        replay(Surveyor::experiment(name).unwrap(), true, true);
+    }
+}
+
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
 fn ball_replay() {
     for name in [
         // Ball trials

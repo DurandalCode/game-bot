@@ -2,7 +2,7 @@
 use crate::{
     api::{Arena, P2},
     cartographer::Cartographer,
-    courier2::{BallRule, Escort, GuideStats, Trail},
+    courier2::{BallRule, Dispatch, Escort, GuideStats, Trail},
     customs_v2::CustomsV2,
     engine::TeamCmd,
 };
@@ -25,6 +25,7 @@ pub enum Timing {
     Guard,
     Near,
     Ball(BallRule),
+    Speed(Dispatch),
     Late,
     Relay,
     Salvage,
@@ -63,7 +64,11 @@ impl Tide {
             delivered: false,
             loaded: vec![],
             attempts: 0,
-            customs: CustomsV2::customs24(),
+            customs: if matches!(timing, Timing::Speed(_)) {
+                CustomsV2::customs25()
+            } else {
+                CustomsV2::customs24()
+            },
             courier: match timing {
                 Timing::Open | Timing::Open310 => Cartographer::open24(),
                 Timing::Medic => Cartographer::routed(Trail::Medic),
@@ -73,6 +78,7 @@ impl Tide {
                 Timing::Window => Cartographer::escorted(Escort::Window),
                 Timing::Guide => Cartographer::escorted(Escort::Guide),
                 Timing::Late => Cartographer::ball_rule(BallRule::Freight),
+                Timing::Speed(policy) => Cartographer::dispatch(policy),
                 Timing::Ball(rule) => Cartographer::ball_rule(rule),
                 Timing::Near => Cartographer::escorted(Escort::Near),
                 Timing::Guard => Cartographer::escorted(Escort::Guard),
@@ -101,7 +107,10 @@ impl Tide {
 
     fn send(&self, left: u32) -> bool {
         match self.timing {
-            // A late spawn cannot use a partially completed route in another sector.
+            // One more opportunity to score when there is no evidence of
+            // any payout yet. Never cut a journey short to switch modes.
+            Timing::Speed(Dispatch::Express) if !self.delivered => left >= 145,
+            Timing::Speed(Dispatch::Drive) => left >= 145,
             Timing::Finale
             | Timing::Open
             | Timing::Route
@@ -115,6 +124,7 @@ impl Tide {
             | Timing::Screen
             | Timing::Guard
             | Timing::Near
+            | Timing::Speed(_)
             | Timing::Ball(_)
             | Timing::Trace => left >= 210,
             Timing::Early | Timing::Open310 | Timing::Route310 => left >= 310,
@@ -203,6 +213,7 @@ impl Tide {
             }
         }
         if self.exploring {
+            self.courier.set_paid(self.delivered);
             self.courier.decide(a, size, remaining)
         } else {
             self.customs.decide(a, Some(size))
@@ -298,8 +309,52 @@ mod tests {
     }
 
     #[test]
+    fn closing_dispatch_uses_customs25_contact_while_old_freight_is_frozen() {
+        // The same corridor as the Customs 2.5 contact regression.
+        let mut a = squad("c", 850);
+        a.cells = (396..=427).map(|x| [x, 18]).collect();
+        a.mice.truncate(3);
+        for (m, x) in a.mice.iter_mut().zip([410, 420, 425]) {
+            m.position = [x, 18];
+            m.facing = "left".into();
+            m.dash_cooldown = 1;
+        }
+        a.enemy = vec![MouseDto {
+            id: "target".into(),
+            position: [399, 18],
+            facing: "up".into(),
+            hp: 100,
+            seen_by: Some(vec!["c0".into()]),
+            ..Default::default()
+        }];
+        let end = |timing| {
+            let cmd = Tide::new(timing).decide(&a, [823; 2], 50);
+            let scout = cmd.mice.iter().find(|c| c.id == "c0").unwrap();
+            scout.path.as_ref().unwrap().last().unwrap()[0]
+        };
+        assert!(end(Timing::Ball(BallRule::Freight)) > 410);
+        for policy in [Dispatch::Cache, Dispatch::Drive, Dispatch::Express] {
+            assert!(end(Timing::Speed(policy)) <= 408);
+        }
+    }
+
+    #[test]
+    fn express_risks_a_late_trip_only_before_the_first_delivery() {
+        let mut bot = Tide::new(Timing::Speed(Dispatch::Express));
+        assert!(!bot.send(144));
+        assert!(bot.send(145));
+        bot.delivered = true;
+        assert!(!bot.send(209));
+        assert!(bot.send(210));
+    }
+
+    #[test]
     fn new_modes_keep_live_runs_and_agree_on_new_squad_deadlines() {
         for (mode, cutoff) in [
+            (Timing::Speed(Dispatch::Drive), 145),
+            (Timing::Speed(Dispatch::Express), 145),
+            (Timing::Speed(Dispatch::Lane), 210),
+            (Timing::Speed(Dispatch::March), 210),
             (Timing::Medic, 210),
             (Timing::Trace, 210),
             (Timing::Window, 210),
