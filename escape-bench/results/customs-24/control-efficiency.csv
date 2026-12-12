@@ -1,0 +1,3 @@
+strategy,starts,attacks,hits,hit_pct,kills_per_100_attacks,kills_per_1000,deaths_per_1000,kill_death,first,min_tournament
+customs22,120,605.63,509.17,84.07,26.96,10.3,5.22,1.973,8,26
+customs24,120,615.76,519.76,84.41,27.22,10.69,5.17,2.066,8,28
