@@ -12,7 +12,7 @@ use std::{
 #[test]
 #[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
 fn courier2_replay() {
-    replay(Surveyor::courier2(), false);
+    replay(Surveyor::courier2(), false, false);
 }
 
 #[test]
@@ -24,13 +24,27 @@ fn convoy_replay() {
         Style::Pulse,
         Style::Raid,
         Style::Wave,
+        Style::Switch,
     ] {
         println!("checking {style:?}");
-        replay(Surveyor::convoy(style), true);
+        replay(Surveyor::convoy(style), true, true);
     }
 }
 
-fn replay(policy: Surveyor, combat: bool) {
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn experiment_replay() {
+    for name in ["cartographer", "caravan", "economist", "economist-pvp"] {
+        println!("checking {name}");
+        replay(
+            Surveyor::experiment(name).unwrap(),
+            name.starts_with("economist"),
+            name != "caravan",
+        );
+    }
+}
+
+fn replay(policy: Surveyor, combat: bool, may_recall: bool) {
     let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
     let mut attacks = 0;
     let mut recalls = 0;
@@ -59,7 +73,7 @@ fn replay(policy: Surveyor, combat: bool) {
         let body: Value = serde_json::from_str(&cmd.fallback).unwrap();
         let mice = a["mice"].as_array().unwrap();
         if body["recall"] == true {
-            assert!(combat && (1..=2).contains(&mice.len()));
+            assert!(may_recall && (1..=2).contains(&mice.len()));
             assert!(body["mice"].as_array().unwrap().is_empty());
             recalls += 1;
             continue;
@@ -137,4 +151,38 @@ fn replay(policy: Surveyor, combat: bool) {
         times[times.len() * 99 / 100],
         times.last().unwrap()
     );
+}
+
+/// A PC that already runs customs21 can use its existing JSON loader.
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn experiment_pvp_matches_customs_configuration() {
+    let builtin = Surveyor::experiment("economist-pvp").unwrap();
+    let baseline = Surveyor::customs21();
+    let settings = builtin.normalize_strategy(&json!({})).unwrap();
+    let saved = include_str!("../../escape-bench/results/customs-genome/balance-7x8/experiment-50.json");
+    let config = baseline
+        .normalize_strategy(&serde_json::from_str(saved).unwrap())
+        .unwrap();
+    let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
+    let mut frames = 0;
+    for line in BufReader::new(file).lines() {
+        let rec: Value = serde_json::from_str(&line.unwrap()).unwrap();
+        let a = &rec["observation"];
+        if rec["event"] != "turn" || a["size"] != json!([823, 823]) {
+            continue;
+        }
+        let x = builtin.turn(a, &settings);
+        let y = baseline.turn(a, &config);
+        assert_eq!(
+            (x.should_submit, x.fallback),
+            (y.should_submit, y.fallback),
+            "round {} turn {}",
+            a["roundId"],
+            a["turnNo"]
+        );
+        frames += 1;
+    }
+    assert!(frames > 0);
+    println!("Identical orders on {frames} frames");
 }

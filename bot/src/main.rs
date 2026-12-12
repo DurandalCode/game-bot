@@ -23,7 +23,7 @@ use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
 
 const USAGE: &str = "usage: game-bot-harness run --data DIR [--env-file FILE] [--api-file FILE] [--arena URL] [--match-id ID] [--contract live|datsescape]
-  [--token-env VAR] [--policy snake|fixed|escape|surveyor|pack|ring|customs2|customs21|customs22|courier|courier2|convoy|convoy-fast|convoy-pulse|convoy-raid|convoy-wave] [--strategy-file FILE] [--control-port N] [--no-control] [--analyst] [--review-every N]
+  [--token-env VAR] [--policy snake|fixed|escape|surveyor|pack|ring|customs2|customs21|customs22|courier|courier2|convoy|convoy-fast|convoy-pulse|convoy-raid|convoy-wave|convoy-switch|cartographer|caravan|economist|economist-pvp] [--strategy-file FILE] [--control-port N] [--no-control] [--analyst] [--review-every N]
   [--review-timeout-s S] [--depth N] [--width N] [--budget-ms MS] [--workers N] [--send-margin-ms MS]
   [--seed N] [--turns N]
 Test-only faults: GAME_BOT_HARNESS_FAULT=planner_fail@T,crash_after_send@T,stop_before_report";
@@ -232,7 +232,8 @@ fn run() -> Result<ExitCode, String> {
         });
     let token = options::setting(&args.env, token_env).filter(|token| !token.is_empty());
     let convoy = Style::named(&args.policy);
-    let squad_policy = convoy.is_some() || matches!(
+    let experiment = Surveyor::experiment(&args.policy);
+    let squad_policy = experiment.is_some() || convoy.is_some() || matches!(
         args.policy.as_str(),
         "surveyor" | "pack" | "ring" | "customs2" | "customs21" | "customs22" | "courier" | "courier2"
     );
@@ -288,12 +289,12 @@ fn run() -> Result<ExitCode, String> {
                 "ring" => Surveyor::ring(),
                 "pack" => Surveyor::pack(),
                 "surveyor" => Surveyor::default(),
-                _ => Surveyor::convoy(convoy.expect("validated convoy policy")),
+                _ => experiment.unwrap_or_else(|| Surveyor::convoy(convoy.expect("validated convoy policy"))),
             };
             let initial = policy.normalize_strategy(&initial)?;
             (Box::new(policy), initial)
         }
-        other => return Err(format!("unknown policy {other}; use snake, fixed, escape, surveyor, pack, ring, customs2, customs21, customs22, courier, courier2 or a convoy policy")),
+        other => return Err(format!("unknown policy {other}; use snake, fixed, escape, surveyor, pack, ring, customs2, customs21, customs22, courier, courier2, cartographer, caravan, economist, economist-pvp or a convoy policy")),
     };
 
     let events = store::read_events(&paths.file(".jsonl")).map_err(|e| e.to_string())?;

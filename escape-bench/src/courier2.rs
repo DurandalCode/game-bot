@@ -11,6 +11,8 @@ pub(crate) enum Route {
     Standard,
     Scout,
     Carrier,
+    Rim,
+    Atlas,
 }
 
 const UNKNOWN: u8 = 0;
@@ -280,12 +282,19 @@ impl Courier2 {
                 } else {
                     self.value(c.loot, m)
                 };
-                if i == center || c.terrain == UNKNOWN || pickup > 0 {
+                let goal = if role == Route::Rim {
+                    self.radius(self.pos(i)) >= self.center()[0] - 21
+                } else {
+                    i == center
+                };
+                if goal || c.terrain == UNKNOWN || (pickup > 0 && role != Route::Rim) {
                     let gain = origin - self.radius(self.pos(i));
                     let risk = c.risk as i32;
                     // Progress toward the exit competes with length and the number
                     // of cells no teammate has yet traversed successfully.
                     let score = match role {
+                        Route::Rim => -6 * gain - d - 3 * risk,
+                        Route::Atlas => 9 * gain - d - 2 * risk + pickup,
                         Route::Standard => 6 * gain - d - 3 * risk + pickup,
                         Route::Scout => 7 * gain - d - 2 * risk + pickup,
                         // Prefer tested corridors and pick up the first load.
@@ -299,10 +308,10 @@ impl Courier2 {
                                 }
                         }
                     };
-                    let candidate = (i == center, score, -risk, i);
+                    let candidate = (goal, score, -risk, i);
                     best = Some(best.map_or(candidate, |v| candidate.max(v)));
                     // Look beyond the nearest frontier to reuse shared routes.
-                    limit = limit.min(d + 72);
+                    limit = limit.min(d + if role == Route::Atlas { 140 } else { 72 });
                 }
             }
             // Probe at most one unknown cell before the next observation.
@@ -336,6 +345,14 @@ impl Courier2 {
             }
             path.reverse();
             path.truncate(m.speed as usize);
+            if role == Route::Atlas {
+                if let Some(k) = path.iter().position(|&q| {
+                    let c = self.cells[self.idx(q)];
+                    !c.busy && c.loot != 0 && self.value(c.loot, m) > 0
+                }) {
+                    path.truncate(k + 1);
+                }
+            }
             if role == Route::Carrier && m.pocket.coins == 0 {
                 if let Some(k) = path.iter().position(|&q| {
                     let c = self.cells[self.idx(q)];
@@ -534,3 +551,6 @@ mod tests {
             .all(|m| !m.path.as_deref().unwrap_or_default().contains(&[2, 5])));
     }
 }
+
+#[path = "cartographer.rs"]
+pub mod cartographer;

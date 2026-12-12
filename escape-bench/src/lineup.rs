@@ -4,6 +4,9 @@
 //! strategies themselves are unchanged; this is an adapter.
 use crate::{
     api::Arena,
+    caravan::Caravan,
+    cartographer::Cartographer,
+    economist::Economist,
     convoy::{Convoy, Style},
     courier::Courier,
     courier2::Courier2,
@@ -15,6 +18,9 @@ use crate::{
 };
 
 pub enum Bot {
+    Caravan(Box<Caravan>),
+    Cartographer(Box<Cartographer>),
+    Economist(Box<Economist>),
     Convoy(Box<Convoy>),
     Courier(Box<Courier>),
     Courier2(Box<Courier2>),
@@ -26,9 +32,10 @@ pub enum Bot {
 }
 
 /// Names accepted by `Bot::by_name`.
-pub const NAMES: [&str; 30] = [
+pub const NAMES: [&str; 35] = [
     "customs22", "evade22", "support22", "immune22", "experiment-50", "all22",
-    "convoy", "convoy-fast", "convoy-pulse", "convoy-raid", "convoy-wave",
+    "cartographer", "caravan", "economist", "economist-pvp",
+    "convoy", "convoy-fast", "convoy-pulse", "convoy-raid", "convoy-wave", "convoy-switch",
     "courier", "courier2",
     "customs2", "core21", "lead21", "guard21", "customs21", "pursuit", "traffic", "pack", "ring", "split", "adaptive", "rush",
     "research", "burst", "customs", "hit-and-loot", "surveyor",
@@ -42,6 +49,12 @@ impl Bot {
             return Some(Bot::Convoy(Box::new(Convoy::new(style))));
         }
         match name {
+            "cartographer" => Some(Bot::Cartographer(Box::default())),
+            "caravan" => Some(Bot::Caravan(Box::default())),
+            "economist" => Some(Bot::Economist(Box::default())),
+            "economist-pvp" => Some(Bot::Checkpoint(
+                Variant::Customs21, Box::new(Economist::pvp_control()),
+            )),
             "courier" => Some(Bot::Courier(Box::default())),
             "courier2" => Some(Bot::Courier2(Box::default())),
             "customs2" => cp(Variant::Customs2),
@@ -71,6 +84,9 @@ impl Bot {
     /// The team's command for this observation; `side` is the map size.
     pub fn decide(&mut self, a: &Arena, remaining: u32, side: i32) -> TeamCmd {
         match self {
+            Bot::Cartographer(bot) => bot.decide(a, [side; 2], remaining),
+            Bot::Caravan(bot) => bot.decide(a, [side; 2], remaining),
+            Bot::Economist(bot) => bot.decide(a, [side; 2], remaining),
             Bot::Convoy(bot) => bot.decide(a, [side; 2], remaining),
             Bot::Courier(bot) => bot.decide(a, [side; 2]),
             Bot::Courier2(bot) => bot.decide(a, [side; 2]),

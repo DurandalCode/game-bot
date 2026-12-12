@@ -15,7 +15,7 @@ use escape_bench::{
     engine::{TeamCmd, World},
     lineup::Bot,
     map::generate,
-    model::Rng,
+    model::{Fate, Rng},
     obs::observe,
     params::Params,
     rivals::{Population, Profile},
@@ -254,6 +254,7 @@ fn main() {
             panic!("no free start zone for team {t}: the map has {} zones", w.grid.spawns.len());
         }
     }
+    let initial_rooms = w.team_zone[..k].to_vec();
     w.refresh_vision();
     let mut stats = vec![SeatStats::default(); strategies];
     let mut view = View::default();
@@ -336,14 +337,40 @@ fn main() {
             "rank": place(t), "tournament_points": tournament_points(place(t)),
         })
     };
+    // Post-match only. A team's spawn turn identifies one expedition.
+    let mut cargo = vec![std::collections::BTreeMap::<u32, Vec<u32>>::new(); k];
+    let mut first_delivery = vec![None; k];
+    for (index, mouse) in w.mice.iter().enumerate() {
+        if mouse.team < k && mouse.coins > 0 && w.fate(index) == Fate::Evacuated {
+            cargo[mouse.team].entry(mouse.spawned_at).or_default().push(mouse.coins);
+        }
+    }
+    for event in &w.events {
+        if event.team < k && event.kind == "evacuate" && event.value > p.score_per_mouse {
+            first_delivery[event.team].get_or_insert(event.turn + 1);
+        }
+    }
     let seat_json: Vec<Value> = (0..k)
         .map(|i| {
             let mut v = counters(i);
+            if let Bot::Economist(bot) = &bots[i] {
+                if let Some([attempts, committed, returned]) = bot.probe_counts() {
+                    v["probes"] = json!({"attempts":attempts, "committed":committed, "returned":returned});
+                }
+            }
+            if let Bot::Convoy(bot) = &bots[i] {
+                if let Some([attempts, committed, returned]) = bot.probe_counts() {
+                    v["probes"] = json!({"attempts":attempts, "committed":committed, "returned":returned});
+                }
+            }
             v["seat"] = json!(i);
             v["strategy"] = json!(names[i]);
             v["submitted_orders"] = json!(stats[i].submitted);
             v["invalid_orders"] = json!(stats[i].rejected);
             v["invalid_commands"] = json!(stats[i].invalid);
+            v["first_delivery_turn"] = json!(first_delivery[i]);
+            v["cargo_by_expedition"] = json!(cargo[i]);
+            v["initial_room"] = json!(initial_rooms[i]);
             v["active_turns"] = json!(stats[i].active_turns);
             v["encounters"] = json!(stats[i].encounters);
             v

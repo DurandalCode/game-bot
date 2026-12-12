@@ -1,0 +1,123 @@
+--- a/escape-bench/src/convoy.rs
++++ b/escape-bench/src/convoy.rs
+@@ -46,4 +46,5 @@
+ #[derive(Default)]
+ pub struct Convoy {
++    pub trial: u8,
+     style: Style,
+     round: String,
+@@ -72,4 +73,7 @@
+ 
+     /// Attempts, continued probes, and rejected probes. A squad may be lost before evaluation.
++    pub fn early(&self) -> u32 {
++        self.selector.early
++    }
+     pub fn probe_counts(&self) -> Option<[u32; 3]> {
+         let s = &self.selector;
+@@ -96,4 +100,5 @@
+             }
+             self.selector.update(
++                self.trial,
+                 a,
+                 center,
+@@ -176,4 +181,5 @@
+                 round: a.round_id.clone(),
+                 size,
++                trial: self.trial,
+                 ..Self::new(self.style)
+             };
+--- a/escape-bench/src/lineup.rs
++++ b/escape-bench/src/lineup.rs
+@@ -38,4 +38,9 @@
+         let cp = |v| Some(Bot::Checkpoint(v, Box::default()));
+         let hy = |m| Some(Bot::Hybrid(m, Box::default()));
++        if name.starts_with("trial") {
++            let mut bot=Convoy::new(Style::Switch);
++            bot.trial=name[5..].parse().unwrap();
++            return Some(Bot::Convoy(Box::new(bot)));
++        }
+         if let Some(style) = Style::named(name) {
+             return Some(Bot::Convoy(Box::new(Convoy::new(style))));
+--- a/escape-bench/src/bin/arena.rs
++++ b/escape-bench/src/bin/arena.rs
+@@ -335,5 +335,5 @@
+             if let Bot::Convoy(bot) = &bots[i] {
+                 if let Some([attempts, committed, returned]) = bot.probe_counts() {
+-                    v["probes"] = json!({"attempts":attempts, "committed":committed, "returned":returned});
++                    v["probes"] = json!({"attempts":attempts, "committed":committed, "returned":returned,"early":bot.early()});
+                 }
+             }
+--- a/escape-bench/src/convoy/switch.rs
++++ b/escape-bench/src/convoy/switch.rs
+@@ -18,4 +18,6 @@
+     born: u32,
+     started: u32,
++    evaluated: bool,
++    pub(super) early: u32,
+     traffic: u32,
+     last_try: Option<u32>,
+@@ -33,4 +35,5 @@
+     pub(super) fn update(
+         &mut self,
++        trial: u8,
+         a: &Arena,
+         center: P2,
+@@ -44,4 +47,5 @@
+             self.born = a.turn_no;
+             self.traffic = 0;
++            self.evaluated = false;
+             self.phase =
+                 if remaining < 370 || self.last_try.is_some_and(|last| expedition - last < 3) {
+@@ -55,5 +59,13 @@
+             self.traffic += a.enemy.iter().filter(|e| e.immunity_turns == 0).count() as u32;
+             if a.turn_no.saturating_sub(self.born) >= 7 {
+-                let ready = a.mice.len() >= 5 && self.traffic <= 200;
++                let ready = a.mice.len() >= 5
++                    && self.traffic
++                        <= (if trial == 1 {
++                            12
++                        } else if trial == 2 {
++                            40
++                        } else {
++                            200
++                        });
+                 if ready {
+                     self.last_try = Some(expedition);
+@@ -66,11 +78,32 @@
+             }
+         }
+-        if self.phase == Phase::Probe && a.turn_no.saturating_sub(self.started) >= 42 {
++        if trial == 4
++            && !self.evaluated
++            && self.phase == Phase::Probe
++            && a.turn_no.saturating_sub(self.born) >= 29
++        {
++            self.evaluated = true;
++            if a.mice.iter().map(|m| m.hp).sum::<i32>() < 400 {
++                self.phase = Phase::Patrol;
++                self.returned += 1;
++                self.early += 1;
++            }
++        }
++        if self.phase == Phase::Probe
++            && a.turn_no.saturating_sub(self.started) >= (if trial == 1 { 32 } else { 42 })
++        {
+             let best = a.mice.iter().map(|m| depth(m.position)).max().unwrap_or(0);
+             let followers = a.mice.iter().filter(|m| depth(m.position) >= 20).count();
+-            // Evaluate after 7 turns at the rim and 42 in the maze.
+-            // A deep lead or a healthy group that can follow it is promising.
+-            let health = a.mice.iter().map(|m| m.hp).sum::<i32>();
+-            if best >= 105 || (best >= 75 && health >= 420 && followers >= 3) {
++            let viable = match trial {
++                1 => best >= 55 || (best >= 35 && followers >= 3),
++                2 => best >= 95 || (best >= 60 && a.mice.len() >= 5 && followers >= 3),
++                _ => {
++                    best >= 105
++                        || (best >= 75
++                            && a.mice.iter().map(|m| m.hp).sum::<i32>() >= 420
++                            && followers >= 3)
++                }
++            };
++            if viable {
+                 self.committed += 1;
+                 self.phase = Phase::Deliver;

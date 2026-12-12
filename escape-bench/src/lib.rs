@@ -24,6 +24,9 @@ pub mod valid;
 pub mod courier;
 pub mod courier2;
 pub mod convoy;
+pub use courier2::cartographer;
+pub mod caravan;
+pub mod economist;
 pub mod expedition;
 
 pub mod navigator;

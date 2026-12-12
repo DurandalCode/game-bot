@@ -8,6 +8,7 @@ use escape_bench::{
     courier2::Courier2,
     customs_genome::Genome,
     customs_v2::{CustomsV2, Variant},
+    lineup::Bot,
     pack, surveyor,
 };
 use serde_json::{json, Value};
@@ -36,6 +37,7 @@ enum Controller {
     Courier(Box<Courier>),
     Courier2(Box<Courier2>),
     Convoy(Box<Convoy>),
+    Experiment(Bot),
 }
 
 impl Default for Controller {
@@ -45,6 +47,22 @@ impl Default for Controller {
 }
 
 impl Surveyor {
+    /// Explicit opt-ins only. Use exactly the implementation scored by arena.
+    pub fn experiment(name: &str) -> Option<Self> {
+        if !matches!(
+            name,
+            "cartographer" | "caravan" | "economist" | "economist-pvp"
+        ) {
+            return None;
+        }
+        Some(Self {
+            session: Mutex::new(Session {
+                policy: Controller::Experiment(Bot::by_name(name)?),
+                last_frame: None,
+            }),
+        })
+    }
+
     pub fn convoy(style: Style) -> Self {
         Self {
             session: Mutex::new(Session {
@@ -218,6 +236,13 @@ impl Policy for Surveyor {
                     Controller::Surveyor(p) => p.decide(&arena, remaining),
                     Controller::Courier(p) => p.decide(&arena, size()?),
                     Controller::Courier2(p) => p.decide(&arena, size()?),
+                    Controller::Experiment(p) => {
+                        let [w, h] = size()?;
+                        if w != h || !(3..=2048).contains(&w) {
+                            return None;
+                        }
+                        p.decide(&arena, remaining, w)
+                    }
                     Controller::Convoy(p) => p.decide(&arena, size()?, remaining),
                     Controller::Pack(p) => p.decide(&arena, remaining),
                     Controller::Ring(p) => p.ring(&arena, size()),
@@ -307,6 +332,25 @@ mod tests {
             cmd["mice"][0]["path"],
             json!([[5, 8], [5, 7], [5, 6], [5, 5]])
         );
+    }
+
+    #[test]
+    fn experiments_use_the_same_turn_and_valid_dimensions() {
+        for name in ["cartographer", "caravan", "economist", "economist-pvp"] {
+            let policy = Surveyor::experiment(name).unwrap();
+            let config = policy.normalize_strategy(&json!({})).unwrap();
+            let mut state = frame("test", 42);
+            state["size"] = json!([823, 822]);
+            assert!(!policy.turn(&state, &config).should_submit);
+            state["size"] = json!([11, 11]);
+            let command = policy.turn(&state, &config);
+            assert!(command.should_submit);
+            assert_eq!(command.fallback, policy.turn(&state, &config).fallback);
+            state["turnNo"] = json!(41);
+            assert!(!policy.turn(&state, &config).should_submit);
+        }
+        assert!(Surveyor::experiment("customs21").is_none());
+        assert!(Surveyor::experiment("unknown").is_none());
     }
 
     #[test]

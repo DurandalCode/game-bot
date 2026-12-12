@@ -5,7 +5,7 @@
 //!
 //!   server_profile [--profile test-server] [--seed N] [--turns N]
 //!                  [--crowd N] [--aggression P] [--depth N]
-//!                  [--surveyors N] [--policy surveyor|courier|courier2|convoy|convoy-fast|convoy-pulse|convoy-raid|convoy-wave|customs21|rush] [--journal PATH]
+//!                  [--surveyors N] [--policy surveyor|courier|courier2|convoy|convoy-fast|convoy-pulse|convoy-raid|convoy-wave|convoy-switch|cartographer|caravan|economist|economist-pvp|customs21|rush] [--journal PATH]
 //!
 //! JSON to stdout. `--journal` writes the first evaluated team's frames and
 //! commands in the format of the live raw journal (one GET /api/arena line
@@ -92,6 +92,10 @@ fn main() {
             "rush" => {
                 let mut bot = Hybrid::default();
                 Box::new(move |a, left| bot.decide(a, left, size[0], Mode::Rush))
+            }
+            name @ ("cartographer" | "caravan" | "economist" | "economist-pvp") => {
+                let mut bot = escape_bench::lineup::Bot::by_name(name).unwrap();
+                Box::new(move |a, left| bot.decide(a, left, size[0]))
             }
             other => {
                 let style = Style::named(other).unwrap_or_else(|| panic!("unknown policy {other}"));
