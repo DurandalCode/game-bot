@@ -71,6 +71,20 @@ fn guide_replay() {
     }
 }
 
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn ball_replay() {
+    for name in [
+        // Ball trials
+        "tide-ferry", "tide-late",
+        "tide-orbit", "tide-freight", "tide-flow",
+        "tide-cure", "tide-phase", "tide-peek", "tide-prism",
+    ] {
+        println!("checking {name}");
+        replay(Surveyor::experiment(name).unwrap(), true, true);
+    }
+}
+
 fn replay(policy: Surveyor, combat: bool, may_recall: bool) {
     let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
     let mut attacks = 0;

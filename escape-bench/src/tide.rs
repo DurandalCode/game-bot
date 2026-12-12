@@ -2,7 +2,7 @@
 use crate::{
     api::{Arena, P2},
     cartographer::Cartographer,
-    courier2::{Escort, GuideStats, Trail},
+    courier2::{BallRule, Escort, GuideStats, Trail},
     customs_v2::CustomsV2,
     engine::TeamCmd,
 };
@@ -24,6 +24,8 @@ pub enum Timing {
     Screen,
     Guard,
     Near,
+    Ball(BallRule),
+    Late,
     Relay,
     Salvage,
     Gate,
@@ -70,6 +72,8 @@ impl Tide {
                 Timing::Salvage => Cartographer::routed(Trail::Salvage),
                 Timing::Window => Cartographer::escorted(Escort::Window),
                 Timing::Guide => Cartographer::escorted(Escort::Guide),
+                Timing::Late => Cartographer::ball_rule(BallRule::Freight),
+                Timing::Ball(rule) => Cartographer::ball_rule(rule),
                 Timing::Near => Cartographer::escorted(Escort::Near),
                 Timing::Guard => Cartographer::escorted(Escort::Guard),
                 Timing::Screen => Cartographer::escorted(Escort::Screen),
@@ -111,8 +115,12 @@ impl Tide {
             | Timing::Screen
             | Timing::Guard
             | Timing::Near
+            | Timing::Ball(_)
             | Timing::Trace => left >= 210,
             Timing::Early | Timing::Open310 | Timing::Route310 => left >= 310,
+            // A separate hybrid control. Invest one fresh squad late in the
+            // round and preserve the PvP opening. Never send a partial squad.
+            Timing::Late => self.attempts == 0 && (235..=355).contains(&left),
             Timing::Cash => !self.delivered && left >= 210,
             _ if self.delivered || left < 240 => false,
             Timing::Bank => self.attempts < 2 && left >= 470,
@@ -257,6 +265,23 @@ mod tests {
     }
 
     #[test]
+    fn late_uses_exactly_one_fresh_squad_and_keeps_survivors_running() {
+        let mut bot = Tide::new(Timing::Late);
+        assert!(!bot.send(356));
+        assert!(bot.send(355));
+        assert!(bot.send(235));
+        assert!(!bot.send(234));
+        bot.decide(&squad("a", 1), SIZE, 900);
+        bot.decide(&squad("a", 601), SIZE, 300);
+        assert!(!bot.exploring());
+        bot.decide(&squad("b", 602), SIZE, 299);
+        assert!(bot.exploring());
+        bot.decide(&squad("c", 642), SIZE, 259);
+        assert!(!bot.exploring());
+        assert_eq!(bot.attempts(), 1);
+    }
+
+    #[test]
     fn closing_modes_respect_a_delivery_and_never_cut_off_the_current_party() {
         for timing in [Timing::Cash, Timing::Finale] {
             let mut bot = Tide::new(timing);
@@ -282,6 +307,7 @@ mod tests {
             (Timing::Screen, 210),
             (Timing::Guard, 210),
             (Timing::Near, 210),
+            (Timing::Ball(BallRule::Prism), 210),
             (Timing::Relay, 210),
             (Timing::Salvage, 210),
             (Timing::Shelter, 210),

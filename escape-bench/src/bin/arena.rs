@@ -300,6 +300,7 @@ fn main() {
             let order = bots[i].decide(&a, p.turns - w.turn, p.map_size);
             if i < k && matches!(&bots[i], Bot::Tide(tide) if tide.exploring()) {
                 traces[i].observe(&a, p.map_size);
+                traces[i].before(&a, &w);
             }
             if !order.mice.is_empty() || order.recall {
                 let (reply, cmd) = w.submit(i, &Command { mice: order.mice, recall: order.recall, ..Default::default() });
@@ -319,7 +320,13 @@ fn main() {
             Field::Rivals(pop) => pop.decide(&w, &mut cmds),
             Field::Crowd(cr) => cr.decide(&w, &rival_teams, &mut cmds),
         }
+        let event_start = w.events.len();
         w.step(&cmds);
+        for event in &w.events[event_start..] {
+            if event.kind == "ball" && event.team < k {
+                traces[event.team].impact(event, &w);
+            }
+        }
         for (i, s) in stats.iter_mut().enumerate() {
             if cmds[i].is_some() && w.teams[i].last_moves.iter().any(|r| r.reason == "invalid") {
                 s.rejected += 1;

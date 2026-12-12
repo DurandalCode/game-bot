@@ -102,6 +102,12 @@ impl Cartographer {
         }
     }
 
+    pub(crate) fn ball_rule(rule: BallRule) -> Self {
+        let mut bot = Self::escorted(Escort::Screen);
+        bot.map.balls.rule = Some(rule);
+        bot
+    }
+
     pub(crate) fn escorted(mode: Escort) -> Self {
         let mut bot = Self::routed(Trail::Trace);
         bot.map.guide.mode = Some(mode);

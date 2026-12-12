@@ -10,7 +10,7 @@ use crate::{
     economist::Economist,
     convoy::{Convoy, Style},
     courier::Courier,
-    courier2::{Courier2, Trail},
+    courier2::{BallRule, Courier2, Trail},
     customs_v2::{CustomsV2, Variant},
     engine::TeamCmd,
     hybrid::{Hybrid, Mode},
@@ -38,12 +38,20 @@ pub enum Bot {
 pub const EXPERIMENTS: &[&str] = &[
     "cartographer", "caravan", "economist", "economist-pvp", "atlas-raid", "atlas-rescue",
     "tide-cash", "tide-finale", "tide-weak", "tide-paid", "tide-bank", "tide-early",
-    "tide-route", "tide-supply", "tide-open", "tide-route310", "tide-open310", "tide-medic", "tide-shelter", "tide-trace", "tide-window", "tide-guide", "tide-screen", "tide-guard", "tide-near", "tide-relay", "tide-salvage", "tide-gate", "switch24", "adaptive",
+    "tide-route", "tide-supply", "tide-open", "tide-route310", "tide-open310", "tide-medic", "tide-shelter",
+    "tide-trace", "tide-window", "tide-guide", "tide-screen", "tide-guard", "tide-near",
+    "tide-ferry", "tide-late", "tide-orbit", "tide-freight", "tide-flow",
+    "tide-cure", "tide-phase", "tide-peek", "tide-prism",
+    "tide-relay", "tide-salvage", "tide-gate", "switch24", "adaptive",
 ];
 
 /// Names accepted by `Bot::by_name`.
-pub const NAMES: [&str; 71] = [
-    "tide-open", "tide-route310", "tide-open310", "tide-medic", "tide-shelter", "tide-trace", "tide-window", "tide-guide", "tide-screen", "tide-guard", "tide-near", "tide-relay", "tide-salvage", "tide-gate", "switch24", "tide-route", "tide-supply", "tide-early", "tide-cash", "tide-finale",
+pub const NAMES: [&str; 80] = [
+    "tide-open", "tide-route310", "tide-open310", "tide-medic", "tide-shelter",
+    "tide-trace", "tide-window", "tide-guide", "tide-screen", "tide-guard", "tide-near",
+    "tide-ferry", "tide-late", "tide-orbit", "tide-freight", "tide-flow",
+    "tide-cure", "tide-phase", "tide-peek", "tide-prism",
+    "tide-relay", "tide-salvage", "tide-gate", "switch24", "tide-route", "tide-supply", "tide-early", "tide-cash", "tide-finale",
     "tide-weak", "tide-paid", "tide-bank", "atlas-raid", "atlas-rescue",
     "customs24",
     "finish24", "cover24", "pivot24", "flank24", "joint24",
@@ -59,6 +67,7 @@ pub const NAMES: [&str; 71] = [
 
 impl Bot {
     pub fn by_name(name: &str) -> Option<Bot> {
+        let ball = |rule| Some(Bot::Tide(Box::new(Tide::new(Timing::Ball(rule)))));
         let cp = |v| Some(Bot::Checkpoint(v, Box::default()));
         let hy = |m| Some(Bot::Hybrid(m, Box::default()));
         if let Some(style) = Style::named(name) {
@@ -71,6 +80,15 @@ impl Bot {
             "tide-salvage" => Some(Bot::Tide(Box::new(Tide::new(Timing::Salvage)))),
             "tide-window" => Some(Bot::Tide(Box::new(Tide::new(Timing::Window)))),
             "tide-guide" => Some(Bot::Tide(Box::new(Tide::new(Timing::Guide)))),
+            "tide-cure" => ball(BallRule::Cure),
+            "tide-phase" => ball(BallRule::Phase),
+            "tide-peek" => ball(BallRule::Peek),
+            "tide-prism" => ball(BallRule::Prism),
+            "tide-orbit" => ball(BallRule::Orbit),
+            "tide-freight" => ball(BallRule::Freight),
+            "tide-flow" => ball(BallRule::Flow),
+            "tide-ferry" => ball(BallRule::Ferry),
+            "tide-late" => Some(Bot::Tide(Box::new(Tide::new(Timing::Late)))),
             "tide-near" => Some(Bot::Tide(Box::new(Tide::new(Timing::Near)))),
             "tide-guard" => Some(Bot::Tide(Box::new(Tide::new(Timing::Guard)))),
             "tide-screen" => Some(Bot::Tide(Box::new(Tide::new(Timing::Screen)))),
@@ -177,7 +195,11 @@ fn late_pvp_inherits_customs24_pivot() {
         .into_iter().find(|m| m.id == "0").unwrap().facing;
     assert_ne!(facing("customs22").as_deref(), Some("up"));
     for name in ["customs24", "adaptive", "split", "economist", "economist-pvp",
-                 "tide-route310", "tide-open310", "tide-gate", "tide-medic", "tide-shelter", "tide-trace", "tide-window", "tide-guide", "tide-screen", "tide-guard", "tide-near", "tide-relay", "tide-salvage",
+                 "tide-route310", "tide-open310", "tide-gate", "tide-medic", "tide-shelter",
+                 "tide-trace", "tide-window", "tide-guide", "tide-screen", "tide-guard", "tide-near",
+                 "tide-ferry", "tide-late", "tide-orbit", "tide-freight", "tide-flow",
+                 "tide-cure", "tide-phase", "tide-peek", "tide-prism",
+                 "tide-relay", "tide-salvage",
                  "convoy", "tide-finale", "tide-early", "tide-open", "tide-route",
                  "tide-supply", "tide-weak", "tide-cash", "tide-bank", "tide-paid", "switch24"] {
         assert_eq!(facing(name).as_deref(), Some("up"), "{name}");

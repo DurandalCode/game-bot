@@ -180,10 +180,12 @@ impl Courier2 {
                 if let Some(i) = probe.iter().position(|&p| p == self.center()) {
                     probe.truncate(i);
                 }
+                self.balls.limit(scout, &mut probe);
                 while probe.last().is_some_and(|&p| {
                     let c = self.cells[self.idx(p)];
                     (c.busy && !self.orders[&scout.id].ends_with(&[p]))
                         || c.loot & (BAG | COIN) != 0
+                        || self.balls.unsafe_end(scout, p)
                         || self.expires(p, a.turn_no)
                 }) {
                     probe.pop();
@@ -206,10 +208,11 @@ impl Courier2 {
                 continue;
             };
             let mut follow = base[..first].to_vec();
-            while follow
-                .last()
-                .is_some_and(|&p| self.cells[self.idx(p)].busy || self.expires(p, a.turn_no))
-            {
+            while follow.last().is_some_and(|&p| {
+                self.cells[self.idx(p)].busy
+                    || self.balls.unsafe_end(carrier, p)
+                    || self.expires(p, a.turn_no)
+            }) {
                 follow.pop();
             }
             if guard && carrier.hp > 50 && base.len() - follow.len() > 2 {
@@ -220,6 +223,8 @@ impl Courier2 {
                 let c = self.cells[self.idx(carrier.position)];
                 if c.busy
                     || c.lane == a.turn_no.saturating_add(1)
+                    || self.balls.incoming(carrier.position)
+                    || self.balls.unsafe_end(carrier, carrier.position)
                     || self.expires(carrier.position, a.turn_no)
                 {
                     continue;

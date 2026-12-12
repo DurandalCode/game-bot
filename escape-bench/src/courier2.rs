@@ -5,6 +5,8 @@ use crate::{
     model::Dir,
 };
 use std::collections::HashMap;
+mod balls;
+pub use balls::BallRule;
 mod guide;
 mod safety;
 pub(crate) use guide::Escort;
@@ -88,6 +90,7 @@ pub struct Courier2 {
     supply_remaining: u32,
     forecast: Vec<P2>,
     guide: guide::Guidance,
+    balls: balls::BallMemory,
     loads: HashMap<String, u32>,
     spills: HashMap<P2, (u32, u32)>,
 }
@@ -101,6 +104,7 @@ impl Courier2 {
             round: a.round_id.clone(),
             supply_remaining: self.supply_remaining,
             guide: guide::Guidance::with_mode(self.guide.mode),
+            balls: balls::BallMemory::with_rule(self.balls.rule),
             side: size,
             stride: w,
             cells: vec![Cell::default(); w * h],
@@ -378,6 +382,17 @@ impl Courier2 {
                 } else {
                     self.value(c.loot, m)
                 };
+                // Commit only small detours to a visible or remembered coin.
+                // Keep the health/gear priority for an injured runner.
+                let pickup = if self.balls.freight()
+                    && c.loot & COIN != 0
+                    && m.pocket.coins < 5
+                    && (m.hp > 50 || m.pocket.coins == 0)
+                {
+                    pickup.max(if m.pocket.coins == 0 { 145 } else { 95 })
+                } else {
+                    pickup
+                };
                 let pickup = match role {
                     Route::Trail(Trail::Salvage) if c.loot & BAG != 0 && m.pocket.coins < 7 => {
                         pickup
@@ -493,7 +508,7 @@ impl Courier2 {
                 let n = &mut self.cells[j];
                 if n.terrain >= WALL
                     || (n.hatch != 0 && n.hatch <= arrival)
-                    || (n.lane != 0 && now.saturating_add(1).saturating_sub(n.lane) <= 5)
+                    || self.balls.lane_blocked(n.lane, now, d as u32, m.speed)
                 {
                     continue;
                 }
@@ -510,7 +525,7 @@ impl Courier2 {
         }
         let mut path = vec![];
         if let Some((goal, _, _, mut i)) = best {
-            if goal && role == Route::Trail(Trail::Supply24) {
+            if goal && (role == Route::Trail(Trail::Supply24) || self.balls.freight()) {
                 i = self.supply_stop(m, i).unwrap_or(i);
             }
             while i != start {
@@ -543,10 +558,12 @@ impl Courier2 {
                     path.truncate(k + 1);
                 }
             }
+            self.balls.limit(m, &mut path);
             let shelter = role.shelter() && m.equipment.cap == 0;
             while path.last().is_some_and(|&p| {
                 self.cells[self.idx(p)].busy
                     || (shelter && self.forecast.contains(&p))
+                    || self.balls.unsafe_end(m, p)
                     || (self.guide.mode.is_some() && self.expires(p, now))
             }) {
                 path.pop();
@@ -585,6 +602,7 @@ impl Courier2 {
             self.read_probes(a);
         }
         self.observe(a);
+        self.track_balls(a);
         self.forecast.clear();
         let mut forecasted = false;
         // Reserve stationary endpoints, not entire paths. Teammates
@@ -618,9 +636,15 @@ impl Courier2 {
             if m.hp <= 75
                 && m.pocket.cheese > 0
                 && !(self.guide.mode.is_some() && self.expires(m.position, a.turn_no))
-                && (role.shelter() || self.cells[start].lane != a.turn_no.saturating_add(1))
+                && (self.balls.cure()
+                    || role.shelter()
+                    || self.cells[start].lane != a.turn_no.saturating_add(1))
             {
-                order.heal = Some(1);
+                order.heal = Some(if self.balls.cure() && m.hp <= 25 && m.pocket.cheese >= 2 {
+                    2
+                } else {
+                    1
+                });
             } else {
                 let path = self.route(m, a.turn_no, role);
                 if let Some(&end) = path.last() {
@@ -683,8 +707,14 @@ mod tests {
         ] {
             a.mice[0].pocket.coins = load;
             a.mice[0].hp = hp;
-            let cmd = cartographer::Cartographer::trail(Trail::Supply24).decide(&a, [11; 2], left);
-            assert_eq!(cmd.mice[0].path.as_ref().unwrap().last(), Some(&end));
+            for mut bot in [
+                cartographer::Cartographer::trail(Trail::Supply24),
+                cartographer::Cartographer::ball_rule(BallRule::Freight),
+                cartographer::Cartographer::ball_rule(BallRule::Ferry),
+            ] {
+                let cmd = bot.decide(&a, [11; 2], left);
+                assert_eq!(cmd.mice[0].path.as_ref().unwrap().last(), Some(&end));
+            }
         }
     }
 
