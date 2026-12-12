@@ -4,8 +4,12 @@
 //! reply was lost": only the first is safe to repeat, which the recovery rules depend on.
 
 use std::io::{self, BufRead, BufReader, Read, Write};
-use std::net::{Shutdown, SocketAddr, TcpStream, ToSocketAddrs};
+use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
+#[cfg(unix)]
+use std::net::Shutdown;
+#[cfg(unix)]
 use std::os::fd::AsFd;
+#[cfg(unix)]
 use std::os::unix::net::UnixStream;
 use std::time::Duration;
 
@@ -46,6 +50,7 @@ pub struct Endpoint {
 #[derive(Debug)]
 enum Transport {
     Tcp(SocketAddr),
+    #[cfg(unix)]
     Inherited(UnixStream),
 }
 
@@ -55,11 +60,16 @@ impl Endpoint {
     /// Parse `http://host:port[/base]`. TLS endpoints belong to a contract module that brings its own client.
     pub fn parse(url: &str) -> Result<Self, String> {
         if url == INHERITED_ARENA {
-            let fd = io::stdin().as_fd().try_clone_to_owned().map_err(|error| error.to_string())?;
-            return Ok(Self {
-                host: "arena".into(), port: 80, base_path: String::new(),
-                transport: Transport::Inherited(UnixStream::from(fd)),
-            });
+            #[cfg(unix)]
+            {
+                let fd = io::stdin().as_fd().try_clone_to_owned().map_err(|error| error.to_string())?;
+                return Ok(Self {
+                    host: "arena".into(), port: 80, base_path: String::new(),
+                    transport: Transport::Inherited(UnixStream::from(fd)),
+                });
+            }
+            #[cfg(not(unix))]
+            return Err("http+stdio://arena requires a Unix platform".into());
         }
         let rest = url.strip_prefix("http://").ok_or("only http:// URLs are supported by this client")?;
         let (authority, path) = match rest.find('/') {
@@ -81,6 +91,7 @@ impl Endpoint {
         let timeout = timeout.max(Duration::from_millis(1));
         let connection = match self.transport {
             Transport::Tcp(_) => "close",
+            #[cfg(unix)]
             Transport::Inherited(_) => "keep-alive",
         };
         let mut head = format!(
@@ -107,6 +118,7 @@ impl Endpoint {
                 stream.set_read_timeout(Some(timeout)).map_err(not_sent)?;
                 exchange(stream, &request)
             }
+            #[cfg(unix)]
             Transport::Inherited(stream) => {
                 stream.set_write_timeout(Some(timeout)).map_err(not_sent)?;
                 stream.set_read_timeout(Some(timeout)).map_err(not_sent)?;

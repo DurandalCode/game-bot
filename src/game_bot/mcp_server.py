@@ -1,8 +1,12 @@
 from contextlib import asynccontextmanager
-import fcntl
 import os
 from pathlib import Path
 from typing import Annotated, Any
+
+if os.name == "nt":
+    import msvcrt
+else:
+    import fcntl
 
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
@@ -33,8 +37,12 @@ def create_app(directory: Path, port: int, rust_bot: Path | None = None) -> Star
         directory.mkdir(parents=True, exist_ok=True)
         with (directory / "serve.lock").open("a") as lock:
             try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError as error:
+                if os.name == "nt":
+                    lock.seek(0)
+                    msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except (BlockingIOError, PermissionError) as error:
                 raise RuntimeError(f"A game-bot server is already using {directory}.") from error
             service = RustService(directory, rust_bot) if rust_bot else PythonControls(Service(directory))
             try:
