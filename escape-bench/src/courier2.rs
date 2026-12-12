@@ -834,7 +834,7 @@ mod tests {
     use super::*;
     use crate::api::{MoveResult, Pile, TrapEventDto};
 
-    fn frame() -> Arena {
+    pub(super) fn frame() -> Arena {
         Arena {
             round_id: "r1".into(),
             turn_no: 10,

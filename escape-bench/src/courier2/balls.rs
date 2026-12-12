@@ -18,6 +18,7 @@ pub enum BallRule {
 #[derive(Default)]
 pub(super) struct BallMemory {
     pub(super) rule: Option<BallRule>,
+    pub(super) release: bool,
     pub(super) seen: HashSet<P2>,
     observed: HashSet<P2>,
     observed_walls: HashSet<P2>,
@@ -59,7 +60,7 @@ impl BallMemory {
             return false;
         }
         let age = now.saturating_add(1).saturating_sub(stamp);
-        if self.flow() {
+        if self.flow() || self.release {
             // Moving hazards are re-evaluated at the next observation. For
             // this turn avoid their path, but do not cut off the whole maze.
             return depth < speed && age == 0;

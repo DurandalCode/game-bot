@@ -178,8 +178,22 @@ impl Cartographer {
         bot
     }
 
+    pub(crate) fn pilot() -> Self {
+        let mut bot = Self::fallback(Dispatch::Beacon);
+        bot.map.balls.rule = Some(BallRule::Reflect);
+        bot
+    }
+
     pub(crate) fn release_history(&mut self, release: bool) {
-        self.map.balls.rule = Some(if release { BallRule::Ferry } else { BallRule::Freight });
+        if self.map.balls.rule == Some(BallRule::Reflect) {
+            self.map.balls.release = release;
+            return;
+        }
+        self.map.balls.rule = Some(if release {
+            BallRule::Ferry
+        } else {
+            BallRule::Freight
+        });
     }
 
     pub(crate) fn set_paid(&mut self, paid: bool) {
@@ -267,6 +281,16 @@ impl Cartographer {
         } else {
             self.annotate(a);
         }
+        // A moving party can also circle a short historical lane. Limit
+        // exclusions to current danger until radial progress resumes.
+        if self.map.balls.rule == Some(BallRule::Reflect)
+            && self.map.dispatch == Some(Dispatch::Beacon)
+            && self
+                .progress
+                .is_some_and(|(_, since)| a.turn_no.saturating_sub(since) >= 12)
+        {
+            self.map.balls.release = true;
+        }
         let role = self.trail.map_or(Route::Atlas, Route::Trail);
         if self.trail == Some(Trail::Salvage) {
             if reset {
@@ -314,6 +338,45 @@ impl Cartographer {
 mod tests {
     use super::*;
     use crate::api::MoveResult;
+
+    #[test]
+    fn pilot_keeps_hatch_and_reflection_evidence_during_recovery() {
+        for (dt, loss, infer) in [(1, 50, true), (2, 50, false), (1, 75, false)] {
+            let mut bot = Cartographer::pilot();
+            let mut a = crate::courier2::tests::frame();
+            let first = bot.decide(&a, [11; 2], 300);
+            let path = first.mice[0].path.as_ref().unwrap();
+            let pos = path[0];
+            a.turn_no += dt;
+            a.mice[0].hp -= loss;
+            a.mice[0].position = pos;
+            a.moves.push(MoveResult {
+                action: "move".into(),
+                mouse_id: "c".into(),
+                position: pos,
+                reason: "trap".into(),
+                steps: 1,
+                requested: path.len() as u32,
+                alive: true,
+                ..Default::default()
+            });
+            bot.release_history(true);
+            bot.decide(&a, [11; 2], 299);
+            assert!(bot.map.balls.rule == Some(BallRule::Reflect));
+            assert!(bot.map.balls.lane_blocked(12, 11, 0, 5));
+            assert!(!bot.map.balls.lane_blocked(11, 11, 0, 5));
+            let idx = bot.map.idx(pos);
+            assert_eq!(bot.map.cells[idx].hatch, if infer { 15 } else { 0 });
+            a.mice.clear();
+            a.moves.clear();
+            a.turn_no += 5;
+            bot.decide(&a, [11; 2], 294);
+            assert_eq!(bot.map.cells[idx].hatch, if infer { 15 } else { 0 });
+            a.round_id.push('2');
+            bot.decide(&a, [11; 2], 294);
+            assert_eq!(bot.map.cells[idx].hatch, 0);
+        }
+    }
 
     #[test]
     fn rescue_only_ignores_the_leftover_for_its_collector() {
