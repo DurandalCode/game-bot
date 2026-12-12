@@ -68,3 +68,12 @@ pilot,tide-pilot,tide-flex,3,12.278,-3.5,25.0,2,0
 cycle,tide-pilot,tide-flex,3,15.185,2.667,33.556,3,0
 cycle,tide-porter,tide-flex,3,15.704,7.444,31.111,3,0
 cycle,tide-porter,tide-pilot,3,0.519,-26.111,28.444,1,0
+convoy,tide-porter,tide-flex,4,-2.646,-19.667,13.479,2,0
+convoy,tide-spacing,tide-flex,4,6.438,-15.333,35.396,2,0
+convoy,tide-spacing,tide-porter,4,9.083,-17.188,37.188,3,0
+convoy,tide-relief,tide-flex,4,8.021,-9.208,31.146,2,0
+convoy,tide-relief,tide-porter,4,10.667,-6.667,31.354,2,0
+convoy,tide-relief,tide-spacing,4,1.583,-8.417,11.583,2,0
+validation,tide-swing,tide-porter,4,-6.028,-35.0,22.944,2,0
+validation,customs26,tide-porter,4,55.861,20.278,91.444,4,0
+validation,customs26,tide-swing,4,61.889,48.917,81.472,4,0
