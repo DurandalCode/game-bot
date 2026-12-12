@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DatsEscape · Карта вылазок</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;background:#0b1522;color:#deebf8;margin:2.5vw auto;width:min(95vw,1250px)}
+h1{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0}header,nav,.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:14px}select,button{background:#213348;color:inherit;border:1px solid #435775;padding:7px;border-radius:6px;cursor:pointer}
+main{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(340px,1fr);gap:20px}
+canvas{display:block;width:100%;border:1px solid #26394d;border-radius:8px;background:#060f19}
+#map{touch-action:none;cursor:grab}#map:active{cursor:grabbing}#note,p,.legend{color:#a7bacd;font-size:13px}
+#note{margin:8px 0}.legend{gap:4px 11px}h2{font-size:17px;margin:12px 0 6px}
+table{width:100%;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+td,th{padding:5px;border-bottom:1px solid #223348}td:first-child,th:first-child{text-align:left}tbody tr{cursor:pointer}tr:hover,.chosen{background:#203347}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+</style>
+<header><h1>Маршруты к выходу</h1><nav><select id="team" aria-label="Отряд"></select><select id="mouse" aria-label="Мышь"></select><button id="reset">Вся карта</button></nav></header>
+<main><section><canvas id="map" width="1600" height="1600"></canvas>
+<div id="note">Колесо меняет масштаб, перетаскивание двигает карту.</div>
+<div class="legend"><span style="color:#ffdc68">● Монеты</span><span style="color:#b4fa7e">● Сыр</span><span style="color:#d698ff">● Сумки</span><span style="color:#9aaec3">● Экипировка</span><span>◇ Старт</span><span style="color:#ff7786">× Гибель</span><span style="color:#62efdb">◎ Центр</span></div>
+<p>Карта объединяет наблюдения за весь раунд. Значки показывают, где видели предметы. Разрывы линий соответствуют неподтверждённым участкам и телепортам. Центр задан размером карты.</p>
+</section>
+<section>
+<h2>Расстояние до центра по ходам</h2><canvas id="chart" width="920" height="400"></canvas>
+<p id="info"></p><h2>Показатели мышей</h2>
+<table><thead><tr><th>№</th><th>Ходы</th><th>Мин. r</th><th>Шаги</th><th>Темп</th><th>Итог</th></tr></thead><tbody id="lines"></tbody></table>
+<p>Темп показывает долю использованной скорости на ходах с подтверждённым перемещением. Минимальный радиус учитывает пройденные клетки. График построен по позициям в начале хода. Нажмите строку для выбора мыши.</p></section></main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const team=$('team'), mouse=$('mouse'), map=$('map'), chart=$('chart'), ctx=map.getContext('2d');
+const palette=['#3edfd4','#65a5fb','#ffd37e','#e68abc','#b6ec81','#c89aff','#ff8a5f'];
+const fate={dead:'гибель',trap:'ловушка',ball:'шар',hatch:'люк',recall:'отзыв',exit:'выход',unknown:'нет данных',open:'в пути'};
+const [cx,cy]=data.center;
+const grid=document.createElement('canvas');grid.width=data.size[0];grid.height=data.size[1];
+const gg=grid.getContext('2d');
+for(const [list,color] of [[data.walls,'#445166'],[data.floor,'#1b3444']]){
+ gg.fillStyle=color;for(const [x,y] of list)gg.fillRect(x,y,1,1);
+}
+let view=[cx+.5,cy+.5,Math.max(...data.size)+8];
+const selected=()=>data.mice.filter(m=>!team.value||m.squad==team.value);
+const focused=m=>!mouse.value||mouse.value===m.mouse;
+const color=id=>palette[(+(team.value?id.split('.')[1]:id.split('.')[0])-1)%palette.length];
+const steps=new Map(data.mice.map(m=>[m.mouse,[]]));for(const row of data.steps)steps.get(row[1]).push(row);
+function draw(){
+ const [x,y,w]=view, z=map.width/w, l=Math.max(.15,2/z);
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,map.width,map.height);
+ ctx.setTransform(z,0,0,z,z*(w/2-x),z*(w/2-y));ctx.imageSmoothingEnabled=false;ctx.drawImage(grid,0,0);ctx.translate(.5,.5);
+ function point(x,y,r,c,fill=false){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.lineWidth=l;ctx.strokeStyle=c;ctx.fillStyle=c;fill?ctx.fill():ctx.stroke()}
+ for(const r of [50,150,300,392])point(cx,cy,r,'#203246');
+ point(cx,cy,6*l,'#62efdb');point(cx,cy,2*l,'#62efdb',true);
+ for(const m of selected()){
+  const seq=steps.get(m.mouse), col=color(m.mouse);ctx.globalAlpha=focused(m)?.87:.1;ctx.beginPath();
+  for(const [t,id,x,y,r,n,hp,path] of seq){ctx.moveTo(x,y);for(const q of path)ctx.lineTo(...q)}
+  ctx.strokeStyle=col;ctx.lineWidth=1.6*l;ctx.stroke();
+  const [, ,sx,sy]=seq[0];ctx.beginPath();for(const [u,v] of [[-5,0],[0,-5],[5,0],[0,5]])ctx.lineTo(sx+u*l,sy+v*l);
+  ctx.closePath();ctx.stroke();
+  const [, ,a,b,,,,,ex,ey]=seq.at(-1), u=ex===''?a:ex,v=ey===''?b:ey;
+  if(['dead','ball','hatch','trap'].includes(m.fate)){ctx.strokeStyle='#ff7786';ctx.lineWidth=l*2;ctx.beginPath();for(const sign of [-1,1]){ctx.moveTo(u-5*l,v+sign*5*l);ctx.lineTo(u+5*l,v-sign*5*l)}ctx.stroke()}
+ }
+ ctx.globalAlpha=1;
+ for(const [k,list] of Object.entries(data.items))for(const [u,v] of list)point(u,v,Math.max(.32,l*2.7),({coins:'#ffdc68',cheese:'#b4fa7e',bags:'#d698ff'})[k]||'#9aaec3',true);
+}
+function report(){
+ const ms=selected(), active=ms.filter(focused);
+ const c=chart.getContext('2d');c.clearRect(0,0,920,400);
+ if(!active.length)return;
+ const low=Math.min(...active.map(m=>m.first)),high=Math.max(...active.map(m=>m.last));
+ const X=t=>70+(t-low)*790/Math.max(1,high-low),Y=r=>350-r*310/(cx+5);
+ c.font='22px system-ui';c.fillStyle='#a7bacd';c.strokeStyle='#22354a';
+ for(const r of [0,100,200,300,400]){c.beginPath();c.moveTo(70,Y(r));c.lineTo(860,Y(r));c.stroke();c.fillText(r,8,Y(r)+6)}
+ for(let j=0;j<=4;j++){const t=Math.round(low+j*(high-low)/4);c.fillText(t,X(t)-12,386)}
+ for(const m of active){
+  c.strokeStyle=color(m.mouse);c.lineWidth=3;c.beginPath();let prev;
+  for(const [t,id,x,y,r] of steps.get(m.mouse)){if(prev+1===t)c.lineTo(X(t),Y(r));else c.moveTo(X(t),Y(r));prev=t}c.stroke()
+ }
+ $('info').textContent='Минимум '+Math.min(...active.map(m=>m.min_r))+' кл. · возвраты по своему следу '+active.reduce((a,m)=>a+m.return,0)+' · по следам ранних отрядов '+active.reduce((a,m)=>a+m.old_squad,0);
+ $('lines').replaceChildren();for(const m of ms){
+  const tr=document.createElement('tr');if(mouse.value===m.mouse)tr.className='chosen';
+  for(const value of [m.mouse,m.first+'–'+m.last,m.min_r.toFixed(1),m.steps,m.use_move==null?'—':Math.round(m.use_move*100)+'%',fate[m.fate]||m.fate]){
+   const td=document.createElement('td');td.textContent=value;tr.append(td)
+  }tr.firstChild.style.color=color(m.mouse);tr.onclick=()=>{mouse.value=mouse.value===m.mouse?'':m.mouse;fit()};$('lines').append(tr)
+ }
+}
+function reset(){view=[cx+.5,cy+.5,Math.max(...data.size)+8];draw()}
+function fit(){
+ const pts=selected().filter(focused).flatMap(m=>steps.get(m.mouse)),xx=pts.map(r=>r[2]),yy=pts.map(r=>r[3]);
+ if(!pts.length)return;
+ const a=Math.min(...xx),b=Math.max(...xx),c=Math.min(...yy),d=Math.max(...yy);
+ view=[(a+b)/2,(c+d)/2,Math.max(b-a,d-c)+38];draw();report();
+}
+function choose(){mouse.replaceChildren(new Option('Все мыши',''));for(const m of selected())mouse.add(new Option('Мышь '+m.mouse,m.mouse));fit()}
+team.add(new Option('Все отряды',''));for(const n of new Set(data.mice.map(m=>m.squad)))team.add(new Option('Отряд '+n,n));
+team.onchange=choose;mouse.onchange=fit;$('reset').onclick=reset;
+let drag;map.onpointerdown=e=>{map.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,...view]};
+map.onlostpointercapture=()=>drag=null;
+map.onpointermove=e=>{const z=view[2]/map.clientWidth;if(drag){view[0]=drag[2]+(drag[0]-e.clientX)*z;view[1]=drag[3]+(drag[1]-e.clientY)*z;draw()}
+ $('note').textContent='Клетка '+[e.offsetX,e.offsetY].map((v,i)=>Math.floor(view[i]+v*z-view[2]/2)).join(', ')+' · Масштаб меняется колесом мыши.'};
+map.onwheel=e=>{e.preventDefault();const w=Math.max(16,Math.min(1100,view[2]*Math.exp(e.deltaY*.001)));
+ for(const [i,v] of [e.offsetX,e.offsetY].entries())view[i]+=(v/map.clientWidth-.5)*(view[2]-w);
+ view[2]=w;draw()};choose();reset();
+</script></html>
