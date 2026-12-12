@@ -65,9 +65,17 @@ impl Surveyor {
     }
 
     pub fn rotate25(events: &[Value]) -> Self {
+        Self::rotate(events, rotation::Schedule::Rotate25)
+    }
+
+    pub fn rotate26(events: &[Value]) -> Self {
+        Self::rotate(events, rotation::Schedule::Rotate26)
+    }
+
+    fn rotate(events: &[Value], schedule: rotation::Schedule) -> Self {
         Self {
             session: Mutex::new(Session {
-                policy: Controller::Rotate(Box::new(rotation::Rotation::restore(events))),
+                policy: Controller::Rotate(Box::new(rotation::Rotation::restore(events, schedule))),
                 last_frame: None,
             }),
         }
@@ -122,6 +130,10 @@ impl Surveyor {
 
     pub fn customs25() -> Self {
         Self::frozen_customs(Controller::FrozenCustoms(Box::new(CustomsV2::customs25())))
+    }
+
+    pub fn customs26() -> Self {
+        Self::frozen_customs(Controller::FrozenCustoms(Box::new(CustomsV2::customs26())))
     }
 
     fn frozen_customs(policy: Controller) -> Self {
@@ -412,6 +424,39 @@ mod tests {
     }
 
     #[test]
+    fn rotate26_starts_with_customs_and_resumes_tide_without_advancing_twice() {
+        let old = json!({"event":"round_policy","mode":"rotate25","round_id":"old","policy":"tide-drive"});
+        let p = Surveyor::rotate26(std::slice::from_ref(&old));
+        let config = p.normalize_strategy(&json!({})).unwrap();
+        let state = |id, tick| {
+            let mut s = frame(id, tick);
+            s["size"] = json!([823, 823]);
+            s
+        };
+        let a = state("a", 1);
+        let b = state("b", 4);
+        let first = p.turn(&a, &config);
+        assert_eq!(first.fallback, Surveyor::customs26().turn(&a, &config).fallback);
+        assert_eq!(p.take_round_policy(), Some(("rotate26", "customs26")));
+        assert_eq!(first.fallback, p.turn(&a, &config).fallback);
+        p.turn(&state("a", 600), &config);
+        assert!(p.take_round_policy().is_none());
+        let next = p.turn(&b, &config);
+        assert_eq!(next.fallback, Surveyor::experiment("tide-drive26").unwrap().turn(&b, &config).fallback);
+        assert_eq!(p.take_round_policy(), Some(("rotate26", "tide-drive26")));
+        let resumed = Surveyor::rotate26(&[
+            old,
+            json!({"event":"round_policy","mode":"rotate26","round_id":"a","policy":"customs26"}),
+            json!({"event":"round_policy","mode":"rotate26","round_id":"b","policy":"tide-drive26"}),
+        ]);
+        assert_eq!(resumed.turn(&b, &config).fallback, next.fallback);
+        assert!(!resumed.turn(&a, &config).should_submit);
+        assert!(resumed.take_round_policy().is_none());
+        resumed.turn(&state("c", 1), &config);
+        assert_eq!(resumed.take_round_policy(), Some(("rotate26", "customs26")));
+    }
+
+    #[test]
     fn experiments_use_the_same_turn_and_valid_dimensions() {
         for &name in EXPERIMENTS {
             let policy = Surveyor::experiment(name).unwrap();
@@ -490,6 +535,7 @@ mod tests {
             Surveyor::customs23(),
             Surveyor::customs24(),
             Surveyor::customs25(),
+            Surveyor::customs26(),
         ] {
             check_customs_frames(policy);
         }
@@ -546,6 +592,7 @@ mod tests {
             Surveyor::customs23(),
             Surveyor::customs24(),
             Surveyor::customs25(),
+            Surveyor::customs26(),
         ] {
             check_frozen_customs(p);
         }

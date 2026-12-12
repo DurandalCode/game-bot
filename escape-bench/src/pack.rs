@@ -138,6 +138,7 @@ impl Patrol {
             .filter(|q| !self.spawn.contains(q))
             .collect();
         let experiment = watch.as_deref().map(|w| w.opts24).unwrap_or_default();
+        let trial = watch.as_deref().map(|w| w.opts26).unwrap_or_default();
         let close = watch.as_deref().is_some_and(|w| w.close25);
         let opts = watch.as_deref().map(|w| w.opts23).unwrap_or_default();
         let tactics = watch.as_deref().map(|w| w.tactics).unwrap_or_default();
@@ -161,7 +162,7 @@ impl Patrol {
                     combat.risk_percent = 0;
                 }
                 if experiment.finish {
-                    crate::customs_finish24::engage(a, &mut c, &cells, &extra, &combat);
+                    crate::customs_finish24::engage(a, &mut c, &cells, &extra, &combat, trial.pressure);
                 } else {
                     crate::hunt::engage_timed(
                         a, &mut c, false, &cells, Some(&extra), Some(&combat), opts.tempo,
@@ -177,6 +178,11 @@ impl Patrol {
                 };
             }
         }
+        // Project our own orders for positioning only. Occupancy, threats and
+        // all future attacks still use the real observations.
+        let forecast = (trial.forecast && !c.mice.is_empty())
+            .then(|| crate::customs_follow26::forecast(a, &c));
+        let targets = forecast.as_deref().unwrap_or(&a.enemy);
         let assignments = watch
             .as_deref_mut()
             .zip(ring)
@@ -195,7 +201,14 @@ impl Patrol {
                 continue;
             }
             if experiment.pivot {
-                if let Some(dir) = crate::customs_v24::pivot(a, m, &cells, &busy) {
+                let turn = crate::customs_v24::pivot(a, m, &cells, &busy).or_else(|| {
+                    if trial.pivot {
+                        crate::customs_pivot26::pivot(a, m, &cells, &busy)
+                    } else {
+                        None
+                    }
+                });
+                if let Some(dir) = turn {
                     c.mice.push(MouseCmd {
                         id: m.id.clone(),
                         facing: Some(dir.name().into()),
@@ -204,19 +217,25 @@ impl Patrol {
                     continue;
                 }
             }
-            let aim = watch
-                .as_deref()
-                .and_then(|w| w.aim(m, a.turn_no, assignments.get(&m.id).copied()));
+            let assigned = assignments.get(&m.id).copied();
+            let sweep = ring.filter(|_| trial.sweep && assigned.is_none())
+                .and_then(|(center, radius)| crate::customs_sweep26::sweep(a, m, center, radius));
+            let aim = watch.as_deref().filter(|_| sweep.is_none())
+                .and_then(|w| w.aim(m, a.turn_no, assigned));
             let approach = opts.approach && m.dash_cooldown <= 1 && !assignments.contains_key(&m.id);
             let evade = ((opts.recover && m.dash_cooldown > 1 && m.hp <= 70)
                 || m.hp <= genes.evade_hp as i32 || (tactics.evade && m.immunity_turns == 0))
                 && m.dash_cooldown > 0
                 && watch.as_deref().is_some_and(|w| w.variant.upgraded());
             let avoid = self.yield_cell.get(&m.id).map(|v| v.0);
-            let mut todo = VecDeque::from([(m.position, 0)]);
-            let mut parent = HashMap::from([(m.position, m.position)]);
+            let allies = (trial.support && m.immunity_turns <= 1 && !a.enemy.is_empty())
+                .then(|| crate::customs_v26::anchors(a, m, &c));
+            let angles = trial.angles && m.dash_cooldown <= 1 && !a.enemy.is_empty();
+            let mut todo = VecDeque::from([(m.position, 0, m.position)]);
+            let mut parent = HashMap::from([(m.position, (m.position, 0))]);
             let mut best = (0, m.position);
-            while let Some((q, d)) = todo.pop_front() {
+            let mut last_from = m.position;
+            while let Some((q, d, prev)) = todo.pop_front() {
                 if !busy.contains(&q) {
                     let age = (a.turn_no + 2 - self.visited.get(&q).copied().unwrap_or(0)).min(30);
                     let span = q[0].abs_diff(x).max(q[1].abs_diff(y));
@@ -231,39 +250,53 @@ impl Patrol {
                         span.saturating_sub(18) * 20
                     };
                     let bonus = aim.map_or(0, |goal| {
-                        goal.bonus(q, parent[&q], &genes)
+                        goal.bonus(q, prev, &genes)
                             + if tactics.support && m.dash_cooldown <= 1 {
-                                goal.setup(q, parent[&q], &cells, &busy)
+                                goal.setup(q, prev, &cells, &busy)
                             } else {
                                 0
                             }
                     });
                     let bonus = if approach {
-                        bonus + crate::customs_v23::approach(a, q, parent[&q], &cells, &busy)
+                        bonus + crate::customs_v23::approach(a, q, prev, &cells, &busy)
                     } else {
                         bonus
                     };
                     let penalty = penalty
                         + if evade {
-                            crate::customs_v21::exposure(&a.enemy, m.hp, q, parent[&q])
+                            crate::customs_v21::exposure(&a.enemy, m.hp, q, prev)
                         } else {
                             0
                         };
-                    let mut score = (10000 + age * 8 + d + bonus).saturating_sub(penalty);
+                    // A change of approach can add two steps without advancing.
+                    // Neutral scoring gives all routes to q its shortest distance.
+                    let progress = if trial.neutral { parent[&q].1 } else { d };
+                    let mut score = (10000 + age * 8 + progress + bonus).saturating_sub(penalty);
                     if experiment.cover {
                         score = score.saturating_add_signed(crate::customs_survival24::bonus(
-                            a, m, q, parent[&q], &cells, &busy,
+                            a, m, q, prev, &cells, &busy, trial.evade,
                         ));
                     }
                     if experiment.flank && m.dash_cooldown <= 1 {
-                        score += crate::customs_v24::flank(a, q, parent[&q], &cells, &busy);
+                        score += crate::customs_v24::flank(targets, q, prev, &cells, &busy);
                     }
                     if close && m.dash_cooldown <= 1 {
-                        score += crate::customs_v25::contact(a, m, q, parent[&q], &cells, &busy);
+                        score += crate::customs_v25::contact(targets, m, q, prev, &cells, &busy);
                     }
-                    best = best.max((score, q));
+                    if let Some(sweep) = &sweep {
+                        score += sweep.bonus(q);
+                    }
+                    if let Some(allies) = &allies {
+                        score += crate::customs_v26::support(q, allies, m);
+                    }
+                    if (score, q) > best {
+                        best = (score, q);
+                        last_from = prev;
+                    }
                 }
-                if d >= m.speed {
+                // Only expand the canonical path. A different final step
+                // changes facing, but never the reachable set.
+                if d >= m.speed || (angles && parent[&q].0 != prev) {
                     continue;
                 }
                 for dir in Dir::ALL {
@@ -272,9 +305,20 @@ impl Patrol {
                     if d == 0 && Some(n) == avoid {
                         continue;
                     }
-                    if cells.contains(&n) && !parent.contains_key(&n) {
-                        parent.insert(n, q);
-                        todo.push_back((n, d + 1));
+                    if !cells.contains(&n) {
+                        continue;
+                    }
+                    if let std::collections::hash_map::Entry::Vacant(slot) = parent.entry(n) {
+                        slot.insert((q, d + 1));
+                        todo.push_back((n, d + 1, q));
+                    } else if angles && !busy.contains(&n) && Some(n) != avoid {
+                        // A final A-B-A turn is legal. Avoid known traps and
+                        // occupied cells for the extra step through B.
+                        if n != prev || (trial.reverse && !busy.contains(&q)
+                            && !a.traps.iter().any(|trap| trap.position == q || trap.position == n))
+                        {
+                            todo.push_back((n, d + 1, q));
+                        }
                     }
                 }
             }
@@ -289,10 +333,11 @@ impl Patrol {
                 continue;
             }
             busy.insert(q);
-            let mut path = vec![];
+            let mut path = vec![q];
+            q = last_from;
             while q != m.position {
                 path.push(q);
-                q = parent[&q];
+                q = parent[&q].0;
             }
             path.reverse();
             c.mice.push(MouseCmd {

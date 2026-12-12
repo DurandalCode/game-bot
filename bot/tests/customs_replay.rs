@@ -50,6 +50,12 @@ fn customs25_replay() {
     replay(Surveyor::customs25(), json!({}));
 }
 
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn customs26_replay() {
+    replay(Surveyor::customs26(), json!({}));
+}
+
 fn replay(policy: Surveyor, strategy: Value) {
     let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
     let config = policy.normalize_strategy(&strategy).unwrap();
@@ -58,6 +64,8 @@ fn replay(policy: Surveyor, strategy: Value) {
     let mut attacks = 0;
     let mut recalls = 0;
     let mut orders = 0;
+    let (mut steps, mut returns, mut move_count) = (0, 0, 0);
+    let (mut comparable, mut changed_endpoint, mut changed_heading) = (0, 0, 0);
     let mut fingerprint = 0xcbf29ce484222325u64;
     let mut start_round = std::env::var("ESCAPE_START_ROUND").ok();
     let stop = std::env::var("ESCAPE_STOP_BEFORE_ROUND").ok();
@@ -111,6 +119,11 @@ fn replay(policy: Surveyor, strategy: Value) {
             recalls += 1;
             continue;
         }
+        // Compare only ordinary moves on the same recorded input. The next
+        // frame belongs to the real policy and cannot tell us a what-if score.
+        let recorded = record["action"]
+            .as_str()
+            .and_then(|s| serde_json::from_str::<Value>(s).ok());
         let mut ids = HashSet::new();
         let mut landings = HashSet::new();
         assert_eq!(moves.len(), mice.len());
@@ -171,11 +184,39 @@ fn replay(policy: Surveyor, strategy: Value) {
                 );
             } else {
                 assert!(landings.insert(last.to_string()));
-                assert!(path.len() <= own["speed"].as_u64().unwrap() as usize);
+                assert!(!path.is_empty() && path.len() <= own["speed"].as_u64().unwrap() as usize);
+                move_count += 1;
+                steps += path.len();
+                returns +=
+                    usize::from(path.len() >= 3 && path[path.len() - 3] == path[path.len() - 1]);
+                if let Some(old) = recorded
+                    .as_ref()
+                    .and_then(|v| v["mice"].as_array())
+                    .and_then(|xs| {
+                        xs.iter()
+                            .find(|o| o["id"] == m["id"] && !o["target"].is_string())
+                    })
+                    .and_then(|o| o["path"].as_array())
+                    .filter(|p| !p.is_empty())
+                {
+                    let head = |p: &[Value]| {
+                        let from = if p.len() == 1 {
+                            &own["position"]
+                        } else {
+                            &p[p.len() - 2]
+                        };
+                        let to = &p[p.len() - 1];
+                        [0, 1].map(|i: usize| to[i].as_i64().unwrap() - from[i].as_i64().unwrap())
+                    };
+                    comparable += 1;
+                    changed_endpoint += usize::from(old.last() != path.last());
+                    changed_heading += usize::from(head(old) != head(path));
+                }
             }
         }
     }
     assert!(orders > 0 && attacks > 0);
+    println!("moves={move_count} steps={steps} final_returns={returns} compared={comparable} endpoint_diff={changed_endpoint} heading_diff={changed_heading}");
     println!("fnv1a64={fingerprint:016x}");
     elapsed.sort_unstable();
     println!("rounds={} frames={} orders={orders} attacks={attacks} recalls={recalls} p99_us={} max_us={}",rounds.len(),elapsed.len(),elapsed[elapsed.len()*99/100],elapsed.last().unwrap());

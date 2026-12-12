@@ -1,0 +1,4 @@
+round,policy,cut,base_lethal,base_possible,behind,beyond16,beyond9,clear9,clear9_seen,eligible,facing_match,frames,max_distance,moves,not_clear_seen9,our_retrace,retrace_facing,retrace_final,retrace_not_cd3,reverse_better,reverse_new,reverse_new_lethal,seen,seen9,side,start_better,start_new_lethal,turn,turn_ok,walked
+49,customs24,898,427,1216,0,3382,4432,3542,3542,1460,3051,886,137,3051,121,0,173,173,173,151,36,42,8095,3663,1080,34,7,33,33,3434
+50,customs24,899,488,1331,0,3315,4376,4114,4114,1489,2846,886,135,2846,158,0,221,221,221,142,19,44,8648,4272,1305,34,8,38,37,3840
+51,customs25,700,338,979,0,2279,3031,2787,2787,1103,2624,680,134,2624,123,0,125,125,125,127,5,29,5941,2910,754,28,4,29,29,2686

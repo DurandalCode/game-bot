@@ -29,14 +29,15 @@ pub enum Bot {
 
 /// Evacuation policies also available in the server harness.
 pub const EXPERIMENTS: &[&str] = &[
-    "tide-drive", "tide-express", "tide-cache", "tide-freight25",
+    "tide-drive26", "tide-drive", "tide-express", "tide-cache", "tide-freight25",
     "tide-stock", "tide-lane", "tide-march", "tide-first",
     "tide-rich", "tide-freight", "tide-phase", "tide-screen",
 ];
 
-/// Fixed names accepted by `Bot::by_name`. The bench also accepts m25-<mask>.
-pub const NAMES: [&str; 54] = [
-    "tide-drive", "tide-express", "tide-cache", "tide-freight25",
+/// Fixed names accepted by `Bot::by_name`. The bench also accepts m25-<mask> and m26-<mask>.
+pub const NAMES: [&str; 56] = [
+    "customs26",
+    "tide-drive26", "tide-drive", "tide-express", "tide-cache", "tide-freight25",
     "tide-stock", "tide-lane", "tide-march", "tide-first",
     "tide-rich", "tide-freight", "tide-phase", "tide-screen",
     "customs25",
@@ -61,6 +62,7 @@ impl Bot {
             return Some(Bot::Convoy(Box::new(Convoy::new(style))));
         }
         match name {
+            "tide-drive26" => Some(Bot::Tide(Box::new(Tide::new(Timing::Drive26)))),
             "tide-drive" => speed(Dispatch::Drive),
             "tide-express" => speed(Dispatch::Express),
             "tide-cache" => speed(Dispatch::Cache),
@@ -73,6 +75,10 @@ impl Bot {
             "tide-freight" => ball(BallRule::Freight),
             "tide-phase" => ball(BallRule::Phase),
             "tide-screen" => Some(Bot::Tide(Box::new(Tide::new(Timing::Screen)))),
+            n if n.starts_with("m26-") => Some(Bot::Checkpoint(
+                Variant::Customs21,
+                Box::new(CustomsV2::trial26(n)?),
+            )),
             n if n.starts_with("m25-") => Some(Bot::Checkpoint(
                 Variant::Customs21,
                 Box::new(CustomsV2::trial25(n)?),
@@ -89,6 +95,7 @@ impl Bot {
             "finish24" | "cover24" | "pivot24" | "flank24" | "joint24" =>
                 Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::trial24(name)?))),
             "customs24" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs24()))),
+            "customs26" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs26()))),
             "customs25" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs25()))),
             "customs23" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs23()))),
             "customs22" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs22()))),

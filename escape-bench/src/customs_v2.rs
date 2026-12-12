@@ -5,7 +5,6 @@ use crate::{
     engine::TeamCmd,
     model::Dir,
     pack::Patrol,
-    params::Params,
 };
 use std::collections::{HashMap, HashSet};
 
@@ -121,6 +120,7 @@ pub(crate) struct Watch {
     pub(crate) opts23: crate::customs_v23::Options,
     pub(crate) opts24: crate::customs_v24::Options,
     pub(crate) close25: bool,
+    pub(crate) opts26: crate::customs_v26::Options,
     pub(crate) floor: crate::customs_v21::FloorMemory,
     // Each 8 x 8 sector stores (weight, last update). Quiet sectors expire.
     traffic: HashMap<P2, (u32, u32)>,
@@ -144,6 +144,7 @@ impl Watch {
                 opts23: self.opts23,
                 opts24: self.opts24,
                 close25: self.close25,
+                opts26: self.opts26,
                 ..Default::default()
             };
         }
@@ -180,7 +181,6 @@ impl Watch {
         if self.variant == Variant::Traffic {
             return orders;
         }
-        let rules = Params::default();
         let mut pairs = Vec::new();
         for (i, e) in a.enemy.iter().enumerate() {
             if e.immunity_turns > 0 {
@@ -189,30 +189,10 @@ impl Watch {
             let Some(facing) = Dir::parse(&e.facing) else {
                 continue;
             };
-            let mut hp = e.hp;
-            let mut shield = e.equipment.armor > 0;
-            for hit in cmd.mice.iter().filter(|c| c.target.as_ref() == Some(&e.id)) {
+            if cmd.mice.iter().any(|c| c.target.as_ref() == Some(&e.id)) {
                 self.attacked.insert(e.id.clone(), a.turn_no);
-                if shield {
-                    shield = false;
-                    continue;
-                }
-                let Some(dir) = a
-                    .mice
-                    .iter()
-                    .find(|m| m.id == hit.id)
-                    .and_then(|m| Dir::parse(&m.facing))
-                else {
-                    continue;
-                };
-                hp -= if dir == facing {
-                    rules.dmg_back
-                } else if dir == facing.opposite() {
-                    rules.dmg_front
-                } else {
-                    rules.dmg_side
-                };
             }
+            let (hp, shield) = crate::customs_follow26::projected(a, cmd, e, facing);
             if hp <= 0 || shield {
                 continue;
             }

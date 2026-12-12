@@ -1,0 +1,3 @@
+round,seconds,start,end,policy,first,last,duplicates,frames,accepted,unconfirmed,teams,rank,pvp_rank,tournament,points,kills,deaths,distance,coins,evac,score_gap,top10,top20,top10pvp,top20pvp,near,near_points,near_kills,near_deaths
+51,1342,2026-12-12T10:45:08Z,2026-12-12T11:07:30Z,customs25,1,898,0,877,758,38,313,40,27,11,75,114,87,19894,0,0,39,119,96,95,83,4,107.75,145.5,80.75
+52,612,2026-12-12T11:19:48Z,2026-12-12T11:30:00Z,customs25,1,899,0,878,726,57,313,36,26,15,74,117,109,19709,0,0,43,129,98,99,82,3,79.0,106.33,71.33

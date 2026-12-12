@@ -1,7 +1,7 @@
 //! Directed mutations of the frozen 2.4 policy, combined by a bit mask.
 //! Each bit changes a separate group of parameters. No changes to legality.
 use crate::{
-    api::{Arena, MouseDto, P2},
+    api::{MouseDto, P2},
     customs_survival24::clear,
     customs_v2::CustomsV2,
     model::Dir,
@@ -73,7 +73,7 @@ impl CustomsV2 {
 /// Prefer a move that brings a visible enemy into dash range with a usable
 /// landing and line of sight. The next frame must still authorize the dash.
 pub(crate) fn contact(
-    a: &Arena,
+    enemies: &[MouseDto],
     m: &MouseDto,
     q: P2,
     prev: P2,
@@ -84,7 +84,7 @@ pub(crate) fn contact(
     let step = (q[0] - prev[0], q[1] - prev[1]);
     let reach = 8 + 3 * i32::from(m.pocket.cheese > 0) + 2 * i32::from(m.equipment.boots > 0);
     let mut best = 0;
-    for e in &a.enemy {
+    for e in enemies {
         if e.immunity_turns > 1 || e.equipment.armor > 0 {
             continue;
         }
@@ -123,6 +123,7 @@ pub(crate) fn contact(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::api::Arena;
 
     #[test]
     fn masks_keep_the_parent_and_reject_conflicting_immunity() {
@@ -199,7 +200,7 @@ mod tests {
             ..Default::default()
         };
         let score =
-            |a: &Arena, x, busy: &HashSet<P2>| contact(a, &m, [x, 1], [x - 1, 1], &cells, busy);
+            |a: &Arena, x, busy: &HashSet<P2>| contact(&a.enemy, &m, [x, 1], [x - 1, 1], &cells, busy);
         a.enemy.push(e.clone());
         let busy = HashSet::new();
         assert!(score(&a, 2, &busy) > score(&a, 1, &busy));

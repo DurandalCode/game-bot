@@ -40,6 +40,13 @@ fn tide_replay() {
     replay(Surveyor::rotate25(&[]), true);
 }
 
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn rotation26_replay() {
+    replay(Surveyor::experiment("tide-drive26").unwrap(), true);
+    replay(Surveyor::rotate26(&[]), true);
+}
+
 fn replay(policy: Surveyor, combat: bool) {
     let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
     let mut attacks = 0;
@@ -48,11 +55,22 @@ fn replay(policy: Surveyor, combat: bool) {
     let mut times = Vec::new();
     let mut orders = 0;
     let mut rounds = HashSet::new();
+    let mut start_round = std::env::var("ESCAPE_START_ROUND").ok();
+    let stop = std::env::var("ESCAPE_STOP_BEFORE_ROUND").ok();
     for line in BufReader::new(file).lines() {
         let rec: Value = serde_json::from_str(&line.unwrap()).unwrap();
         let a = &rec["observation"];
+        if stop.is_some() && stop.as_deref() == a["roundId"].as_str() {
+            break;
+        }
         if rec["event"] != "turn" || a["size"] != json!([823, 823]) {
             continue;
+        }
+        if start_round.is_some() {
+            if start_round.as_deref() != a["roundId"].as_str() {
+                continue;
+            }
+            start_round = None;
         }
         let start = Instant::now();
         let cmd = policy.turn(a, &config);

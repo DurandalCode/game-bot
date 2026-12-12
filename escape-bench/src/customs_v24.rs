@@ -88,9 +88,9 @@ pub(crate) fn pivot(
 
 /// Score a rear approach, including full HP targets that the original
 /// pursuit ignores. The last step must leave a free line along the corridor.
-pub(crate) fn flank(a: &Arena, q: P2, prev: P2, cells: &HashSet<P2>, busy: &HashSet<P2>) -> u32 {
+pub(crate) fn flank(enemies: &[MouseDto], q: P2, prev: P2, cells: &HashSet<P2>, busy: &HashSet<P2>) -> u32 {
     let step = (q[0] - prev[0], q[1] - prev[1]);
-    a.enemy
+    enemies
         .iter()
         .filter_map(|e| {
             if e.immunity_turns > 1
@@ -161,7 +161,7 @@ mod tests {
             ..Default::default()
         };
         let cells = (400..=419).map(|x| [x, 18]).collect();
-        let value = |x, busy: &HashSet<P2>| flank(&a, [402, 18], [x, 18], &cells, busy);
+        let value = |x, busy: &HashSet<P2>| flank(&a.enemy, [402, 18], [x, 18], &cells, busy);
         assert!(value(401, &HashSet::new()) > 0);
         assert_eq!(value(403, &HashSet::new()), 0);
         assert_eq!(value(401, &HashSet::from([[405, 18]])), 0);

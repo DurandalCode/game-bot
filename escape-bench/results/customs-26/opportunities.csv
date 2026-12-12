@@ -1,0 +1,4 @@
+round,policy,seen,other_angle,only_wall,other_angle_hurt,no_angle,beyond,all_claimed,route,route_immune,only_occupied
+49,customs24,898,145,63,39,613,608,55,85,74,25
+50,customs24,877,150,66,36,549,545,58,120,115,32
+51,customs25,1053,161,60,33,718,708,67,107,99,41

@@ -1,0 +1,4 @@
+round,policy,cut,cross50,dead_helper_near,dead_still_visible,episodes,far,far_lethal,far_repeat,near,near_lethal,near_repeat,new_lethal_angle,plan,plan_lethal,plan_repeat,pred_dead,pred_weak,pred_weak_seen,pred_weak_seen_weak
+49,customs24,898,146,111,41,495,32,1,1,47,4,8,30,36,13,18,150,217,164,135
+50,customs24,899,199,125,49,548,50,0,1,56,13,18,45,54,14,22,168,270,216,179
+51,customs25,520,104,64,19,308,27,0,0,28,4,9,19,36,6,8,90,143,112,95
