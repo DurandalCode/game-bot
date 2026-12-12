@@ -92,6 +92,9 @@ impl Lattice {
                 return;
             }
             if self.samples[1].values().filter(|&&ok| !ok).count() > tolerance {
+                // Exclude the *entire* deciding frame, not just its first
+                // 24 corners. A duplicate frame cannot validate a new region.
+                self.samples[1].extend(a.cells.iter().chain(&a.walls).map(|&p| (p, false)));
                 self.inner = Some(HashMap::new());
                 self.fill_unknown(map, Some(PASSAGE));
                 return;
