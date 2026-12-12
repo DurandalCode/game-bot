@@ -104,7 +104,7 @@ def aggregate(phase):
 
 if __name__ == "__main__":
     metrics, diffs, cuts = [], [], []
-    for phase in ["screen", "check", "holdout", "final", "reflect", "pilot"]:
+    for phase in ["screen", "check", "holdout", "final", "reflect", "pilot", "cycle", "convoy", "validation"]:
         if not (HERE / (phase + ".csv")).exists():
             continue
         m, d, c = aggregate(phase)

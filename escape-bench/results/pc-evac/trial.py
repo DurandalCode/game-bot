@@ -28,6 +28,9 @@ SCHEDULE = {
     "final": (92401, 8, 3),
     "reflect": (92501, 3, 3),
     "pilot": (92601, 3, 3),
+    "cycle": (92701, 3, 3),
+    "convoy": (92801, 4, 3),
+    "validation": (92901, 6, 3),
 }
 COLS = "seat initial_room strategy rank tournament_points score kills deaths ball_deaths distance evacuated coins_delivered invalid_commands".split()
 
@@ -42,7 +45,7 @@ def save(path, rows):
 def run(phase, names, jobs, exe, count=None, cached=False):
     first, n, copies = SCHEDULE[phase]
     plan = crowd.run.series(first, count or n, names, copies)
-    if phase in ("check", "final", "reflect", "pilot"):
+    if phase in ("check", "final", "reflect", "pilot", "cycle", "convoy", "validation"):
         from dataclasses import replace
 
         plan = replace(plan, engine="pc54")
@@ -62,7 +65,7 @@ def run(phase, names, jobs, exe, count=None, cached=False):
         # Same fixed field as crowd, replacing duplicate escape bots by ambient rivals.
         # For small holdouts keep ~16 courier seats including fixed rivals.
         n = 5
-        if phase in ("holdout", "final", "reflect", "pilot"):
+        if phase in ("holdout", "final", "reflect", "pilot", "cycle", "convoy", "validation"):
             n += max(0, 16 - copies * sum(s.startswith("tide-") for s in names.split()))
         extra = crowd.EXTRA[:n]
         cmd += ["--field", ",".join(extra)]

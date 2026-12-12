@@ -12,6 +12,7 @@ mod harvest;
 mod reserve;
 mod scout;
 mod shield;
+mod spacing;
 pub use dispatch::Dispatch;
 mod guide;
 mod safety;
@@ -93,6 +94,8 @@ pub struct Courier2 {
     orders: HashMap<String, Vec<P2>>,
     prior_hp: HashMap<String, i32>,
     avoid_loops: bool,
+    spacing: bool,
+    held: std::collections::HashSet<String>,
     inspected: HashMap<(String, P2), u32>,
     last: Option<u32>,
     doors: Vec<usize>,
@@ -119,6 +122,7 @@ impl Courier2 {
             guide: guide::Guidance::with_mode(self.guide.mode),
             dispatch: self.dispatch,
             avoid_loops: self.avoid_loops,
+            spacing: self.spacing,
             paid: self.paid,
             balls: balls::BallMemory::with_rule(self.balls.rule),
             side: size,
@@ -832,6 +836,9 @@ impl Courier2 {
         }
         if self.guide.uses_scouts() {
             self.escort(a, &mut cmd);
+        }
+        if self.spacing {
+            self.separate(a, &mut cmd);
         }
         for i in busy {
             self.cells[i].busy = false;

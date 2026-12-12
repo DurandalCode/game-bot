@@ -190,6 +190,12 @@ impl Cartographer {
         bot
     }
 
+    pub(crate) fn spacing() -> Self {
+        let mut bot = Self::porter();
+        bot.map.spacing = true;
+        bot
+    }
+
     pub(crate) fn stalled_at(&self, now: u32) -> bool {
         self.progress
             .is_some_and(|(_, since)| now.saturating_sub(since) >= 12)

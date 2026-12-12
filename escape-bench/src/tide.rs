@@ -31,6 +31,8 @@ pub enum Timing {
     Reflect,
     Pilot,
     Porter,
+    Spacing,
+    Relief,
     Chart,
     Beacon,
     Swing,
@@ -86,6 +88,8 @@ impl Tide {
                     | Timing::Reflect
                     | Timing::Pilot
                     | Timing::Porter
+                    | Timing::Spacing
+                    | Timing::Relief
                     | Timing::Chart
                     | Timing::Beacon
                     | Timing::Swing
@@ -113,7 +117,8 @@ impl Tide {
                 Timing::Flex => Cartographer::dispatch(Dispatch::Topup),
                 Timing::Reflect => Cartographer::reflect(),
                 Timing::Pilot => Cartographer::pilot(),
-                Timing::Porter => Cartographer::porter(),
+                Timing::Porter | Timing::Relief => Cartographer::porter(),
+                Timing::Spacing => Cartographer::spacing(),
                 Timing::Drive26 => Cartographer::dispatch(Dispatch::Drive),
                 Timing::Ball(rule) => Cartographer::ball_rule(rule),
                 Timing::Near => Cartographer::escorted(Escort::Near),
@@ -149,7 +154,13 @@ impl Tide {
             // Bank early PvP. Open multiple courier trips, preferentially
             // from short rooms, without recalling a party for the transition.
             Timing::Swing => (145..=570).contains(&left),
-            Timing::Flex | Timing::Reflect | Timing::Pilot | Timing::Porter => left >= 120,
+            Timing::Relief if !self.delivered && self.attempts >= 3 => left >= 265,
+            Timing::Flex
+            | Timing::Reflect
+            | Timing::Pilot
+            | Timing::Porter
+            | Timing::Spacing
+            | Timing::Relief => left >= 120,
             Timing::Drive26 | Timing::Chart | Timing::Beacon | Timing::Rescue => left >= 145,
             Timing::Speed(policy) if policy.long_run() => left >= 145,
             Timing::Finale
@@ -236,7 +247,10 @@ impl Tide {
         }
         let resumed = self.previous.is_none()
             && a.turn_no > 1
-            && matches!(self.timing, Timing::Flex | Timing::Pilot | Timing::Porter)
+            && matches!(
+                self.timing,
+                Timing::Flex | Timing::Pilot | Timing::Porter | Timing::Spacing | Timing::Relief
+            )
             && a.mice.iter().any(|m| m.pocket.coins != 0)
             && a.mice.len() < 5
             && remaining >= 145;
@@ -259,7 +273,12 @@ impl Tide {
             // 20 turns for exploration and congestion. Commit only at spawn.
             let timely = !matches!(
                 self.timing,
-                Timing::Flex | Timing::Reflect | Timing::Pilot | Timing::Porter
+                Timing::Flex
+                    | Timing::Reflect
+                    | Timing::Pilot
+                    | Timing::Porter
+                    | Timing::Spacing
+                    | Timing::Relief
             ) || a
                 .mice
                 .iter()
@@ -299,7 +318,10 @@ impl Tide {
         }
         if self.exploring {
             self.courier.set_paid(self.delivered);
-            let flex = matches!(self.timing, Timing::Flex | Timing::Pilot | Timing::Porter);
+            let flex = matches!(
+                self.timing,
+                Timing::Flex | Timing::Pilot | Timing::Porter | Timing::Spacing | Timing::Relief
+            );
             if flex {
                 // A short ball corridor can be permanently closed by five
                 // historical lanes. Only release the history, never today's
@@ -313,7 +335,27 @@ impl Tide {
                 self.courier
                     .release_history(looping || a.turn_no < self.release_until);
             }
-            let cmd = self.courier.decide(a, size, remaining);
+            let mut cmd = self.courier.decide(a, size, remaining);
+            // Recover an empty, depleted expedition far outside the inner maze.
+            // A successful delivery or live cargo prevents this extra recall.
+            if matches!(self.timing, Timing::Relief)
+                && !self.delivered
+                && (1..=2).contains(&a.mice.len())
+                && remaining >= 65
+                && self.courier.stalled_at(a.turn_no)
+                && a.mice.iter().all(|m| {
+                    m.pocket.coins == 0 && {
+                        let dx = m.position[0] - size[0] / 2;
+                        let dy = m.position[1] - size[1] / 2;
+                        dx * dx + dy * dy > (size[0] / 3).pow(2)
+                    }
+                })
+            {
+                cmd = TeamCmd {
+                    recall: true,
+                    ..Default::default()
+                };
+            }
             if flex && !a.mice.is_empty() && cmd.mice.is_empty() && !cmd.recall {
                 self.idle = self.idle.saturating_add(1);
                 if self.idle >= 3 {
@@ -354,6 +396,25 @@ mod tests {
                 .collect(),
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn relief_only_recalls_a_stranded_empty_pair_with_time_to_restart() {
+        for (coins, left, recall) in [(0, 100, true), (1, 100, false), (0, 64, false)] {
+            let mut bot = Tide::new(Timing::Relief);
+            let mut a = squad("a", 1);
+            bot.decide(&a, SIZE, 900);
+            a.turn_no = 14;
+            a.mice.truncate(2);
+            a.mice[0].pocket.coins = coins;
+            assert_eq!(bot.decide(&a, SIZE, left).recall, recall, "{coins} {left}");
+        }
+        let mut bot = Tide::new(Timing::Relief);
+        bot.attempts = 3;
+        assert!(!bot.send(264));
+        assert!(bot.send(265));
+        bot.delivered = true;
+        assert!(bot.send(160));
     }
 
     #[test]
