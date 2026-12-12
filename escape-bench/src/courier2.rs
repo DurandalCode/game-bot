@@ -5,7 +5,10 @@ use crate::{
     model::Dir,
 };
 use std::collections::HashMap;
+mod guide;
 mod safety;
+pub(crate) use guide::Escort;
+pub use guide::GuideStats;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Route {
@@ -84,6 +87,7 @@ pub struct Courier2 {
     doors: Vec<usize>,
     supply_remaining: u32,
     forecast: Vec<P2>,
+    guide: guide::Guidance,
     loads: HashMap<String, u32>,
     spills: HashMap<P2, (u32, u32)>,
 }
@@ -96,6 +100,7 @@ impl Courier2 {
         *self = Self {
             round: a.round_id.clone(),
             supply_remaining: self.supply_remaining,
+            guide: guide::Guidance::with_mode(self.guide.mode),
             side: size,
             stride: w,
             cells: vec![Cell::default(); w * h],
@@ -476,10 +481,18 @@ impl Courier2 {
             if c.terrain == UNKNOWN {
                 continue;
             }
+            // Depth d is the number of steps before entering neighbour j.
+            // Near rechecks future corridors on the next observation. It
+            // still avoids stopping on a trap about to fire under the mouse.
+            let arrival = if !matches!(self.guide.mode, None | Some(Escort::Near)) {
+                now.saturating_add(d as u32 / m.speed.max(1))
+            } else {
+                now
+            };
             for j in [i - w, i + 1, i + w, i - 1] {
                 let n = &mut self.cells[j];
                 if n.terrain >= WALL
-                    || (n.hatch != 0 && n.hatch <= now)
+                    || (n.hatch != 0 && n.hatch <= arrival)
                     || (n.lane != 0 && now.saturating_add(1).saturating_sub(n.lane) <= 5)
                 {
                     continue;
@@ -508,6 +521,11 @@ impl Courier2 {
             if role.trace() && m.pocket.coins > 0 && m.equipment.cap == 0 {
                 self.detour(start, &mut path);
             }
+            if self.guide.uses_scouts() && m.pocket.coins > 0 && m.equipment.cap == 0 {
+                self.guide
+                    .routes
+                    .insert(m.id.clone(), path.iter().take(16).copied().collect());
+            }
             path.truncate(m.speed as usize);
             if matches!(role, Route::Atlas | Route::Trail(_)) {
                 if let Some(k) = path.iter().position(|&q| {
@@ -527,7 +545,9 @@ impl Courier2 {
             }
             let shelter = role.shelter() && m.equipment.cap == 0;
             while path.last().is_some_and(|&p| {
-                self.cells[self.idx(p)].busy || (shelter && self.forecast.contains(&p))
+                self.cells[self.idx(p)].busy
+                    || (shelter && self.forecast.contains(&p))
+                    || (self.guide.mode.is_some() && self.expires(p, now))
             }) {
                 path.pop();
             }
@@ -560,6 +580,9 @@ impl Courier2 {
         }
         if self.round != a.round_id || self.side != size {
             self.init(a, size);
+        }
+        if self.guide.mode.is_some() {
+            self.read_probes(a);
         }
         self.observe(a);
         self.forecast.clear();
@@ -594,6 +617,7 @@ impl Courier2 {
             };
             if m.hp <= 75
                 && m.pocket.cheese > 0
+                && !(self.guide.mode.is_some() && self.expires(m.position, a.turn_no))
                 && (role.shelter() || self.cells[start].lane != a.turn_no.saturating_add(1))
             {
                 order.heal = Some(1);
@@ -613,6 +637,9 @@ impl Courier2 {
             if order.path.is_some() || order.heal.is_some() {
                 cmd.mice.push(order);
             }
+        }
+        if self.guide.uses_scouts() {
+            self.escort(a, &mut cmd);
         }
         for i in busy {
             self.cells[i].busy = false;

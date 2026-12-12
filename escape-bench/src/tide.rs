@@ -2,7 +2,7 @@
 use crate::{
     api::{Arena, P2},
     cartographer::Cartographer,
-    courier2::Trail,
+    courier2::{Escort, GuideStats, Trail},
     customs_v2::CustomsV2,
     engine::TeamCmd,
 };
@@ -19,6 +19,11 @@ pub enum Timing {
     Medic,
     Shelter,
     Trace,
+    Window,
+    Guide,
+    Screen,
+    Guard,
+    Near,
     Relay,
     Salvage,
     Gate,
@@ -63,6 +68,11 @@ impl Tide {
                 Timing::Shelter => Cartographer::routed(Trail::Shelter),
                 Timing::Relay => Cartographer::routed(Trail::Relay),
                 Timing::Salvage => Cartographer::routed(Trail::Salvage),
+                Timing::Window => Cartographer::escorted(Escort::Window),
+                Timing::Guide => Cartographer::escorted(Escort::Guide),
+                Timing::Near => Cartographer::escorted(Escort::Near),
+                Timing::Guard => Cartographer::escorted(Escort::Guard),
+                Timing::Screen => Cartographer::escorted(Escort::Screen),
                 Timing::Trace => Cartographer::routed(Trail::Trace),
                 Timing::Gate | Timing::Route | Timing::Route310 => Cartographer::route24(),
                 Timing::Supply => Cartographer::trail(Trail::Supply24),
@@ -71,6 +81,10 @@ impl Tide {
                 Timing::Finale | Timing::Early | Timing::Cash => Cartographer::default(),
             },
         }
+    }
+
+    pub fn guide_stats(&self) -> Option<&GuideStats> {
+        self.courier.guide_stats()
     }
 
     pub fn exploring(&self) -> bool {
@@ -92,6 +106,11 @@ impl Tide {
             | Timing::Shelter
             | Timing::Relay
             | Timing::Salvage
+            | Timing::Window
+            | Timing::Guide
+            | Timing::Screen
+            | Timing::Guard
+            | Timing::Near
             | Timing::Trace => left >= 210,
             Timing::Early | Timing::Open310 | Timing::Route310 => left >= 310,
             Timing::Cash => !self.delivered && left >= 210,
@@ -258,6 +277,11 @@ mod tests {
         for (mode, cutoff) in [
             (Timing::Medic, 210),
             (Timing::Trace, 210),
+            (Timing::Window, 210),
+            (Timing::Guide, 210),
+            (Timing::Screen, 210),
+            (Timing::Guard, 210),
+            (Timing::Near, 210),
             (Timing::Relay, 210),
             (Timing::Salvage, 210),
             (Timing::Shelter, 210),

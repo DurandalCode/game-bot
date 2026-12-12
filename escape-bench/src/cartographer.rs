@@ -102,6 +102,16 @@ impl Cartographer {
         }
     }
 
+    pub(crate) fn escorted(mode: Escort) -> Self {
+        let mut bot = Self::routed(Trail::Trace);
+        bot.map.guide.mode = Some(mode);
+        bot
+    }
+
+    pub(crate) fn guide_stats(&self) -> Option<&GuideStats> {
+        self.map.guide.mode.map(|_| &self.map.guide.stats)
+    }
+
     pub(crate) fn routed(trail: Trail) -> Self {
         Self {
             trail: Some(trail),
@@ -328,3 +338,7 @@ mod tests {
         assert!(!bot.decide(&a, [101; 2], 799).recall);
     }
 }
+
+#[cfg(test)]
+#[path = "courier2/guide_tests.rs"]
+mod guide_tests;

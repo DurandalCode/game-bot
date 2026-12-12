@@ -363,6 +363,9 @@ fn main() {
                 v["probes"] = json!({"attempts":bot.attempts(), "committed":bot.attempts(), "returned":0});
             }
             if let Bot::Tide(bot) = &bots[i] {
+                if let Some(stats) = bot.guide_stats() {
+                    v["guidance"] = json!(stats);
+                }
                 v["courier_loads"] = json!(traces[i].finish(&w, i));
                 v["probes"] = json!({"attempts":bot.attempts(), "committed":bot.attempts(), "returned":0});
             }
