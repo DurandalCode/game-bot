@@ -169,15 +169,18 @@ impl Policy for Surveyor {
             .ok_or("first_turn must be 0 or 1")?;
         let mut normalized = json!({ "round_turns": round_turns, "first_turn": first_turn });
         if let Some(value) = config.get("genome") {
-            if !matches!(
-                &self.session.lock().unwrap().policy,
-                Controller::Customs(_, Variant::Customs21)
-            ) {
-                return Err("genome requires customs21".into());
-            }
             let genes = serde_json::from_value::<Genome>(value.clone())
                 .map_err(|e| format!("invalid Customs genome: {e}"))?;
-            normalized["genome"] = json!(genes);
+            match &self.session.lock().unwrap().policy {
+                Controller::Customs(_, Variant::Customs21) => normalized["genome"] = json!(genes),
+                // The JSON is an assertion for 2.2. Keep the same canonical strategy
+                // and the support planner, including across saved revisions.
+                Controller::Customs22(bot) if genes == bot.genome() => {}
+                Controller::Customs22(_) => {
+                    return Err("customs22 requires its built-in experiment-50 genome".into());
+                }
+                _ => return Err("genome requires customs21 or customs22".into()),
+            }
         }
         Ok(normalized)
     }
@@ -383,6 +386,29 @@ mod tests {
                 .turn(&json!({"roundId":"new","turnNo":1}), &config)
                 .should_submit
         );
+    }
+
+    #[test]
+    fn customs22_accepts_only_its_exact_experiment_50_file() {
+        let p = Surveyor::customs22();
+        let mut saved: Value = serde_json::from_str(include_str!(
+            "../../escape-bench/results/customs-genome/balance-7x8/experiment-50.json"
+        ))
+        .unwrap();
+        assert_eq!(
+            p.normalize_strategy(&saved).unwrap(),
+            p.normalize_strategy(&json!({})).unwrap()
+        );
+        saved["first_turn"] = json!(0);
+        saved["round_turns"] = json!(600);
+        assert_eq!(
+            p.normalize_strategy(&saved).unwrap(),
+            json!({"first_turn": 0, "round_turns": 600})
+        );
+        saved["genome"]["immune_min_damage"] = json!(49);
+        assert!(p.normalize_strategy(&saved).unwrap_err().contains("experiment-50"));
+        assert!(Surveyor::customs21().normalize_strategy(&saved).is_ok());
+        assert!(Surveyor::customs2().normalize_strategy(&saved).is_err());
     }
 
     #[test]

@@ -92,6 +92,7 @@ mod tests {
         .unwrap();
         let bot = CustomsV2::trial("experiment-50").unwrap();
         assert_eq!(serde_json::to_value(bot.genome()).unwrap(), data["genome"]);
+        assert_eq!(CustomsV2::customs22().genome(), bot.genome());
     }
 
     #[test]

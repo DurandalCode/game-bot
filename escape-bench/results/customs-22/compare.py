@@ -15,15 +15,19 @@ def read(name):
 def compare(phase):
     rows = read(phase+'.csv')
     pairs = read(phase+'-pairs.csv')
-    if phase == 'control':
-        # Один и тот же набор мест у обеих версий на каждой карте.
+    if phase in ('control', 'factorial'):
+        # Разность двух парных дельт убирает общую базу customs21.
+        bases = ['experiment-50']
+        if phase == 'factorial':
+            bases.append('support22')
         more = []
         for r in pairs:
             if r['strategy'] != 'customs22':
                 continue
-            base, = [b for b in pairs if b['strategy']=='experiment-50' and b['seed']==r['seed']]
-            more.append(dict(strategy='22 vs exp50', seed=r['seed'],
-                             **{k:float(r[k])-float(base[k]) for k in r if k not in ('strategy','seed')}))
+            for name in bases:
+                base, = [b for b in pairs if b['strategy']==name and b['seed']==r['seed']]
+                more.append(dict(strategy='22 vs ' + name, seed=r['seed'],
+                                 **{k:float(r[k])-float(base[k]) for k in r if k not in ('strategy','seed')}))
         pairs.extend(more)
     for name in sorted(set(r['strategy'] for r in pairs)):
         print(phase,name)
@@ -32,16 +36,16 @@ def compare(phase):
             avg,sd = st.mean(v),st.stdev(v)
             print(key, f'mean={avg:.3f} median={st.median(v):.3f} sd={sd:.3f}',
                   f'range=[{min(v):.3f},{max(v):.3f}] positive={sum(x>0 for x in v)}/{len(v)}')
-            if phase=='control':
-                # Двусторонняя проверка симметрии знаков и интервал Стьюдента для 10 карт.
-                assert len(v)==10
-                # Девять мест на карте. Целые суммы сохраняют равенства при смене знаков.
-                totals = [round(x*9) for x in v]
+            if phase in ('control', 'factorial'):
+                # Интервал Стьюдента по картам. Смена знака применяется к целой карте.
+                maps, slots, critical = (10, 9, 2.262) if phase == 'control' else (16, 12, 2.13145)
+                assert len(v) == maps
+                totals = [round(x*slots) for x in v]
                 count = sum(abs(sum(a*b for a,b in zip(totals,s)))>=abs(sum(totals))
                             for s in itertools.product([-1,1],repeat=len(v)))
-                margin = 2.262 * sd / len(v)**.5
-                print(f'p={count/2**len(v):.4f}, 95%=[{avg-margin:.3f},{avg+margin:.3f}]')
-        if name=='22 vs exp50':
+                margin = critical * sd / len(v)**.5
+                print(f'p={count/2**len(v):.6f}, 95%=[{avg-margin:.3f},{avg+margin:.3f}]')
+        if name.startswith('22 vs '):
             continue
         for n in ('customs21',name):
             v = [r for r in rows if r['strategy']==n]
@@ -52,6 +56,6 @@ def compare(phase):
 
 
 if __name__ == '__main__':
-    for phase in ('select','control'):
+    for phase in ('select','control','factorial'):
         if (OUT/(phase+'-pairs.csv')).exists():
             compare(phase)

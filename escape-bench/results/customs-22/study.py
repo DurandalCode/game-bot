@@ -15,6 +15,7 @@ BIN = BENCH / "target/customs22/release" / ("arena.exe" if os.name == 'nt' else 
 TRIAL = ['customs21', 'evade22', 'support22', 'immune22', 'experiment-50', 'all22']
 PHASES = {
     'select': (range(22101,22104), TRIAL, 2),
+    'factorial': (range(22301,22317), ['customs21','support22','experiment-50','customs22'], 3),
     'control': (range(22201,22211), ['customs21','customs22','experiment-50'], 3),
 }
 
@@ -51,7 +52,7 @@ def regression(data):
 
 def write(name, rows):
     with open(HERE/(name+'.csv'),'w',newline='',encoding='utf8') as out:
-        w = csv.DictWriter(out,fieldnames=list(rows[0]))
+        w = csv.DictWriter(out,fieldnames=list(rows[0]),lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
 

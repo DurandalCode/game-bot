@@ -2,6 +2,10 @@
 
 Все команды выполняются из корня проекта в отдельном терминале PowerShell. Нужны Rust, Python 3.10+ без внешних модулей и зависимости Cargo в кэше. Стенд собран отдельно от рабочих программ. Скрипты заново записывают одноимённые CSV в этом каталоге.
 
+## Настройка Таможни 2.2
+
+С актуальным кодом достаточно указать `--policy customs22`. При необходимости к этой опции можно добавить `--strategy-file escape-bench/results/customs-genome/balance-7x8/experiment-50.json`. Обе формы используют встроенный геном и поддержку союзников. Вторая форма сверяет все значения с файлом и отклоняет несовпадения. Через `--policy customs21` тот же файл включает только геном.
+
 ## Rust и симуляция
 
 ```powershell
@@ -11,6 +15,7 @@ cargo build --manifest-path escape-bench/Cargo.toml --release --offline --locked
 python "$dir/study.py" regression
 python "$dir/study.py" select --jobs 6
 python "$dir/study.py" control --jobs 6
+python "$dir/study.py" factorial --jobs 6
 python "$dir/compare.py"
 ```
 
@@ -52,4 +57,4 @@ cargo test --manifest-path bot/Cargo.toml --release --offline --locked --target-
 
 * Для политики нужны `bot/src/main.rs`, `bot/src/surveyor.rs`, `escape-bench/src/{lib,customs_v2,customs_v22,pack,lineup}.rs`.
 * Для счётчиков стенда и офлайн-проверок добавлены `escape-bench/src/bin/arena.rs` и `bot/tests/customs_replay.rs`. Тест генома читает уже существующий `escape-bench/results/customs-genome/balance-7x8/experiment-50.json`.
-* Для воспроизведения нужны каталог `escape-bench/results/customs-22/` и совместимые исходники репозитория, включая `escape-engine` с test-server-7x8, `rivals` с server-v2, customs_v21, customs_genome, hunt и зависимости обоих Cargo.toml. На совместимой 2.1 самостоятельный experiment-50 доступен через её существующее поле genome. В customs22 параметры уже встроены, внешний геном не принимается.
+* Для воспроизведения нужны каталог `escape-bench/results/customs-22/` и совместимые исходники репозитория, включая `escape-engine` с test-server-7x8, `rivals` с server-v2, customs_v21, customs_genome, hunt и зависимости обоих Cargo.toml. На совместимой 2.1 самостоятельный experiment-50 доступен через её существующее поле genome. У customs22 уже встроен experiment-50. После обновления можно по желанию передать тот же JSON для проверки параметров. Другие наборы отклоняются. Исторический патч не содержит это обновление.
