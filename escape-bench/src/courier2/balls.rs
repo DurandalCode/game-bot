@@ -20,7 +20,9 @@ pub(super) struct BallMemory {
     pub(super) rule: Option<BallRule>,
     pub(super) seen: HashSet<P2>,
     observed: HashSet<P2>,
-    tracks: HashMap<(P2, Dir), u32>,
+    observed_walls: HashSet<P2>,
+    // Last direct sighting and whether the lane was fully observed then.
+    tracks: HashMap<(P2, Dir), (u32, bool)>,
     danger: HashSet<P2>,
     next: HashSet<P2>,
     turn: Option<u32>,
@@ -63,6 +65,23 @@ impl BallMemory {
             return depth < speed && age == 0;
         }
         age <= 5
+    }
+
+    fn closed_lane(&self, [x, y]: P2, d: Dir) -> bool {
+        let (dx, dy) = d.delta();
+        // Two directly seen walls, no extrapolated or unknown floor between.
+        [-1, 1].into_iter().all(|side| {
+            for i in 1..=72 {
+                let q = [x + i * side * dx, y + i * side * dy];
+                if self.observed_walls.contains(&q) {
+                    return true;
+                }
+                if !self.observed.contains(&q) {
+                    return false;
+                }
+            }
+            false
+        })
     }
 
     pub(super) fn incoming(&self, p: P2) -> bool {
@@ -111,6 +130,7 @@ impl Courier2 {
     // reach new cells in this turn. Never propagate speculative tracks.
     fn observed_bounces(&mut self, a: &Arena) {
         self.balls.observed.extend(a.cells.iter().copied());
+        self.balls.observed_walls.extend(a.walls.iter().copied());
         for b in a.traps.iter().filter(|b| b.kind == "ball" && b.active) {
             let Some(d) = Dir::parse(&b.facing) else {
                 continue;
@@ -128,7 +148,10 @@ impl Courier2 {
                 if !self.balls.observed.contains(&next) {
                     for j in 1..=6 - 2 * k {
                         let q = [x - j * dx, y - j * dy];
-                        if !self.inside(q) || q == self.center() || a.walls.contains(&q) {
+                        if !self.inside(q)
+                            || q == self.center()
+                            || self.balls.observed_walls.contains(&q)
+                        {
                             break;
                         }
                         self.balls.danger.insert(q);
@@ -160,8 +183,12 @@ impl Courier2 {
         }
         self.balls.turn = Some(a.turn_no);
         // Visible objects replace predictions, including inactive balls.
-        let horizon = if rule == Some(BallRule::Orbit) { 12 } else { 3 };
-        tracks.retain(|(pos, _), last| {
+        tracks.retain(|(pos, _), (last, closed)| {
+            let horizon = if rule == Some(BallRule::Orbit) || *closed {
+                12
+            } else {
+                3
+            };
             a.turn_no.saturating_sub(*last) <= horizon
                 && !self.balls.seen.contains(pos)
                 && !a.walls.contains(pos)
@@ -174,7 +201,9 @@ impl Courier2 {
         for b in a.traps.iter().filter(|b| b.kind == "ball" && b.active) {
             if let Some(dir) = Dir::parse(&b.facing) {
                 if self.inside(b.position) {
-                    tracks.insert((b.position, dir), a.turn_no);
+                    let closed =
+                        rule == Some(BallRule::Reflect) && self.balls.closed_lane(b.position, dir);
+                    tracks.insert((b.position, dir), (a.turn_no, closed));
                 }
             }
         }
@@ -240,6 +269,45 @@ mod tests {
             a.turn_no += 1;
             bot.track_balls(&a);
             assert!(bot.balls.danger.is_empty());
+        }
+    }
+
+    #[test]
+    fn only_a_confirmed_lane_gets_long_memory() {
+        for missing in [None, Some(10), Some(15), Some(21)] {
+            let (mut bot, mut a) = start(BallRule::Reflect);
+            a.traps[0].position = [13, 3];
+            a.cells = (11..21)
+                .filter(|x| Some(*x) != missing)
+                .map(|x| [x, 3])
+                .collect();
+            a.walls = [10, 21]
+                .into_iter()
+                .filter(|x| Some(*x) != missing)
+                .map(|x| [x, 3])
+                .collect();
+            bot.observe(&a);
+            bot.track_balls(&a);
+            a.traps.clear();
+            a.cells.clear();
+            a.walls.clear();
+            for age in 1..=13 {
+                a.turn_no += 1;
+                bot.track_balls(&a);
+                let alive = if missing.is_none() {
+                    age <= 12
+                } else {
+                    age <= 3
+                };
+                assert_eq!(!bot.balls.danger.is_empty(), alive);
+                if alive && missing.is_none() {
+                    assert!(bot
+                        .balls
+                        .danger
+                        .iter()
+                        .all(|p| p[1] == 3 && (11..=20).contains(&p[0])));
+                }
+            }
         }
     }
 

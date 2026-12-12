@@ -178,6 +178,10 @@ impl Cartographer {
         bot
     }
 
+    pub(crate) fn release_history(&mut self, release: bool) {
+        self.map.balls.rule = Some(if release { BallRule::Ferry } else { BallRule::Freight });
+    }
+
     pub(crate) fn set_paid(&mut self, paid: bool) {
         self.map.paid = paid;
     }

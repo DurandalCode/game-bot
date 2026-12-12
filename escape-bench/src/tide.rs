@@ -54,6 +54,8 @@ pub struct Tide {
     delivered: bool,
     loaded: Vec<String>,
     attempts: u32,
+    idle: u8,
+    release_until: u32,
     customs: CustomsV2,
     courier: Cartographer,
 }
@@ -71,6 +73,8 @@ impl Tide {
             delivered: false,
             loaded: vec![],
             attempts: 0,
+            idle: 0,
+            release_until: 0,
             customs: if matches!(
                 timing,
                 Timing::Drive26
@@ -215,6 +219,16 @@ impl Tide {
                     .count() as u32;
             }
         }
+        // The ball tracker drops its phase after a missing observation.
+        // Never relax its older lane warnings until fresh evidence accumulates.
+        if self.previous.and_then(|t| t.checked_add(1)) != Some(a.turn_no) {
+            self.idle = 0;
+            self.release_until = 0;
+        }
+        let resumed = self.previous.is_none() && a.turn_no > 1
+            && matches!(self.timing, Timing::Flex)
+            && a.mice.iter().any(|m| m.pocket.coins != 0)
+            && a.mice.len() < 5 && remaining >= 145;
         self.previous = Some(a.turn_no);
         let fresh = !a.mice.is_empty() && a.mice.iter().all(|m| !self.squad.contains(&m.id));
         if fresh {
@@ -254,7 +268,9 @@ impl Tide {
                     })
                     .count()
                     >= 5;
-            self.exploring = a.mice.len() >= 5 && self.send(remaining) && gate && timely && window;
+            self.idle = 0;
+            self.release_until = 0;
+            self.exploring = resumed || (a.mice.len() >= 5 && self.send(remaining) && gate && timely && window);
             self.attempts += u32::from(self.exploring);
         }
         self.squad.clear();
@@ -267,7 +283,23 @@ impl Tide {
         }
         if self.exploring {
             self.courier.set_paid(self.delivered);
-            self.courier.decide(a, size, remaining)
+            let flex = matches!(self.timing, Timing::Flex);
+            if flex {
+                // A short ball corridor can be permanently closed by five
+                // historical lanes. Only release the history, never today's
+                // forecast. Ferry also checks hidden tracks for healthy mice.
+                self.courier.release_history(a.turn_no < self.release_until);
+            }
+            let cmd = self.courier.decide(a, size, remaining);
+            if flex && !a.mice.is_empty() && cmd.mice.is_empty() && !cmd.recall {
+                self.idle = self.idle.saturating_add(1);
+                if self.idle >= 3 {
+                    self.release_until = a.turn_no.saturating_add(7);
+                }
+            } else {
+                self.idle = 0;
+            }
+            cmd
         } else {
             self.customs.decide(a, Some(size))
         }
