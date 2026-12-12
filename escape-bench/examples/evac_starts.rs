@@ -4,8 +4,8 @@ use escape_bench::{engine::World, map::generate, model::Rng, params::Params};
 
 fn main() {
     println!("seed,seat,initial_room,short_mice,median_l1,median_bfs");
-    for base in [86100, 86200, 86300] {
-        for seed in base + 1..=base + 8 {
+    for (base, count) in [(86100, 8), (86200, 8), (86300, 8), (86400, 6)] {
+        for seed in base + 1..=base + count {
             let p = Params::test_server_7x8();
             let center = p.map_size / 2;
             let grid = generate(&p, &mut Rng::new(seed)).grid;

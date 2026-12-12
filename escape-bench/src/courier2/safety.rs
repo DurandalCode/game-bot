@@ -250,4 +250,34 @@ mod tests {
         bot.remember_spills(&a);
         assert!(bot.spills.is_empty());
     }
+
+    #[test]
+    fn only_salvage_turns_back_for_a_known_large_bag() {
+        use crate::api::BagDto;
+        let bag = [1, 25];
+        let a = Arena {
+            mice: vec![MouseDto {
+                id: "c".into(),
+                hp: 100,
+                speed: 5,
+                position: [6, 25],
+                ..Default::default()
+            }],
+            cells: (1..=20).map(|x| [x, 25]).collect(),
+            bags: vec![BagDto {
+                position: bag,
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+        let choose = |trail| {
+            let mut bot = Courier2::default();
+            bot.init(&a, [51; 2]);
+            bot.spills.insert(bag, (6, 0));
+            let cmd = bot.plan(&a, [51; 2], &[], |_| Some(Route::Trail(trail)));
+            *cmd.mice[0].path.as_ref().unwrap().last().unwrap()
+        };
+        assert_eq!(choose(Trail::Relay), [11, 25]);
+        assert_eq!(choose(Trail::Salvage), bag);
+    }
 }
