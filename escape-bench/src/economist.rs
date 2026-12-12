@@ -3,8 +3,7 @@
 use crate::{
     api::{Arena, P2},
     convoy::{Convoy, Style},
-    customs_genome::Genome,
-    customs_v2::{CustomsV2, Variant},
+    customs_v2::CustomsV2,
     engine::TeamCmd,
 };
 
@@ -27,16 +26,7 @@ impl Economist {
 
     /// Standalone control for paired comparisons against the same PvP parameters.
     pub fn pvp_control() -> CustomsV2 {
-        // Fixed PvP baseline from the post-balance experiment-50 candidate.
-        let genes = Genome {
-            chase_hp: 70,
-            stand_off: 2,
-            floor_turns: 24,
-            immune_min_damage: 50,
-            traffic_weight: 24,
-            ..Default::default()
-        };
-        CustomsV2::with_genome(genes)
+        CustomsV2::customs24()
     }
 
     /// The probe may end early if the squad is lost.
@@ -96,7 +86,7 @@ impl Economist {
             self.counts = rescue.probe_counts().unwrap_or_default();
             cmd
         } else {
-            self.customs.run(a, Some(size), Variant::Customs21)
+            self.customs.decide(a, Some(size))
         }
     }
 }

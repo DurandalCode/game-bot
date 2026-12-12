@@ -11,6 +11,10 @@ use crate::{
 pub enum Timing {
     Bank,
     Finale,
+    Early,
+    Route,
+    Open,
+    Supply,
     Cash,
     UntilPaid,
     Weak,
@@ -44,11 +48,14 @@ impl Tide {
             delivered: false,
             loaded: vec![],
             attempts: 0,
-            customs: CustomsV2::customs22(),
+            customs: CustomsV2::customs24(),
             courier: match timing {
+                Timing::Open => Cartographer::open24(),
+                Timing::Route => Cartographer::route24(),
+                Timing::Supply => Cartographer::trail(Trail::Supply24),
                 Timing::Bank => Cartographer::trail(Trail::Raid),
                 Timing::UntilPaid | Timing::Weak => Cartographer::trail(Trail::Forage),
-                Timing::Finale | Timing::Cash => Cartographer::default(),
+                Timing::Finale | Timing::Early | Timing::Cash => Cartographer::default(),
             },
         }
     }
@@ -60,7 +67,8 @@ impl Tide {
     fn send(&self, left: u32) -> bool {
         match self.timing {
             // A late spawn cannot use a partially completed route in another sector.
-            Timing::Finale => left >= 210,
+            Timing::Finale | Timing::Open | Timing::Route | Timing::Supply => left >= 210,
+            Timing::Early => left >= 310,
             Timing::Cash => !self.delivered && left >= 210,
             _ if self.delivered || left < 240 => false,
             Timing::Bank => self.attempts < 2 && left >= 470,
@@ -198,6 +206,23 @@ mod tests {
             bot.decide(&squad("a", 700), SIZE, 201);
             assert!(bot.exploring);
             bot.decide(&squad("b", 701), SIZE, 200);
+            assert!(!bot.exploring);
+        }
+    }
+
+    #[test]
+    fn new_modes_keep_live_runs_and_agree_on_new_squad_deadlines() {
+        for (mode, cutoff) in [
+            (Timing::Route, 210),
+            (Timing::Supply, 210),
+            (Timing::Open, 210),
+            (Timing::Early, 310),
+        ] {
+            let mut bot = Tide::new(mode);
+            bot.decide(&squad("a", 1), SIZE, cutoff);
+            bot.decide(&squad("a", 2), SIZE, cutoff - 1);
+            assert!(bot.exploring);
+            bot.decide(&squad("b", 3), SIZE, cutoff - 2);
             assert!(!bot.exploring);
         }
     }

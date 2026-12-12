@@ -353,6 +353,9 @@ fn main() {
     let seat_json: Vec<Value> = (0..k)
         .map(|i| {
             let mut v = counters(i);
+            if let Bot::Switch24(bot) = &bots[i] {
+                v["probes"] = json!({"attempts":bot.attempts(), "committed":bot.attempts(), "returned":0});
+            }
             if let Bot::Tide(bot) = &bots[i] {
                 v["probes"] = json!({"attempts":bot.attempts(), "committed":bot.attempts(), "returned":0});
             }

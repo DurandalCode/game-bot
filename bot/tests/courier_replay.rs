@@ -47,9 +47,9 @@ fn experiment_replay() {
 #[test]
 #[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
 fn evac_next_replay() {
-    for name in ["atlas-raid", "atlas-rescue", "tide-cash", "tide-finale", "tide-weak", "tide-paid", "tide-bank"] {
+    for name in ["atlas-raid", "atlas-rescue", "tide-cash", "tide-finale", "tide-weak", "tide-paid", "tide-bank", "tide-early", "tide-route", "tide-supply", "tide-open", "switch24", "adaptive"] {
         println!("checking {name}");
-        replay(Surveyor::experiment(name).unwrap(), name.starts_with("tide-"), true);
+        replay(Surveyor::experiment(name).unwrap(), !name.starts_with("atlas-"), true);
     }
 }
 
@@ -162,17 +162,14 @@ fn replay(policy: Surveyor, combat: bool, may_recall: bool) {
     );
 }
 
-/// A PC that already runs customs21 can use its existing JSON loader.
+/// The pure adaptive control must reproduce 2.4 including its tactical options.
 #[test]
 #[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
 fn experiment_pvp_matches_customs_configuration() {
     let builtin = Surveyor::experiment("economist-pvp").unwrap();
-    let baseline = Surveyor::customs21();
+    let baseline = Surveyor::customs24();
     let settings = builtin.normalize_strategy(&json!({})).unwrap();
-    let saved = include_str!("../../escape-bench/results/customs-genome/balance-7x8/experiment-50.json");
-    let config = baseline
-        .normalize_strategy(&serde_json::from_str(saved).unwrap())
-        .unwrap();
+    let config = baseline.normalize_strategy(&json!({})).unwrap();
     let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
     let mut frames = 0;
     for line in BufReader::new(file).lines() {

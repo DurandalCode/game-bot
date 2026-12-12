@@ -8,7 +8,7 @@ use escape_bench::{
     courier2::Courier2,
     customs_genome::Genome,
     customs_v2::{CustomsV2, Variant},
-    lineup::Bot,
+    lineup::{Bot, EXPERIMENTS},
     pack, surveyor,
 };
 use serde_json::{json, Value};
@@ -50,11 +50,7 @@ impl Default for Controller {
 impl Surveyor {
     /// Explicit opt-ins only. Use exactly the implementation scored by arena.
     pub fn experiment(name: &str) -> Option<Self> {
-        if !matches!(
-            name,
-            "cartographer" | "caravan" | "economist" | "economist-pvp"
-            | "atlas-raid" | "atlas-rescue" | "tide-cash" | "tide-finale" | "tide-weak" | "tide-paid" | "tide-bank"
-        ) {
+        if !EXPERIMENTS.contains(&name) {
             return None;
         }
         Some(Self {
@@ -350,8 +346,7 @@ mod tests {
 
     #[test]
     fn experiments_use_the_same_turn_and_valid_dimensions() {
-        for name in ["cartographer", "caravan", "economist", "economist-pvp",
-            "atlas-raid", "atlas-rescue", "tide-cash", "tide-finale", "tide-weak", "tide-paid", "tide-bank"] {
+        for &name in EXPERIMENTS {
             let policy = Surveyor::experiment(name).unwrap();
             let config = policy.normalize_strategy(&json!({})).unwrap();
             let mut state = frame("test", 42);

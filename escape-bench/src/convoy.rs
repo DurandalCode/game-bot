@@ -1,4 +1,4 @@
-//! Customs 2.1 holds the rim while scouts and a carrier explore the centre.
+//! Customs 2.4 holds the rim while scouts and a carrier explore the centre.
 //! All roles see only the squad's observation. Only this coordinator can recall.
 use crate::{
     api::{Arena, MouseCmd, MouseDto, P2},
@@ -66,6 +66,7 @@ impl Convoy {
     pub fn new(style: Style) -> Self {
         Self {
             style,
+            customs: CustomsV2::customs24(),
             ..Self::default()
         }
     }

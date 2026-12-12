@@ -20,6 +20,7 @@ use crate::{
 
 pub enum Bot {
     Tide(Box<Tide>),
+    Switch24(Box<crate::switch24::Switch24>),
     Caravan(Box<Caravan>),
     Cartographer(Box<Cartographer>),
     Economist(Box<Economist>),
@@ -33,9 +34,16 @@ pub enum Bot {
     Surveyor(Box<surveyor::Policy>),
 }
 
+/// Policies exposed through the observation-only experimental wire adapter.
+pub const EXPERIMENTS: &[&str] = &[
+    "cartographer", "caravan", "economist", "economist-pvp", "atlas-raid", "atlas-rescue",
+    "tide-cash", "tide-finale", "tide-weak", "tide-paid", "tide-bank", "tide-early",
+    "tide-route", "tide-supply", "tide-open", "switch24", "adaptive",
+];
+
 /// Names accepted by `Bot::by_name`.
-pub const NAMES: [&str; 53] = [
-    "tide-cash", "tide-finale",
+pub const NAMES: [&str; 58] = [
+    "tide-open", "switch24", "tide-route", "tide-supply", "tide-early", "tide-cash", "tide-finale",
     "tide-weak", "tide-paid", "tide-bank", "atlas-raid", "atlas-rescue",
     "customs24",
     "finish24", "cover24", "pivot24", "flank24", "joint24",
@@ -57,6 +65,11 @@ impl Bot {
             return Some(Bot::Convoy(Box::new(Convoy::new(style))));
         }
         match name {
+            "tide-open" => Some(Bot::Tide(Box::new(Tide::new(Timing::Open)))),
+            "switch24" => Some(Bot::Switch24(Box::default())),
+            "tide-route" => Some(Bot::Tide(Box::new(Tide::new(Timing::Route)))),
+            "tide-supply" => Some(Bot::Tide(Box::new(Tide::new(Timing::Supply)))),
+            "tide-early" => Some(Bot::Tide(Box::new(Tide::new(Timing::Early)))),
             "tide-cash" => Some(Bot::Tide(Box::new(Tide::new(Timing::Cash)))),
             "tide-finale" => Some(Bot::Tide(Box::new(Tide::new(Timing::Finale)))),
             "tide-weak" => Some(Bot::Tide(Box::new(Tide::new(Timing::Weak)))),
@@ -105,6 +118,7 @@ impl Bot {
     /// The team's command for this observation; `side` is the map size.
     pub fn decide(&mut self, a: &Arena, remaining: u32, side: i32) -> TeamCmd {
         match self {
+            Bot::Switch24(bot) => bot.decide(a, [side; 2], remaining),
             Bot::Tide(bot) => bot.decide(a, [side; 2], remaining),
             Bot::Cartographer(bot) => bot.decide(a, [side; 2], remaining),
             Bot::Caravan(bot) => bot.decide(a, [side; 2], remaining),
@@ -127,4 +141,31 @@ fn every_name_builds() {
         assert!(Bot::by_name(n).is_some(), "{n}");
     }
     assert!(Bot::by_name("nope").is_none());
+}
+
+#[test]
+fn late_pvp_inherits_customs24_pivot() {
+    use crate::api::MouseDto;
+    let a = Arena {
+        round_id: "r1".into(),
+        turn_no: 898,
+        mice: (0..7).map(|k| MouseDto {
+            id: k.to_string(), position: [407 + k, 19], hp: 30,
+            facing: "right".into(), dash_cooldown: 2, speed: 5, ..Default::default()
+        }).collect(),
+        cells: (15..=19).map(|y| [407, y]).collect(),
+        enemy: vec![MouseDto {
+            id: "e".into(), position: [407, 15], hp: 100,
+            facing: "down".into(), ..Default::default()
+        }],
+        ..Default::default()
+    };
+    let facing = |name| Bot::by_name(name).unwrap().decide(&a, 2, 823).mice
+        .into_iter().find(|m| m.id == "0").unwrap().facing;
+    assert_ne!(facing("customs22").as_deref(), Some("up"));
+    for name in ["customs24", "adaptive", "split", "economist", "economist-pvp",
+                 "convoy", "tide-finale", "tide-early", "tide-open", "tide-route",
+                 "tide-supply", "tide-weak", "tide-cash", "tide-bank", "tide-paid", "switch24"] {
+        assert_eq!(facing(name).as_deref(), Some("up"), "{name}");
+    }
 }

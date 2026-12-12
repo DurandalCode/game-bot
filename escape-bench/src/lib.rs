@@ -54,3 +54,4 @@ mod customs_survival24;
 pub mod rivals;
 pub mod lineup;
 pub mod tide;
+pub mod switch24;
