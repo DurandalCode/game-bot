@@ -30,6 +30,11 @@ pub trait Policy: Send + Sync {
     fn search_budget(&self, strategy: &Value) -> Duration;
     fn plan(&self, state: &Value, strategy: &Value, budget: Duration) -> Option<Plan>;
 
+    /// A rotating policy can journal its choice once, before the first send.
+    fn take_round_policy(&self) -> Option<(&'static str, &'static str)> {
+        None
+    }
+
     fn status(&self, _state: &Value) -> Status {
         Status::default()
     }

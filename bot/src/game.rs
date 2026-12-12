@@ -303,6 +303,12 @@ impl Game {
         let strategy = &revision.strategy;
         let started = Instant::now();
         let turn = self.core.policy.turn(&observation.state, strategy);
+        if let Some((mode, policy)) = self.core.policy.take_round_policy() {
+            self.core.log_with("round_policy", json!({
+                "round_id": observation.round_id, "tick": observation.tick,
+                "mode": mode, "policy": policy,
+            }), true);
+        }
         let fallback = turn.fallback;
         let candidates = turn.candidates;
         let mut action = fallback.clone();

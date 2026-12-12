@@ -26,6 +26,7 @@ pub enum Timing {
     Near,
     Ball(BallRule),
     Speed(Dispatch),
+    Drive26,
     Late,
     Relay,
     Salvage,
@@ -64,7 +65,9 @@ impl Tide {
             delivered: false,
             loaded: vec![],
             attempts: 0,
-            customs: if matches!(timing, Timing::Speed(_)) {
+            customs: if matches!(timing, Timing::Drive26) {
+                CustomsV2::customs26()
+            } else if matches!(timing, Timing::Speed(_)) {
                 CustomsV2::customs25()
             } else {
                 CustomsV2::customs24()
@@ -79,6 +82,7 @@ impl Tide {
                 Timing::Guide => Cartographer::escorted(Escort::Guide),
                 Timing::Late => Cartographer::ball_rule(BallRule::Freight),
                 Timing::Speed(policy) => Cartographer::dispatch(policy),
+                Timing::Drive26 => Cartographer::dispatch(Dispatch::Drive),
                 Timing::Ball(rule) => Cartographer::ball_rule(rule),
                 Timing::Near => Cartographer::escorted(Escort::Near),
                 Timing::Guard => Cartographer::escorted(Escort::Guard),
@@ -110,6 +114,7 @@ impl Tide {
             // One more opportunity to score when there is no evidence of
             // any payout yet. Never cut a journey short to switch modes.
             Timing::Speed(Dispatch::Express) if !self.delivered => left >= 145,
+            Timing::Drive26 => left >= 145,
             Timing::Speed(policy) if policy.long_run() => left >= 145,
             Timing::Finale
             | Timing::Open
@@ -352,6 +357,7 @@ mod tests {
     fn new_modes_keep_live_runs_and_agree_on_new_squad_deadlines() {
         for (mode, cutoff) in [
             (Timing::Speed(Dispatch::Drive), 145),
+            (Timing::Drive26, 145),
             (Timing::Speed(Dispatch::Express), 145),
             (Timing::Speed(Dispatch::Lane), 210),
             (Timing::Speed(Dispatch::March), 210),

@@ -26,6 +26,7 @@ struct Prey {
     hp: i32,
     armor: bool,
     cooling: bool,
+    pressure: bool,
     value: i32,
 }
 
@@ -45,9 +46,18 @@ impl Prey {
         self.hp -= damage;
         let value = if lethal {
             // A ready enemy might dash out of the landing line.
-            750 + if self.cooling { 65 } else { 0 }
+            750 + if self.cooling {
+                65 + 150 * i32::from(self.pressure)
+            } else {
+                0
+            }
         } else {
-            145 - self.hp + if self.cooling { 8 } else { 0 }
+            145 - self.hp
+                + if self.cooling {
+                    8 + 48 * i32::from(self.pressure)
+                } else {
+                    0
+                }
         };
         let gain = value - self.value - dash.cost[usize::from(lethal)];
         self.value = value;
@@ -104,6 +114,7 @@ pub(crate) fn engage(
     cells: &HashSet<P2>,
     remembered: &HashSet<P2>,
     genes: &Genome,
+    pressure: bool,
 ) {
     if c.recall || a.enemy.is_empty() {
         return;
@@ -209,6 +220,7 @@ pub(crate) fn engage(
                 hp: e.hp,
                 armor: e.equipment.armor > 0,
                 cooling: e.dash_cooldown > 0,
+                pressure,
                 value: 0,
             })
             .collect(),
@@ -263,7 +275,7 @@ mod tests {
             immune_min_damage: 50,
             ..Genome::default()
         };
-        engage(a, &mut c, &cells, &cells, &genes);
+        engage(a, &mut c, &cells, &cells, &genes, false);
         c
     }
 

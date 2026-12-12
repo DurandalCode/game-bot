@@ -46,6 +46,7 @@ pub(crate) fn bonus(
     prev: P2,
     cells: &HashSet<P2>,
     busy: &HashSet<P2>,
+    avoid_chip: bool,
 ) -> i32 {
     if a.enemy.is_empty() || m.immunity_turns > 1 || m.equipment.armor > 0 {
         return 0;
@@ -97,6 +98,10 @@ pub(crate) fn bonus(
             };
         }
     }
+    // Optional 2.6 guard against a nonlethal hit before the dash recovers.
+    if avoid_chip && m.dash_cooldown > 1 && damage > 0 {
+        return -6 * damage.min(80);
+    }
     if old_guard && damage == 0 {
         // Let wounded helpers stay behind cover instead of leaving the fight.
         return exposure(&a.enemy, m.hp, q, prev) as i32 * 3 / 4;
@@ -133,7 +138,7 @@ mod tests {
             enemy: enemies,
             ..Default::default()
         };
-        bonus(&a, m, [0, 0], [-1, 0], &cells, &busy)
+        bonus(&a, m, [0, 0], [-1, 0], &cells, &busy, false)
     }
 
     #[test]

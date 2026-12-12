@@ -41,7 +41,7 @@ pub const EXPERIMENTS: &[&str] = &[
     "tide-route", "tide-supply", "tide-open", "tide-route310", "tide-open310", "tide-medic", "tide-shelter",
     "tide-trace", "tide-window", "tide-guide", "tide-screen", "tide-guard", "tide-near",
     "tide-freight25", "tide-first", "tide-rich", "tide-cache",
-    "tide-stock", "tide-lane", "tide-march", "tide-drive",
+    "tide-stock", "tide-lane", "tide-march", "tide-drive", "tide-drive26",
     "tide-express",
     "tide-clinic", "tide-basket", "tide-column", "tide-sustain",
     "tide-prospect", "tide-topup",
@@ -52,11 +52,11 @@ pub const EXPERIMENTS: &[&str] = &[
 ];
 
 /// Names accepted by `Bot::by_name`.
-pub const NAMES: [&str; 98] = [
+pub const NAMES: [&str; 100] = [
     "tide-open", "tide-route310", "tide-open310", "tide-medic", "tide-shelter",
     "tide-trace", "tide-window", "tide-guide", "tide-screen", "tide-guard", "tide-near",
     "tide-freight25", "tide-first", "tide-rich", "tide-cache",
-    "tide-stock", "tide-lane", "tide-march", "tide-drive",
+    "tide-stock", "tide-lane", "tide-march", "tide-drive", "tide-drive26",
     "tide-express",
     "tide-clinic", "tide-basket", "tide-column", "tide-sustain",
     "tide-prospect", "tide-topup",
@@ -65,7 +65,7 @@ pub const NAMES: [&str; 98] = [
     "tide-cure", "tide-phase", "tide-peek", "tide-prism",
     "tide-relay", "tide-salvage", "tide-gate", "switch24", "tide-route", "tide-supply", "tide-early", "tide-cash", "tide-finale",
     "tide-weak", "tide-paid", "tide-bank", "atlas-raid", "atlas-rescue",
-    "customs25",
+    "customs25", "customs26",
     "customs24",
     "finish24", "cover24", "pivot24", "flank24", "joint24",
     "customs23",
@@ -106,6 +106,7 @@ impl Bot {
             "tide-stock" => speed(Dispatch::Stock),
             "tide-lane" => speed(Dispatch::Lane),
             "tide-march" => speed(Dispatch::March),
+            "tide-drive26" => Some(Bot::Tide(Box::new(Tide::new(Timing::Drive26)))),
             "tide-drive" => speed(Dispatch::Drive),
             "tide-express" => speed(Dispatch::Express),
             "tide-clinic" => speed(Dispatch::Clinic),
@@ -161,6 +162,8 @@ impl Bot {
             "finish24" | "cover24" | "pivot24" | "flank24" | "joint24" =>
                 Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::trial24(name)?))),
             "customs24" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs24()))),
+            "customs26" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs26()))),
+            n if n.starts_with("m26-") => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::trial26(n)?))),
             "customs25" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs25()))),
             "customs23" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs23()))),
             "customs22" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs22()))),
