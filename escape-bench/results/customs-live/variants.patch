@@ -1,0 +1,290 @@
+--- a/escape-bench/src/pack.rs
++++ b/escape-bench/src/pack.rs
+@@ -12,6 +12,7 @@
+ pub struct Patrol {
+     round: Option<String>,
+     visited: HashMap<P2, u32>,
++    known: HashMap<P2, u32>,
+     anchor: Option<P2>,
+     spawn: HashSet<P2>,
+     previous: Option<(u32, Vec<MouseCmd>)>,
+@@ -120,6 +121,7 @@
+         let Some(first) = a.mice.first() else {
+             // The next squad may start inside a previously blocked room.
+             self.spawn.clear();
++            self.known.clear();
+             self.anchor = None;
+             self.yield_cell.clear();
+             return c;
+@@ -132,7 +134,28 @@
+             .filter(|q| !self.spawn.contains(q))
+             .collect();
+         if fight {
+-            engage_on(a, &mut c, false, &cells);
++            use crate::customs_v2::Variant;
++            if watch
++                .as_deref()
++                .is_some_and(|w| matches!(w.variant, Variant::Memory | Variant::Combined))
++            {
++                let (center, radius) = ring.unwrap();
++                self.known
++                    .retain(|q, t| a.turn_no.saturating_sub(*t) <= 8 && !self.spawn.contains(q));
++                for q in &cells {
++                    let distance = ((q[0] - center[0]) as f64)
++                        .hypot((q[1] - center[1]) as f64)
++                        .round() as i32;
++                    if distance.abs_diff(radius) <= 2 {
++                        self.known.insert(*q, a.turn_no);
++                    }
++                }
++                let mut extra = cells.clone();
++                extra.extend(self.known.keys().copied());
++                engage_on(a, &mut c, false, &extra);
++            } else {
++                engage_on(a, &mut c, false, &cells);
++            }
+             if recall && regroup(a, &c) {
+                 return TeamCmd {
+                     recall: true,
+@@ -160,6 +183,12 @@
+             let aim = watch
+                 .as_deref()
+                 .and_then(|w| w.aim(m, a.turn_no, assignments.get(&m.id).copied()));
++            use crate::customs_v2::Variant;
++            let evade = m.hp <= 50
++                && m.dash_cooldown > 0
++                && watch.as_deref().is_some_and(|w| {
++                    matches!(w.variant, Variant::Safe | Variant::Both | Variant::Combined)
++                });
+             let avoid = self.yield_cell.get(&m.id).map(|v| v.0);
+             let mut todo = VecDeque::from([(m.position, 0)]);
+             let mut parent = HashMap::from([(m.position, m.position)]);
+@@ -178,6 +207,46 @@
+                         span.saturating_sub(18) * 20
+                     };
+                     let bonus = aim.map_or(0, |goal| goal.bonus(q, parent[&q]));
++                    let risk = if evade {
++                        a.enemy
++                            .iter()
++                            .filter(|e| e.dash_cooldown <= 1)
++                            .map(|e| {
++                                let dx = q[0] - e.position[0];
++                                let dy = q[1] - e.position[1];
++                                let d = dx.abs() + dy.abs();
++                                if d > 9 {
++                                    return 0u32;
++                                }
++                                let Some(f) = Dir::parse(&e.facing) else {
++                                    return 0;
++                                };
++                                let (vx, vy) = f.delta();
++                                let step = (q[0] - parent[&q][0], q[1] - parent[&q][1]);
++                                let lethal = if (vx, vy) == step {
++                                    50
++                                } else if (-vx, -vy) == step {
++                                    20
++                                } else {
++                                    30
++                                };
++                                (10 - d) as u32 * 32
++                                    + if dx * vx + dy * vy >= 0 {
++                                        if lethal >= m.hp {
++                                            1050
++                                        } else {
++                                            340
++                                        }
++                                    } else {
++                                        0
++                                    }
++                            })
++                            .max()
++                            .unwrap_or(0)
++                    } else {
++                        0
++                    };
++                    let penalty = penalty + risk;
+                     best = best.max(((10000 + age * 8 + d + bonus).saturating_sub(penalty), q));
+                 }
+                 if d >= m.speed {
+--- a/escape-bench/src/customs_v2.rs
++++ b/escape-bench/src/customs_v2.rs
+@@ -12,6 +12,11 @@
+ pub enum Variant {
+     #[default]
+     Customs2,
++    Safe,
++    Duo,
++    Both,
++    Memory,
++    Combined,
+     Pursuit,
+     Traffic,
+ }
+@@ -40,7 +45,7 @@
+ #[derive(Default)]
+ pub(crate) struct Watch {
+     round: Option<String>,
+-    variant: Variant,
++    pub(crate) variant: Variant,
+     // Each 8 x 8 sector stores (weight, last update). Quiet sectors expire.
+     traffic: HashMap<P2, (u32, u32)>,
+     attacked: HashMap<String, u32>,
+@@ -150,6 +155,7 @@
+             }
+         }
+         pairs.sort_by_key(|x| std::cmp::Reverse(x.0));
++        let backups = pairs.clone();
+         let mut taken = HashSet::new();
+         for (_, i, j, facing) in pairs {
+             let m = &a.mice[j];
+@@ -163,6 +169,24 @@
+                     facing: Some(facing),
+                 },
+             );
++        }
++        if matches!(
++            self.variant,
++            Variant::Duo | Variant::Both | Variant::Combined
++        ) {
++            for (_, i, j, facing) in backups {
++                let m = &a.mice[j];
++                if m.dash_cooldown > 1 || orders.contains_key(&m.id) || !taken.remove(&i) {
++                    continue;
++                }
++                orders.insert(
++                    m.id.clone(),
++                    Aim {
++                        position: a.enemy[i].position,
++                        facing: Some(facing),
++                    },
++                );
++            }
+         }
+         orders
+     }
+--- a/escape-bench/src/bin/hybrid_league.rs
++++ b/escape-bench/src/bin/hybrid_league.rs
+@@ -88,7 +88,8 @@
+     let series = std::env::args().nth(3);
+     let survey = series.as_deref() == Some("survey");
+     let customs = series.as_deref() == Some("customs");
+-    let pvp = matches!(series.as_deref(), Some("pvp" | "pvp-swap"));
++    let rot = series.as_ref().and_then(|x| x.parse::<usize>().ok());
++    let pvp = rot.is_some() || matches!(series.as_deref(), Some("pvp" | "pvp-swap"));
+     let swap = series.as_deref() == Some("pvp-swap");
+     let modes = if survey {
+         [
+@@ -121,7 +122,21 @@
+             (
+                 {
+                     let mode = modes[(i + seed as usize) % modes.len()];
+-                    if pvp {
++                    if let Some(rot) = rot {
++                        let group: &[Variant] = if seed >= 9235 {
++                            &[Variant::Customs2, Variant::Combined]
++                        } else if seed <= 9232 {
++                            &[
++                                Variant::Customs2,
++                                Variant::Safe,
++                                Variant::Duo,
++                                Variant::Both,
++                            ]
++                        } else {
++                            &[Variant::Customs2, Variant::Memory]
++                        };
++                        Player::Checkpoint(group[(i + rot) % group.len()], Box::default())
++                    } else if pvp {
+                         Player::pvp(mode, swap)
+                     } else {
+                         Player::new(mode, customs)
+--- /dev/null
++++ b/escape-bench/src/bin/inspect_memory.rs
+@@ -0,0 +1,88 @@
++use escape_bench::{
++    api::Arena,
++    customs_v2::{CustomsV2, Variant},
++    model::Dir,
++};
++use serde_json::Value;
++use std::io::{BufRead, BufReader};
++fn main() {
++    let file = std::fs::File::open(std::env::args().nth(1).unwrap()).unwrap();
++    let mut base = CustomsV2::default();
++    let mut memory = CustomsV2::default();
++    let mut targets = std::collections::HashSet::new();
++    let mut count = [0; 7];
++    for line in BufReader::new(file).lines() {
++        let l = line.unwrap();
++        if !l.contains("18529-a773f4") && !l.contains("18530-9d16a8") {
++            continue;
++        }
++        let r: Value = serde_json::from_str(&l).unwrap();
++        if r["event"] != "turn" {
++            continue;
++        }
++        let a: Arena = serde_json::from_value(r["observation"].clone()).unwrap();
++        let b = base.decide(&a, Some([823; 2]));
++        let m = memory.run(&a, Some([823; 2]), Variant::Memory);
++        let recorded: Value = serde_json::from_str(
++            r["action"]
++                .as_str()
++                .filter(|s| s.starts_with('{'))
++                .unwrap_or("{}"),
++        )
++        .unwrap();
++        let mut old = vec![];
++        for v in &b.mice {
++            if let Some(t) = &v.target {
++                count[0] += 1;
++                old.push((v.id.as_str(), t.as_str()));
++                if !recorded["mice"]
++                    .as_array()
++                    .unwrap()
++                    .iter()
++                    .any(|c| c["id"] == v.id && c["target"] == *t)
++                {
++                    count[1] += 1;
++                }
++            }
++        }
++        count[2] += recorded["mice"]
++            .as_array()
++            .map_or(0, |x| x.iter().filter(|c| c["target"].is_string()).count());
++        for v in &m.mice {
++            if let Some(t) = &v.target {
++                count[3] += 1;
++                if old.contains(&(v.id.as_str(), t.as_str())) {
++                    continue;
++                }
++                let e = a.enemy.iter().find(|e| &e.id == t).unwrap();
++                let own = a.mice.iter().find(|x| x.id == v.id).unwrap();
++                assert!(
++                    e.seen_by.as_ref().unwrap().contains(&v.id)
++                        && e.immunity_turns == 0
++                        && own.dash_cooldown == 0
++                );
++                let d = Dir::parse(&own.facing).unwrap();
++                let f = Dir::parse(&e.facing).unwrap();
++                let hit = if d == f {
++                    50
++                } else if d == f.opposite() {
++                    20
++                } else {
++                    30
++                };
++                count[4] += 1;
++                if hit >= e.hp && e.equipment.armor == 0 && !old.iter().any(|(_, id)| id == t) {
++                    targets.insert((a.round_id.clone(), t.to_owned()));
++                    count[5] += 1;
++                    count[6] += usize::from(e.dash_cooldown > 0);
++                    println!(
++                        "{} {} {:?} {:?} hp {} dmg {} cd {}",
++                        a.round_id, a.turn_no, own.position, v.path, e.hp, hit, e.dash_cooldown
++                    );
++                }
++            }
++        }
++    }
++    println!("Distinct round/target IDs: {}", targets.len());
++    println!("base, mismatch, recorded, memory, new pair, new solo lethal untargeted, of which on cooldown = {count:?}");
++}

@@ -22,7 +22,7 @@ use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
 
 const USAGE: &str = "usage: game-bot-harness run --data DIR [--env-file FILE] [--api-file FILE] [--arena URL] [--match-id ID] [--contract live|datsescape]
-  [--token-env VAR] [--policy snake|fixed|escape|surveyor|pack|ring|customs2] [--strategy-file FILE] [--control-port N] [--no-control] [--analyst] [--review-every N]
+  [--token-env VAR] [--policy snake|fixed|escape|surveyor|pack|ring|customs2|customs21] [--strategy-file FILE] [--control-port N] [--no-control] [--analyst] [--review-every N]
   [--review-timeout-s S] [--depth N] [--width N] [--budget-ms MS] [--workers N] [--send-margin-ms MS]
   [--seed N] [--turns N]
 Test-only faults: GAME_BOT_HARNESS_FAULT=planner_fail@T,crash_after_send@T,stop_before_report";
@@ -230,7 +230,7 @@ fn run() -> Result<ExitCode, String> {
             "GAME_BOT_LIVE_TOKEN"
         });
     let token = options::setting(&args.env, token_env).filter(|token| !token.is_empty());
-    if matches!(args.policy.as_str(), "surveyor" | "pack" | "ring" | "customs2") && args.arena.starts_with("https://") && token.is_none() {
+    if matches!(args.policy.as_str(), "surveyor" | "pack" | "ring" | "customs2" | "customs21") && args.arena.starts_with("https://") && token.is_none() {
         return Err(format!("set {token_env} before launching {} on the server", args.policy));
     }
     let mut secrets: Vec<String> = [
@@ -269,12 +269,13 @@ fn run() -> Result<ExitCode, String> {
         }
         "fixed" => (Box::new(Fixed), Fixed.normalize_strategy(&initial)?),
         "escape" => (Box::new(Escape::default()), Escape::default().normalize_strategy(&initial)?),
-        "surveyor" | "pack" | "ring" | "customs2" => {
+        "surveyor" | "pack" | "ring" | "customs2" | "customs21" => {
             if args.contract != "datsescape" || args.analyst {
                 return Err(format!("{} requires --contract datsescape and --no-analyst", args.policy));
             }
             let policy = match args.policy.as_str() {
                 "customs2" => Surveyor::customs2(),
+                "customs21" => Surveyor::customs21(),
                 "ring" => Surveyor::ring(),
                 "pack" => Surveyor::pack(),
                 _ => Surveyor::default(),
@@ -282,7 +283,7 @@ fn run() -> Result<ExitCode, String> {
             let initial = policy.normalize_strategy(&initial)?;
             (Box::new(policy), initial)
         }
-        other => return Err(format!("unknown policy {other}; use snake, fixed, escape, surveyor, pack, ring or customs2")),
+        other => return Err(format!("unknown policy {other}; use snake, fixed, escape, surveyor, pack, ring, customs2 or customs21")),
     };
 
     let events = store::read_events(&paths.file(".jsonl")).map_err(|e| e.to_string())?;

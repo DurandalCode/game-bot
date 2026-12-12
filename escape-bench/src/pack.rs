@@ -132,7 +132,18 @@ impl Patrol {
             .filter(|q| !self.spawn.contains(q))
             .collect();
         if fight {
-            engage_on(a, &mut c, false, &cells);
+            if let Some((w, (center, radius))) = watch
+                .as_deref_mut()
+                .zip(ring)
+                .filter(|(w, _)| w.variant.upgraded())
+            {
+                let extra = w
+                    .floor
+                    .extend_ring(a.turn_no, center, radius, &cells, &self.spawn);
+                crate::hunt::engage_with(a, &mut c, false, &cells, Some(&extra), w.variant.guard());
+            } else {
+                engage_on(a, &mut c, false, &cells);
+            }
             if recall && regroup(a, &c) {
                 return TeamCmd {
                     recall: true,
@@ -160,6 +171,9 @@ impl Patrol {
             let aim = watch
                 .as_deref()
                 .and_then(|w| w.aim(m, a.turn_no, assignments.get(&m.id).copied()));
+            let evade = m.hp <= 50
+                && m.dash_cooldown > 0
+                && watch.as_deref().is_some_and(|w| w.variant.upgraded());
             let avoid = self.yield_cell.get(&m.id).map(|v| v.0);
             let mut todo = VecDeque::from([(m.position, 0)]);
             let mut parent = HashMap::from([(m.position, m.position)]);
@@ -178,6 +192,12 @@ impl Patrol {
                         span.saturating_sub(18) * 20
                     };
                     let bonus = aim.map_or(0, |goal| goal.bonus(q, parent[&q]));
+                    let penalty = penalty
+                        + if evade {
+                            crate::customs_v21::exposure(&a.enemy, m.hp, q, parent[&q])
+                        } else {
+                            0
+                        };
                     best = best.max(((10000 + age * 8 + d + bonus).saturating_sub(penalty), q));
                 }
                 if d >= m.speed {

@@ -81,6 +81,15 @@ struct Metrics {
     touched: HashSet<String>,
 }
 
+const STUDY: [Variant; 5] = [
+    Variant::Customs2,
+    Variant::Core21,
+    Variant::Lead21,
+    Variant::Guard21,
+    Variant::Customs21,
+];
+const PAIR: [Variant; 2] = [Variant::Customs2, Variant::Customs21];
+
 fn main() {
     let seed: u64 = std::env::args().nth(1).unwrap().parse().unwrap();
     let aggression: f64 = std::env::args().nth(2).map_or(0.3, |v| v.parse().unwrap());
@@ -88,7 +97,18 @@ fn main() {
     let series = std::env::args().nth(3);
     let survey = series.as_deref() == Some("survey");
     let customs = series.as_deref() == Some("customs");
-    let pvp = matches!(series.as_deref(), Some("pvp" | "pvp-swap"));
+    let trial = series.as_deref().and_then(|s| {
+        let (kind, rotation) = s.split_once(':')?;
+        let lineup: &[Variant] = match kind {
+            "v21" => &STUDY,
+            "pair21" => &PAIR,
+            _ => return None,
+        };
+        let rotation: usize = rotation.parse().expect("expected rotation index");
+        assert!(rotation < lineup.len());
+        Some((lineup, rotation))
+    });
+    let pvp = trial.is_some() || matches!(series.as_deref(), Some("pvp" | "pvp-swap"));
     let swap = series.as_deref() == Some("pvp-swap");
     let modes = if survey {
         [
@@ -121,7 +141,9 @@ fn main() {
             (
                 {
                     let mode = modes[(i + seed as usize) % modes.len()];
-                    if pvp {
+                    if let Some((lineup, rotation)) = trial {
+                        Player::Checkpoint(lineup[(i + rotation) % lineup.len()], Box::default())
+                    } else if pvp {
                         Player::pvp(mode, swap)
                     } else {
                         Player::new(mode, customs)

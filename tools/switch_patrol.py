@@ -1,4 +1,4 @@
-"""Switch the test arena's single sender between Pack, Ring and Customs 2 on this Mac."""
+"""Switch the test arena's single sender between Pack, Ring, Customs 2 and Customs 2.1 on this Mac."""
 import argparse
 import hashlib
 import json
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / ".game-bot/surveyor-test"
 JOURNAL = DATA / "matches/datsescape-surveyor-test.jsonl"
 LOCK = JOURNAL.with_suffix(".lock")
-BIN = {name: ROOT / f".local-runs/{name}-test-launch/game-bot-harness" for name in ("ring", "pack", "customs2")}
+BIN = {name: ROOT / f".local-runs/{name}-test-launch/game-bot-harness" for name in ("ring", "pack", "customs2", "customs21")}
 
 
 def owner():

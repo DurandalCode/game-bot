@@ -1,7 +1,11 @@
 //! Wire adapter for the Surveyor, Pack, Ring and CustomsV2 policies benchmarked in escape-bench.
 
 use crate::policy::{Plan, Policy, Status, Turn};
-use escape_bench::{api::Arena, customs_v2::CustomsV2, pack, surveyor};
+use escape_bench::{
+    api::Arena,
+    customs_v2::{CustomsV2, Variant},
+    pack, surveyor,
+};
 use serde_json::{json, Value};
 use std::{sync::Mutex, time::Duration};
 
@@ -23,7 +27,7 @@ enum Controller {
     Surveyor(Box<surveyor::Policy>),
     Pack(pack::Patrol),
     Ring(pack::Patrol),
-    Customs2(Box<CustomsV2>),
+    Customs(Box<CustomsV2>, Variant),
 }
 
 impl Default for Controller {
@@ -34,9 +38,17 @@ impl Default for Controller {
 
 impl Surveyor {
     pub fn customs2() -> Self {
+        Self::customs(Variant::Customs2)
+    }
+
+    pub fn customs21() -> Self {
+        Self::customs(Variant::Customs21)
+    }
+
+    fn customs(variant: Variant) -> Self {
         Self {
             session: Mutex::new(Session {
-                policy: Controller::Customs2(Box::default()),
+                policy: Controller::Customs(Box::default(), variant),
                 last_frame: None,
             }),
         }
@@ -147,7 +159,7 @@ impl Policy for Surveyor {
                     Controller::Surveyor(p) => p.decide(&arena, remaining),
                     Controller::Pack(p) => p.decide(&arena, remaining),
                     Controller::Ring(p) => p.ring(&arena, size()),
-                    Controller::Customs2(p) => p.decide(&arena, size()),
+                    Controller::Customs(p, variant) => p.run(&arena, size(), *variant),
                 };
                 if command.recall {
                     Some(json!({"mice": command.mice, "recall": true}).to_string())
@@ -231,8 +243,13 @@ mod tests {
     }
 
     #[test]
-    fn customs2_accepts_live_size_and_repeated_frames() {
-        let policy = Surveyor::customs2();
+    fn customs_accepts_live_size_and_repeated_frames() {
+        for policy in [Surveyor::customs2(), Surveyor::customs21()] {
+            check_customs_frames(policy);
+        }
+    }
+
+    fn check_customs_frames(policy: Surveyor) {
         let mut state = frame("customs2", 40);
         state["size"] = json!([823, 823]);
         state["enemy"] =

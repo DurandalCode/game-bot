@@ -12,8 +12,28 @@ use std::collections::{HashMap, HashSet};
 pub enum Variant {
     #[default]
     Customs2,
+    /// Two pursuers, evasive movement and remembered routes for finishes.
+    Core21,
+    Lead21,
+    Guard21,
+    Customs21,
     Pursuit,
     Traffic,
+}
+
+impl Variant {
+    pub(crate) fn upgraded(self) -> bool {
+        matches!(
+            self,
+            Self::Core21 | Self::Lead21 | Self::Guard21 | Self::Customs21
+        )
+    }
+    pub(crate) fn guard(self) -> bool {
+        matches!(self, Self::Guard21 | Self::Customs21)
+    }
+    fn lead(self) -> bool {
+        matches!(self, Self::Lead21 | Self::Customs21)
+    }
 }
 
 #[derive(Default)]
@@ -40,7 +60,8 @@ fn dist(a: P2, b: P2) -> i32 {
 #[derive(Default)]
 pub(crate) struct Watch {
     round: Option<String>,
-    variant: Variant,
+    pub(crate) variant: Variant,
+    pub(crate) floor: crate::customs_v21::FloorMemory,
     // Each 8 x 8 sector stores (weight, last update). Quiet sectors expire.
     traffic: HashMap<P2, (u32, u32)>,
     attacked: HashMap<String, u32>,
@@ -62,6 +83,9 @@ impl Watch {
             };
         }
         self.variant = variant;
+        if a.mice.is_empty() || !variant.upgraded() {
+            self.floor.clear();
+        }
         let now = a.turn_no;
         self.attacked
             .retain(|_, t| !a.mice.is_empty() && now.saturating_sub(*t) <= 4);
@@ -151,7 +175,7 @@ impl Watch {
         }
         pairs.sort_by_key(|x| std::cmp::Reverse(x.0));
         let mut taken = HashSet::new();
-        for (_, i, j, facing) in pairs {
+        for &(_, i, j, facing) in &pairs {
             let m = &a.mice[j];
             if orders.contains_key(&m.id) || !taken.insert(i) {
                 continue;
@@ -163,6 +187,28 @@ impl Watch {
                     facing: Some(facing),
                 },
             );
+        }
+        // Fill all primary assignments before allocating spare helpers.
+        if self.variant.upgraded() {
+            for (_, i, j, facing) in pairs {
+                let m = &a.mice[j];
+                if m.dash_cooldown > 1 || orders.contains_key(&m.id) || !taken.remove(&i) {
+                    continue;
+                }
+                let e = &a.enemy[i];
+                let position = if self.variant.lead() {
+                    crate::customs_v21::intercept(e, facing, &a.cells)
+                } else {
+                    e.position
+                };
+                orders.insert(
+                    m.id.clone(),
+                    Aim {
+                        position,
+                        facing: Some(facing),
+                    },
+                );
+            }
         }
         orders
     }
@@ -356,5 +402,46 @@ mod tests {
         a.turn_no += 1;
         let wait = bot.decide(&a, Some([823; 2]));
         assert!(!wait.recall && wait.mice.is_empty());
+    }
+}
+
+#[cfg(test)]
+mod pursuit_tests {
+    use super::*;
+    #[test]
+    fn secondary_intercepts_when_ready_and_does_not_steal_a_primary_slot() {
+        let m = |x: i32| MouseDto {
+            id: x.to_string(),
+            position: [x, 18],
+            speed: 5,
+            facing: "right".into(),
+            hp: 50,
+            ..Default::default()
+        };
+        let mut a = Arena {
+            mice: vec![m(412), m(410), m(409)],
+            enemy: vec![m(415)],
+            cells: (405..420).map(|x| [x, 18]).collect(),
+            ..Default::default()
+        };
+        a.enemy[0].walked = Some(vec![[413, 18], [414, 18], [415, 18]]);
+        let assign = |a: &Arena, variant| {
+            let mut w = Watch::default();
+            w.observe(a, variant);
+            w.assign(a, &TeamCmd::default(), [411; 2], 393)
+        };
+        assert_eq!(assign(&a, Variant::Customs2).len(), 1);
+        let orders = assign(&a, Variant::Customs21);
+        assert_eq!(orders.len(), 2);
+        assert_eq!(orders["412"].position, [415, 18]);
+        assert_eq!(orders["410"].position, [417, 18]);
+        a.mice[1].dash_cooldown = 2;
+        assert!(!assign(&a, Variant::Customs21).contains_key("410"));
+        a.mice[1].dash_cooldown = 1;
+        a.mice.pop();
+        a.enemy.push(m(408));
+        let orders = assign(&a, Variant::Customs21);
+        assert_eq!(orders["412"].position, [415, 18]);
+        assert_eq!(orders["410"].position, [408, 18]);
     }
 }

@@ -47,6 +47,17 @@ pub fn engage(a: &Arena, c: &mut TeamCmd, finish: bool) {
 }
 
 pub(crate) fn engage_on(a: &Arena, c: &mut TeamCmd, finish: bool, cells: &HashSet<P2>) {
+    engage_with(a, c, finish, cells, None, false)
+}
+
+pub(crate) fn engage_with(
+    a: &Arena,
+    c: &mut TeamCmd,
+    finish: bool,
+    cells: &HashSet<P2>,
+    remembered: Option<&HashSet<P2>>,
+    guard: bool,
+) {
     if a.enemy.is_empty() || c.recall {
         return;
     }
@@ -82,7 +93,7 @@ pub(crate) fn engage_on(a: &Arena, c: &mut TeamCmd, finish: bool, cells: &HashSe
                     return None;
                 }
                 let end = [e.position[0] - dx, e.position[1] - dy];
-                if end != m.position && (busy.contains(&end) || !cells.contains(&end)) {
+                if end != m.position && busy.contains(&end) {
                     return None;
                 }
                 let facing = Dir::parse(&e.facing)?;
@@ -99,10 +110,22 @@ pub(crate) fn engage_on(a: &Arena, c: &mut TeamCmd, finish: bool, cells: &HashSe
                 if finish && !kill {
                     return None;
                 }
-                let path = route(cells, m.position, end, e.position, limit)?;
+                // Prefer a fully visible path. Only an estimated lethal attack
+                // can fall back to a recently observed part of the ring.
+                let path = route(cells, m.position, end, e.position, limit).or_else(|| {
+                    if !kill {
+                        return None;
+                    }
+                    route(remembered?, m.position, end, e.position, limit)
+                })?;
+                let risk = if guard {
+                    crate::customs_v21::landing_risk(a, i, end, dir, m.hp, kill, &p)
+                } else {
+                    0
+                };
                 let priority = (
                     kill,
-                    dmg - hp[i],
+                    dmg - hp[i] - risk,
                     e.dash_cooldown > 0,
                     std::cmp::Reverse(path.len()),
                 );

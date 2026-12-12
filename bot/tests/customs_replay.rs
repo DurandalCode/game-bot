@@ -11,8 +11,17 @@ use std::{
 #[test]
 #[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
 fn customs_replay() {
+    replay(Surveyor::customs2());
+}
+
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn customs21_replay() {
+    replay(Surveyor::customs21());
+}
+
+fn replay(policy: Surveyor) {
     let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
-    let policy = Surveyor::customs2();
     let config = policy.normalize_strategy(&json!({})).unwrap();
     let mut elapsed = Vec::new();
     let mut rounds = HashSet::new();
@@ -55,6 +64,7 @@ fn customs_replay() {
             continue;
         }
         let mut ids = HashSet::new();
+        let mut landings = HashSet::new();
         assert_eq!(moves.len(), mice.len());
         for m in moves {
             orders += 1;
@@ -62,6 +72,7 @@ fn customs_replay() {
             let own = mice.iter().find(|x| x["id"] == m["id"]).unwrap();
             let Some(path) = m["path"].as_array() else {
                 assert!(m["facing"].is_string());
+                assert!(landings.insert(own["position"].to_string()));
                 continue;
             };
             let mut last = &own["position"];
@@ -98,6 +109,7 @@ fn customs_replay() {
                 } else {
                     &path[path.len() - 2]
                 };
+                assert!(landings.insert(prev.to_string()));
                 let step = |i: usize| last[i].as_i64().unwrap() - prev[i].as_i64().unwrap();
                 assert_eq!(
                     own["facing"],
@@ -110,6 +122,7 @@ fn customs_replay() {
                     }
                 );
             } else {
+                assert!(landings.insert(last.to_string()));
                 assert!(path.len() <= own["speed"].as_u64().unwrap() as usize);
             }
         }
