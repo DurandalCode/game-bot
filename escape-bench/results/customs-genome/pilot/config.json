@@ -1,0 +1,10 @@
+{
+  "binary_sha256": "e58ac401d1644e005337d5e90e1899e8942c7ea079ddc0b5f6d5986bfd556f17",
+  "holdout": 1,
+  "profile": "test-server",
+  "seed": 9530,
+  "train": [
+    2,
+    1
+  ]
+}

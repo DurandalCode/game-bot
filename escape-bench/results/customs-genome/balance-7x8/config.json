@@ -1,0 +1,9 @@
+{
+  "aggression": 0.6,
+  "binary_sha256": "fcb9b51d29c94d3e966ea14f7ae1900a929adc334972e3079cb98e0adabbd810",
+  "profile": "test-server-7x8",
+  "seed": 9781,
+  "selected_slot": 2,
+  "validation_aggression": 0.3,
+  "validation_seed": 9782
+}

@@ -361,7 +361,7 @@ def cmd_extract(args):
     with open(args.raw) as f:
         for line in f:
             r = json.loads(line)
-            if isinstance(r.get("ts"), (int, float)) and r["ts"] >= SURVEYOR_END_TS:
+            if not args.all_time and isinstance(r.get("ts"), (int, float)) and r["ts"] >= SURVEYOR_END_TS:
                 break
             try:
                 if r.get("method") == "GET" and r.get("path") == "/api/arena" and r.get("status") == 200:
@@ -399,6 +399,7 @@ def main():
     s = sub.add_parser("extract")
     s.add_argument("--raw", default=RAW)
     s.add_argument("--out", required=True)
+    s.add_argument("--all-time", action="store_true", help="do not stop at the end of the surveyor rounds")
     s.add_argument("rounds", nargs="*")
     args = ap.parse_args()
     {"server": cmd_server, "sim": cmd_sim, "compare": cmd_compare, "extract": cmd_extract}[args.cmd](args)

@@ -1,0 +1,161 @@
+{
+  "name": "server-v2",
+  "mix": [
+    {
+      "kind": "afk",
+      "weight": 0.096,
+      "skill": [
+        0.0,
+        0.0
+      ],
+      "activity": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "kind": "partial",
+      "weight": 0.385,
+      "skill": [
+        0.1,
+        0.5
+      ],
+      "activity": [
+        0.15,
+        0.6
+      ]
+    },
+    {
+      "kind": "wanderer",
+      "weight": 0.802,
+      "skill": [
+        0.059,
+        0.459
+      ],
+      "activity": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "kind": "scout",
+      "weight": 0.121,
+      "skill": [
+        0.2,
+        0.7
+      ],
+      "activity": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "kind": "collector",
+      "weight": 0.151,
+      "skill": [
+        0.2,
+        0.7
+      ],
+      "activity": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "kind": "evacuator",
+      "weight": 0.03,
+      "skill": [
+        0.3,
+        0.8
+      ],
+      "activity": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "kind": "hunter",
+      "weight": 0.167,
+      "skill": [
+        0.1,
+        0.8
+      ],
+      "activity": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "kind": "ring-patrol",
+      "weight": 0.111,
+      "skill": [
+        0.2,
+        0.9
+      ],
+      "activity": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "kind": "wounded-chaser",
+      "weight": 0.07,
+      "skill": [
+        0.354,
+        0.954
+      ],
+      "activity": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "kind": "finisher",
+      "weight": 0.056,
+      "skill": [
+        0.3,
+        0.9
+      ],
+      "activity": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "kind": "pvp-group",
+      "weight": 0.083,
+      "skill": [
+        0.5,
+        1.0
+      ],
+      "activity": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "kind": "hybrid",
+      "weight": 0.07,
+      "skill": [
+        0.3,
+        0.8
+      ],
+      "activity": [
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "tuning": {
+    "eagerness": 2.394,
+    "retreat": 0.409,
+    "chase": 2.103,
+    "band_depth": 33,
+    "deep_share": 0.352,
+    "deep_depth": 120,
+    "front": 0.846,
+    "opportunist": 0.274,
+    "late_join": 0.226,
+    "late_until": 777
+  }
+}

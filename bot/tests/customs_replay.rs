@@ -11,18 +11,24 @@ use std::{
 #[test]
 #[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
 fn customs_replay() {
-    replay(Surveyor::customs2());
+    replay(Surveyor::customs2(), json!({}));
 }
 
 #[test]
 #[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
 fn customs21_replay() {
-    replay(Surveyor::customs21());
+    replay(Surveyor::customs21(), json!({}));
+    if let Some(path) = std::env::var_os("ESCAPE_CUSTOMS_STRATEGY") {
+        let config: Value = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+        assert!(config["genome"].is_object());
+        println!("replaying selected genome");
+        replay(Surveyor::customs21(), config);
+    }
 }
 
-fn replay(policy: Surveyor) {
+fn replay(policy: Surveyor, strategy: Value) {
     let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
-    let config = policy.normalize_strategy(&json!({})).unwrap();
+    let config = policy.normalize_strategy(&strategy).unwrap();
     let mut elapsed = Vec::new();
     let mut rounds = HashSet::new();
     let mut attacks = 0;

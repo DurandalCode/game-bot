@@ -1,0 +1,536 @@
+//! Evacuation on a shared, partially observed map. The planner uses no World data.
+use crate::{
+    api::{Arena, MouseCmd, MouseDto, P2},
+    engine::TeamCmd,
+    model::Dir,
+};
+use std::collections::HashMap;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Route {
+    Standard,
+    Scout,
+    Carrier,
+}
+
+const UNKNOWN: u8 = 0;
+const PASSAGE: u8 = 1;
+const WALL: u8 = 2;
+const DOOR: u8 = 3;
+const COIN: u8 = 1;
+const CHEESE: u8 = 2;
+const BAG: u8 = 4;
+const BOOTS: u8 = 8;
+const CAP: u8 = 16;
+const BELT: u8 = 32;
+
+// The outer border of the array is a sentinel wall.
+#[derive(Clone, Copy, Default)]
+struct Cell {
+    terrain: u8,
+    loot: u8,
+    crossed: bool,
+    busy: bool,
+    hatch: u32,
+    lane: u32,
+    // Scratch data scoped to one BFS.
+    depth: u16,
+    prev: u32,
+    risk: u16,
+}
+
+#[derive(Default)]
+pub struct Courier2 {
+    round: String,
+    side: P2,
+    stride: usize,
+    cells: Vec<Cell>,
+    queue: Vec<usize>,
+    orders: HashMap<String, Vec<P2>>,
+    last: Option<u32>,
+    doors: Vec<usize>,
+}
+
+impl Courier2 {
+    // Dense storage avoids per-mouse hash tables. About 13 MiB at 823x823.
+    fn init(&mut self, a: &Arena, size: P2) {
+        let w = size[0] as usize + 2;
+        let h = size[1] as usize + 2;
+        *self = Self {
+            round: a.round_id.clone(),
+            side: size,
+            stride: w,
+            cells: vec![Cell::default(); w * h],
+            ..Self::default()
+        };
+        for y in 0..h {
+            self.cells[y * w].terrain = WALL;
+            self.cells[y * w + w - 1].terrain = WALL;
+        }
+        for x in 0..w {
+            self.cells[x].terrain = WALL;
+            self.cells[(h - 1) * w + x].terrain = WALL;
+        }
+    }
+
+    fn idx(&self, p: P2) -> usize {
+        (p[1] as usize + 1) * self.stride + p[0] as usize + 1
+    }
+    fn pos(&self, i: usize) -> P2 {
+        [(i % self.stride) as i32 - 1, (i / self.stride) as i32 - 1]
+    }
+    fn inside(&self, p: P2) -> bool {
+        p[0] >= 0 && p[1] >= 0 && p[0] < self.side[0] && p[1] < self.side[1]
+    }
+    fn center(&self) -> P2 {
+        self.side.map(|v| v / 2)
+    }
+    fn radius(&self, p: P2) -> i32 {
+        let [x, y] = self.center();
+        (((x - p[0]).pow(2) + (y - p[1]).pow(2)) as f64)
+            .sqrt()
+            .round() as i32
+    }
+    fn mark(&mut self, p: P2, terrain: u8) {
+        if !self.inside(p) {
+            return;
+        }
+        let i = self.idx(p);
+        if self.cells[i].terrain == DOOR {
+            return;
+        }
+        let fresh = self.cells[i].terrain == UNKNOWN;
+        self.cells[i].terrain = terrain;
+        self.cells[i].loot = 0;
+        if fresh {
+            let r = self.radius(p);
+            let half = self.side[0] / 2;
+            if r > 5 && r < half - 24 && (r - (half - 18) / 2).abs() > 5 {
+                // In the maze proper, observations tend to cover 2x2 blocks.
+                // Direct observations always override a guess.
+                let [x, y] = self.center();
+                let x = p[0] - (p[0] - x).rem_euclid(2);
+                let y = p[1] - (p[1] - y).rem_euclid(2);
+                for q in [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]] {
+                    if self.inside(q) {
+                        let j = self.idx(q);
+                        if self.cells[j].terrain == UNKNOWN {
+                            self.cells[j].terrain = terrain;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    fn loot(&mut self, p: P2, flag: u8) {
+        if self.inside(p) {
+            let i = self.idx(p);
+            self.cells[i].loot |= flag;
+        }
+    }
+    fn observe(&mut self, a: &Arena) {
+        if a.mice.is_empty() {
+            for i in self.doors.drain(..) {
+                self.cells[i].terrain = PASSAGE;
+            }
+        }
+        if self.last.and_then(|t| t.checked_add(1)) == Some(a.turn_no) {
+            for r in &a.moves {
+                let Some(path) = self.orders.remove(&r.mouse_id) else {
+                    continue;
+                };
+                if r.action != "move" || r.requested as usize != path.len() {
+                    continue;
+                }
+                let n = r.steps as usize;
+                for (j, &q) in path.iter().take(n).enumerate() {
+                    let i = self.idx(q);
+                    self.cells[i].terrain = PASSAGE;
+                    if j + 1 < n || r.completed {
+                        self.cells[i].crossed = true;
+                    }
+                }
+                if let Some(&next) = path.get(n) {
+                    let i = self.idx(next);
+                    match r.reason.as_str() {
+                        "spawn" => {
+                            self.cells[i].terrain = DOOR;
+                            self.doors.push(i);
+                        }
+                        "border" | "wall" => self.mark(next, WALL),
+                        _ => {}
+                    }
+                }
+            }
+        }
+        self.last = Some(a.turn_no);
+        self.orders.clear();
+        for &p in &a.cells {
+            self.mark(p, PASSAGE);
+        }
+        for &p in &a.walls {
+            self.mark(p, WALL);
+        }
+        for m in &a.mice {
+            self.mark(m.position, PASSAGE);
+        }
+        for p in &a.coins {
+            self.loot(p.position, COIN);
+        }
+        for p in &a.cheese {
+            self.loot(p.position, CHEESE);
+        }
+        for p in &a.bags {
+            self.loot(p.position, BAG);
+        }
+        for &p in &a.caps {
+            self.loot(p, CAP);
+        }
+        for &p in &a.boots {
+            self.loot(p, BOOTS);
+        }
+        for &p in &a.belts {
+            self.loot(p, BELT);
+        }
+        for e in &a.trap_events {
+            if e.kind == "hatch" && self.inside(e.position) {
+                let i = self.idx(e.position);
+                // Event observed on N+1. In the test model the hatch
+                // is usable up to N+4, and becomes dangerous on N+5.
+                self.cells[i].hatch = a.turn_no.saturating_add(4);
+            }
+        }
+        for b in a.traps.iter().filter(|b| b.kind == "ball" && b.active) {
+            if !self.inside(b.position) {
+                continue;
+            }
+            let Some(mut dir) = Dir::parse(&b.facing) else {
+                continue;
+            };
+            let mut p = b.position;
+            for _ in 0..=6 {
+                let i = self.idx(p);
+                self.cells[i].lane = a.turn_no.saturating_add(1);
+                let next = |d: Dir| {
+                    let (dx, dy) = d.delta();
+                    let q = [p[0] + dx, p[1] + dy];
+                    (self.inside(q) && self.cells[self.idx(q)].terrain < WALL).then_some(q)
+                };
+                if next(dir).is_none() {
+                    dir = dir.opposite();
+                }
+                let Some(q) = next(dir) else { break };
+                p = q;
+            }
+        }
+    }
+    fn value(&self, f: u8, m: &MouseDto) -> i32 {
+        let carrying = m.pocket.coins;
+        let cap = 7 + 2 * u32::from(m.equipment.belt > 0);
+        if f & CAP != 0 && m.equipment.cap == 0 {
+            return 135;
+        }
+        if f & BOOTS != 0 && m.equipment.boots == 0 {
+            return 110;
+        }
+        if f & CHEESE != 0 && m.pocket.cheese < 2 {
+            return if m.hp <= 75 {
+                190
+            } else if m.pocket.cheese == 0 {
+                105
+            } else {
+                65
+            };
+        }
+        if f & COIN != 0 && carrying < cap {
+            return if carrying == 0 { 65 } else { 38 };
+        }
+        if f & BAG != 0 && (carrying < cap || m.pocket.cheese < 2) {
+            return 36;
+        }
+        if f & BELT != 0 && m.equipment.belt == 0 {
+            return 22;
+        }
+        0
+    }
+
+    fn route(&mut self, m: &MouseDto, now: u32, role: Route) -> Vec<P2> {
+        let start = self.idx(m.position);
+        let center = self.idx(self.center());
+        let origin = self.radius(m.position);
+        let w = self.stride;
+        let mut best = None;
+        self.cells[start].depth = 1;
+        self.cells[start].risk = 0;
+        self.queue.push(start);
+        let mut head = 0;
+        // Depth and node limits also bound the cost of a disconnected maze.
+        let mut limit = 500;
+        while head < self.queue.len() {
+            let i = self.queue[head];
+            head += 1;
+            let c = self.cells[i];
+            let d = i32::from(c.depth) - 1;
+            if d > limit || head > 7000 {
+                break;
+            }
+            if i != start && !c.busy {
+                let pickup = if c.loot == 0 {
+                    0
+                } else {
+                    self.value(c.loot, m)
+                };
+                if i == center || c.terrain == UNKNOWN || pickup > 0 {
+                    let gain = origin - self.radius(self.pos(i));
+                    let risk = c.risk as i32;
+                    // Progress toward the exit competes with length and the number
+                    // of cells no teammate has yet traversed successfully.
+                    let score = match role {
+                        Route::Standard => 6 * gain - d - 3 * risk + pickup,
+                        Route::Scout => 7 * gain - d - 2 * risk + pickup,
+                        // Prefer tested corridors and pick up the first load.
+                        Route::Carrier => {
+                            6 * gain - d - 5 * risk
+                                + pickup
+                                + if c.loot & COIN != 0 && m.pocket.coins == 0 {
+                                    55
+                                } else {
+                                    0
+                                }
+                        }
+                    };
+                    let candidate = (i == center, score, -risk, i);
+                    best = Some(best.map_or(candidate, |v| candidate.max(v)));
+                    // Look beyond the nearest frontier to reuse shared routes.
+                    limit = limit.min(d + 72);
+                }
+            }
+            // Probe at most one unknown cell before the next observation.
+            if c.terrain == UNKNOWN {
+                continue;
+            }
+            for j in [i - w, i + 1, i + w, i - 1] {
+                let n = &mut self.cells[j];
+                if n.terrain >= WALL
+                    || (n.hatch != 0 && n.hatch <= now)
+                    || (n.lane != 0 && now.saturating_add(1).saturating_sub(n.lane) <= 5)
+                {
+                    continue;
+                }
+                let risk = c.risk + u16::from(!n.crossed);
+                if n.depth == 0 {
+                    self.queue.push(j);
+                    n.depth = c.depth + 1;
+                } else if n.depth != c.depth + 1 || risk >= n.risk {
+                    continue;
+                }
+                n.prev = i as u32;
+                n.risk = risk;
+            }
+        }
+        let mut path = vec![];
+        if let Some((_, _, _, mut i)) = best {
+            while i != start {
+                path.push(self.pos(i));
+                i = self.cells[i].prev as usize;
+            }
+            path.reverse();
+            path.truncate(m.speed as usize);
+            if role == Route::Carrier && m.pocket.coins == 0 {
+                if let Some(k) = path.iter().position(|&q| {
+                    let c = self.cells[self.idx(q)];
+                    !c.busy && c.loot & COIN != 0
+                }) {
+                    path.truncate(k + 1);
+                }
+            }
+            while path.last().is_some_and(|&p| self.cells[self.idx(p)].busy) {
+                path.pop();
+            }
+        }
+        for i in self.queue.drain(..) {
+            self.cells[i].depth = 0;
+        }
+        path
+    }
+
+    pub fn decide(&mut self, a: &Arena, size: P2) -> TeamCmd {
+        self.plan(a, size, &[], |_| Some(Route::Standard))
+    }
+
+    /// Observe the full frame even when only some mice go into the maze.
+    pub(crate) fn plan(
+        &mut self,
+        a: &Arena,
+        size: P2,
+        reserved: &[P2],
+        role_of: impl Fn(&MouseDto) -> Option<Route>,
+    ) -> TeamCmd {
+        let mut cmd = TeamCmd::default();
+        if size.iter().any(|&v| !(3..=2048).contains(&v))
+            || a.mice
+                .iter()
+                .any(|m| (0..2).any(|k| m.position[k] < 0 || m.position[k] >= size[k]))
+        {
+            return cmd;
+        }
+        if self.round != a.round_id || self.side != size {
+            self.init(a, size);
+        }
+        self.observe(a);
+        // Reserve stationary endpoints, not entire paths. Teammates
+        // are allowed to follow the same tested corridor in a column.
+        let mut busy = Vec::new();
+        for q in a
+            .mice
+            .iter()
+            .chain(&a.enemy)
+            .map(|m| m.position)
+            .chain(reserved.iter().copied())
+        {
+            if self.inside(q) {
+                let i = self.idx(q);
+                self.cells[i].busy = true;
+                busy.push(i);
+            }
+        }
+        for m in &a.mice {
+            let Some(role) = role_of(m) else { continue };
+            let start = self.idx(m.position);
+            self.cells[start].busy = false;
+            let mut order = MouseCmd {
+                id: m.id.clone(),
+                ..Default::default()
+            };
+            if m.hp <= 75
+                && m.pocket.cheese > 0
+                && self.cells[start].lane != a.turn_no.saturating_add(1)
+            {
+                order.heal = Some(1);
+            } else {
+                let path = self.route(m, a.turn_no, role);
+                if let Some(&end) = path.last() {
+                    let i = self.idx(end);
+                    self.cells[i].busy = true;
+                    busy.push(i);
+                    self.orders.insert(m.id.clone(), path.clone());
+                    order.path = Some(path);
+                }
+            }
+            if order.path.is_none() {
+                self.cells[start].busy = true;
+            }
+            if order.path.is_some() || order.heal.is_some() {
+                cmd.mice.push(order);
+            }
+        }
+        for i in busy {
+            self.cells[i].busy = false;
+        }
+        cmd
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::api::{MoveResult, Pile, TrapEventDto};
+
+    fn frame() -> Arena {
+        Arena {
+            round_id: "r1".into(),
+            turn_no: 10,
+            mice: vec![MouseDto {
+                id: "c".into(),
+                position: [1, 5],
+                facing: "right".into(),
+                hp: 100,
+                speed: 5,
+                ..Default::default()
+            }],
+            cells: (1..=5).map(|x| [x, 5]).collect(),
+            ..Default::default()
+        }
+    }
+
+    #[test]
+    fn prioritizes_exit_with_cargo() {
+        let mut a = frame();
+        let mut bot = Courier2::default();
+        a.coins.push(Pile::at(3, 5));
+        a.mice[0].pocket.coins = 5;
+        let order = bot.decide(&a, [11; 2]);
+        assert_eq!(
+            order.mice[0].path.as_deref(),
+            Some([[2, 5], [3, 5], [4, 5], [5, 5]].as_slice())
+        );
+        a.turn_no += 1;
+        a.mice[0].position = [3, 5];
+        a.mice[0].pocket.coins = 7;
+        a.coins.clear();
+        let order = bot.decide(&a, [11; 2]);
+        assert_eq!(
+            order.mice[0].path.as_deref(),
+            Some([[4, 5], [5, 5]].as_slice())
+        );
+    }
+
+    #[test]
+    fn probe_updates_the_right_cell_only_on_consecutive_frames() {
+        for skip in [1, 2] {
+            let mut a = frame();
+            let mut bot = Courier2::default();
+            bot.init(&a, [11; 2]);
+            bot.observe(&a);
+            bot.orders.insert("c".into(), vec![[2, 5], [3, 5], [4, 5]]);
+            a.turn_no += skip;
+            a.cells.clear();
+            a.moves.push(MoveResult {
+                mouse_id: "c".into(),
+                action: "move".into(),
+                requested: 3,
+                steps: 1,
+                reason: "wall".into(),
+                ..Default::default()
+            });
+            bot.observe(&a);
+            let cell = bot.cells[bot.idx([3, 5])];
+            assert_eq!(cell.terrain == WALL, skip == 1);
+            assert!(!bot.cells[bot.idx([4, 5])].crossed);
+        }
+    }
+
+    #[test]
+    fn direct_sight_overrides_inference_and_round_changes_clear_memory() {
+        let mut a = frame();
+        let mut bot = Courier2::default();
+        bot.init(&a, [823; 2]);
+        bot.mark([315, 315], WALL);
+        let guess = bot.idx([316, 315]);
+        assert_eq!(bot.cells[guess].terrain, WALL);
+        bot.mark([316, 315], PASSAGE);
+        assert_eq!(bot.cells[guess].terrain, PASSAGE);
+        a.round_id = "r2".into();
+        bot.decide(&a, [823; 2]);
+        assert_eq!(bot.cells[guess].terrain, UNKNOWN);
+    }
+
+    #[test]
+    fn rearmed_hatch_is_not_used_as_a_shortcut() {
+        let mut a = frame();
+        a.trap_events.push(TrapEventDto {
+            kind: "hatch".into(),
+            position: [2, 5],
+            ..Default::default()
+        });
+        let mut bot = Courier2::default();
+        let cmd = bot.decide(&a, [11; 2]);
+        assert!(cmd.mice[0].path.as_ref().unwrap().contains(&[2, 5]));
+        a.turn_no += 4;
+        a.trap_events.clear();
+        let cmd = bot.decide(&a, [11; 2]);
+        assert!(cmd
+            .mice
+            .iter()
+            .all(|m| !m.path.as_deref().unwrap_or_default().contains(&[2, 5])));
+    }
+}

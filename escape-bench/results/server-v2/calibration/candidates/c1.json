@@ -1,0 +1,157 @@
+{
+ "name": "c1",
+ "mix": [
+  {
+   "kind": "afk",
+   "weight": 0.03,
+   "skill": [
+    0,
+    0
+   ],
+   "activity": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "partial",
+   "weight": 0.12,
+   "skill": [
+    0.1,
+    0.5
+   ],
+   "activity": [
+    0.15,
+    0.6
+   ]
+  },
+  {
+   "kind": "wanderer",
+   "weight": 0.25,
+   "skill": [
+    0.1,
+    0.5
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "scout",
+   "weight": 0.12,
+   "skill": [
+    0.2,
+    0.7
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "collector",
+   "weight": 0.12,
+   "skill": [
+    0.2,
+    0.7
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "evacuator",
+   "weight": 0.02,
+   "skill": [
+    0.3,
+    0.8
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "hunter",
+   "weight": 0.1,
+   "skill": [
+    0.1,
+    0.7
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "ring-patrol",
+   "weight": 0.06,
+   "skill": [
+    0.2,
+    0.8
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "wounded-chaser",
+   "weight": 0.05,
+   "skill": [
+    0.3,
+    0.9
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "finisher",
+   "weight": 0.04,
+   "skill": [
+    0.3,
+    0.9
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pvp-group",
+   "weight": 0.05,
+   "skill": [
+    0.5,
+    1
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "hybrid",
+   "weight": 0.04,
+   "skill": [
+    0.3,
+    0.8
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  }
+ ],
+ "tuning": {
+  "eagerness": 0.6,
+  "retreat": 1.5,
+  "chase": 0.8,
+  "band_depth": 30,
+  "deep_share": 0.4,
+  "deep_depth": 120
+ }
+}

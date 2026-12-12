@@ -3,6 +3,7 @@
 mod crowd;
 use escape_bench::{
     api::{Arena, Command},
+    customs_genome::Genome,
     customs_v2::{CustomsV2, Variant},
     engine::{TeamCmd, World},
     hybrid::{Hybrid, Mode, MODES},
@@ -90,8 +91,40 @@ const STUDY: [Variant; 5] = [
 ];
 const PAIR: [Variant; 2] = [Variant::Customs2, Variant::Customs21];
 
+// Keep the control, the best challenger, two crosses and one local mutation.
+// The caller ranks parents on matched seats and supplies them best first.
+fn breed([a, b]: [Genome; 2], seed: u64) -> [Genome; 5] {
+    let mut rng = Rng::new(seed);
+    let mut next = [Genome::default(), a, b, b, b];
+    assert_ne!(a, Genome::default());
+    for (i, changes) in [(2, 2), (3, 4), (4, 1)] {
+        loop {
+            let child = a.breed(if i == 4 { a } else { b }, &mut rng, changes);
+            if !next[..i].contains(&child) {
+                next[i] = child;
+                break;
+            }
+        }
+    }
+    next
+}
+
 fn main() {
-    let seed: u64 = std::env::args().nth(1).unwrap().parse().unwrap();
+    let args: Vec<_> = std::env::args().collect();
+    match args[1].as_str() {
+        "founders" => {
+            println!("{}", serde_json::to_string(&Genome::founders()).unwrap());
+            return;
+        }
+        "breed" => {
+            let parents = serde_json::from_reader(std::io::stdin().lock()).unwrap();
+            let next = breed(parents, args[2].parse().unwrap());
+            println!("{}", serde_json::to_string(&next).unwrap());
+            return;
+        }
+        _ => {}
+    }
+    let seed: u64 = args[1].parse().unwrap();
     let aggression: f64 = std::env::args().nth(2).map_or(0.3, |v| v.parse().unwrap());
     assert!((0.0..=1.0).contains(&aggression));
     let series = std::env::args().nth(3);
@@ -108,7 +141,19 @@ fn main() {
         assert!(rotation < lineup.len());
         Some((lineup, rotation))
     });
-    let pvp = trial.is_some() || matches!(series.as_deref(), Some("pvp" | "pvp-swap"));
+    let evolution = series
+        .as_deref()
+        .and_then(|s| s.strip_prefix("genome:"))
+        .map(|r| {
+            let rotation: usize = r.parse().expect("expected rotation index");
+            let genes: [Genome; 5] = serde_json::from_reader(std::io::stdin().lock()).unwrap();
+            assert!(rotation < genes.len());
+            assert_eq!(genes[0], Genome::default(), "slot 0 is the frozen control");
+            (genes, rotation)
+        });
+    let pvp = evolution.is_some()
+        || trial.is_some()
+        || matches!(series.as_deref(), Some("pvp" | "pvp-swap"));
     let swap = series.as_deref() == Some("pvp-swap");
     let modes = if survey {
         [
@@ -121,8 +166,14 @@ fn main() {
     } else {
         MODES
     };
-    let mut p = Params::test_server();
-    p.recall_threshold = 2;
+    let profile = args.get(4).map(String::as_str).unwrap_or_else(|| {
+        if evolution.is_some() {
+            escape_bench::params::CURRENT_BALANCE
+        } else {
+            "test-server"
+        }
+    });
+    let p = Params::profile(profile).expect("unknown simulation profile");
     let started = Instant::now();
     let g = generate(&p, &mut Rng::new(seed));
     let mut w = World::new(p.clone(), g.grid, seed ^ 0xA5A5, format!("m{seed}"));
@@ -141,7 +192,13 @@ fn main() {
             (
                 {
                     let mode = modes[(i + seed as usize) % modes.len()];
-                    if let Some((lineup, rotation)) = trial {
+                    if let Some((genes, rotation)) = &evolution {
+                        let slot = (i + rotation) % genes.len();
+                        Player::Checkpoint(
+                            Variant::Customs21,
+                            Box::new(CustomsV2::with_genome(genes[slot])),
+                        )
+                    } else if let Some((lineup, rotation)) = trial {
                         Player::Checkpoint(lineup[(i + rotation) % lineup.len()], Box::default())
                     } else if pvp {
                         Player::pvp(mode, swap)
@@ -242,8 +299,12 @@ fn main() {
         .enumerate()
         .map(|(i, (bot, m))| {
             let t = &w.teams[i];
+            let policy = match &evolution {
+                Some((genes, rotation)) => format!("g{}", (i + rotation) % genes.len()),
+                None => bot.label(),
+            };
             json!({
-                "policy":bot.label(), "seat":i, "mapped":coverage[i].len(),
+                "policy":policy, "seat":i, "mapped":coverage[i].len(),
                 "inner": coverage[i].iter().filter(|q| w.grid.dist_c((q[0], q[1])) < 380.0).count(),
                 "score":t.score, "repeat_kills":m.repeat_kills,"handoffs":m.handoffs,"targets":m.touched.len(),
                 "kills":t.kills, "lost":t.lost, "penalties":t.penalties,
@@ -256,6 +317,8 @@ fn main() {
     println!(
         "{}",
         json!({
+            "squad_size":p.squad_size, "immunity_turns":p.immunity_turns, "recall_threshold":p.recall_threshold,
+            "profile":profile, "genomes":evolution.as_ref().map(|(genes,_)| genes),
             "seed":seed,"series":series, "teams":N, "turns":p.turns, "size":p.map_size,
             "aggression":aggression, "elapsed":started.elapsed().as_secs_f64(), "players":results
         })
@@ -284,4 +347,15 @@ fn paired_pvp_only_swaps_ring_and_customs2() {
         MODES.map(|mode| Player::pvp(mode, true).label()),
         ["Pack", "Customs2", "Pursuit", "Traffic", "Ring"]
     );
+}
+
+#[test]
+fn evolution_keeps_control_and_elite_unchanged() {
+    let [base, a, b, _, _] = Genome::founders();
+    let next = breed([a, b], 321);
+    assert_eq!(next, breed([a, b], 321));
+    assert_eq!(next[..2], [base, a]);
+    for (i, child) in next.iter().enumerate() {
+        assert!(!next[..i].contains(child));
+    }
 }

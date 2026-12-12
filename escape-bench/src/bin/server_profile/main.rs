@@ -1,22 +1,26 @@
-//! One match of the test-server profile: the unchanged surveyor control
-//! against the rim crowd, on the 823×823 test-server map.
+//! Evaluate one policy against the rim crowd. The default is the Surveyor control.
 //!
-//! The surveyor gets only its own /api/arena (obs::observe) and the turns
-//! left, exactly as the live bot does (bot/src/surveyor.rs). The seed, the map,
-//! the exit and everything it does not see stay with the referee.
+//! Competitors receive their own arena observation, public board dimensions and
+//! remaining turns. Map generation and unobserved cell contents stay with the referee.
 //!
 //!   server_profile [--profile test-server] [--seed N] [--turns N]
 //!                  [--crowd N] [--aggression P] [--depth N]
-//!                  [--surveyors N] [--journal PATH]
+//!                  [--surveyors N] [--policy surveyor|courier|courier2|convoy|convoy-fast|convoy-pulse|convoy-raid|convoy-wave|customs21|rush] [--journal PATH]
 //!
-//! JSON to stdout. `--journal` writes the first surveyor team's frames and
+//! JSON to stdout. `--journal` writes the first evaluated team's frames and
 //! commands in the format of the live raw journal (one GET /api/arena line
 //! with the response body, one POST /api/move line per sent command), so
 //! server_calibration.py measures the local and the live game the same way.
 mod crowd;
 
 use escape_bench::{
+    api::{Arena, Command},
+    convoy::{Convoy, Style},
+    courier::Courier,
+    courier2::Courier2,
+    customs_v2::{CustomsV2, Variant},
     engine::{TeamCmd, World},
+    hybrid::{Hybrid, Mode},
     map::generate,
     model::Rng,
     obs::observe,
@@ -31,11 +35,13 @@ fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mut profile = "test-server".to_string();
     let (mut seed, mut turns, mut crowd_n, mut aggression, mut depth, mut surveyors) = (1u64, None, 100usize, 0.3f64, 30u32, 1usize);
+    let mut policy_name = String::from("surveyor");
     let mut journal: Option<String> = None;
     let mut i = 0;
     while i < args.len() {
         let v = args.get(i + 1).cloned().unwrap_or_default();
         match args[i].as_str() {
+            "--policy" => policy_name = v,
             "--profile" => profile = v,
             "--seed" => seed = v.parse().expect("seed"),
             "--turns" => turns = Some(v.parse().expect("turns")),
@@ -63,9 +69,40 @@ fn main() {
     w.traps = w0.traps;
     w.balls = w0.balls;
     let n = surveyors + crowd_n;
-    let mut policies: Vec<surveyor::Policy> = (0..surveyors).map(|_| surveyor::Policy::default()).collect();
+    let size = [w.grid.w, w.grid.h];
+    type Decide = Box<dyn FnMut(&Arena, u32) -> TeamCmd>;
+    let mut policies: Vec<Decide> = (0..surveyors).map(|_| -> Decide {
+        match policy_name.as_str() {
+            "surveyor" => {
+                let mut bot = surveyor::Policy::default();
+                Box::new(move |a, left| bot.decide(a, left))
+            }
+            "courier" => {
+                let mut bot = Courier::default();
+                Box::new(move |a, _| bot.decide(a, size))
+            }
+            "courier2" => {
+                let mut bot = Courier2::default();
+                Box::new(move |a, _| bot.decide(a, size))
+            }
+            "customs21" => {
+                let mut bot = CustomsV2::default();
+                Box::new(move |a, _| bot.run(a, Some(size), Variant::Customs21))
+            }
+            "rush" => {
+                let mut bot = Hybrid::default();
+                Box::new(move |a, left| bot.decide(a, left, size[0], Mode::Rush))
+            }
+            other => {
+                let style = Style::named(other).unwrap_or_else(|| panic!("unknown policy {other}"));
+                let mut bot = Convoy::new(style);
+                Box::new(move |a, left| bot.decide(a, size, left))
+            }
+        }
+    }).collect();
+    let mut closest = vec![None; surveyors];
     for t in 0..n {
-        let name = if t < surveyors { "surveyor" } else { "crowd" };
+        let name = if t < surveyors { policy_name.as_str() } else { "crowd" };
         let id = w.add_team(&format!("team-{t}"), name);
         if !w.spawn(id) {
             w.teams[id].respawn_at = Some(0);
@@ -83,11 +120,13 @@ fn main() {
             let a = observe(&w, t);
             let remaining = p.turns - w.turn;
             let clock = Instant::now();
-            let cmd = policy.decide(&a, remaining);
+            let cmd = policy(&a, remaining);
             decide_us.push(clock.elapsed().as_micros() as u64);
             if t == 0 {
                 if let Some(f) = out.as_mut() {
-                    let get = json!({"method": "GET", "path": "/api/arena", "status": 200, "ts": w.turn, "response": serde_json::to_string(&a).unwrap()});
+                    let mut frame = serde_json::to_value(&a).unwrap();
+                    frame["size"] = json!(size);
+                    let get = json!({"method": "GET", "path": "/api/arena", "status": 200, "ts": w.turn, "response": frame.to_string()});
                     writeln!(f, "{get}").unwrap();
                     if !cmd.mice.is_empty() || cmd.recall {
                         let body = json!({"roundId": w.round_id, "turnNo": w.turn, "mice": cmd.mice, "recall": cmd.recall});
@@ -96,7 +135,19 @@ fn main() {
                     }
                 }
             }
-            cmds[t] = Some(cmd);
+            for m in &a.mice {
+                let distance = w.grid.dist_c((m.position[0], m.position[1])).round() as i32;
+                closest[t] = Some(closest[t].unwrap_or(distance).min(distance));
+            }
+            if policy_name == "surveyor" {
+                // Preserve the original calibration runner's direct step for its control.
+                cmds[t] = Some(cmd);
+            } else if !cmd.mice.is_empty() || cmd.recall {
+                let request = Command { mice: cmd.mice, recall: cmd.recall, ..Default::default() };
+                let (reply, accepted) = w.submit(t, &request);
+                assert!(reply.errors.is_empty(), "rejected command: {:?}", reply.errors);
+                cmds[t] = accepted;
+            }
         }
         crowd.decide(&w, &crowd_teams, &mut cmds);
         w.step(&cmds);
@@ -117,7 +168,7 @@ fn main() {
     let report = json!({
         "profile": profile, "seed": seed, "turns": p.turns, "crowd": crowd_n, "aggression": aggression, "depth": depth,
         "spawn_zones": w.grid.spawns.len(), "size": [w.grid.w, w.grid.h],
-        "surveyor": (0..surveyors).map(|t| { let mut v = team(t); v["first_evac_turn"] = json!(first_evac[t]); v }).collect::<Vec<_>>(),
+        (policy_name): (0..surveyors).map(|t| { let mut v = team(t); v["first_evac_turn"] = json!(first_evac[t]); v["closest"] = json!(closest[t]); v }).collect::<Vec<_>>(),
         "crowd_total": {"score": crowd_sum(|x| x.score), "evacuated": crowd_sum(|x| x.evacuated as i64), "lost": crowd_sum(|x| x.lost as i64),
                         "kills": crowd_sum(|x| x.kills as i64), "coins_delivered": crowd_sum(|x| x.coins_delivered as i64)},
         "decide_us_p50": decide_us.get(decide_us.len() / 2), "elapsed_s": started.elapsed().as_secs_f64(),

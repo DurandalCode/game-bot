@@ -1,0 +1,496 @@
+[
+  {
+    "genomes": [
+      {
+        "chase_hp": 50,
+        "chase_range": 14,
+        "evade_hp": 50,
+        "floor_turns": 8,
+        "lead_steps": 2,
+        "mark_turns": 4,
+        "min_damage": 0,
+        "pursuers": 2,
+        "ring_penalty": 75,
+        "ring_slack": 1,
+        "risk_percent": 100,
+        "stand_off": 3,
+        "traffic_weight": 12
+      },
+      {
+        "chase_hp": 50,
+        "chase_range": 21,
+        "evade_hp": 50,
+        "floor_turns": 8,
+        "lead_steps": 3,
+        "mark_turns": 7,
+        "min_damage": 0,
+        "pursuers": 3,
+        "ring_penalty": 75,
+        "ring_slack": 1,
+        "risk_percent": 100,
+        "stand_off": 3,
+        "traffic_weight": 12
+      },
+      {
+        "chase_hp": 50,
+        "chase_range": 14,
+        "evade_hp": 70,
+        "floor_turns": 8,
+        "lead_steps": 2,
+        "mark_turns": 4,
+        "min_damage": 30,
+        "pursuers": 2,
+        "ring_penalty": 75,
+        "ring_slack": 1,
+        "risk_percent": 200,
+        "stand_off": 3,
+        "traffic_weight": 12
+      },
+      {
+        "chase_hp": 70,
+        "chase_range": 14,
+        "evade_hp": 50,
+        "floor_turns": 24,
+        "lead_steps": 2,
+        "mark_turns": 4,
+        "min_damage": 0,
+        "pursuers": 2,
+        "ring_penalty": 75,
+        "ring_slack": 1,
+        "risk_percent": 100,
+        "stand_off": 2,
+        "traffic_weight": 24
+      },
+      {
+        "chase_hp": 50,
+        "chase_range": 14,
+        "evade_hp": 50,
+        "floor_turns": 8,
+        "lead_steps": 0,
+        "mark_turns": 4,
+        "min_damage": 0,
+        "pursuers": 1,
+        "ring_penalty": 45,
+        "ring_slack": 2,
+        "risk_percent": 0,
+        "stand_off": 3,
+        "traffic_weight": 12
+      }
+    ],
+    "selected": 3,
+    "stage": "train-1",
+    "stats": [
+      {
+        "dashes": 422.9,
+        "delta": 0,
+        "draws": 40,
+        "handoffs": 62.95,
+        "kills": 116.6,
+        "losses": 0,
+        "lost": 69.6,
+        "maps": {
+          "9530": 94.4,
+          "9531": 88.7
+        },
+        "penalties": 25.05,
+        "score": 91.55,
+        "slot": 0,
+        "wins": 0
+      },
+      {
+        "dashes": 434.65,
+        "delta": 3.1,
+        "draws": 2,
+        "handoffs": 66.275,
+        "kills": 120.65,
+        "losses": 15,
+        "lost": 70.025,
+        "maps": {
+          "9530": 99.05,
+          "9531": 90.25
+        },
+        "penalties": 26,
+        "score": 94.65,
+        "slot": 1,
+        "wins": 23
+      },
+      {
+        "dashes": 359.45,
+        "delta": 0.1,
+        "draws": 2,
+        "handoffs": 57.525,
+        "kills": 116.525,
+        "losses": 20,
+        "lost": 69.525,
+        "maps": {
+          "9530": 97.7,
+          "9531": 85.6
+        },
+        "penalties": 24.875,
+        "score": 91.65,
+        "slot": 2,
+        "wins": 18
+      },
+      {
+        "dashes": 423.975,
+        "delta": 6.45,
+        "draws": 1,
+        "handoffs": 66.55,
+        "kills": 122.4,
+        "losses": 11,
+        "lost": 64.525,
+        "maps": {
+          "9530": 100.5,
+          "9531": 95.5
+        },
+        "penalties": 24.4,
+        "score": 98,
+        "slot": 3,
+        "wins": 28
+      },
+      {
+        "dashes": 404.25,
+        "delta": -2.5,
+        "draws": 1,
+        "handoffs": 59.8,
+        "kills": 112.575,
+        "losses": 22,
+        "lost": 67.875,
+        "maps": {
+          "9530": 91.15,
+          "9531": 86.95
+        },
+        "penalties": 23.525,
+        "score": 89.05,
+        "slot": 4,
+        "wins": 17
+      }
+    ]
+  },
+  {
+    "genomes": [
+      {
+        "chase_hp": 50,
+        "chase_range": 14,
+        "evade_hp": 50,
+        "floor_turns": 8,
+        "lead_steps": 2,
+        "mark_turns": 4,
+        "min_damage": 0,
+        "pursuers": 2,
+        "ring_penalty": 75,
+        "ring_slack": 1,
+        "risk_percent": 100,
+        "stand_off": 3,
+        "traffic_weight": 12
+      },
+      {
+        "chase_hp": 70,
+        "chase_range": 14,
+        "evade_hp": 50,
+        "floor_turns": 24,
+        "lead_steps": 2,
+        "mark_turns": 4,
+        "min_damage": 0,
+        "pursuers": 2,
+        "ring_penalty": 75,
+        "ring_slack": 1,
+        "risk_percent": 100,
+        "stand_off": 2,
+        "traffic_weight": 24
+      },
+      {
+        "chase_hp": 70,
+        "chase_range": 21,
+        "evade_hp": 50,
+        "floor_turns": 8,
+        "lead_steps": 3,
+        "mark_turns": 10,
+        "min_damage": 0,
+        "pursuers": 3,
+        "ring_penalty": 75,
+        "ring_slack": 1,
+        "risk_percent": 183,
+        "stand_off": 3,
+        "traffic_weight": 12
+      },
+      {
+        "chase_hp": 50,
+        "chase_range": 14,
+        "evade_hp": 52,
+        "floor_turns": 42,
+        "lead_steps": 0,
+        "mark_turns": 4,
+        "min_damage": 0,
+        "pursuers": 2,
+        "ring_penalty": 75,
+        "ring_slack": 1,
+        "risk_percent": 100,
+        "stand_off": 3,
+        "traffic_weight": 2
+      },
+      {
+        "chase_hp": 70,
+        "chase_range": 14,
+        "evade_hp": 50,
+        "floor_turns": 24,
+        "lead_steps": 2,
+        "mark_turns": 4,
+        "min_damage": 0,
+        "pursuers": 2,
+        "ring_penalty": 75,
+        "ring_slack": 4,
+        "risk_percent": 100,
+        "stand_off": 2,
+        "traffic_weight": 24
+      }
+    ],
+    "selected": 1,
+    "stage": "train-2",
+    "stats": [
+      {
+        "dashes": 417.75,
+        "delta": 0,
+        "draws": 20,
+        "handoffs": 61.9,
+        "kills": 118,
+        "losses": 0,
+        "lost": 61.05,
+        "maps": {
+          "9532": 95.5
+        },
+        "penalties": 22.5,
+        "score": 95.5,
+        "slot": 0,
+        "wins": 0
+      },
+      {
+        "dashes": 441.45,
+        "delta": 7.4,
+        "draws": 0,
+        "handoffs": 68.05,
+        "kills": 127.5,
+        "losses": 6,
+        "lost": 63.15,
+        "maps": {
+          "9532": 102.9
+        },
+        "penalties": 24.6,
+        "score": 102.9,
+        "slot": 1,
+        "wins": 14
+      },
+      {
+        "dashes": 428.5,
+        "delta": 1.9,
+        "draws": 2,
+        "handoffs": 63.6,
+        "kills": 122.3,
+        "losses": 10,
+        "lost": 64.65,
+        "maps": {
+          "9532": 97.4
+        },
+        "penalties": 24.9,
+        "score": 97.4,
+        "slot": 2,
+        "wins": 8
+      },
+      {
+        "dashes": 422.25,
+        "delta": 1.25,
+        "draws": 0,
+        "handoffs": 63.4,
+        "kills": 120.45,
+        "losses": 11,
+        "lost": 63.5,
+        "maps": {
+          "9532": 96.75
+        },
+        "penalties": 23.7,
+        "score": 96.75,
+        "slot": 3,
+        "wins": 9
+      },
+      {
+        "dashes": 410.75,
+        "delta": 2,
+        "draws": 1,
+        "handoffs": 66.15,
+        "kills": 120,
+        "losses": 9,
+        "lost": 59.25,
+        "maps": {
+          "9532": 97.5
+        },
+        "penalties": 22.5,
+        "score": 97.5,
+        "slot": 4,
+        "wins": 10
+      }
+    ]
+  },
+  {
+    "genomes": [
+      {
+        "chase_hp": 50,
+        "chase_range": 14,
+        "evade_hp": 50,
+        "floor_turns": 8,
+        "lead_steps": 2,
+        "mark_turns": 4,
+        "min_damage": 0,
+        "pursuers": 2,
+        "ring_penalty": 75,
+        "ring_slack": 1,
+        "risk_percent": 100,
+        "stand_off": 3,
+        "traffic_weight": 12
+      },
+      {
+        "chase_hp": 70,
+        "chase_range": 14,
+        "evade_hp": 50,
+        "floor_turns": 24,
+        "lead_steps": 2,
+        "mark_turns": 4,
+        "min_damage": 0,
+        "pursuers": 2,
+        "ring_penalty": 75,
+        "ring_slack": 1,
+        "risk_percent": 100,
+        "stand_off": 2,
+        "traffic_weight": 24
+      },
+      {
+        "chase_hp": 70,
+        "chase_range": 21,
+        "evade_hp": 50,
+        "floor_turns": 8,
+        "lead_steps": 3,
+        "mark_turns": 10,
+        "min_damage": 0,
+        "pursuers": 3,
+        "ring_penalty": 75,
+        "ring_slack": 1,
+        "risk_percent": 183,
+        "stand_off": 3,
+        "traffic_weight": 12
+      },
+      {
+        "chase_hp": 50,
+        "chase_range": 14,
+        "evade_hp": 52,
+        "floor_turns": 42,
+        "lead_steps": 0,
+        "mark_turns": 4,
+        "min_damage": 0,
+        "pursuers": 2,
+        "ring_penalty": 75,
+        "ring_slack": 1,
+        "risk_percent": 100,
+        "stand_off": 3,
+        "traffic_weight": 2
+      },
+      {
+        "chase_hp": 70,
+        "chase_range": 14,
+        "evade_hp": 50,
+        "floor_turns": 24,
+        "lead_steps": 2,
+        "mark_turns": 4,
+        "min_damage": 0,
+        "pursuers": 2,
+        "ring_penalty": 75,
+        "ring_slack": 4,
+        "risk_percent": 100,
+        "stand_off": 2,
+        "traffic_weight": 24
+      }
+    ],
+    "selected": 1,
+    "stage": "holdout",
+    "stats": [
+      {
+        "dashes": 417.4,
+        "delta": 0,
+        "draws": 20,
+        "handoffs": 63.75,
+        "kills": 116.95,
+        "losses": 0,
+        "lost": 73.95,
+        "maps": {
+          "9533": 90.15
+        },
+        "penalties": 26.8,
+        "score": 90.15,
+        "slot": 0,
+        "wins": 0
+      },
+      {
+        "dashes": 428.35,
+        "delta": 1.2,
+        "draws": 2,
+        "handoffs": 67.9,
+        "kills": 119.4,
+        "losses": 9,
+        "lost": 75.7,
+        "maps": {
+          "9533": 91.35
+        },
+        "penalties": 28.05,
+        "score": 91.35,
+        "slot": 1,
+        "wins": 9
+      },
+      {
+        "dashes": 428.25,
+        "delta": 1.05,
+        "draws": 0,
+        "handoffs": 65.2,
+        "kills": 118.35,
+        "losses": 9,
+        "lost": 75.2,
+        "maps": {
+          "9533": 91.2
+        },
+        "penalties": 27.15,
+        "score": 91.2,
+        "slot": 2,
+        "wins": 11
+      },
+      {
+        "dashes": 426.9,
+        "delta": -2.3,
+        "draws": 1,
+        "handoffs": 63.85,
+        "kills": 115.05,
+        "losses": 14,
+        "lost": 78.75,
+        "maps": {
+          "9533": 87.85
+        },
+        "penalties": 27.2,
+        "score": 87.85,
+        "slot": 3,
+        "wins": 5
+      },
+      {
+        "dashes": 412,
+        "delta": -2.2,
+        "draws": 1,
+        "handoffs": 64.15,
+        "kills": 113.25,
+        "losses": 10,
+        "lost": 71.55,
+        "maps": {
+          "9533": 87.95
+        },
+        "penalties": 25.3,
+        "score": 87.95,
+        "slot": 4,
+        "wins": 9
+      }
+    ]
+  }
+]

@@ -244,13 +244,14 @@ impl Counts {
     /// The counts of `p`, each multiplied by `scale` (rounded).
     pub fn of(p: &Params, scale: f64) -> Counts {
         let n = |v: usize| if scale == 1.0 { v } else { (v as f64 * scale).round() as usize };
+        let t = |v: usize| if p.trap_scale == 1.0 { n(v) } else { (n(v) as f64 * p.trap_scale).round() as usize };
         Counts {
             coins: n(p.coin_piles),
             cheese: n(p.cheese_piles),
             items: n(p.items_each),
-            hatches: n(p.hatches),
-            teleports: n(p.teleports),
-            balls: n(p.balls),
+            hatches: t(p.hatches),
+            teleports: t(p.teleports),
+            balls: t(p.balls),
         }
     }
 }
@@ -275,9 +276,21 @@ fn place(p: &Params, g: &Grid, rng: &mut Rng, r: i32, n: Counts) -> Placed {
         }
         None
     };
+    // test-server-v2: thinner resources on the rim band. The extra draw is
+    // made only when the keep chance is below 1, so other profiles keep
+    // their maps.
+    let rim = 0.935 * g.w as f64 / 2.0;
+    let on_rim = |q: Pos| {
+        let c = (g.w - 1) as f64 / 2.0;
+        (((q.0 as f64 - c).powi(2) + (q.1 as f64 - c).powi(2)).sqrt()) >= rim
+    };
+    let keep = |q: Pos, k: usize, rng: &mut Rng| p.rim_resource_keep[k] >= 1.0 || !on_rim(q) || rng.f64() < p.rim_resource_keep[k];
     let mut coins = Vec::new();
     for _ in 0..n.coins {
         if let Some(q) = take(&|_| true, &mut used, rng) {
+            if !keep(q, 0, rng) {
+                continue;
+            }
             // richer toward the centre
             let closeness = 1.0 - g.dist_c(q) / r as f64;
             let amount = 1 + rng.below(2) as u32 + (closeness * 3.0) as u32;
@@ -287,6 +300,9 @@ fn place(p: &Params, g: &Grid, rng: &mut Rng, r: i32, n: Counts) -> Placed {
     let mut cheese = Vec::new();
     for _ in 0..n.cheese {
         if let Some(q) = take(&|_| true, &mut used, rng) {
+            if !keep(q, 1, rng) {
+                continue;
+            }
             cheese.push((q, 1));
         }
     }
@@ -294,6 +310,9 @@ fn place(p: &Params, g: &Grid, rng: &mut Rng, r: i32, n: Counts) -> Placed {
     for it in Item::ALL {
         for _ in 0..n.items {
             if let Some(q) = take(&|_| true, &mut used, rng) {
+                if !keep(q, 2, rng) {
+                    continue;
+                }
                 items.push((q, it));
             }
         }
@@ -319,7 +338,11 @@ fn place(p: &Params, g: &Grid, rng: &mut Rng, r: i32, n: Counts) -> Placed {
                 })
             })
         };
-        if let Some(q) = take(&|q| safe(q) && straight(q), &mut used, rng) {
+        let deep = |q: Pos| {
+            let c = (g.w - 1) as f64 / 2.0;
+            !p.rim_ball_free || (((q.0 as f64 - c).powi(2) + (q.1 as f64 - c).powi(2)).sqrt()) < rim - 8.0
+        };
+        if let Some(q) = take(&|q| safe(q) && straight(q) && deep(q), &mut used, rng) {
             let dirs: Vec<Dir> = Dir::ALL.iter().copied().filter(|d| g.walkable(d.step(q))).collect();
             balls.push(Ball { pos: q, dir: dirs[rng.below(dirs.len())], active_from: 0 });
         }
@@ -392,6 +415,13 @@ fn generate_scaled(p: &Params, rng: &mut Rng) -> World0 {
         }
     }
     g.set(c, Tile::Exit);
+    for dy in -p.exit_radius..=p.exit_radius {
+        for dx in -p.exit_radius..=p.exit_radius {
+            if g.tile((c.0 + dx, c.1 + dy)) == Tile::Floor {
+                g.set((c.0 + dx, c.1 + dy), Tile::Exit);
+            }
+        }
+    }
     // start rooms side by side along the rim: `spawn_room` cells across,
     // `spawn_depth` deep along the axis that points most to the centre, walls
     // shared with the neighbours, a corridor from the middle of the inner face

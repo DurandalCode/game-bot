@@ -1,0 +1,161 @@
+{
+ "name": "s2-25",
+ "mix": [
+  {
+   "kind": "afk",
+   "weight": 0.07736862601630355,
+   "skill": [
+    0,
+    0
+   ],
+   "activity": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "partial",
+   "weight": 0.3094745040652142,
+   "skill": [
+    0.1,
+    0.5
+   ],
+   "activity": [
+    0.15,
+    0.6
+   ]
+  },
+  {
+   "kind": "wanderer",
+   "weight": 0.6447385501358629,
+   "skill": [
+    0.028546535142075724,
+    0.42854653514207575
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "scout",
+   "weight": 0.10922659516232393,
+   "skill": [
+    0.2,
+    0.7
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "collector",
+   "weight": 0.13653324395290492,
+   "skill": [
+    0.2,
+    0.7
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "evacuator",
+   "weight": 0.027306648790580982,
+   "skill": [
+    0.3,
+    0.8
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "hunter",
+   "weight": 0.16682020207201542,
+   "skill": [
+    0.1,
+    0.8
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "ring-patrol",
+   "weight": 0.11121346804801029,
+   "skill": [
+    0.2,
+    0.9
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "wounded-chaser",
+   "weight": 0.06950841753000643,
+   "skill": [
+    0.35446590190449834,
+    0.9544659019044983
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "finisher",
+   "weight": 0.05560673402400514,
+   "skill": [
+    0.3,
+    0.9
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pvp-group",
+   "weight": 0.08341010103600771,
+   "skill": [
+    0.5,
+    1
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "hybrid",
+   "weight": 0.06950841753000643,
+   "skill": [
+    0.3,
+    0.8
+   ],
+   "activity": [
+    1,
+    1
+   ]
+  }
+ ],
+ "tuning": {
+  "eagerness": 1.512,
+  "retreat": 0.758,
+  "chase": 0.991,
+  "band_depth": 28,
+  "deep_share": 0.212,
+  "deep_depth": 120,
+  "front": 0.613,
+  "opportunist": 0.3,
+  "late_join": 0.285,
+  "late_until": 700
+ }
+}

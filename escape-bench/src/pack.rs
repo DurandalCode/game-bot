@@ -79,10 +79,16 @@ impl Patrol {
         self.plan(a, false, true, true, Self::band(size))
     }
 
-    pub(crate) fn checkpoint(&mut self, a: &Arena, size: Option<P2>, watch: &mut Watch) -> TeamCmd {
+    pub(crate) fn checkpoint(
+        &mut self,
+        a: &Arena,
+        size: Option<P2>,
+        watch: &mut Watch,
+        recall: bool,
+    ) -> TeamCmd {
         match Self::band(size) {
-            Some(band) => self.plan_inner(a, false, true, true, Some(band), Some(watch)),
-            None => self.decide(a, 0),
+            Some(band) => self.plan_inner(a, false, true, recall, Some(band), Some(watch)),
+            None => self.plan(a, false, true, recall, None),
         }
     }
 
@@ -131,16 +137,26 @@ impl Patrol {
             .copied()
             .filter(|q| !self.spawn.contains(q))
             .collect();
+        let genes = watch.as_deref().map(|w| w.genes).unwrap_or_default();
         if fight {
             if let Some((w, (center, radius))) = watch
                 .as_deref_mut()
                 .zip(ring)
                 .filter(|(w, _)| w.variant.upgraded())
             {
-                let extra = w
-                    .floor
-                    .extend_ring(a.turn_no, center, radius, &cells, &self.spawn);
-                crate::hunt::engage_with(a, &mut c, false, &cells, Some(&extra), w.variant.guard());
+                let extra = w.floor.extend_ring(
+                    a.turn_no,
+                    center,
+                    radius,
+                    &cells,
+                    &self.spawn,
+                    genes.floor_turns,
+                );
+                let mut combat = genes;
+                if !w.variant.guard() {
+                    combat.risk_percent = 0;
+                }
+                crate::hunt::engage_with(a, &mut c, false, &cells, Some(&extra), Some(&combat));
             } else {
                 engage_on(a, &mut c, false, &cells);
             }
@@ -171,7 +187,7 @@ impl Patrol {
             let aim = watch
                 .as_deref()
                 .and_then(|w| w.aim(m, a.turn_no, assignments.get(&m.id).copied()));
-            let evade = m.hp <= 50
+            let evade = m.hp <= genes.evade_hp as i32
                 && m.dash_cooldown > 0
                 && watch.as_deref().is_some_and(|w| w.variant.upgraded());
             let avoid = self.yield_cell.get(&m.id).map(|v| v.0);
@@ -185,13 +201,14 @@ impl Patrol {
                     let penalty = if let Some(([cx, cy], radius)) = ring {
                         let distance =
                             ((q[0] - cx) as f64).hypot((q[1] - cy) as f64).round() as i32;
-                        distance.abs_diff(radius).saturating_sub(1) * 75
+                        distance.abs_diff(radius).saturating_sub(genes.ring_slack)
+                            * genes.ring_penalty
                     } else if roam {
                         0
                     } else {
                         span.saturating_sub(18) * 20
                     };
-                    let bonus = aim.map_or(0, |goal| goal.bonus(q, parent[&q]));
+                    let bonus = aim.map_or(0, |goal| goal.bonus(q, parent[&q], &genes));
                     let penalty = penalty
                         + if evade {
                             crate::customs_v21::exposure(&a.enemy, m.hp, q, parent[&q])

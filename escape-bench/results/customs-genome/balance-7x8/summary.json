@@ -1,0 +1,253 @@
+{
+  "all": [
+    {
+      "dashes": 536.5,
+      "delta": 0,
+      "draws": 40,
+      "handoffs": 84.175,
+      "kills": 150.35,
+      "losses": 0,
+      "lost": 85.775,
+      "maps": {
+        "9781": 109.75,
+        "9782": 121.2
+      },
+      "penalties": 34.875,
+      "score": 115.475,
+      "slot": 0,
+      "wins": 0
+    },
+    {
+      "dashes": 540.775,
+      "delta": 2.55,
+      "draws": 0,
+      "handoffs": 89.375,
+      "kills": 153.3,
+      "losses": 15,
+      "lost": 84.7,
+      "maps": {
+        "9781": 111.85,
+        "9782": 124.2
+      },
+      "penalties": 35.275,
+      "score": 118.025,
+      "slot": 1,
+      "wins": 25
+    },
+    {
+      "dashes": 529.575,
+      "delta": 2,
+      "draws": 1,
+      "handoffs": 85.075,
+      "kills": 151.15,
+      "losses": 16,
+      "lost": 82.675,
+      "maps": {
+        "9781": 112.75,
+        "9782": 122.2
+      },
+      "penalties": 33.675,
+      "score": 117.475,
+      "slot": 2,
+      "wins": 23
+    },
+    {
+      "dashes": 510.675,
+      "delta": 3.775,
+      "draws": 2,
+      "handoffs": 83.675,
+      "kills": 153.3,
+      "losses": 14,
+      "lost": 82.175,
+      "maps": {
+        "9781": 111.25,
+        "9782": 127.25
+      },
+      "penalties": 34.05,
+      "score": 119.25,
+      "slot": 3,
+      "wins": 24
+    },
+    {
+      "dashes": 500.55,
+      "delta": -1.375,
+      "draws": 3,
+      "handoffs": 79.625,
+      "kills": 146.925,
+      "losses": 18,
+      "lost": 80.175,
+      "maps": {
+        "9781": 109.5,
+        "9782": 118.7
+      },
+      "penalties": 32.825,
+      "score": 114.1,
+      "slot": 4,
+      "wins": 19
+    }
+  ],
+  "study": [
+    {
+      "dashes": 550.3,
+      "delta": 0,
+      "draws": 20,
+      "handoffs": 86.45,
+      "kills": 149.15,
+      "losses": 0,
+      "lost": 100.05,
+      "maps": {
+        "9781": 109.75
+      },
+      "penalties": 39.4,
+      "score": 109.75,
+      "slot": 0,
+      "wins": 0
+    },
+    {
+      "dashes": 539.55,
+      "delta": 2.1,
+      "draws": 0,
+      "handoffs": 91.1,
+      "kills": 148.3,
+      "losses": 10,
+      "lost": 91.25,
+      "maps": {
+        "9781": 111.85
+      },
+      "penalties": 36.45,
+      "score": 111.85,
+      "slot": 1,
+      "wins": 10
+    },
+    {
+      "dashes": 527.05,
+      "delta": 3,
+      "draws": 1,
+      "handoffs": 84.05,
+      "kills": 148.15,
+      "losses": 9,
+      "lost": 90.5,
+      "maps": {
+        "9781": 112.75
+      },
+      "penalties": 35.4,
+      "score": 112.75,
+      "slot": 2,
+      "wins": 10
+    },
+    {
+      "dashes": 498.75,
+      "delta": 1.5,
+      "draws": 1,
+      "handoffs": 81.35,
+      "kills": 146.75,
+      "losses": 8,
+      "lost": 90.25,
+      "maps": {
+        "9781": 111.25
+      },
+      "penalties": 35.5,
+      "score": 111.25,
+      "slot": 3,
+      "wins": 11
+    },
+    {
+      "dashes": 489.35,
+      "delta": -0.25,
+      "draws": 1,
+      "handoffs": 76,
+      "kills": 143.55,
+      "losses": 10,
+      "lost": 85.5,
+      "maps": {
+        "9781": 109.5
+      },
+      "penalties": 34.05,
+      "score": 109.5,
+      "slot": 4,
+      "wins": 9
+    }
+  ],
+  "validation": [
+    {
+      "dashes": 522.7,
+      "delta": 0,
+      "draws": 20,
+      "handoffs": 81.9,
+      "kills": 151.55,
+      "losses": 0,
+      "lost": 71.5,
+      "maps": {
+        "9782": 121.2
+      },
+      "penalties": 30.35,
+      "score": 121.2,
+      "slot": 0,
+      "wins": 0
+    },
+    {
+      "dashes": 542,
+      "delta": 3,
+      "draws": 0,
+      "handoffs": 87.65,
+      "kills": 158.3,
+      "losses": 5,
+      "lost": 78.15,
+      "maps": {
+        "9782": 124.2
+      },
+      "penalties": 34.1,
+      "score": 124.2,
+      "slot": 1,
+      "wins": 15
+    },
+    {
+      "dashes": 532.1,
+      "delta": 1,
+      "draws": 0,
+      "handoffs": 86.1,
+      "kills": 154.15,
+      "losses": 7,
+      "lost": 74.85,
+      "maps": {
+        "9782": 122.2
+      },
+      "penalties": 31.95,
+      "score": 122.2,
+      "slot": 2,
+      "wins": 13
+    },
+    {
+      "dashes": 522.6,
+      "delta": 6.05,
+      "draws": 1,
+      "handoffs": 86,
+      "kills": 159.85,
+      "losses": 6,
+      "lost": 74.1,
+      "maps": {
+        "9782": 127.25
+      },
+      "penalties": 32.6,
+      "score": 127.25,
+      "slot": 3,
+      "wins": 13
+    },
+    {
+      "dashes": 511.75,
+      "delta": -2.5,
+      "draws": 2,
+      "handoffs": 83.25,
+      "kills": 150.3,
+      "losses": 8,
+      "lost": 74.85,
+      "maps": {
+        "9782": 118.7
+      },
+      "penalties": 31.6,
+      "score": 118.7,
+      "slot": 4,
+      "wins": 10
+    }
+  ]
+}

@@ -30,6 +30,24 @@ pub struct Team {
     pub penalties: i64,
     pub ring_best: u64,
     pub ball_deaths: u32,
+    /// Counters for the optimizer interface (local engine data, not wire).
+    /// Static traps (hatch, teleport) and balls that fired on own mice.
+    pub trap_hits: u32,
+    /// balls that hit own mice
+    pub ball_hits: u32,
+    /// dashes at an enemy that the engine executed (valid orders)
+    pub attacks: u32,
+    /// hits that reached a target (in front of the dash end, target alive,
+    /// not immune); a hit absorbed by armor counts, with 0 damage
+    pub hits: u32,
+    /// hp taken from enemy mice by own hits
+    pub damage_dealt: i64,
+    /// hp own mice lost to enemy hits
+    pub damage_received: i64,
+    /// hp own mice lost to traps, balls and the spawn delay
+    pub damage_other: i64,
+    /// own mice recalled (also counted in `lost`)
+    pub recalled: u32,
     pub last_moves: Vec<MoveResult>,
     pub last_trap_events: Vec<TrapEventDto>,
     /// own mice that left the map on the last turn and why (local engine
@@ -94,6 +112,12 @@ pub struct World {
     /// by mouse index; only mice that moved or dashed. The wire field `walked`
     /// of a visible enemy.
     pub last_walked: HashMap<usize, Vec<Pos>>,
+    /// mouse id -> first index in `mice`, extended lazily (mice are only ever
+    /// appended, also by the shadow and tests that push them directly)
+    id_index: std::cell::RefCell<(usize, HashMap<String, usize>)>,
+    /// static traps by cell (indices into `traps`, in order), rebuilt at the
+    /// start of every `step`; trap cells never move
+    trap_at: HashMap<Pos, Vec<usize>>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -158,6 +182,8 @@ impl World {
             opaque_bags: Default::default(),
             fates: HashMap::new(),
             last_walked: HashMap::new(),
+            id_index: Default::default(),
+            trap_at: HashMap::new(),
         }
     }
 
@@ -203,12 +229,8 @@ impl World {
 
     /// Spawn the squad of team `t` in a random free zone. Returns false if none is free.
     pub fn spawn(&mut self, t: usize) -> bool {
-        let occupied: Vec<bool> = self
-            .grid
-            .spawns
-            .iter()
-            .map(|z| z.iter().any(|&q| self.mice.iter().any(|m| m.alive && m.pos == q)))
-            .collect();
+        let standing: std::collections::HashSet<Pos> = self.mice.iter().filter(|m| m.alive).map(|m| m.pos).collect();
+        let occupied: Vec<bool> = self.grid.spawns.iter().map(|z| z.iter().any(|q| standing.contains(q))).collect();
         let free: Vec<usize> = (0..self.grid.spawns.len()).filter(|&z| !occupied[z]).collect();
         if free.is_empty() {
             return false;
@@ -271,7 +293,11 @@ impl World {
             if m.alive {
                 let mut out = Vec::new();
                 // a mouse does not occlude itself; others on its cell do not either
-                v.visible(m.pos, m.facing, &mut out);
+                if self.p.vision_centre_line {
+                    v.visible_with(m.pos, m.facing, crate::vision::Rule::SERVER_V2, &mut out);
+                } else {
+                    v.visible(m.pos, m.facing, &mut out);
+                }
                 vis[i] = out;
             }
         }
@@ -332,6 +358,8 @@ impl World {
                     self.balls[bi].active_from = turn + self.p.ball_rearm;
                 }
                 let t = self.mice[m].team;
+                self.teams[t].trap_hits += 1;
+                self.teams[t].ball_hits += 1;
                 let id = self.mice[m].id.clone();
                 let pos = self.mice[m].pos;
                 self.teams[t].last_trap_events.push(TrapEventDto { mouse_id: id.clone(), position: [pos.0, pos.1], kind: "ball".into() });
@@ -357,6 +385,17 @@ impl World {
         let mut errors = Vec::new();
         if cmd.mice.is_empty() && !cmd.recall {
             errors.push("empty command: no mouse paths provided".to_string());
+        }
+        if cmd.recall && self.p.server_wire {
+            // CONFIRMED (34 refusals, 2026-12-11/12): a recall with more than
+            // `recall_threshold` mice on the map is refused with this text.
+            let active = self.on_map(t).count();
+            if active > self.p.recall_threshold {
+                errors.push(format!(
+                    "recall needs fewer than {} active mice, the squad has {active}",
+                    self.p.recall_threshold + 1
+                ));
+            }
         }
         for c in &cmd.mice {
             let Some(m) = self.find_mouse(&c.id).filter(|&m| self.mice[m].team == t && self.mice[m].alive) else {
@@ -412,7 +451,29 @@ impl World {
     }
 
     fn find_mouse(&self, id: &str) -> Option<usize> {
-        self.mice.iter().position(|m| m.id == id)
+        let mut cache = self.id_index.borrow_mut();
+        let (seen, map) = &mut *cache;
+        if *seen > self.mice.len() {
+            // mice were removed (never done by the engine): rebuild
+            *seen = 0;
+            map.clear();
+        }
+        for i in *seen..self.mice.len() {
+            map.entry(self.mice[i].id.clone()).or_insert(i);
+        }
+        *seen = self.mice.len();
+        map.get(id).copied().filter(|&i| self.mice[i].id == id)
+    }
+
+    /// Mice on the map per team, in one pass.
+    fn alive_per_team(&self) -> Vec<usize> {
+        let mut n = vec![0; self.teams.len()];
+        for m in self.mice.iter().filter(|m| m.alive) {
+            if let Some(c) = n.get_mut(m.team) {
+                *c += 1;
+            }
+        }
+        n
     }
 
     fn damage_from_trap(&mut self, m: usize, pct: i32) -> i32 {
@@ -423,12 +484,14 @@ impl World {
         }
         let d = (self.p.max_hp * pct + 99) / 100;
         mouse.hp -= d;
+        let t = mouse.team;
+        self.teams[t].damage_other += d as i64;
         d
     }
 
     fn teleport_cell(&mut self, from: Pos) -> Pos {
         let r = self.p.teleport_radius;
-        let occ = self.occupancy();
+        let standing: std::collections::HashSet<Pos> = self.mice.iter().filter(|m| m.alive).map(|m| m.pos).collect();
         let mut opts = Vec::new();
         for dy in -r..=r {
             for dx in -r..=r {
@@ -437,7 +500,7 @@ impl World {
                 }
                 let q = (from.0 + dx, from.1 + dy);
                 let t = self.grid.tile(q);
-                if t == Tile::Floor && occ[self.grid.idx(q).unwrap()] == 0 && q != from && !self.traps.iter().any(|tr| tr.pos == q) {
+                if t == Tile::Floor && !standing.contains(&q) && q != from && !self.trap_at.contains_key(&q) {
                     opts.push(q);
                 }
             }
@@ -450,7 +513,15 @@ impl World {
     }
 
     fn active_trap_at(&self, q: Pos) -> Option<usize> {
-        self.traps.iter().position(|t| t.pos == q && t.active_from <= self.turn)
+        let list = self.trap_at.get(&q)?;
+        list.iter().copied().find(|&i| self.traps[i].active_from <= self.turn)
+    }
+
+    fn index_traps(&mut self) {
+        self.trap_at.clear();
+        for (i, t) in self.traps.iter().enumerate() {
+            self.trap_at.entry(t.pos).or_default().push(i);
+        }
     }
 
     /// Fire static trap `ti` on mouse `m`. Returns true if it interrupts.
@@ -460,6 +531,7 @@ impl World {
         let pos = self.traps[ti].pos;
         self.traps[ti].active_from = turn + self.p.trap_rearm;
         let t = self.mice[m].team;
+        self.teams[t].trap_hits += 1;
         let id = self.mice[m].id.clone();
         match kind {
             TrapKind::Hatch => {
@@ -652,11 +724,12 @@ impl World {
     /// Simultaneous end-cell contests: the shortest remaining path keeps the
     /// cell, the others step back by one; all tied claimants step back.
     fn resolve_contests(&self, movers: &mut [(usize, Vec<Pos>)], reasons: &mut HashMap<usize, &'static str>) {
+        let moving: std::collections::HashSet<usize> = movers.iter().map(|(j, _)| *j).collect();
         let standing: Vec<(usize, Pos)> = self
             .mice
             .iter()
             .enumerate()
-            .filter(|(i, m)| m.alive && !movers.iter().any(|(j, _)| j == i))
+            .filter(|(i, m)| m.alive && !moving.contains(i))
             .map(|(i, m)| (i, m.pos))
             .collect();
         let mut total: usize = movers.iter().map(|(_, d)| d.len()).sum();
@@ -701,13 +774,14 @@ impl World {
     /// Process one turn. `cmds[t]` is team t's command (None = all wait).
     pub fn step(&mut self, cmds: &[Option<TeamCmd>]) {
         let turn = self.turn;
+        self.index_traps();
         for t in &mut self.teams {
             t.last_moves.clear();
             t.last_trap_events.clear();
             t.last_outcomes.clear();
         }
         self.last_walked.clear();
-        let start_count: Vec<usize> = (0..self.teams.len()).map(|t| self.on_map(t).count()).collect();
+        let start_count: Vec<usize> = self.alive_per_team();
         let start_pos: Vec<Pos> = self.mice.iter().map(|m| m.pos).collect();
 
         // plans
@@ -740,6 +814,12 @@ impl World {
                 }
                 plans.push(pl);
             }
+        }
+        // first plan of each mouse (a repeated id keeps its first order, as a
+        // linear search did)
+        let mut plan_of: HashMap<usize, usize> = HashMap::with_capacity(plans.len());
+        for (k, pl) in plans.iter().enumerate() {
+            plan_of.entry(pl.m).or_insert(k);
         }
         let mut results: HashMap<usize, MoveResult> = HashMap::new();
         for pl in &plans {
@@ -775,7 +855,7 @@ impl World {
             }
             if let Some(ti) = self.active_trap_at(self.mice[m].pos) {
                 let kind = self.fire_trap(ti, m);
-                if let Some(pl) = plans.iter_mut().find(|p| p.m == m) {
+                if let Some(pl) = plan_of.get(&m).map(|&k| &mut plans[k]) {
                     pl.trapped = Some(kind);
                 }
             }
@@ -788,6 +868,8 @@ impl World {
             if mouse.alive && self.grid.tile(mouse.pos).is_spawn() && turn >= mouse.spawned_at + self.p.spawn_grace {
                 let d = (self.p.max_hp * self.p.spawn_dmg_pct + 99) / 100;
                 self.mice[m].hp -= d;
+                let t = self.mice[m].team;
+                self.teams[t].damage_other += d as i64;
             }
         }
         self.reap(&nocredit, "spawn", &mut results);
@@ -831,6 +913,8 @@ impl World {
             }
             self.mice[m].dash_ready_at = turn + self.p.dash_cooldown;
             self.mice[m].immunity = 0;
+            let t = self.mice[m].team;
+            self.teams[t].attacks += 1;
             if let Some(kind) = pl.trapped {
                 // interrupted before the first step: cheese and cooldown are not refunded
                 pl.interrupted = true;
@@ -857,7 +941,7 @@ impl World {
             self.walked(m, done);
             self.note_walked(m, start_pos[m], done);
             traveled.insert(m, done.clone());
-            if let Some(pl) = plans.iter_mut().find(|p| p.m == m) {
+            if let Some(pl) = plan_of.get(&m).map(|&k| &mut plans[k]) {
                 pl.done = done.clone();
             }
         }
@@ -866,7 +950,7 @@ impl World {
             if let Some(ti) = self.active_trap_at(self.mice[m].pos).filter(|_| !done.is_empty()) {
                 self.fire_trap(ti, m);
                 dash_reasons.insert(m, if self.traps[ti].kind == TrapKind::Hatch { "trap" } else { "teleport" });
-                if let Some(pl) = plans.iter_mut().find(|p| p.m == m) {
+                if let Some(pl) = plan_of.get(&m).map(|&k| &mut plans[k]) {
                     pl.interrupted = true;
                 }
             }
@@ -911,6 +995,10 @@ impl World {
                 dmg
             };
             *new_hp.entry(ti).or_insert(target.hp) -= applied;
+            let (at, tt) = (self.mice[a].team, self.mice[ti].team);
+            self.teams[at].hits += 1;
+            self.teams[at].damage_dealt += applied as i64;
+            self.teams[tt].damage_received += applied as i64;
             *dealt.entry(ti).or_default().entry(self.mice[a].team).or_default() += applied;
             self.events.push(Event { turn, kind: "hit", team: self.mice[a].team, mouse: self.mice[a].id.clone(), pos: self.mice[ti].pos, value: applied as i64 });
         }
@@ -938,15 +1026,25 @@ impl World {
                     self.leave(m, Fate::Recalled);
                     self.teams[t].exp_lost += 1;
                     self.teams[t].lost += 1;
+                    self.teams[t].recalled += 1;
+                    let mouse = &self.mice[m];
                     let r = results.entry(m).or_insert_with(|| MoveResult {
-                        mouse_id: self.mice[m].id.clone(),
+                        mouse_id: mouse.id.clone(),
                         action: "recall".into(),
                         ..Default::default()
                     });
                     r.action = "recall".into();
                     r.reason = "recalled".into();
                     r.alive = false;
-                    r.completed = true;
+                    // CONFIRMED on the test server (237 of 237 recalled mice,
+                    // 2026-12-11/12): completed false, requested 0, steps 0,
+                    // position and facing where the mouse was recalled.
+                    // local-123 keeps the sol-selection-100 engine's `true`.
+                    r.completed = !self.p.server_wire;
+                    r.requested = 0;
+                    r.steps = 0;
+                    r.position = [mouse.pos.0, mouse.pos.1];
+                    r.facing = mouse.facing.name().into();
                 }
             }
         }
@@ -1015,6 +1113,24 @@ impl World {
             }
             ball_cells.push(cells);
         }
+        // cells each mouse occupied this turn (start, walked, end) -> mice, in
+        // index order; the same sets the per-ball scan below used to rebuild
+        let mut on_path: HashMap<Pos, Vec<usize>> = HashMap::new();
+        if self.p.ball_server_resolution && !self.balls.is_empty() {
+            for m in 0..self.mice.len() {
+                if !self.mice[m].alive {
+                    continue;
+                }
+                let start = start_pos.get(m).copied().unwrap_or(self.mice[m].pos);
+                let cells = std::iter::once(start).chain(traveled.get(&m).into_iter().flatten().copied()).chain(std::iter::once(self.mice[m].pos));
+                for q in cells {
+                    let v = on_path.entry(q).or_default();
+                    if v.last() != Some(&m) && !v.contains(&m) {
+                        v.push(m);
+                    }
+                }
+            }
+        }
         for bi in 0..self.balls.len() {
             if !self.p.ball_server_resolution {
                 self.ball_hits_local_123(bi, turn, &ball_cells[bi], &start_pos, &traveled);
@@ -1027,17 +1143,12 @@ impl World {
             // mice whose path this turn shares a cell with the ball's path, with
             // the index of the first shared cell along the ball's way
             let mut crossing: Vec<(usize, usize)> = Vec::new();
-            for m in 0..self.mice.len() {
-                if !self.mice[m].alive {
-                    continue;
-                }
-                let mut path = vec![start_pos.get(m).copied().unwrap_or(self.mice[m].pos)];
-                if let Some(tr) = traveled.get(&m) {
-                    path.extend(tr.iter().copied());
-                }
-                path.push(self.mice[m].pos);
-                if let Some(k) = ball_cells[bi].iter().position(|(q, _)| path.contains(q)) {
-                    crossing.push((k, m));
+            for (k, (q, _)) in ball_cells[bi].iter().enumerate() {
+                for &m in on_path.get(q).into_iter().flatten() {
+                    // first shared cell along the ball's way, per mouse
+                    if !crossing.iter().any(|&(_, x)| x == m) {
+                        crossing.push((k, m));
+                    }
                 }
             }
             crossing.sort();
@@ -1048,6 +1159,8 @@ impl World {
             for &(k, m) in &crossing {
                 self.damage_from_trap(m, self.p.ball_pct);
                 let t = self.mice[m].team;
+                self.teams[t].trap_hits += 1;
+                self.teams[t].ball_hits += 1;
                 let id = self.mice[m].id.clone();
                 // CONFIRMED: the event's position is the cell of the collision
                 // (seen equal to the mouse's end cell)
@@ -1070,7 +1183,7 @@ impl World {
         let order: Vec<usize> = (0..self.mice.len()).filter(|&m| self.mice[m].alive).collect();
         for m in order {
             let pos = self.mice[m].pos;
-            let equip: Vec<Item> = plans.iter().find(|p| p.m == m).map(|p| p.equip.clone()).unwrap_or_default();
+            let equip: Vec<Item> = plan_of.get(&m).map(|&k| plans[k].equip.clone()).unwrap_or_default();
             self.pickup(m, pos, &equip);
             if self.grid.tile(pos) == Tile::Exit {
                 let mouse = self.mice[m].clone();
@@ -1086,6 +1199,14 @@ impl World {
         }
 
         // results: steps, final positions
+        let mut dash_len: HashMap<usize, usize> = HashMap::with_capacity(dashers.len());
+        for (i, d) in &dashers {
+            dash_len.entry(*i).or_insert(d.len());
+        }
+        let mut move_len: HashMap<usize, usize> = HashMap::with_capacity(movers.len());
+        for (i, d) in &movers {
+            move_len.entry(*i).or_insert(d.len());
+        }
         for pl in &plans {
             let m = pl.m;
             let Some(r) = results.get_mut(&m) else { continue };
@@ -1098,9 +1219,9 @@ impl World {
             }
             if pl.act == Act::Move || pl.act == Act::Dash {
                 let done = if pl.act == Act::Dash {
-                    dashers.iter().find(|(i, _)| *i == m).map(|(_, d)| d.len()).unwrap_or(0)
+                    dash_len.get(&m).copied().unwrap_or(0)
                 } else {
-                    movers.iter().find(|(i, _)| *i == m).map(|(_, d)| d.len()).unwrap_or(0)
+                    move_len.get(&m).copied().unwrap_or(0)
                 };
                 r.steps = done as u32;
             }
@@ -1123,8 +1244,9 @@ impl World {
         }
 
         // expedition ends, penalties
+        let end_count = self.alive_per_team();
         for t in 0..self.teams.len() {
-            if start_count[t] > 0 && self.on_map(t).count() == 0 {
+            if start_count[t] > 0 && end_count[t] == 0 {
                 self.close_expedition(t);
                 self.teams[t].respawn_at = Some(turn + 1 + self.p.respawn_wait);
             }
@@ -1151,11 +1273,17 @@ impl World {
                 mouse.immunity -= 1;
             }
         }
-        for t in 0..self.teams.len() {
-            let d: u64 = self.mice.iter().filter(|m| m.team == t).map(|m| m.distance).sum();
-            let best = self.mice.iter().filter(|m| m.team == t).map(|m| m.ring_run).max().unwrap_or(0);
-            self.teams[t].distance = d;
-            self.teams[t].ring_best = best;
+        let mut dist = vec![0u64; self.teams.len()];
+        let mut best = vec![0u64; self.teams.len()];
+        for m in &self.mice {
+            if m.team < dist.len() {
+                dist[m.team] += m.distance;
+                best[m.team] = best[m.team].max(m.ring_run);
+            }
+        }
+        for (t, team) in self.teams.iter_mut().enumerate() {
+            team.distance = dist[t];
+            team.ring_best = best[t];
         }
 
         self.turn += 1;

@@ -1,0 +1,5697 @@
+[
+ {
+  "round": 1,
+  "realm": "dats-escape-test-1",
+  "started": "2026-12-11T16:00:12Z",
+  "players": 231,
+  "active": 193,
+  "with_kills": 66,
+  "with_evac": 0,
+  "kills_total": 504,
+  "deaths_total": 2470,
+  "evac_total": 0,
+  "coins_total": 0,
+  "score_q": [
+   0,
+   0,
+   0,
+   2,
+   31
+  ],
+  "dist_q": [
+   230,
+   1210,
+   3546,
+   7194,
+   10001
+  ],
+  "deaths_q": [
+   2,
+   10,
+   27
+  ],
+  "kills_q": [
+   0,
+   8,
+   19
+  ],
+  "top": [
+   [
+    "Hydra",
+    150,
+    56,
+    14,
+    0,
+    0,
+    55
+   ],
+   [
+    "Роман с камнем",
+    114,
+    53,
+    41,
+    0,
+    0,
+    41
+   ],
+   [
+    "ZeroLaw",
+    89,
+    19,
+    8,
+    0,
+    0,
+    17
+   ],
+   [
+    "SubSchool",
+    69,
+    19,
+    14,
+    0,
+    0,
+    17
+   ],
+   [
+    "Телепупсы",
+    58,
+    17,
+    27,
+    0,
+    0,
+    12
+   ],
+   [
+    "Три Стадии Выгорания",
+    50,
+    14,
+    7,
+    0,
+    0,
+    12
+   ],
+   [
+    "antihype",
+    44,
+    14,
+    19,
+    0,
+    0,
+    11
+   ],
+   [
+    "Okutu",
+    43,
+    14,
+    31,
+    0,
+    0,
+    11
+   ],
+   [
+    "Tagir Analyzes",
+    42,
+    13,
+    13,
+    0,
+    0,
+    10
+   ],
+   [
+    "Izm.ai.lov",
+    41,
+    16,
+    28,
+    0,
+    0,
+    9
+   ]
+  ],
+  "us": [
+   {
+    "place": 182,
+    "score": 0,
+    "points": 0,
+    "bestRingLaps": 0,
+    "deaths": 3,
+    "coinsEvacuated": 0,
+    "trapHits": 6,
+    "miceEvacuated": 0,
+    "ballDeaths": 1,
+    "deadlyBalls": 1,
+    "distanceTraveled": 607,
+    "kills": 0
+   }
+  ]
+ },
+ {
+  "round": 2,
+  "realm": "dats-escape-test-2",
+  "started": "2026-12-11T16:24:02Z",
+  "players": 265,
+  "active": 235,
+  "with_kills": 113,
+  "with_evac": 0,
+  "kills_total": 1465,
+  "deaths_total": 12000,
+  "evac_total": 0,
+  "coins_total": 0,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   27
+  ],
+  "dist_q": [
+   493,
+   1666,
+   5558,
+   8322,
+   10102
+  ],
+  "deaths_q": [
+   10,
+   28,
+   80
+  ],
+  "kills_q": [
+   0,
+   19,
+   72
+  ],
+  "top": [
+   [
+    "Hydra",
+    150,
+    102,
+    15,
+    0,
+    0,
+    94
+   ],
+   [
+    "Tagir Analyzes",
+    114,
+    72,
+    24,
+    0,
+    0,
+    64
+   ],
+   [
+    "Бездарь",
+    89,
+    73,
+    21,
+    0,
+    0,
+    62
+   ],
+   [
+    "Роман с камнем",
+    69,
+    59,
+    20,
+    0,
+    0,
+    54
+   ],
+   [
+    "DuoTech",
+    58,
+    56,
+    44,
+    0,
+    0,
+    50
+   ],
+   [
+    "AUPET-IS",
+    50,
+    43,
+    27,
+    0,
+    0,
+    36
+   ],
+   [
+    "sthudel",
+    44,
+    46,
+    44,
+    0,
+    0,
+    35
+   ],
+   [
+    "VGT304",
+    43,
+    41,
+    21,
+    0,
+    0,
+    35
+   ],
+   [
+    "Крутышки",
+    42,
+    33,
+    5,
+    0,
+    0,
+    32
+   ],
+   [
+    "the one who cooks",
+    41,
+    36,
+    17,
+    0,
+    0,
+    31
+   ]
+  ],
+  "us": [
+   {
+    "place": 212,
+    "score": 0,
+    "bestRingLaps": 0,
+    "miceEvacuated": 0,
+    "kills": 0,
+    "ballDeaths": 1,
+    "distanceTraveled": 2817,
+    "points": 0,
+    "trapHits": 18,
+    "coinsEvacuated": 0,
+    "deaths": 33,
+    "deadlyBalls": 1
+   }
+  ]
+ },
+ {
+  "round": 3,
+  "realm": "dats-escape-test-3",
+  "started": "2026-12-11T16:45:12Z",
+  "players": 288,
+  "active": 267,
+  "with_kills": 150,
+  "with_evac": 1,
+  "kills_total": 3134,
+  "deaths_total": 14500,
+  "evac_total": 1,
+  "coins_total": 5,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   23
+  ],
+  "dist_q": [
+   689,
+   2706,
+   6394,
+   9414,
+   10798
+  ],
+  "deaths_q": [
+   14,
+   36,
+   95
+  ],
+  "kills_q": [
+   2,
+   40,
+   94
+  ],
+  "top": [
+   [
+    "sthudel",
+    150,
+    101,
+    20,
+    0,
+    0,
+    93
+   ],
+   [
+    "Hydra",
+    114,
+    98,
+    24,
+    0,
+    0,
+    85
+   ],
+   [
+    "the one who cooks",
+    89,
+    94,
+    19,
+    0,
+    0,
+    85
+   ],
+   [
+    "Ctrl+Alt+Сбежать",
+    69,
+    94,
+    24,
+    0,
+    0,
+    82
+   ],
+   [
+    "Роман с камнем",
+    58,
+    80,
+    23,
+    0,
+    0,
+    73
+   ],
+   [
+    "VGT304",
+    50,
+    89,
+    47,
+    0,
+    0,
+    69
+   ],
+   [
+    "KOLHOZNIKI",
+    44,
+    0,
+    29,
+    1,
+    5,
+    69
+   ],
+   [
+    "Bilig",
+    43,
+    77,
+    31,
+    0,
+    0,
+    67
+   ],
+   [
+    "Муравьиная ферма",
+    42,
+    77,
+    26,
+    0,
+    0,
+    66
+   ],
+   [
+    "Tagir Analyzes",
+    41,
+    67,
+    30,
+    0,
+    0,
+    58
+   ]
+  ],
+  "us": [
+   {
+    "place": 231,
+    "score": 0,
+    "trapHits": 14,
+    "bestRingLaps": 0,
+    "coinsEvacuated": 0,
+    "kills": 0,
+    "deaths": 59,
+    "ballDeaths": 3,
+    "miceEvacuated": 0,
+    "distanceTraveled": 4460,
+    "points": 0,
+    "deadlyBalls": 3
+   }
+  ]
+ },
+ {
+  "round": 4,
+  "realm": "dats-escape-test-4",
+  "started": "2026-12-11T17:13:52Z",
+  "players": 299,
+  "active": 278,
+  "with_kills": 169,
+  "with_evac": 2,
+  "kills_total": 4101,
+  "deaths_total": 14031,
+  "evac_total": 3,
+  "coins_total": 19,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   22
+  ],
+  "dist_q": [
+   919,
+   3203,
+   6364,
+   9371,
+   11379
+  ],
+  "deaths_q": [
+   12,
+   37,
+   80
+  ],
+  "kills_q": [
+   4,
+   49,
+   102
+  ],
+  "top": [
+   [
+    "POSTроители",
+    150,
+    2,
+    2,
+    2,
+    14,
+    209
+   ],
+   [
+    "Unicorn",
+    114,
+    137,
+    50,
+    0,
+    0,
+    109
+   ],
+   [
+    "Dd",
+    89,
+    102,
+    32,
+    0,
+    0,
+    88
+   ],
+   [
+    "Hydra",
+    69,
+    106,
+    43,
+    0,
+    0,
+    86
+   ],
+   [
+    "Среда.",
+    58,
+    104,
+    32,
+    0,
+    0,
+    86
+   ],
+   [
+    "JavaScript Enjoyers",
+    50,
+    98,
+    34,
+    0,
+    0,
+    84
+   ],
+   [
+    "the one who cooks",
+    44,
+    100,
+    37,
+    0,
+    0,
+    80
+   ],
+   [
+    "Bilig",
+    43,
+    93,
+    34,
+    0,
+    0,
+    76
+   ],
+   [
+    "Old generation",
+    42,
+    92,
+    44,
+    0,
+    0,
+    76
+   ],
+   [
+    "RMT",
+    41,
+    87,
+    26,
+    0,
+    0,
+    76
+   ]
+  ],
+  "us": [
+   {
+    "place": 244,
+    "score": 0,
+    "bestRingLaps": 0,
+    "coinsEvacuated": 0,
+    "trapHits": 9,
+    "deaths": 95,
+    "points": 0,
+    "ballDeaths": 2,
+    "distanceTraveled": 4388,
+    "kills": 0,
+    "deadlyBalls": 2,
+    "miceEvacuated": 0
+   }
+  ]
+ },
+ {
+  "round": 5,
+  "realm": "dats-escape-test-5",
+  "started": "2026-12-11T17:30:12Z",
+  "players": 294,
+  "active": 276,
+  "with_kills": 167,
+  "with_evac": 0,
+  "kills_total": 1635,
+  "deaths_total": 12288,
+  "evac_total": 0,
+  "coins_total": 0,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   23
+  ],
+  "dist_q": [
+   466,
+   1449,
+   3001,
+   4163,
+   4998
+  ],
+  "deaths_q": [
+   5,
+   16,
+   132
+  ],
+  "kills_q": [
+   2,
+   19,
+   38
+  ],
+  "top": [
+   [
+    "ShkebedeCoders",
+    150,
+    45,
+    10,
+    0,
+    0,
+    42
+   ],
+   [
+    "Unicorn",
+    114,
+    42,
+    19,
+    0,
+    0,
+    37
+   ],
+   [
+    "Army of one",
+    89,
+    37,
+    15,
+    0,
+    0,
+    34
+   ],
+   [
+    "Крутышки",
+    69,
+    34,
+    6,
+    0,
+    0,
+    32
+   ],
+   [
+    "Old generation",
+    58,
+    40,
+    124,
+    0,
+    0,
+    29
+   ],
+   [
+    "sthudel",
+    50,
+    38,
+    127,
+    0,
+    0,
+    29
+   ],
+   [
+    "the one who cooks",
+    44,
+    32,
+    11,
+    0,
+    0,
+    29
+   ],
+   [
+    "Работяги",
+    43,
+    31,
+    7,
+    0,
+    0,
+    29
+   ],
+   [
+    "PetaByteLLC",
+    42,
+    31,
+    15,
+    0,
+    0,
+    28
+   ],
+   [
+    "Energo team",
+    41,
+    30,
+    18,
+    0,
+    0,
+    26
+   ]
+  ],
+  "us": [
+   {
+    "place": 242,
+    "score": 0,
+    "points": 0,
+    "ballDeaths": 2,
+    "bestRingLaps": 0,
+    "kills": 0,
+    "deaths": 24,
+    "distanceTraveled": 2535,
+    "coinsEvacuated": 0,
+    "trapHits": 19,
+    "deadlyBalls": 2,
+    "miceEvacuated": 0
+   }
+  ]
+ },
+ {
+  "round": 6,
+  "realm": "dats-escape-test-6",
+  "started": "2026-12-11T17:52:40Z",
+  "players": 308,
+  "active": 282,
+  "with_kills": 176,
+  "with_evac": 2,
+  "kills_total": 3363,
+  "deaths_total": 13985,
+  "evac_total": 6,
+  "coins_total": 40,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   22
+  ],
+  "dist_q": [
+   1201,
+   3748,
+   7060,
+   9553,
+   11572
+  ],
+  "deaths_q": [
+   9,
+   30,
+   69
+  ],
+  "kills_q": [
+   4,
+   38,
+   82
+  ],
+  "top": [
+   [
+    "AntiFixies",
+    150,
+    3,
+    5,
+    5,
+    33,
+    498
+   ],
+   [
+    "#1 private chiwawa club",
+    114,
+    0,
+    13,
+    1,
+    7,
+    97
+   ],
+   [
+    "Крутышки",
+    89,
+    92,
+    30,
+    0,
+    0,
+    79
+   ],
+   [
+    "Izm.ai.lov",
+    69,
+    84,
+    20,
+    0,
+    0,
+    74
+   ],
+   [
+    "Energo team",
+    58,
+    82,
+    30,
+    0,
+    0,
+    73
+   ],
+   [
+    "Среда.",
+    50,
+    80,
+    29,
+    0,
+    0,
+    65
+   ],
+   [
+    "Hydra",
+    44,
+    82,
+    52,
+    0,
+    0,
+    62
+   ],
+   [
+    "Работяги",
+    43,
+    67,
+    17,
+    0,
+    0,
+    59
+   ],
+   [
+    "VEAK",
+    42,
+    65,
+    30,
+    0,
+    0,
+    57
+   ],
+   [
+    "sthudel",
+    41,
+    70,
+    42,
+    0,
+    0,
+    54
+   ]
+  ],
+  "us": [
+   {
+    "place": 257,
+    "score": 0,
+    "bestRingLaps": 0,
+    "distanceTraveled": 4929,
+    "ballDeaths": 3,
+    "deadlyBalls": 3,
+    "trapHits": 24,
+    "miceEvacuated": 0,
+    "deaths": 61,
+    "points": 0,
+    "coinsEvacuated": 0,
+    "kills": 0
+   }
+  ]
+ },
+ {
+  "round": 7,
+  "realm": "dats-escape-test-7",
+  "started": "2026-12-11T18:15:10Z",
+  "players": 308,
+  "active": 286,
+  "with_kills": 176,
+  "with_evac": 5,
+  "kills_total": 3832,
+  "deaths_total": 16119,
+  "evac_total": 6,
+  "coins_total": 30,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   22
+  ],
+  "dist_q": [
+   1198,
+   4491,
+   7876,
+   10244,
+   11446
+  ],
+  "deaths_q": [
+   12,
+   37,
+   88
+  ],
+  "kills_q": [
+   5,
+   35,
+   91
+  ],
+  "top": [
+   [
+    "RKBIU",
+    150,
+    0,
+    8,
+    2,
+    10,
+    141
+   ],
+   [
+    "Bilig",
+    114,
+    17,
+    3,
+    1,
+    7,
+    120
+   ],
+   [
+    "the one who cooks",
+    89,
+    9,
+    11,
+    1,
+    6,
+    92
+   ],
+   [
+    "Крутышки",
+    69,
+    102,
+    25,
+    0,
+    0,
+    88
+   ],
+   [
+    "Витязь",
+    58,
+    97,
+    27,
+    0,
+    0,
+    84
+   ],
+   [
+    "Izm.ai.lov",
+    50,
+    91,
+    21,
+    0,
+    0,
+    81
+   ],
+   [
+    "Unicorn",
+    44,
+    97,
+    33,
+    0,
+    0,
+    80
+   ],
+   [
+    "ShiftX",
+    43,
+    13,
+    24,
+    1,
+    5,
+    77
+   ],
+   [
+    "Работяги",
+    42,
+    80,
+    22,
+    0,
+    0,
+    69
+   ],
+   [
+    "Energo team",
+    41,
+    77,
+    23,
+    0,
+    0,
+    68
+   ]
+  ],
+  "us": [
+   {
+    "place": 255,
+    "score": 0,
+    "deaths": 60,
+    "points": 0,
+    "coinsEvacuated": 0,
+    "kills": 0,
+    "ballDeaths": 2,
+    "miceEvacuated": 0,
+    "distanceTraveled": 4491,
+    "bestRingLaps": 0,
+    "trapHits": 25,
+    "deadlyBalls": 2
+   }
+  ]
+ },
+ {
+  "round": 8,
+  "realm": "dats-escape-test-8",
+  "started": "2026-12-11T18:37:40Z",
+  "players": 312,
+  "active": 296,
+  "with_kills": 193,
+  "with_evac": 3,
+  "kills_total": 3507,
+  "deaths_total": 14032,
+  "evac_total": 3,
+  "coins_total": 21,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   21
+  ],
+  "dist_q": [
+   1394,
+   4564,
+   7856,
+   10599,
+   11962
+  ],
+  "deaths_q": [
+   13,
+   34,
+   75
+  ],
+  "kills_q": [
+   5,
+   33,
+   82
+  ],
+  "top": [
+   [
+    "Dd",
+    150,
+    125,
+    24,
+    0,
+    0,
+    113
+   ],
+   [
+    "AntiFixies",
+    114,
+    2,
+    3,
+    1,
+    7,
+    105
+   ],
+   [
+    "МММ",
+    89,
+    6,
+    19,
+    1,
+    7,
+    99
+   ],
+   [
+    "Senior Unemployment Engineers",
+    69,
+    0,
+    19,
+    1,
+    7,
+    99
+   ],
+   [
+    "Unicorn",
+    58,
+    92,
+    31,
+    0,
+    0,
+    79
+   ],
+   [
+    "Narek",
+    50,
+    82,
+    29,
+    0,
+    0,
+    69
+   ],
+   [
+    "Izm.ai.lov",
+    44,
+    82,
+    30,
+    0,
+    0,
+    68
+   ],
+   [
+    "Витязь",
+    43,
+    77,
+    40,
+    0,
+    0,
+    63
+   ],
+   [
+    "Old generation",
+    42,
+    75,
+    34,
+    0,
+    0,
+    62
+   ],
+   [
+    "Code.ak",
+    41,
+    69,
+    23,
+    0,
+    0,
+    61
+   ]
+  ],
+  "us": [
+   {
+    "place": 257,
+    "score": 0,
+    "ballDeaths": 4,
+    "deadlyBalls": 3,
+    "bestRingLaps": 0,
+    "miceEvacuated": 0,
+    "distanceTraveled": 4919,
+    "kills": 0,
+    "deaths": 64,
+    "trapHits": 15,
+    "coinsEvacuated": 0,
+    "points": 0
+   }
+  ]
+ },
+ {
+  "round": 9,
+  "realm": "dats-escape-test-9",
+  "started": "2026-12-11T19:02:00Z",
+  "players": 314,
+  "active": 300,
+  "with_kills": 193,
+  "with_evac": 7,
+  "kills_total": 3661,
+  "deaths_total": 14250,
+  "evac_total": 12,
+  "coins_total": 71,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   20
+  ],
+  "dist_q": [
+   1435,
+   4198,
+   7567,
+   9767,
+   11409
+  ],
+  "deaths_q": [
+   12,
+   34,
+   80
+  ],
+  "kills_q": [
+   4,
+   33,
+   84
+  ],
+  "top": [
+   [
+    "AntiFixies",
+    150,
+    7,
+    6,
+    6,
+    36,
+    536
+   ],
+   [
+    "DuoTech",
+    114,
+    30,
+    29,
+    1,
+    7,
+    118
+   ],
+   [
+    "antihype",
+    89,
+    4,
+    4,
+    1,
+    7,
+    106
+   ],
+   [
+    "Работай мой родненький Чат ДЖБТ",
+    69,
+    0,
+    3,
+    1,
+    7,
+    103
+   ],
+   [
+    "Unicorn",
+    58,
+    128,
+    46,
+    0,
+    0,
+    99
+   ],
+   [
+    "Dd",
+    50,
+    104,
+    27,
+    0,
+    0,
+    88
+   ],
+   [
+    "Magurin",
+    44,
+    8,
+    7,
+    1,
+    5,
+    79
+   ],
+   [
+    "Hydra",
+    43,
+    86,
+    42,
+    0,
+    0,
+    68
+   ],
+   [
+    "Izm.ai.lov",
+    42,
+    84,
+    42,
+    0,
+    0,
+    67
+   ],
+   [
+    "Old generation",
+    41,
+    79,
+    41,
+    0,
+    0,
+    66
+   ]
+  ],
+  "us": [
+   {
+    "place": 256,
+    "score": 0,
+    "miceEvacuated": 0,
+    "kills": 0,
+    "deaths": 59,
+    "trapHits": 18,
+    "bestRingLaps": 0,
+    "coinsEvacuated": 0,
+    "points": 0,
+    "ballDeaths": 4,
+    "deadlyBalls": 4,
+    "distanceTraveled": 4198
+   }
+  ]
+ },
+ {
+  "round": 10,
+  "realm": "dats-escape-test-10",
+  "started": "2026-12-11T19:22:40Z",
+  "players": 307,
+  "active": 294,
+  "with_kills": 189,
+  "with_evac": 2,
+  "kills_total": 3932,
+  "deaths_total": 13991,
+  "evac_total": 2,
+  "coins_total": 10,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   21
+  ],
+  "dist_q": [
+   1887,
+   4421,
+   7839,
+   10076,
+   11948
+  ],
+  "deaths_q": [
+   13,
+   36,
+   79
+  ],
+  "kills_q": [
+   5,
+   41,
+   100
+  ],
+  "top": [
+   [
+    "Unicorn",
+    150,
+    107,
+    41,
+    0,
+    0,
+    86
+   ],
+   [
+    "Dd",
+    114,
+    103,
+    46,
+    0,
+    0,
+    83
+   ],
+   [
+    "Витязь",
+    89,
+    101,
+    37,
+    0,
+    0,
+    81
+   ],
+   [
+    "Mont Blanc",
+    69,
+    100,
+    45,
+    0,
+    0,
+    81
+   ],
+   [
+    "RKBIU",
+    58,
+    0,
+    11,
+    1,
+    5,
+    70
+   ],
+   [
+    "Крутышки",
+    50,
+    82,
+    31,
+    0,
+    0,
+    67
+   ],
+   [
+    "EyeSky",
+    44,
+    0,
+    18,
+    1,
+    5,
+    67
+   ],
+   [
+    "RMT",
+    43,
+    82,
+    40,
+    0,
+    0,
+    63
+   ],
+   [
+    "Бездарь",
+    42,
+    78,
+    29,
+    0,
+    0,
+    62
+   ],
+   [
+    "RapiraCloud",
+    41,
+    71,
+    27,
+    0,
+    0,
+    60
+   ]
+  ],
+  "us": [
+   {
+    "place": 244,
+    "score": 0,
+    "miceEvacuated": 0,
+    "coinsEvacuated": 0,
+    "bestRingLaps": 0,
+    "points": 0,
+    "trapHits": 26,
+    "ballDeaths": 2,
+    "deadlyBalls": 2,
+    "distanceTraveled": 4893,
+    "kills": 0,
+    "deaths": 49
+   }
+  ]
+ },
+ {
+  "round": 11,
+  "realm": "dats-escape-test-11",
+  "started": "2026-12-11T19:45:10Z",
+  "players": 295,
+  "active": 282,
+  "with_kills": 180,
+  "with_evac": 1,
+  "kills_total": 3566,
+  "deaths_total": 15259,
+  "evac_total": 1,
+  "coins_total": 7,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   22
+  ],
+  "dist_q": [
+   1885,
+   4588,
+   7928,
+   10290,
+   11719
+  ],
+  "deaths_q": [
+   14,
+   40,
+   90
+  ],
+  "kills_q": [
+   5,
+   44,
+   78
+  ],
+  "top": [
+   [
+    "Витязь",
+    150,
+    124,
+    30,
+    0,
+    0,
+    106
+   ],
+   [
+    "Датаризация",
+    114,
+    13,
+    29,
+    1,
+    7,
+    103
+   ],
+   [
+    "Mont Blanc",
+    89,
+    110,
+    36,
+    0,
+    0,
+    93
+   ],
+   [
+    "Крутышки",
+    69,
+    93,
+    24,
+    0,
+    0,
+    82
+   ],
+   [
+    "Роман с камнем",
+    58,
+    78,
+    34,
+    0,
+    0,
+    68
+   ],
+   [
+    "Unicorn",
+    50,
+    67,
+    30,
+    0,
+    0,
+    58
+   ],
+   [
+    "Izm.ai.lov",
+    44,
+    77,
+    46,
+    0,
+    0,
+    57
+   ],
+   [
+    "sthudel",
+    43,
+    69,
+    45,
+    0,
+    0,
+    55
+   ],
+   [
+    "Army of one",
+    42,
+    67,
+    46,
+    0,
+    0,
+    55
+   ],
+   [
+    "barabashki",
+    41,
+    60,
+    102,
+    0,
+    0,
+    55
+   ]
+  ],
+  "us": [
+   {
+    "place": 232,
+    "score": 0,
+    "points": 0,
+    "ballDeaths": 4,
+    "miceEvacuated": 0,
+    "coinsEvacuated": 0,
+    "kills": 0,
+    "deadlyBalls": 4,
+    "bestRingLaps": 0,
+    "distanceTraveled": 4294,
+    "trapHits": 14,
+    "deaths": 67
+   }
+  ]
+ },
+ {
+  "round": 12,
+  "realm": "dats-escape-test-12",
+  "started": "2026-12-11T20:07:35Z",
+  "players": 304,
+  "active": 293,
+  "with_kills": 179,
+  "with_evac": 4,
+  "kills_total": 4105,
+  "deaths_total": 14166,
+  "evac_total": 4,
+  "coins_total": 28,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   21
+  ],
+  "dist_q": [
+   1656,
+   4533,
+   8084,
+   10359,
+   11932
+  ],
+  "deaths_q": [
+   10,
+   38,
+   79
+  ],
+  "kills_q": [
+   5,
+   45,
+   91
+  ],
+  "top": [
+   [
+    "AntiFixies",
+    150,
+    28,
+    19,
+    1,
+    7,
+    120
+   ],
+   [
+    "Ctrl+Alt+Сбежать",
+    114,
+    13,
+    18,
+    1,
+    7,
+    108
+   ],
+   [
+    "Витязь",
+    89,
+    17,
+    25,
+    1,
+    7,
+    106
+   ],
+   [
+    "Unicorn",
+    69,
+    122,
+    40,
+    0,
+    0,
+    97
+   ],
+   [
+    "ООСД",
+    58,
+    0,
+    26,
+    1,
+    7,
+    95
+   ],
+   [
+    "Hydra",
+    50,
+    103,
+    51,
+    0,
+    0,
+    79
+   ],
+   [
+    "barabashki",
+    44,
+    90,
+    41,
+    0,
+    0,
+    76
+   ],
+   [
+    "Якобиан",
+    43,
+    84,
+    31,
+    0,
+    0,
+    74
+   ],
+   [
+    "Крутышки",
+    42,
+    92,
+    38,
+    0,
+    0,
+    73
+   ],
+   [
+    "RapiraCloud",
+    41,
+    87,
+    39,
+    0,
+    0,
+    73
+   ]
+  ],
+  "us": [
+   {
+    "place": 245,
+    "score": 0,
+    "bestRingLaps": 0,
+    "miceEvacuated": 0,
+    "coinsEvacuated": 0,
+    "distanceTraveled": 4811,
+    "deaths": 70,
+    "trapHits": 29,
+    "kills": 0,
+    "ballDeaths": 5,
+    "points": 0,
+    "deadlyBalls": 5
+   }
+  ]
+ },
+ {
+  "round": 13,
+  "realm": "dats-escape-test-13",
+  "started": "2026-12-11T20:30:05Z",
+  "players": 301,
+  "active": 288,
+  "with_kills": 191,
+  "with_evac": 5,
+  "kills_total": 4119,
+  "deaths_total": 14225,
+  "evac_total": 5,
+  "coins_total": 33,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   21
+  ],
+  "dist_q": [
+   1382,
+   4578,
+   7910,
+   10260,
+   11885
+  ],
+  "deaths_q": [
+   14,
+   40,
+   75
+  ],
+  "kills_q": [
+   5,
+   48,
+   89
+  ],
+  "top": [
+   [
+    "ДомПанелька",
+    150,
+    16,
+    5,
+    1,
+    7,
+    117
+   ],
+   [
+    "айда",
+    114,
+    6,
+    8,
+    1,
+    7,
+    108
+   ],
+   [
+    "inmovery team",
+    89,
+    3,
+    23,
+    1,
+    7,
+    100
+   ],
+   [
+    "Mont Blanc",
+    69,
+    114,
+    30,
+    0,
+    0,
+    97
+   ],
+   [
+    "Remember, No Scala",
+    58,
+    3,
+    26,
+    1,
+    7,
+    92
+   ],
+   [
+    "Unicorn",
+    50,
+    110,
+    46,
+    0,
+    0,
+    87
+   ],
+   [
+    "Magurin",
+    44,
+    14,
+    23,
+    1,
+    5,
+    78
+   ],
+   [
+    "Роман с камнем",
+    43,
+    91,
+    43,
+    0,
+    0,
+    77
+   ],
+   [
+    "Code.ak",
+    42,
+    89,
+    43,
+    0,
+    0,
+    72
+   ],
+   [
+    "Narek",
+    41,
+    88,
+    37,
+    0,
+    0,
+    70
+   ]
+  ],
+  "us": [
+   {
+    "place": 239,
+    "score": 0,
+    "deadlyBalls": 4,
+    "distanceTraveled": 4297,
+    "bestRingLaps": 0,
+    "miceEvacuated": 0,
+    "deaths": 69,
+    "trapHits": 25,
+    "coinsEvacuated": 0,
+    "points": 0,
+    "kills": 0,
+    "ballDeaths": 6
+   }
+  ]
+ },
+ {
+  "round": 14,
+  "realm": "dats-escape-test-14",
+  "started": "2026-12-11T20:52:35Z",
+  "players": 297,
+  "active": 289,
+  "with_kills": 187,
+  "with_evac": 3,
+  "kills_total": 3837,
+  "deaths_total": 13086,
+  "evac_total": 3,
+  "coins_total": 12,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   21
+  ],
+  "dist_q": [
+   2849,
+   5628,
+   8289,
+   10495,
+   12279
+  ],
+  "deaths_q": [
+   12,
+   37,
+   67
+  ],
+  "kills_q": [
+   6,
+   38,
+   88
+  ],
+  "top": [
+   [
+    "Narek",
+    150,
+    6,
+    13,
+    1,
+    7,
+    104
+   ],
+   [
+    "вертолет",
+    114,
+    115,
+    27,
+    0,
+    0,
+    98
+   ],
+   [
+    "Unicorn",
+    89,
+    111,
+    48,
+    0,
+    0,
+    83
+   ],
+   [
+    "Крутышки",
+    69,
+    93,
+    37,
+    0,
+    0,
+    76
+   ],
+   [
+    "Работай мой родненький Чат ДЖБТ",
+    58,
+    5,
+    12,
+    1,
+    5,
+    75
+   ],
+   [
+    "PetaByteLLC",
+    50,
+    88,
+    42,
+    0,
+    0,
+    70
+   ],
+   [
+    "Code.ak",
+    44,
+    82,
+    32,
+    0,
+    0,
+    69
+   ],
+   [
+    "Hydra",
+    43,
+    68,
+    36,
+    0,
+    0,
+    55
+   ],
+   [
+    "Никчёмные",
+    42,
+    68,
+    40,
+    0,
+    0,
+    53
+   ],
+   [
+    "ShkebedeCoders",
+    41,
+    66,
+    34,
+    0,
+    0,
+    53
+   ]
+  ],
+  "us": [
+   {
+    "place": 241,
+    "score": 0,
+    "bestRingLaps": 0,
+    "deaths": 74,
+    "ballDeaths": 8,
+    "deadlyBalls": 7,
+    "coinsEvacuated": 0,
+    "points": 0,
+    "miceEvacuated": 0,
+    "distanceTraveled": 5463,
+    "kills": 0,
+    "trapHits": 34
+   }
+  ]
+ },
+ {
+  "round": 15,
+  "realm": "dats-escape-test-15",
+  "started": "2026-12-11T21:15:05Z",
+  "players": 294,
+  "active": 289,
+  "with_kills": 184,
+  "with_evac": 7,
+  "kills_total": 3787,
+  "deaths_total": 13117,
+  "evac_total": 9,
+  "coins_total": 54,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   21
+  ],
+  "dist_q": [
+   2205,
+   5325,
+   8351,
+   10310,
+   12014
+  ],
+  "deaths_q": [
+   12,
+   37,
+   79
+  ],
+  "kills_q": [
+   5,
+   35,
+   96
+  ],
+  "top": [
+   [
+    "Работай мой родненький Чат ДЖБТ",
+    150,
+    1,
+    7,
+    3,
+    20,
+    287
+   ],
+   [
+    "Крутышки",
+    114,
+    12,
+    6,
+    1,
+    7,
+    114
+   ],
+   [
+    "AntiFixies",
+    89,
+    14,
+    24,
+    1,
+    7,
+    112
+   ],
+   [
+    "AIst",
+    69,
+    14,
+    12,
+    1,
+    7,
+    110
+   ],
+   [
+    "айда",
+    58,
+    2,
+    4,
+    1,
+    7,
+    104
+   ],
+   [
+    "Narek",
+    50,
+    116,
+    31,
+    0,
+    0,
+    98
+   ],
+   [
+    "barabashki",
+    44,
+    107,
+    27,
+    0,
+    0,
+    94
+   ],
+   [
+    "Unicorn",
+    43,
+    114,
+    41,
+    0,
+    0,
+    92
+   ],
+   [
+    "вертолет",
+    42,
+    96,
+    27,
+    0,
+    0,
+    81
+   ],
+   [
+    "in this town everyone formally verifies their code",
+    41,
+    8,
+    12,
+    1,
+    4,
+    63
+   ]
+  ],
+  "us": [
+   {
+    "place": 236,
+    "score": 0,
+    "deaths": 100,
+    "trapHits": 10,
+    "miceEvacuated": 0,
+    "distanceTraveled": 2472,
+    "points": 0,
+    "coinsEvacuated": 0,
+    "kills": 0,
+    "deadlyBalls": 1,
+    "bestRingLaps": 0,
+    "ballDeaths": 1
+   }
+  ]
+ },
+ {
+  "round": 16,
+  "realm": "dats-escape-test-16",
+  "started": "2026-12-11T21:37:35Z",
+  "players": 303,
+  "active": 294,
+  "with_kills": 201,
+  "with_evac": 4,
+  "kills_total": 4593,
+  "deaths_total": 13131,
+  "evac_total": 4,
+  "coins_total": 25,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   21
+  ],
+  "dist_q": [
+   2629,
+   5143,
+   8363,
+   10271,
+   12051
+  ],
+  "deaths_q": [
+   10,
+   36,
+   68
+  ],
+  "kills_q": [
+   6,
+   52,
+   86
+  ],
+  "top": [
+   [
+    "barabashki",
+    150,
+    11,
+    12,
+    1,
+    7,
+    107
+   ],
+   [
+    "3P4E",
+    114,
+    9,
+    14,
+    1,
+    7,
+    106
+   ],
+   [
+    "Shrimp Storm",
+    89,
+    0,
+    14,
+    1,
+    7,
+    94
+   ],
+   [
+    "Unicorn",
+    69,
+    114,
+    58,
+    0,
+    0,
+    83
+   ],
+   [
+    "Ёжики",
+    58,
+    95,
+    36,
+    0,
+    0,
+    80
+   ],
+   [
+    "evolve team",
+    50,
+    84,
+    36,
+    0,
+    0,
+    70
+   ],
+   [
+    "ShkebedeCoders",
+    44,
+    83,
+    39,
+    0,
+    0,
+    69
+   ],
+   [
+    "Code.ak",
+    43,
+    90,
+    50,
+    0,
+    0,
+    67
+   ],
+   [
+    "Крутышки",
+    42,
+    86,
+    34,
+    0,
+    0,
+    67
+   ],
+   [
+    "Роман с камнем",
+    41,
+    86,
+    58,
+    0,
+    0,
+    65
+   ]
+  ],
+  "us": [
+   {
+    "place": 244,
+    "score": 0,
+    "trapHits": 13,
+    "ballDeaths": 4,
+    "deaths": 36,
+    "distanceTraveled": 4626,
+    "deadlyBalls": 2,
+    "bestRingLaps": 0,
+    "miceEvacuated": 0,
+    "kills": 22,
+    "points": 12,
+    "coinsEvacuated": 0
+   }
+  ]
+ },
+ {
+  "round": 17,
+  "realm": "dats-escape-test-17",
+  "started": "2026-12-11T22:00:05Z",
+  "players": 297,
+  "active": 287,
+  "with_kills": 197,
+  "with_evac": 2,
+  "kills_total": 4684,
+  "deaths_total": 14618,
+  "evac_total": 4,
+  "coins_total": 10,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   21
+  ],
+  "dist_q": [
+   2415,
+   5336,
+   8430,
+   10410,
+   12225
+  ],
+  "deaths_q": [
+   14,
+   40,
+   79
+  ],
+  "kills_q": [
+   6,
+   49,
+   107
+  ],
+  "top": [
+   [
+    "barabashki",
+    150,
+    120,
+    49,
+    0,
+    0,
+    96
+   ],
+   [
+    "вертолет",
+    114,
+    109,
+    26,
+    0,
+    0,
+    96
+   ],
+   [
+    "Ёжики",
+    89,
+    114,
+    45,
+    0,
+    0,
+    92
+   ],
+   [
+    "NullPoint",
+    69,
+    2,
+    18,
+    3,
+    6,
+    83
+   ],
+   [
+    "Hydra",
+    58,
+    96,
+    37,
+    0,
+    0,
+    82
+   ],
+   [
+    "Среда.",
+    50,
+    101,
+    51,
+    0,
+    0,
+    75
+   ],
+   [
+    "Unicorn",
+    44,
+    107,
+    66,
+    0,
+    0,
+    73
+   ],
+   [
+    "3 указателя",
+    43,
+    75,
+    33,
+    0,
+    0,
+    63
+   ],
+   [
+    "Code.ak",
+    42,
+    82,
+    48,
+    0,
+    0,
+    61
+   ],
+   [
+    "ShkebedeCoders",
+    41,
+    75,
+    45,
+    0,
+    0,
+    59
+   ]
+  ],
+  "us": [
+   {
+    "place": 50,
+    "score": 1,
+    "deaths": 34,
+    "points": 27,
+    "deadlyBalls": 3,
+    "kills": 37,
+    "ballDeaths": 5,
+    "miceEvacuated": 0,
+    "coinsEvacuated": 0,
+    "trapHits": 34,
+    "bestRingLaps": 0,
+    "distanceTraveled": 14684
+   }
+  ]
+ },
+ {
+  "round": 18,
+  "realm": "dats-escape-test-18",
+  "started": "2026-12-11T22:22:35Z",
+  "players": 298,
+  "active": 287,
+  "with_kills": 198,
+  "with_evac": 2,
+  "kills_total": 5003,
+  "deaths_total": 13811,
+  "evac_total": 2,
+  "coins_total": 12,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   21
+  ],
+  "dist_q": [
+   2312,
+   5295,
+   8433,
+   10290,
+   12035
+  ],
+  "deaths_q": [
+   10,
+   39,
+   75
+  ],
+  "kills_q": [
+   7,
+   56,
+   109
+  ],
+  "top": [
+   [
+    "Сир Демьянбальд",
+    150,
+    5,
+    16,
+    1,
+    7,
+    101
+   ],
+   [
+    "вертолет",
+    114,
+    122,
+    38,
+    0,
+    0,
+    100
+   ],
+   [
+    "barabashki",
+    89,
+    119,
+    46,
+    0,
+    0,
+    97
+   ],
+   [
+    "Unicorn",
+    69,
+    112,
+    57,
+    0,
+    0,
+    85
+   ],
+   [
+    "Ёжики",
+    58,
+    109,
+    46,
+    0,
+    0,
+    85
+   ],
+   [
+    "Устрицы",
+    50,
+    104,
+    53,
+    0,
+    0,
+    84
+   ],
+   [
+    "RapiraCloud",
+    44,
+    88,
+    38,
+    0,
+    0,
+    75
+   ],
+   [
+    "MoE",
+    43,
+    90,
+    51,
+    0,
+    0,
+    73
+   ],
+   [
+    "Среда.",
+    42,
+    92,
+    44,
+    0,
+    0,
+    72
+   ],
+   [
+    "SOS",
+    41,
+    1,
+    8,
+    1,
+    5,
+    72
+   ]
+  ],
+  "us": [
+   {
+    "place": 236,
+    "score": 0,
+    "kills": 29,
+    "deaths": 50,
+    "points": 12,
+    "miceEvacuated": 0,
+    "coinsEvacuated": 0,
+    "ballDeaths": 2,
+    "trapHits": 24,
+    "deadlyBalls": 2,
+    "bestRingLaps": 0,
+    "distanceTraveled": 15455
+   }
+  ]
+ },
+ {
+  "round": 19,
+  "realm": "dats-escape-test-19",
+  "started": "2026-12-11T22:45:05Z",
+  "players": 283,
+  "active": 277,
+  "with_kills": 191,
+  "with_evac": 3,
+  "kills_total": 4798,
+  "deaths_total": 12591,
+  "evac_total": 4,
+  "coins_total": 23,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   22
+  ],
+  "dist_q": [
+   1672,
+   5220,
+   8744,
+   10197,
+   11853
+  ],
+  "deaths_q": [
+   10,
+   39,
+   74
+  ],
+  "kills_q": [
+   6,
+   56,
+   104
+  ],
+  "top": [
+   [
+    "Shrimp Storm",
+    150,
+    14,
+    16,
+    2,
+    14,
+    204
+   ],
+   [
+    "Ёжики",
+    114,
+    121,
+    52,
+    0,
+    0,
+    97
+   ],
+   [
+    "Unicorn",
+    89,
+    112,
+    45,
+    0,
+    0,
+    87
+   ],
+   [
+    "Bilig",
+    69,
+    104,
+    40,
+    0,
+    0,
+    85
+   ],
+   [
+    "RapiraCloud",
+    58,
+    107,
+    45,
+    0,
+    0,
+    84
+   ],
+   [
+    "Narek",
+    50,
+    104,
+    52,
+    0,
+    0,
+    77
+   ],
+   [
+    "antihype",
+    44,
+    4,
+    10,
+    1,
+    5,
+    74
+   ],
+   [
+    "Роман с камнем",
+    43,
+    93,
+    53,
+    0,
+    0,
+    73
+   ],
+   [
+    "Устрицы",
+    42,
+    91,
+    42,
+    0,
+    0,
+    71
+   ],
+   [
+    "sthudel",
+    41,
+    85,
+    46,
+    0,
+    0,
+    68
+   ]
+  ],
+  "us": [
+   {
+    "place": 36,
+    "score": 15,
+    "points": 41,
+    "trapHits": 0,
+    "ballDeaths": 0,
+    "coinsEvacuated": 0,
+    "kills": 55,
+    "deadlyBalls": 0,
+    "distanceTraveled": 14611,
+    "deaths": 43,
+    "bestRingLaps": 0,
+    "miceEvacuated": 0
+   }
+  ]
+ },
+ {
+  "round": 20,
+  "realm": "dats-escape-test-20",
+  "started": "2026-12-11T23:07:35Z",
+  "players": 277,
+  "active": 271,
+  "with_kills": 205,
+  "with_evac": 2,
+  "kills_total": 4842,
+  "deaths_total": 12533,
+  "evac_total": 3,
+  "coins_total": 19,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   23
+  ],
+  "dist_q": [
+   2053,
+   5510,
+   8750,
+   10553,
+   12480
+  ],
+  "deaths_q": [
+   10,
+   37,
+   75
+  ],
+  "kills_q": [
+   6,
+   58,
+   107
+  ],
+  "top": [
+   [
+    "Boys and Cups",
+    150,
+    1,
+    7,
+    2,
+    12,
+    174
+   ],
+   [
+    "barabashki",
+    114,
+    121,
+    46,
+    0,
+    0,
+    99
+   ],
+   [
+    "Ёжики",
+    89,
+    124,
+    54,
+    0,
+    0,
+    95
+   ],
+   [
+    "SOS",
+    69,
+    0,
+    18,
+    1,
+    7,
+    94
+   ],
+   [
+    "Unicorn",
+    58,
+    117,
+    54,
+    0,
+    0,
+    90
+   ],
+   [
+    "Bilig",
+    50,
+    107,
+    53,
+    0,
+    0,
+    83
+   ],
+   [
+    "Vibemans",
+    44,
+    96,
+    62,
+    0,
+    0,
+    72
+   ],
+   [
+    "RapiraCloud",
+    43,
+    88,
+    44,
+    0,
+    0,
+    72
+   ],
+   [
+    "Среда.",
+    42,
+    89,
+    37,
+    0,
+    0,
+    71
+   ],
+   [
+    "sthudel",
+    41,
+    85,
+    41,
+    0,
+    0,
+    70
+   ]
+  ],
+  "us": [
+   {
+    "place": 17,
+    "score": 34,
+    "distanceTraveled": 12762,
+    "deaths": 61,
+    "points": 50,
+    "ballDeaths": 0,
+    "bestRingLaps": 0,
+    "kills": 78,
+    "trapHits": 0,
+    "deadlyBalls": 0,
+    "miceEvacuated": 0,
+    "coinsEvacuated": 0
+   }
+  ]
+ },
+ {
+  "round": 21,
+  "realm": "dats-escape-test-21",
+  "started": "2026-12-11T23:30:05Z",
+  "players": 268,
+  "active": 264,
+  "with_kills": 195,
+  "with_evac": 2,
+  "kills_total": 4767,
+  "deaths_total": 11482,
+  "evac_total": 8,
+  "coins_total": 54,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   24
+  ],
+  "dist_q": [
+   2159,
+   5956,
+   9112,
+   11254,
+   12602
+  ],
+  "deaths_q": [
+   9,
+   36,
+   69
+  ],
+  "kills_q": [
+   7,
+   57,
+   111
+  ],
+  "top": [
+   [
+    "AntiFixies",
+    150,
+    11,
+    11,
+    4,
+    28,
+    406
+   ],
+   [
+    "Shrimp Storm",
+    114,
+    9,
+    8,
+    4,
+    26,
+    391
+   ],
+   [
+    "Ёжики",
+    89,
+    123,
+    40,
+    0,
+    0,
+    100
+   ],
+   [
+    "barabashki",
+    69,
+    111,
+    49,
+    0,
+    0,
+    90
+   ],
+   [
+    "ManInTheMiddle",
+    58,
+    111,
+    56,
+    0,
+    0,
+    85
+   ],
+   [
+    "Unicorn",
+    50,
+    113,
+    56,
+    0,
+    0,
+    84
+   ],
+   [
+    "Кьаг|ал",
+    44,
+    94,
+    50,
+    0,
+    0,
+    74
+   ],
+   [
+    "Narek",
+    43,
+    95,
+    46,
+    0,
+    0,
+    72
+   ],
+   [
+    "Old generation",
+    42,
+    90,
+    43,
+    0,
+    0,
+    72
+   ],
+   [
+    "Xolix",
+    41,
+    81,
+    50,
+    0,
+    0,
+    63
+   ]
+  ],
+  "us": [
+   {
+    "place": 19,
+    "score": 32,
+    "trapHits": 0,
+    "bestRingLaps": 0,
+    "deaths": 65,
+    "deadlyBalls": 0,
+    "miceEvacuated": 0,
+    "kills": 79,
+    "points": 52,
+    "ballDeaths": 0,
+    "coinsEvacuated": 0,
+    "distanceTraveled": 12600
+   }
+  ]
+ },
+ {
+  "round": 22,
+  "realm": "dats-escape-test-22",
+  "started": "2026-12-11T23:53:55Z",
+  "players": 261,
+  "active": 258,
+  "with_kills": 193,
+  "with_evac": 2,
+  "kills_total": 4685,
+  "deaths_total": 11191,
+  "evac_total": 2,
+  "coins_total": 14,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   24
+  ],
+  "dist_q": [
+   2939,
+   5834,
+   8841,
+   10686,
+   12331
+  ],
+  "deaths_q": [
+   8,
+   37,
+   72
+  ],
+  "kills_q": [
+   7,
+   57,
+   110
+  ],
+  "top": [
+   [
+    "Ёжики",
+    150,
+    124,
+    32,
+    0,
+    0,
+    109
+   ],
+   [
+    "Rush B",
+    114,
+    5,
+    6,
+    1,
+    7,
+    105
+   ],
+   [
+    "ManInTheMiddle",
+    89,
+    122,
+    54,
+    0,
+    0,
+    100
+   ],
+   [
+    "Boys and Cups",
+    69,
+    0,
+    9,
+    1,
+    7,
+    99
+   ],
+   [
+    "RapiraCloud",
+    58,
+    108,
+    51,
+    0,
+    0,
+    91
+   ],
+   [
+    "Среда.",
+    50,
+    118,
+    52,
+    0,
+    0,
+    87
+   ],
+   [
+    "Mont Blanc",
+    44,
+    108,
+    52,
+    0,
+    0,
+    83
+   ],
+   [
+    "Code.ak",
+    43,
+    110,
+    59,
+    0,
+    0,
+    80
+   ],
+   [
+    "Semiconductors",
+    42,
+    97,
+    55,
+    0,
+    0,
+    79
+   ],
+   [
+    "Unicorn",
+    41,
+    104,
+    53,
+    0,
+    0,
+    78
+   ]
+  ],
+  "us": [
+   {
+    "place": 212,
+    "score": 0,
+    "ballDeaths": 0,
+    "trapHits": 1,
+    "deadlyBalls": 0,
+    "kills": 42,
+    "bestRingLaps": 0,
+    "miceEvacuated": 0,
+    "coinsEvacuated": 0,
+    "distanceTraveled": 7717,
+    "deaths": 107,
+    "points": 17
+   }
+  ]
+ },
+ {
+  "round": 23,
+  "realm": "dats-escape-test-23",
+  "started": "2026-12-12T00:15:05Z",
+  "players": 258,
+  "active": 255,
+  "with_kills": 186,
+  "with_evac": 3,
+  "kills_total": 4459,
+  "deaths_total": 11109,
+  "evac_total": 6,
+  "coins_total": 28,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   25
+  ],
+  "dist_q": [
+   3055,
+   6269,
+   9182,
+   11104,
+   12810
+  ],
+  "deaths_q": [
+   9,
+   39,
+   71
+  ],
+  "kills_q": [
+   7,
+   61,
+   103
+  ],
+  "top": [
+   [
+    "KOLHOZNIKI",
+    150,
+    0,
+    12,
+    2,
+    12,
+    170
+   ],
+   [
+    "ДомПанелька",
+    114,
+    18,
+    13,
+    3,
+    11,
+    169
+   ],
+   [
+    "Ёжики",
+    89,
+    115,
+    41,
+    0,
+    0,
+    92
+   ],
+   [
+    "Narek",
+    69,
+    115,
+    62,
+    0,
+    0,
+    84
+   ],
+   [
+    "Крутышки",
+    58,
+    103,
+    40,
+    0,
+    0,
+    82
+   ],
+   [
+    "sthudel",
+    50,
+    93,
+    43,
+    0,
+    0,
+    77
+   ],
+   [
+    "Code.ak",
+    44,
+    104,
+    62,
+    0,
+    0,
+    76
+   ],
+   [
+    "Грязнульки",
+    43,
+    94,
+    41,
+    0,
+    0,
+    76
+   ],
+   [
+    "Remember, No Scala",
+    42,
+    1,
+    2,
+    1,
+    5,
+    75
+   ],
+   [
+    "Bilig",
+    41,
+    93,
+    47,
+    0,
+    0,
+    73
+   ]
+  ],
+  "us": []
+ },
+ {
+  "round": 24,
+  "realm": "dats-escape-test-24",
+  "started": "2026-12-12T00:45:35Z",
+  "players": 254,
+  "active": 252,
+  "with_kills": 184,
+  "with_evac": 4,
+  "kills_total": 4775,
+  "deaths_total": 11155,
+  "evac_total": 4,
+  "coins_total": 18,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   25
+  ],
+  "dist_q": [
+   2573,
+   6494,
+   9066,
+   11167,
+   12597
+  ],
+  "deaths_q": [
+   9,
+   38,
+   73
+  ],
+  "kills_q": [
+   7,
+   63,
+   103
+  ],
+  "top": [
+   [
+    "evelope igga",
+    150,
+    5,
+    12,
+    1,
+    7,
+    102
+   ],
+   [
+    "RapiraCloud",
+    114,
+    122,
+    51,
+    0,
+    0,
+    101
+   ],
+   [
+    "ManInTheMiddle",
+    89,
+    110,
+    37,
+    0,
+    0,
+    93
+   ],
+   [
+    "R.E.A.D.",
+    69,
+    0,
+    33,
+    1,
+    7,
+    91
+   ],
+   [
+    "Code.ak",
+    58,
+    106,
+    51,
+    0,
+    0,
+    81
+   ],
+   [
+    "Витязь",
+    50,
+    101,
+    46,
+    0,
+    0,
+    81
+   ],
+   [
+    "Кьаг|ал",
+    44,
+    99,
+    44,
+    0,
+    0,
+    80
+   ],
+   [
+    "sthudel",
+    43,
+    96,
+    41,
+    0,
+    0,
+    79
+   ],
+   [
+    "Xolix",
+    42,
+    96,
+    60,
+    0,
+    0,
+    78
+   ],
+   [
+    "Narek",
+    41,
+    101,
+    48,
+    0,
+    0,
+    77
+   ]
+  ],
+  "us": [
+   {
+    "place": 204,
+    "score": 0,
+    "points": 0,
+    "ballDeaths": 0,
+    "kills": 3,
+    "deaths": 20,
+    "bestRingLaps": 0,
+    "coinsEvacuated": 0,
+    "trapHits": 0,
+    "miceEvacuated": 0,
+    "distanceTraveled": 307,
+    "deadlyBalls": 0
+   }
+  ]
+ },
+ {
+  "round": 25,
+  "realm": "dats-escape-test-25",
+  "started": "2026-12-12T01:22:25Z",
+  "players": 250,
+  "active": 250,
+  "with_kills": 178,
+  "with_evac": 3,
+  "kills_total": 4707,
+  "deaths_total": 10599,
+  "evac_total": 3,
+  "coins_total": 17,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   25
+  ],
+  "dist_q": [
+   2160,
+   6266,
+   9452,
+   11126,
+   12693
+  ],
+  "deaths_q": [
+   10,
+   38,
+   74
+  ],
+  "kills_q": [
+   6,
+   64,
+   110
+  ],
+  "top": [
+   [
+    "RapiraCloud",
+    150,
+    131,
+    50,
+    0,
+    0,
+    105
+   ],
+   [
+    "кс-кс чык-чык пф-пф аа",
+    114,
+    11,
+    21,
+    1,
+    7,
+    102
+   ],
+   [
+    "tacocat",
+    89,
+    0,
+    8,
+    1,
+    7,
+    99
+   ],
+   [
+    "Mont Blanc",
+    69,
+    111,
+    45,
+    0,
+    0,
+    87
+   ],
+   [
+    "Кьаг|ал",
+    58,
+    110,
+    50,
+    0,
+    0,
+    86
+   ],
+   [
+    "ManInTheMiddle",
+    50,
+    104,
+    49,
+    0,
+    0,
+    81
+   ],
+   [
+    "sthudel",
+    44,
+    97,
+    50,
+    0,
+    0,
+    79
+   ],
+   [
+    "SokraTeam",
+    43,
+    106,
+    71,
+    0,
+    0,
+    75
+   ],
+   [
+    "Пивные воины",
+    42,
+    92,
+    54,
+    0,
+    0,
+    74
+   ],
+   [
+    "Крутышки",
+    41,
+    97,
+    54,
+    0,
+    0,
+    72
+   ]
+  ],
+  "us": []
+ },
+ {
+  "round": 26,
+  "realm": "dats-escape-test-26",
+  "started": "2026-12-12T01:22:35Z",
+  "players": 244,
+  "active": 240,
+  "with_kills": 175,
+  "with_evac": 4,
+  "kills_total": 4166,
+  "deaths_total": 9893,
+  "evac_total": 4,
+  "coins_total": 26,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   26
+  ],
+  "dist_q": [
+   2932,
+   6673,
+   9362,
+   11167,
+   12796
+  ],
+  "deaths_q": [
+   10,
+   33,
+   70
+  ],
+  "kills_q": [
+   6,
+   55,
+   101
+  ],
+  "top": [
+   [
+    "HP",
+    150,
+    38,
+    31,
+    1,
+    7,
+    118
+   ],
+   [
+    "UnknownBehaviour",
+    114,
+    0,
+    2,
+    1,
+    7,
+    103
+   ],
+   [
+    "evelope igga",
+    89,
+    4,
+    15,
+    1,
+    7,
+    99
+   ],
+   [
+    "RapiraCloud",
+    69,
+    115,
+    34,
+    0,
+    0,
+    98
+   ],
+   [
+    "Кьаг|ал",
+    58,
+    115,
+    37,
+    0,
+    0,
+    96
+   ],
+   [
+    "Narek",
+    50,
+    101,
+    46,
+    0,
+    0,
+    79
+   ],
+   [
+    "ManInTheMiddle",
+    44,
+    86,
+    27,
+    0,
+    0,
+    75
+   ],
+   [
+    "LC",
+    43,
+    2,
+    8,
+    1,
+    5,
+    75
+   ],
+   [
+    "Unicorn",
+    42,
+    101,
+    52,
+    0,
+    0,
+    74
+   ],
+   [
+    "MISIS MOGJARUNG",
+    41,
+    92,
+    53,
+    0,
+    0,
+    72
+   ]
+  ],
+  "us": []
+ },
+ {
+  "round": 27,
+  "realm": "dats-escape-test-27",
+  "started": "2026-12-12T01:45:05Z",
+  "players": 242,
+  "active": 240,
+  "with_kills": 174,
+  "with_evac": 11,
+  "kills_total": 4166,
+  "deaths_total": 9704,
+  "evac_total": 19,
+  "coins_total": 102,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   26
+  ],
+  "dist_q": [
+   2670,
+   6802,
+   9431,
+   11448,
+   12668
+  ],
+  "deaths_q": [
+   10,
+   33,
+   69
+  ],
+  "kills_q": [
+   5,
+   63,
+   97
+  ],
+  "top": [
+   [
+    "RMT",
+    150,
+    5,
+    6,
+    5,
+    25,
+    378
+   ],
+   [
+    "кс-кс чык-чык пф-пф аа",
+    114,
+    6,
+    16,
+    2,
+    14,
+    201
+   ],
+   [
+    "Работай мой родненький Чат ДЖБТ",
+    89,
+    1,
+    5,
+    2,
+    11,
+    163
+   ],
+   [
+    "NullPoint",
+    69,
+    2,
+    12,
+    3,
+    8,
+    115
+   ],
+   [
+    "in this town everyone formally verifies their code",
+    58,
+    12,
+    14,
+    1,
+    7,
+    111
+   ],
+   [
+    "RapiraCloud",
+    50,
+    127,
+    45,
+    0,
+    0,
+    103
+   ],
+   [
+    "CodeSync",
+    44,
+    0,
+    2,
+    1,
+    7,
+    103
+   ],
+   [
+    "МММ",
+    43,
+    2,
+    6,
+    1,
+    7,
+    102
+   ],
+   [
+    "Last_fix",
+    42,
+    0,
+    17,
+    1,
+    7,
+    92
+   ],
+   [
+    "ЧАКРЫ РАВИЛЯ",
+    41,
+    0,
+    24,
+    1,
+    7,
+    90
+   ]
+  ],
+  "us": [
+   {
+    "place": 190,
+    "score": 0,
+    "coinsEvacuated": 0,
+    "deaths": 150,
+    "trapHits": 0,
+    "distanceTraveled": 371,
+    "ballDeaths": 0,
+    "points": 0,
+    "bestRingLaps": 0,
+    "miceEvacuated": 0,
+    "kills": 3,
+    "deadlyBalls": 0
+   }
+  ]
+ },
+ {
+  "round": 28,
+  "realm": "dats-escape-test-28",
+  "started": "2026-12-12T02:07:35Z",
+  "players": 242,
+  "active": 237,
+  "with_kills": 168,
+  "with_evac": 7,
+  "kills_total": 4097,
+  "deaths_total": 9500,
+  "evac_total": 17,
+  "coins_total": 100,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   26
+  ],
+  "dist_q": [
+   2766,
+   5934,
+   9142,
+   11164,
+   12832
+  ],
+  "deaths_q": [
+   10,
+   34,
+   64
+  ],
+  "kills_q": [
+   5,
+   61,
+   100
+  ],
+  "top": [
+   [
+    "Shrimp Storm",
+    150,
+    2,
+    17,
+    3,
+    21,
+    286
+   ],
+   [
+    "Одинокий самурай",
+    114,
+    1,
+    24,
+    5,
+    20,
+    261
+   ],
+   [
+    "кс-кс чык-чык пф-пф аа",
+    89,
+    1,
+    7,
+    2,
+    14,
+    202
+   ],
+   [
+    "Magurin",
+    69,
+    5,
+    11,
+    2,
+    14,
+    199
+   ],
+   [
+    "Boys and Cups",
+    58,
+    7,
+    2,
+    2,
+    12,
+    185
+   ],
+   [
+    "айда",
+    50,
+    5,
+    12,
+    2,
+    12,
+    173
+   ],
+   [
+    "МММ",
+    44,
+    0,
+    4,
+    1,
+    7,
+    102
+   ],
+   [
+    "sthudel",
+    43,
+    100,
+    41,
+    0,
+    0,
+    83
+   ],
+   [
+    "ManInTheMiddle",
+    42,
+    98,
+    44,
+    0,
+    0,
+    80
+   ],
+   [
+    "Bilig",
+    41,
+    100,
+    49,
+    0,
+    0,
+    78
+   ]
+  ],
+  "us": []
+ },
+ {
+  "round": 29,
+  "realm": "dats-escape-test-29",
+  "started": "2026-12-12T02:39:45Z",
+  "players": 241,
+  "active": 237,
+  "with_kills": 168,
+  "with_evac": 14,
+  "kills_total": 4385,
+  "deaths_total": 9715,
+  "evac_total": 25,
+  "coins_total": 139,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   26
+  ],
+  "dist_q": [
+   3564,
+   6521,
+   9213,
+   11614,
+   12665
+  ],
+  "deaths_q": [
+   9,
+   34,
+   65
+  ],
+  "kills_q": [
+   6,
+   65,
+   113
+  ],
+  "top": [
+   [
+    "айда",
+    150,
+    0,
+    9,
+    3,
+    19,
+    280
+   ],
+   [
+    "Работай мой родненький Чат ДЖБТ",
+    114,
+    1,
+    10,
+    3,
+    15,
+    214
+   ],
+   [
+    "#1 private chiwawa club",
+    89,
+    9,
+    19,
+    2,
+    14,
+    193
+   ],
+   [
+    "Shrimp Storm",
+    69,
+    10,
+    14,
+    2,
+    12,
+    186
+   ],
+   [
+    "Red City Guys",
+    58,
+    31,
+    28,
+    3,
+    11,
+    181
+   ],
+   [
+    "Boys and Cups",
+    50,
+    0,
+    2,
+    2,
+    12,
+    178
+   ],
+   [
+    "tacocat",
+    44,
+    0,
+    16,
+    2,
+    12,
+    164
+   ],
+   [
+    "Magurin",
+    43,
+    7,
+    6,
+    1,
+    7,
+    107
+   ],
+   [
+    "DuoTech",
+    42,
+    5,
+    13,
+    1,
+    7,
+    104
+   ],
+   [
+    "кс-кс чык-чык пф-пф аа",
+    41,
+    1,
+    7,
+    1,
+    7,
+    101
+   ]
+  ],
+  "us": [
+   {
+    "place": 194,
+    "score": 0,
+    "kills": 5,
+    "points": 0,
+    "bestRingLaps": 0,
+    "ballDeaths": 0,
+    "miceEvacuated": 0,
+    "coinsEvacuated": 0,
+    "distanceTraveled": 755,
+    "trapHits": 0,
+    "deadlyBalls": 0,
+    "deaths": 118
+   }
+  ]
+ },
+ {
+  "round": 30,
+  "realm": "dats-escape-test-30",
+  "started": "2026-12-12T02:52:35Z",
+  "players": 246,
+  "active": 240,
+  "with_kills": 173,
+  "with_evac": 8,
+  "kills_total": 3444,
+  "deaths_total": 9283,
+  "evac_total": 13,
+  "coins_total": 82,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   26
+  ],
+  "dist_q": [
+   2596,
+   6564,
+   9471,
+   10824,
+   12836
+  ],
+  "deaths_q": [
+   9,
+   33,
+   59
+  ],
+  "kills_q": [
+   5,
+   52,
+   96
+  ],
+  "top": [
+   [
+    "кс-кс чык-чык пф-пф аа",
+    150,
+    3,
+    10,
+    4,
+    28,
+    400
+   ],
+   [
+    "antihype",
+    114,
+    2,
+    2,
+    3,
+    19,
+    284
+   ],
+   [
+    "#1 private chiwawa club",
+    89,
+    14,
+    14,
+    1,
+    7,
+    108
+   ],
+   [
+    "clodik_prime",
+    69,
+    6,
+    12,
+    1,
+    7,
+    103
+   ],
+   [
+    "ХаХаХакерская атака",
+    58,
+    8,
+    20,
+    1,
+    7,
+    102
+   ],
+   [
+    "Last_fix",
+    50,
+    0,
+    18,
+    1,
+    7,
+    99
+   ],
+   [
+    "ManInTheMiddle",
+    44,
+    112,
+    34,
+    0,
+    0,
+    94
+   ],
+   [
+    "Кьаг|ал",
+    43,
+    100,
+    44,
+    0,
+    0,
+    79
+   ],
+   [
+    "RapiraCloud",
+    42,
+    89,
+    30,
+    0,
+    0,
+    77
+   ],
+   [
+    "DuoTech",
+    41,
+    4,
+    30,
+    1,
+    6,
+    77
+   ]
+  ],
+  "us": [
+   {
+    "place": 197,
+    "score": 0,
+    "miceEvacuated": 0,
+    "coinsEvacuated": 0,
+    "kills": 1,
+    "distanceTraveled": 551,
+    "ballDeaths": 0,
+    "deadlyBalls": 0,
+    "deaths": 64,
+    "points": 0,
+    "trapHits": 0,
+    "bestRingLaps": 0
+   }
+  ]
+ },
+ {
+  "round": 31,
+  "realm": "dats-escape-test-31",
+  "started": "2026-12-12T03:15:05Z",
+  "players": 242,
+  "active": 238,
+  "with_kills": 167,
+  "with_evac": 10,
+  "kills_total": 3356,
+  "deaths_total": 8893,
+  "evac_total": 12,
+  "coins_total": 82,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   26
+  ],
+  "dist_q": [
+   3451,
+   7153,
+   9451,
+   11093,
+   12546
+  ],
+  "deaths_q": [
+   7,
+   30,
+   62
+  ],
+  "kills_q": [
+   5,
+   45,
+   93
+  ],
+  "top": [
+   [
+    "Boys and Cups",
+    150,
+    14,
+    6,
+    2,
+    14,
+    216
+   ],
+   [
+    "ЧАКРЫ РАВИЛЯ",
+    114,
+    0,
+    2,
+    2,
+    14,
+    207
+   ],
+   [
+    "Нарака ТОП",
+    89,
+    12,
+    16,
+    1,
+    7,
+    105
+   ],
+   [
+    "Capitol Imperialis",
+    69,
+    3,
+    4,
+    1,
+    7,
+    105
+   ],
+   [
+    "RapiraCloud",
+    58,
+    1,
+    3,
+    1,
+    7,
+    104
+   ],
+   [
+    "the one who cooks",
+    50,
+    1,
+    3,
+    1,
+    7,
+    104
+   ],
+   [
+    "самое время попипать",
+    44,
+    2,
+    9,
+    1,
+    7,
+    103
+   ],
+   [
+    "Magurin",
+    43,
+    7,
+    11,
+    1,
+    7,
+    102
+   ],
+   [
+    "кс-кс чык-чык пф-пф аа",
+    42,
+    1,
+    5,
+    1,
+    7,
+    102
+   ],
+   [
+    "Кьаг|ал",
+    41,
+    110,
+    34,
+    0,
+    0,
+    90
+   ]
+  ],
+  "us": []
+ },
+ {
+  "round": 32,
+  "realm": "dats-escape-test-32",
+  "started": "2026-12-12T03:45:15Z",
+  "players": 244,
+  "active": 241,
+  "with_kills": 165,
+  "with_evac": 2,
+  "kills_total": 3556,
+  "deaths_total": 9120,
+  "evac_total": 5,
+  "coins_total": 32,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   26
+  ],
+  "dist_q": [
+   2110,
+   5655,
+   9355,
+   11301,
+   12916
+  ],
+  "deaths_q": [
+   9,
+   32,
+   63
+  ],
+  "kills_q": [
+   5,
+   56,
+   91
+  ],
+  "top": [
+   [
+    "Mont Blanc",
+    150,
+    6,
+    2,
+    3,
+    21,
+    317
+   ],
+   [
+    "ЧАКРЫ РАВИЛЯ",
+    114,
+    0,
+    22,
+    2,
+    11,
+    149
+   ],
+   [
+    "Кьаг|ал",
+    89,
+    97,
+    44,
+    0,
+    0,
+    78
+   ],
+   [
+    "Narek",
+    69,
+    89,
+    32,
+    0,
+    0,
+    74
+   ],
+   [
+    "Среда.",
+    58,
+    94,
+    43,
+    0,
+    0,
+    73
+   ],
+   [
+    "Vibemans",
+    50,
+    91,
+    38,
+    0,
+    0,
+    72
+   ],
+   [
+    "Unicorn",
+    44,
+    87,
+    59,
+    0,
+    0,
+    66
+   ],
+   [
+    "Bilig",
+    43,
+    79,
+    37,
+    0,
+    0,
+    65
+   ],
+   [
+    "ALISAGPT",
+    42,
+    82,
+    43,
+    0,
+    0,
+    64
+   ],
+   [
+    "Army of one",
+    41,
+    77,
+    52,
+    0,
+    0,
+    63
+   ]
+  ],
+  "us": [
+   {
+    "place": 199,
+    "score": 0,
+    "miceEvacuated": 0,
+    "bestRingLaps": 0,
+    "coinsEvacuated": 0,
+    "distanceTraveled": 412,
+    "kills": 0,
+    "points": 0,
+    "ballDeaths": 0,
+    "deadlyBalls": 0,
+    "deaths": 15,
+    "trapHits": 0
+   }
+  ]
+ },
+ {
+  "round": 33,
+  "realm": "dats-escape-test-33",
+  "started": "2026-12-12T04:00:05Z",
+  "players": 240,
+  "active": 235,
+  "with_kills": 167,
+  "with_evac": 8,
+  "kills_total": 3962,
+  "deaths_total": 9322,
+  "evac_total": 11,
+  "coins_total": 65,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   27
+  ],
+  "dist_q": [
+   2733,
+   6530,
+   9232,
+   11214,
+   12692
+  ],
+  "deaths_q": [
+   7,
+   34,
+   64
+  ],
+  "kills_q": [
+   5,
+   53,
+   99
+  ],
+  "top": [
+   [
+    "кс-кс чык-чык пф-пф аа",
+    150,
+    4,
+    16,
+    3,
+    21,
+    307
+   ],
+   [
+    "Allied Mastercomputer",
+    114,
+    1,
+    3,
+    2,
+    14,
+    207
+   ],
+   [
+    "Mont Blanc",
+    89,
+    44,
+    33,
+    1,
+    7,
+    118
+   ],
+   [
+    "clodik_prime",
+    69,
+    13,
+    21,
+    1,
+    7,
+    109
+   ],
+   [
+    "the one who cooks",
+    58,
+    3,
+    20,
+    1,
+    7,
+    99
+   ],
+   [
+    "Remember, No Scala",
+    50,
+    0,
+    11,
+    1,
+    7,
+    98
+   ],
+   [
+    "ManInTheMiddle",
+    44,
+    116,
+    52,
+    0,
+    0,
+    89
+   ],
+   [
+    "Unicorn",
+    43,
+    120,
+    60,
+    0,
+    0,
+    87
+   ],
+   [
+    "sthudel",
+    42,
+    99,
+    43,
+    0,
+    0,
+    80
+   ],
+   [
+    "3 указателя",
+    41,
+    91,
+    49,
+    0,
+    0,
+    75
+   ]
+  ],
+  "us": [
+   {
+    "place": 197,
+    "score": 0,
+    "bestRingLaps": 0,
+    "miceEvacuated": 0,
+    "ballDeaths": 0,
+    "deadlyBalls": 0,
+    "deaths": 105,
+    "coinsEvacuated": 0,
+    "distanceTraveled": 643,
+    "points": 0,
+    "kills": 3,
+    "trapHits": 0
+   }
+  ]
+ },
+ {
+  "round": 34,
+  "realm": "dats-escape-test-34",
+  "started": "2026-12-12T04:22:35Z",
+  "players": 236,
+  "active": 234,
+  "with_kills": 166,
+  "with_evac": 7,
+  "kills_total": 3809,
+  "deaths_total": 9476,
+  "evac_total": 22,
+  "coins_total": 96,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   27
+  ],
+  "dist_q": [
+   2583,
+   6421,
+   9464,
+   11328,
+   13151
+  ],
+  "deaths_q": [
+   10,
+   33,
+   70
+  ],
+  "kills_q": [
+   6,
+   54,
+   107
+  ],
+  "top": [
+   [
+    "кс-кс чык-чык пф-пф аа",
+    150,
+    6,
+    14,
+    8,
+    44,
+    619
+   ],
+   [
+    "AntiFixies",
+    114,
+    2,
+    1,
+    3,
+    21,
+    315
+   ],
+   [
+    "ЧАКРЫ РАВИЛЯ",
+    89,
+    0,
+    9,
+    7,
+    15,
+    220
+   ],
+   [
+    "Mont Blanc",
+    69,
+    28,
+    16,
+    1,
+    7,
+    122
+   ],
+   [
+    "Magurin",
+    58,
+    5,
+    12,
+    1,
+    7,
+    99
+   ],
+   [
+    "Кьаг|ал",
+    50,
+    113,
+    48,
+    0,
+    0,
+    92
+   ],
+   [
+    "HP",
+    44,
+    108,
+    40,
+    0,
+    0,
+    86
+   ],
+   [
+    "Unicorn",
+    43,
+    107,
+    54,
+    0,
+    0,
+    83
+   ],
+   [
+    "Среда.",
+    42,
+    94,
+    32,
+    0,
+    0,
+    80
+   ],
+   [
+    "sthudel",
+    41,
+    96,
+    52,
+    0,
+    0,
+    79
+   ]
+  ],
+  "us": []
+ },
+ {
+  "round": 35,
+  "realm": "dats-escape-test-35",
+  "started": "2026-12-12T04:45:05Z",
+  "players": 237,
+  "active": 233,
+  "with_kills": 160,
+  "with_evac": 7,
+  "kills_total": 3804,
+  "deaths_total": 9188,
+  "evac_total": 15,
+  "coins_total": 83,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   27
+  ],
+  "dist_q": [
+   2651,
+   6853,
+   9450,
+   11209,
+   12612
+  ],
+  "deaths_q": [
+   7,
+   35,
+   65
+  ],
+  "kills_q": [
+   5,
+   52,
+   100
+  ],
+  "top": [
+   [
+    "evelope igga",
+    150,
+    1,
+    4,
+    6,
+    29,
+    427
+   ],
+   [
+    "tacocat",
+    114,
+    0,
+    1,
+    2,
+    14,
+    208
+   ],
+   [
+    "the one who cooks",
+    89,
+    2,
+    8,
+    2,
+    14,
+    205
+   ],
+   [
+    "Крутышки",
+    69,
+    23,
+    21,
+    2,
+    10,
+    158
+   ],
+   [
+    "Magurin",
+    58,
+    6,
+    3,
+    1,
+    7,
+    109
+   ],
+   [
+    "Unicorn",
+    50,
+    122,
+    50,
+    0,
+    0,
+    93
+   ],
+   [
+    "кудасовские войска",
+    44,
+    0,
+    17,
+    1,
+    6,
+    88
+   ],
+   [
+    "HP",
+    43,
+    101,
+    43,
+    0,
+    0,
+    80
+   ],
+   [
+    "Vibemans",
+    42,
+    100,
+    45,
+    0,
+    0,
+    79
+   ],
+   [
+    "Витязь",
+    41,
+    97,
+    41,
+    0,
+    0,
+    78
+   ]
+  ],
+  "us": [
+   {
+    "place": 194,
+    "score": 0,
+    "points": 0,
+    "deadlyBalls": 0,
+    "bestRingLaps": 0,
+    "distanceTraveled": 261,
+    "kills": 1,
+    "trapHits": 0,
+    "ballDeaths": 0,
+    "miceEvacuated": 0,
+    "deaths": 45,
+    "coinsEvacuated": 0
+   }
+  ]
+ },
+ {
+  "round": 36,
+  "realm": "dats-escape-test-36",
+  "started": "2026-12-12T05:07:35Z",
+  "players": 237,
+  "active": 234,
+  "with_kills": 166,
+  "with_evac": 6,
+  "kills_total": 3644,
+  "deaths_total": 9559,
+  "evac_total": 11,
+  "coins_total": 38,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   27
+  ],
+  "dist_q": [
+   2303,
+   5797,
+   9164,
+   11215,
+   13087
+  ],
+  "deaths_q": [
+   8,
+   32,
+   74
+  ],
+  "kills_q": [
+   6,
+   49,
+   92
+  ],
+  "top": [
+   [
+    "кс-кс чык-чык пф-пф аа",
+    150,
+    6,
+    1,
+    2,
+    14,
+    214
+   ],
+   [
+    "ЧАКРЫ РАВИЛЯ",
+    114,
+    0,
+    3,
+    1,
+    7,
+    103
+   ],
+   [
+    "Red City Guys",
+    89,
+    0,
+    3,
+    1,
+    7,
+    103
+   ],
+   [
+    "MID_TEAM",
+    69,
+    0,
+    15,
+    1,
+    7,
+    95
+   ],
+   [
+    "Кьаг|ал",
+    58,
+    105,
+    41,
+    0,
+    0,
+    86
+   ],
+   [
+    "sthudel",
+    50,
+    96,
+    39,
+    0,
+    0,
+    80
+   ],
+   [
+    "Unicorn",
+    44,
+    92,
+    50,
+    0,
+    0,
+    74
+   ],
+   [
+    "Три Стадии Выгорания",
+    43,
+    88,
+    41,
+    0,
+    0,
+    74
+   ],
+   [
+    "Среда.",
+    42,
+    86,
+    36,
+    0,
+    0,
+    67
+   ],
+   [
+    "Semiconductors",
+    41,
+    79,
+    38,
+    0,
+    0,
+    66
+   ]
+  ],
+  "us": [
+   {
+    "place": 195,
+    "score": 0,
+    "miceEvacuated": 0,
+    "coinsEvacuated": 0,
+    "distanceTraveled": 324,
+    "kills": 1,
+    "points": 0,
+    "trapHits": 0,
+    "deadlyBalls": 0,
+    "bestRingLaps": 0,
+    "deaths": 153,
+    "ballDeaths": 0
+   }
+  ]
+ },
+ {
+  "round": 37,
+  "realm": "dats-escape-test-37",
+  "started": "2026-12-12T05:30:05Z",
+  "players": 240,
+  "active": 236,
+  "with_kills": 171,
+  "with_evac": 1,
+  "kills_total": 3881,
+  "deaths_total": 9263,
+  "evac_total": 1,
+  "coins_total": 7,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   27
+  ],
+  "dist_q": [
+   2330,
+   6031,
+   9183,
+   11591,
+   12901
+  ],
+  "deaths_q": [
+   8,
+   31,
+   60
+  ],
+  "kills_q": [
+   5,
+   59,
+   102
+  ],
+  "top": [
+   [
+    "barabashki",
+    150,
+    1,
+    7,
+    1,
+    7,
+    104
+   ],
+   [
+    "sthudel",
+    114,
+    114,
+    34,
+    0,
+    0,
+    92
+   ],
+   [
+    "Витязь",
+    89,
+    111,
+    48,
+    0,
+    0,
+    86
+   ],
+   [
+    "Кьаг|ал",
+    69,
+    101,
+    45,
+    0,
+    0,
+    84
+   ],
+   [
+    "Bilig",
+    58,
+    102,
+    53,
+    0,
+    0,
+    77
+   ],
+   [
+    "Semiconductors",
+    50,
+    89,
+    41,
+    0,
+    0,
+    75
+   ],
+   [
+    "inmovery team",
+    44,
+    85,
+    45,
+    0,
+    0,
+    65
+   ],
+   [
+    "Vibemans",
+    43,
+    86,
+    54,
+    0,
+    0,
+    61
+   ],
+   [
+    "Ходоки",
+    42,
+    75,
+    53,
+    0,
+    0,
+    59
+   ],
+   [
+    "Red City Guys",
+    41,
+    74,
+    38,
+    0,
+    0,
+    59
+   ]
+  ],
+  "us": []
+ },
+ {
+  "round": 38,
+  "realm": "dats-escape-test-38",
+  "started": "2026-12-12T05:52:35Z",
+  "players": 244,
+  "active": 240,
+  "with_kills": 177,
+  "with_evac": 9,
+  "kills_total": 4095,
+  "deaths_total": 10486,
+  "evac_total": 11,
+  "coins_total": 66,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   26
+  ],
+  "dist_q": [
+   2108,
+   5855,
+   9202,
+   11274,
+   12541
+  ],
+  "deaths_q": [
+   9,
+   33,
+   69
+  ],
+  "kills_q": [
+   6,
+   59,
+   97
+  ],
+  "top": [
+   [
+    "Allied Mastercomputer",
+    150,
+    1,
+    3,
+    2,
+    14,
+    207
+   ],
+   [
+    "tacocat",
+    114,
+    0,
+    8,
+    2,
+    12,
+    176
+   ],
+   [
+    "Shrimp Storm",
+    89,
+    11,
+    17,
+    1,
+    7,
+    109
+   ],
+   [
+    "Mont Blanc",
+    69,
+    4,
+    3,
+    1,
+    7,
+    107
+   ],
+   [
+    "Ctrl+Alt+Сбежать",
+    58,
+    1,
+    4,
+    1,
+    7,
+    103
+   ],
+   [
+    "Red City Guys",
+    50,
+    0,
+    2,
+    1,
+    7,
+    103
+   ],
+   [
+    "barabashki",
+    44,
+    0,
+    8,
+    1,
+    7,
+    99
+   ],
+   [
+    "sthudel",
+    43,
+    102,
+    56,
+    0,
+    0,
+    78
+   ],
+   [
+    "Unicorn",
+    42,
+    100,
+    61,
+    0,
+    0,
+    73
+   ],
+   [
+    "Semiconductors",
+    41,
+    91,
+    50,
+    0,
+    0,
+    71
+   ]
+  ],
+  "us": [
+   {
+    "place": 50,
+    "score": 1,
+    "distanceTraveled": 6474,
+    "deaths": 26,
+    "deadlyBalls": 0,
+    "trapHits": 0,
+    "kills": 37,
+    "points": 29,
+    "ballDeaths": 0,
+    "bestRingLaps": 0,
+    "miceEvacuated": 0,
+    "coinsEvacuated": 0
+   }
+  ]
+ },
+ {
+  "round": 39,
+  "realm": "dats-escape-test-39",
+  "started": "2026-12-12T06:15:05Z",
+  "players": 250,
+  "active": 244,
+  "with_kills": 184,
+  "with_evac": 14,
+  "kills_total": 4664,
+  "deaths_total": 10520,
+  "evac_total": 19,
+  "coins_total": 126,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   26
+  ],
+  "dist_q": [
+   2107,
+   6690,
+   9391,
+   11344,
+   12990
+  ],
+  "deaths_q": [
+   8,
+   34,
+   67
+  ],
+  "kills_q": [
+   6,
+   66,
+   108
+  ],
+  "top": [
+   [
+    "Red City Guys",
+    150,
+    3,
+    2,
+    2,
+    14,
+    210
+   ],
+   [
+    "evelope igga",
+    114,
+    0,
+    2,
+    2,
+    14,
+    207
+   ],
+   [
+    "tratata",
+    89,
+    1,
+    6,
+    2,
+    14,
+    206
+   ],
+   [
+    "Rush B",
+    69,
+    7,
+    12,
+    2,
+    14,
+    201
+   ],
+   [
+    "Capitol Imperialis",
+    58,
+    3,
+    8,
+    2,
+    10,
+    149
+   ],
+   [
+    "Narek",
+    50,
+    30,
+    24,
+    1,
+    7,
+    115
+   ],
+   [
+    "кудасовские войска",
+    44,
+    12,
+    13,
+    1,
+    7,
+    108
+   ],
+   [
+    "#1 private chiwawa club",
+    43,
+    1,
+    2,
+    1,
+    7,
+    104
+   ],
+   [
+    "Чеховский segfault",
+    42,
+    4,
+    14,
+    1,
+    7,
+    103
+   ],
+   [
+    "Датаризация",
+    41,
+    3,
+    31,
+    1,
+    7,
+    101
+   ]
+  ],
+  "us": [
+   {
+    "place": 35,
+    "score": 16,
+    "deadlyBalls": 0,
+    "bestRingLaps": 0,
+    "miceEvacuated": 0,
+    "deaths": 64,
+    "coinsEvacuated": 0,
+    "trapHits": 0,
+    "ballDeaths": 0,
+    "points": 51,
+    "distanceTraveled": 12462,
+    "kills": 78
+   }
+  ]
+ },
+ {
+  "round": 40,
+  "realm": "dats-escape-test-40",
+  "started": "2026-12-12T06:37:35Z",
+  "players": 250,
+  "active": 242,
+  "with_kills": 185,
+  "with_evac": 8,
+  "kills_total": 3054,
+  "deaths_total": 6948,
+  "evac_total": 12,
+  "coins_total": 61,
+  "score_q": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "dist_q": [
+   2756,
+   4747,
+   6809,
+   8128,
+   9383
+  ],
+  "deaths_q": [
+   4,
+   22,
+   42
+  ],
+  "kills_q": [
+   5,
+   43,
+   78
+  ],
+  "top": [
+   [
+    "тензорные пельмени",
+    0,
+    0,
+    4,
+    0,
+    0,
+    0
+   ],
+   [
+    "свёрток",
+    0,
+    3,
+    10,
+    0,
+    0,
+    1
+   ],
+   [
+    "самое время попипать",
+    0,
+    6,
+    5,
+    0,
+    0,
+    6
+   ],
+   [
+    "сайкик",
+    0,
+    1,
+    15,
+    0,
+    0,
+    0
+   ],
+   [
+    "рвутрусыящеров",
+    0,
+    3,
+    24,
+    0,
+    0,
+    1
+   ],
+   [
+    "нишевый код 418",
+    0,
+    0,
+    40,
+    0,
+    0,
+    0
+   ],
+   [
+    "кудасовские войска",
+    0,
+    4,
+    8,
+    0,
+    0,
+    3
+   ],
+   [
+    "кс-кс чык-чык пф-пф аа",
+    0,
+    4,
+    4,
+    0,
+    0,
+    4
+   ],
+   [
+    "илья олегович",
+    0,
+    1,
+    2,
+    0,
+    0,
+    1
+   ],
+   [
+    "жирная акула",
+    0,
+    20,
+    32,
+    0,
+    0,
+    13
+   ]
+  ],
+  "us": [
+   {
+    "place": 192,
+    "score": 0,
+    "trapHits": 0,
+    "ballDeaths": 0,
+    "bestRingLaps": 0,
+    "coinsEvacuated": 0,
+    "distanceTraveled": 7996,
+    "kills": 41,
+    "deadlyBalls": 0,
+    "miceEvacuated": 0,
+    "points": 31,
+    "deaths": 37
+   }
+  ]
+ }
+]

@@ -1,0 +1,183 @@
+{
+ "old/pack": {
+  "score": 49.5,
+  "kills": 59.25,
+  "deaths": 24.5,
+  "recalled": 15.25,
+  "distance": 16362.375,
+  "evacuated": 0,
+  "trap_hits": 19.75,
+  "ball_deaths": 1.75,
+  "rank": 7,
+  "tournament_points": 45.5,
+  "n": 8,
+  "score_sd": 7.566372975210778
+ },
+ "old/ring": {
+  "score": 61.5,
+  "kills": 75,
+  "deaths": 30,
+  "recalled": 17.875,
+  "distance": 17476,
+  "evacuated": 0,
+  "trap_hits": 0.25,
+  "ball_deaths": 0,
+  "rank": 5.875,
+  "tournament_points": 52.125,
+  "n": 8,
+  "score_sd": 11.045361017187261
+ },
+ "old/customs2": {
+  "score": 105.5,
+  "kills": 122.375,
+  "deaths": 26.75,
+  "recalled": 16.375,
+  "distance": 14551,
+  "evacuated": 0,
+  "trap_hits": 1,
+  "ball_deaths": 0.625,
+  "rank": 2.75,
+  "tournament_points": 98.5,
+  "n": 8,
+  "score_sd": 11.224972160321824
+ },
+ "old/customs21": {
+  "score": 115.625,
+  "kills": 132.75,
+  "deaths": 25.25,
+  "recalled": 15.5,
+  "distance": 14593.875,
+  "evacuated": 0,
+  "trap_hits": 0.375,
+  "ball_deaths": 0,
+  "rank": 2.125,
+  "tournament_points": 115,
+  "n": 8,
+  "score_sd": 12.06169038733792
+ },
+ "old/surveyor": {
+  "score": 0,
+  "kills": 0,
+  "deaths": 68.75,
+  "recalled": 0,
+  "distance": 4817,
+  "evacuated": 0,
+  "trap_hits": 13.875,
+  "ball_deaths": 2.375,
+  "rank": 100,
+  "tournament_points": 0,
+  "n": 8,
+  "score_sd": 0.0
+ },
+ "new/pack": {
+  "score": 39.75,
+  "kills": 57.125,
+  "deaths": 49,
+  "recalled": 29.125,
+  "distance": 14848.75,
+  "evacuated": 0,
+  "trap_hits": 17,
+  "ball_deaths": 0.75,
+  "rank": 39,
+  "tournament_points": 13.5,
+  "n": 8,
+  "score_sd": 5.2855936279664935
+ },
+ "new/ring": {
+  "score": 42.125,
+  "kills": 62.625,
+  "deaths": 57.875,
+  "recalled": 32.375,
+  "distance": 16021.5,
+  "evacuated": 0,
+  "trap_hits": 0.25,
+  "ball_deaths": 0.125,
+  "rank": 34.875,
+  "tournament_points": 17,
+  "n": 8,
+  "score_sd": 7.769129616630167
+ },
+ "new/customs2": {
+  "score": 84.625,
+  "kills": 113.75,
+  "deaths": 54.375,
+  "recalled": 32,
+  "distance": 12609.625,
+  "evacuated": 0,
+  "trap_hits": 0,
+  "ball_deaths": 0,
+  "rank": 9.25,
+  "tournament_points": 55.625,
+  "n": 8,
+  "score_sd": 9.136978439287246
+ },
+ "new/customs21": {
+  "score": 84.375,
+  "kills": 113.375,
+  "deaths": 53.125,
+  "recalled": 30.875,
+  "distance": 12587.375,
+  "evacuated": 0,
+  "trap_hits": 0,
+  "ball_deaths": 0,
+  "rank": 8.875,
+  "tournament_points": 60.125,
+  "n": 8,
+  "score_sd": 10.01171189157978
+ },
+ "new/surveyor": {
+  "score": 0,
+  "kills": 0,
+  "deaths": 109.5,
+  "recalled": 0,
+  "distance": 5827.875,
+  "evacuated": 0,
+  "trap_hits": 15,
+  "ball_deaths": 1.5,
+  "rank": 204.75,
+  "tournament_points": 0,
+  "n": 8,
+  "score_sd": 0.0
+ },
+ "real": {
+  "pack": {
+   "rounds": "17",
+   "split": "holdout",
+   "score": 27,
+   "kills": 37,
+   "deaths": 34,
+   "distance": 14684
+  },
+  "customs2": {
+   "rounds": "20, 21",
+   "split": "calibration",
+   "score": 51,
+   "kills": 78.5,
+   "deaths": 63,
+   "distance": 12681
+  },
+  "customs21": {
+   "rounds": "39 (customs2 348 turns, then customs21)",
+   "split": "holdout",
+   "score": 51,
+   "kills": 78,
+   "deaths": 64,
+   "distance": 12462
+  },
+  "surveyor": {
+   "rounds": "6-14 (coin-fix)",
+   "split": "holdout",
+   "score": 0,
+   "kills": 0,
+   "deaths": 63.6,
+   "distance": 4710
+  }
+ },
+ "population": "server-v2",
+ "maps": [
+  7001,
+  7002,
+  7003,
+  7004
+ ]
+}

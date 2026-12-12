@@ -3,6 +3,10 @@
 use crate::policy::{Plan, Policy, Status, Turn};
 use escape_bench::{
     api::Arena,
+    convoy::{Convoy, Style},
+    courier::Courier,
+    courier2::Courier2,
+    customs_genome::Genome,
     customs_v2::{CustomsV2, Variant},
     pack, surveyor,
 };
@@ -28,6 +32,9 @@ enum Controller {
     Pack(pack::Patrol),
     Ring(pack::Patrol),
     Customs(Box<CustomsV2>, Variant),
+    Courier(Box<Courier>),
+    Courier2(Box<Courier2>),
+    Convoy(Box<Convoy>),
 }
 
 impl Default for Controller {
@@ -37,6 +44,33 @@ impl Default for Controller {
 }
 
 impl Surveyor {
+    pub fn convoy(style: Style) -> Self {
+        Self {
+            session: Mutex::new(Session {
+                policy: Controller::Convoy(Box::new(Convoy::new(style))),
+                last_frame: None,
+            }),
+        }
+    }
+
+    pub fn courier2() -> Self {
+        Self {
+            session: Mutex::new(Session {
+                policy: Controller::Courier2(Box::default()),
+                last_frame: None,
+            }),
+        }
+    }
+
+    pub fn courier() -> Self {
+        Self {
+            session: Mutex::new(Session {
+                policy: Controller::Courier(Box::default()),
+                last_frame: None,
+            }),
+        }
+    }
+
     pub fn customs2() -> Self {
         Self::customs(Variant::Customs2)
     }
@@ -107,9 +141,9 @@ impl Policy for Surveyor {
             .ok_or("DatsEscape strategy must be a JSON object")?;
         if config
             .keys()
-            .any(|key| !matches!(key.as_str(), "round_turns" | "first_turn"))
+            .any(|key| !matches!(key.as_str(), "round_turns" | "first_turn" | "genome"))
         {
-            return Err("DatsEscape strategy accepts only round_turns and first_turn".into());
+            return Err("unknown DatsEscape strategy field".into());
         }
         let round_turns = config
             .get("round_turns")
@@ -123,7 +157,19 @@ impl Policy for Surveyor {
         let first_turn = first_turn
             .filter(|turn| *turn <= 1)
             .ok_or("first_turn must be 0 or 1")?;
-        Ok(json!({ "round_turns": round_turns, "first_turn": first_turn }))
+        let mut normalized = json!({ "round_turns": round_turns, "first_turn": first_turn });
+        if let Some(value) = config.get("genome") {
+            if !matches!(
+                &self.session.lock().unwrap().policy,
+                Controller::Customs(_, Variant::Customs21)
+            ) {
+                return Err("genome requires customs21".into());
+            }
+            let genes = serde_json::from_value::<Genome>(value.clone())
+                .map_err(|e| format!("invalid Customs genome: {e}"))?;
+            normalized["genome"] = json!(genes);
+        }
+        Ok(normalized)
     }
 
     fn turn(&self, state: &Value, strategy: &Value) -> Turn {
@@ -157,9 +203,25 @@ impl Policy for Surveyor {
                 };
                 let command = match &mut session.policy {
                     Controller::Surveyor(p) => p.decide(&arena, remaining),
+                    Controller::Courier(p) => p.decide(&arena, size()?),
+                    Controller::Courier2(p) => p.decide(&arena, size()?),
+                    Controller::Convoy(p) => p.decide(&arena, size()?, remaining),
                     Controller::Pack(p) => p.decide(&arena, remaining),
                     Controller::Ring(p) => p.ring(&arena, size()),
-                    Controller::Customs(p, variant) => p.run(&arena, size(), *variant),
+                    Controller::Customs(p, variant) => {
+                        if *variant == Variant::Customs21 {
+                            let genes = match strategy.get("genome") {
+                                Some(v) => serde_json::from_value::<Genome>(v.clone()).ok()?,
+                                None => Genome::default(),
+                            };
+                            // Do not mix observations between revisions. Repeated frames
+                            // have already returned the cached order for this turn.
+                            if p.genome() != genes {
+                                **p = CustomsV2::with_genome(genes);
+                            }
+                        }
+                        p.run(&arena, size(), *variant)
+                    }
                 };
                 if command.recall {
                     Some(json!({"mice": command.mice, "recall": true}).to_string())
@@ -209,6 +271,48 @@ mod tests {
             "walls": [[4,9],[6,9]], "cells": [[5,9],[5,8],[5,7],[5,6],[5,5]],
             "cheese": [[5,6]], "coins": [[5,7], [5,8,3]]
         })
+    }
+
+    #[test]
+    fn loaded_courier_ends_on_exit_and_reuses_the_order_for_duplicate_frames() {
+        for policy in [Surveyor::courier(), Surveyor::courier2()] {
+            check_courier_exit(policy);
+        }
+    }
+
+    fn check_courier_exit(policy: Surveyor) {
+        let mut state = frame("delivery", 10);
+        state["size"] = json!([11, 11]);
+        state["mice"][0]["pocket"] = json!({"coins": 4});
+        let config = policy.normalize_strategy(&json!({})).unwrap();
+        let action = policy.turn(&state, &config);
+        assert!(action.should_submit);
+        assert_eq!(action.fallback, policy.turn(&state, &config).fallback);
+        let cmd: Value = serde_json::from_str(&action.fallback).unwrap();
+        assert_eq!(
+            cmd["mice"][0]["path"],
+            json!([[5, 8], [5, 7], [5, 6], [5, 5]])
+        );
+    }
+
+    #[test]
+    fn convoy_reuses_the_order_and_requires_valid_dimensions() {
+        let policy = Surveyor::convoy(Style::Balanced);
+        let mut state = frame("convoy", 1);
+        let config = policy.normalize_strategy(&json!({})).unwrap();
+        assert!(!policy.turn(&state, &config).should_submit);
+        state["size"] = json!([11, 11]);
+        state["mice"][0]["pocket"] = json!({"coins":5});
+        let action = policy.turn(&state, &config);
+        assert!(action.should_submit);
+        assert_eq!(action.fallback, policy.turn(&state, &config).fallback);
+        let cmd: Value = serde_json::from_str(&action.fallback).unwrap();
+        assert_eq!(
+            cmd["mice"][0]["path"],
+            json!([[5, 8], [5, 7], [5, 6], [5, 5]])
+        );
+        state["turnNo"] = json!(901);
+        assert!(!policy.turn(&state, &config).should_submit);
     }
 
     #[test]
@@ -268,6 +372,32 @@ mod tests {
                 .turn(&json!({"roundId":"new","turnNo":1}), &config)
                 .should_submit
         );
+    }
+
+    #[test]
+    fn genome_is_opt_in_for_customs21_and_applies_on_the_next_frame() {
+        let policy = Surveyor::customs21();
+        let config = json!({"genome": Genome::founders()[2]});
+        assert!(Surveyor::customs2().normalize_strategy(&config).is_err());
+        assert!(Surveyor::ring().normalize_strategy(&config).is_err());
+        assert!(policy.normalize_strategy(&json!({"genome": {}})).is_err());
+        let tuned = policy.normalize_strategy(&config).unwrap();
+        let base = policy.normalize_strategy(&json!({})).unwrap();
+        let mut state = frame("customs21", 1);
+        state["size"] = json!([823, 823]);
+        state["enemy"] =
+            json!([{"id":"other","position":[5,7],"facing":"down","hp":100,"seenBy":["m1"]}]);
+        let attack = policy.turn(&state, &base).fallback;
+        assert!(attack.contains("other"));
+        assert_eq!(policy.turn(&state, &tuned).fallback, attack);
+        state["turnNo"] = json!(2);
+        let recall = policy.turn(&state, &tuned).fallback;
+        assert_eq!(
+            serde_json::from_str::<Value>(&recall).unwrap()["recall"],
+            true
+        );
+        state["turnNo"] = json!(3);
+        assert_eq!(policy.turn(&state, &base).fallback, attack);
     }
 
     #[test]

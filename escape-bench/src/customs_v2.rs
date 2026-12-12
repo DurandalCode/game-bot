@@ -1,6 +1,7 @@
 //! Perimeter patrol with short-lived traffic observations and coordinated pursuit.
 use crate::{
     api::{Arena, MouseDto, P2},
+    customs_genome::Genome,
     engine::TeamCmd,
     model::Dir,
     pack::Patrol,
@@ -38,18 +39,49 @@ impl Variant {
 
 #[derive(Default)]
 pub struct CustomsV2 {
+    default_variant: Variant,
     patrol: Patrol,
     watch: Watch,
 }
 
 impl CustomsV2 {
     pub fn decide(&mut self, a: &Arena, size: Option<P2>) -> TeamCmd {
-        self.run(a, size, Variant::Customs2)
+        self.run(a, size, self.default_variant)
+    }
+
+    /// Use one immutable genome per match. A new round resets only observations.
+    pub fn with_genome(genes: Genome) -> Self {
+        Self {
+            default_variant: Variant::Customs21,
+            watch: Watch {
+                genes,
+                ..Default::default()
+            },
+            ..Default::default()
+        }
+    }
+
+    pub fn genome(&self) -> Genome {
+        self.watch.genes
     }
 
     pub fn run(&mut self, a: &Arena, size: Option<P2>, variant: Variant) -> TeamCmd {
         self.watch.observe(a, variant);
-        self.patrol.checkpoint(a, size, &mut self.watch)
+        self.patrol.checkpoint(a, size, &mut self.watch, true)
+    }
+
+    /// Recall belongs to the whole team. Remember only orders accepted by the coordinator.
+    pub(crate) fn detachment(
+        &mut self,
+        a: &Arena,
+        size: P2,
+        accept: impl Fn(&crate::api::MouseCmd) -> bool,
+    ) -> TeamCmd {
+        self.watch.observe(a, Variant::Customs21);
+        let mut cmd = self.patrol.checkpoint(a, Some(size), &mut self.watch, false);
+        cmd.mice.retain(accept);
+        self.patrol.remember_orders(a.turn_no, &cmd);
+        cmd
     }
 }
 
@@ -61,6 +93,7 @@ fn dist(a: P2, b: P2) -> i32 {
 pub(crate) struct Watch {
     round: Option<String>,
     pub(crate) variant: Variant,
+    pub(crate) genes: Genome,
     pub(crate) floor: crate::customs_v21::FloorMemory,
     // Each 8 x 8 sector stores (weight, last update). Quiet sectors expire.
     traffic: HashMap<P2, (u32, u32)>,
@@ -79,6 +112,7 @@ impl Watch {
         if self.round.as_ref() != Some(&a.round_id) {
             *self = Self {
                 round: Some(a.round_id.clone()),
+                genes: self.genes,
                 ..Default::default()
             };
         }
@@ -88,7 +122,7 @@ impl Watch {
         }
         let now = a.turn_no;
         self.attacked
-            .retain(|_, t| !a.mice.is_empty() && now.saturating_sub(*t) <= 4);
+            .retain(|_, t| !a.mice.is_empty() && now.saturating_sub(*t) <= self.genes.mark_turns);
         self.traffic
             .retain(|_, (weight, t)| now.saturating_sub(*t) < *weight);
         if variant == Variant::Pursuit {
@@ -152,7 +186,7 @@ impl Watch {
                 continue;
             }
             let recent = self.attacked.contains_key(&e.id);
-            if hp > 50 && !recent {
+            if hp > self.genes.chase_hp as i32 && !recent {
                 continue;
             }
             let [x, y] = e.position;
@@ -166,7 +200,7 @@ impl Watch {
                     continue;
                 }
                 let d = dist(e.position, m.position);
-                if d > 14 {
+                if d > self.genes.chase_range as i32 {
                     continue;
                 }
                 let cost = d + 4 * (m.dash_cooldown.saturating_sub(1) as i32);
@@ -190,24 +224,27 @@ impl Watch {
         }
         // Fill all primary assignments before allocating spare helpers.
         if self.variant.upgraded() {
-            for (_, i, j, facing) in pairs {
-                let m = &a.mice[j];
-                if m.dash_cooldown > 1 || orders.contains_key(&m.id) || !taken.remove(&i) {
-                    continue;
+            for _ in 1..self.genes.pursuers {
+                let mut available = taken.clone();
+                for &(_, i, j, facing) in &pairs {
+                    let m = &a.mice[j];
+                    if m.dash_cooldown > 1 || orders.contains_key(&m.id) || !available.remove(&i) {
+                        continue;
+                    }
+                    let e = &a.enemy[i];
+                    let position = if self.variant.lead() {
+                        crate::customs_v21::intercept(e, facing, &a.cells, self.genes.lead_steps)
+                    } else {
+                        e.position
+                    };
+                    orders.insert(
+                        m.id.clone(),
+                        Aim {
+                            position,
+                            facing: Some(facing),
+                        },
+                    );
                 }
-                let e = &a.enemy[i];
-                let position = if self.variant.lead() {
-                    crate::customs_v21::intercept(e, facing, &a.cells)
-                } else {
-                    e.position
-                };
-                orders.insert(
-                    m.id.clone(),
-                    Aim {
-                        position,
-                        facing: Some(facing),
-                    },
-                );
             }
         }
         orders
@@ -237,17 +274,18 @@ impl Watch {
 }
 
 impl Aim {
-    pub(crate) fn bonus(self, q: P2, prev: P2) -> u32 {
+    pub(crate) fn bonus(self, q: P2, prev: P2, genes: &Genome) -> u32 {
         let d = dist(q, self.position);
         let Some(facing) = self.facing else {
-            return (24 - d.max(5)).max(0) as u32 * 12;
+            return (24 - d.max(5)).max(0) as u32 * genes.traffic_weight;
         };
         // A regular move sets facing to the last step. Keep the target in
         // the next turn's forward half-plane and favor a rear approach.
         let step = (q[0] - prev[0], q[1] - prev[1]);
         let forward = (self.position[0] - q[0]) * step.0 + (self.position[1] - q[1]) * step.1;
         let align = if step == facing.delta() { 120 } else { 0 };
-        (18 - (d - 3).abs()).max(0) as u32 * 70 + if forward >= 0 { 240 + align } else { 0 }
+        (18 - (d - genes.stand_off as i32).abs()).max(0) as u32 * 70
+            + if forward >= 0 { 240 + align } else { 0 }
     }
 }
 
@@ -443,5 +481,78 @@ mod pursuit_tests {
         let orders = assign(&a, Variant::Customs21);
         assert_eq!(orders["412"].position, [415, 18]);
         assert_eq!(orders["410"].position, [408, 18]);
+    }
+}
+
+#[cfg(test)]
+mod genome_tests {
+    use super::*;
+
+    fn mouse(x: i32) -> MouseDto {
+        MouseDto {
+            id: x.to_string(),
+            position: [x, 18],
+            facing: "right".into(),
+            hp: 100,
+            speed: 5,
+            ..Default::default()
+        }
+    }
+
+    #[test]
+    fn pursuit_cap_and_lead_survive_round_reset() {
+        let mut a = Arena {
+            mice: (407..411).map(mouse).collect(),
+            enemy: vec![mouse(414)],
+            cells: (400..420).map(|x| [x, 18]).collect(),
+            ..Default::default()
+        };
+        a.enemy[0].hp = 70;
+        a.enemy[0].walked = Some(vec![[412, 18], [413, 18], [414, 18]]);
+        for cap in 1..=4 {
+            let genes = Genome {
+                pursuers: cap,
+                lead_steps: 4,
+                chase_hp: 70,
+                ..Genome::default()
+            };
+            let mut bot = CustomsV2::with_genome(genes);
+            for round in ["one", "two"] {
+                a.round_id = round.into();
+                bot.watch.observe(&a, Variant::Customs21);
+                let orders = bot.watch.assign(&a, &TeamCmd::default(), [411; 2], 393);
+                assert_eq!(orders.len(), cap as usize);
+                assert_eq!(orders["410"].position, [414, 18]);
+                assert_eq!(
+                    orders.values().filter(|o| o.position == [418, 18]).count(),
+                    cap as usize - 1
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn selective_dash_skips_chip_damage_but_keeps_visible_finish() {
+        let mut a = Arena {
+            mice: vec![mouse(410)],
+            enemy: vec![mouse(414)],
+            cells: (400..420).map(|x| [x, 18]).collect(),
+            ..Default::default()
+        };
+        a.enemy[0].facing = "left".into();
+        a.enemy[0].seen_by = Some(vec!["410".into()]);
+        let play = |a: &Arena, min_damage| {
+            CustomsV2::with_genome(Genome {
+                min_damage,
+                ..Genome::default()
+            })
+            .run(a, Some([823; 2]), Variant::Customs21)
+        };
+        assert_eq!(play(&a, 0).mice[0].target.as_deref(), Some("414"));
+        assert!(play(&a, 30).recall);
+        a.enemy[0].hp = 20;
+        assert_eq!(play(&a, 50).mice[0].target.as_deref(), Some("414"));
+        a.enemy[0].seen_by = None;
+        assert!(play(&a, 50).recall);
     }
 }

@@ -21,6 +21,9 @@ pub mod adapter;
 pub mod shadow;
 #[path = "../../escape-engine/src/valid.rs"]
 pub mod valid;
+pub mod courier;
+pub mod courier2;
+pub mod convoy;
 pub mod expedition;
 
 pub mod navigator;
@@ -37,5 +40,8 @@ pub mod hunt;
 pub mod pack;
 
 pub mod hybrid;
+pub mod customs_genome;
 pub mod customs_v2;
 mod customs_v21;
+pub mod rivals;
+pub mod lineup;

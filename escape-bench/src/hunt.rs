@@ -1,6 +1,7 @@
 //! Optional combat overlay. All decisions use only the current arena.
 use crate::{
     api::{Arena, MouseCmd, P2},
+    customs_genome::Genome,
     engine::TeamCmd,
     model::Dir,
     params::Params,
@@ -47,7 +48,7 @@ pub fn engage(a: &Arena, c: &mut TeamCmd, finish: bool) {
 }
 
 pub(crate) fn engage_on(a: &Arena, c: &mut TeamCmd, finish: bool, cells: &HashSet<P2>) {
-    engage_with(a, c, finish, cells, None, false)
+    engage_with(a, c, finish, cells, None, None)
 }
 
 pub(crate) fn engage_with(
@@ -56,12 +57,13 @@ pub(crate) fn engage_with(
     finish: bool,
     cells: &HashSet<P2>,
     remembered: Option<&HashSet<P2>>,
-    guard: bool,
+    genes: Option<&Genome>,
 ) {
     if a.enemy.is_empty() || c.recall {
         return;
     }
     let p = Params::default();
+    let risk_percent = genes.map_or(0, |g| g.risk_percent);
     let mut busy: HashSet<_> = a.mice.iter().chain(&a.enemy).map(|m| m.position).collect();
     let mut hp: Vec<_> = a.enemy.iter().map(|e| e.hp).collect();
     let mut armored: Vec<_> = a.enemy.iter().map(|e| e.equipment.armor > 0).collect();
@@ -84,6 +86,13 @@ pub(crate) fn engage_with(
         } else {
             normal
         };
+        let min_damage = genes.map_or(0, |g| {
+            if m.immunity_turns > 0 {
+                g.min_damage.max(g.immune_min_damage)
+            } else {
+                g.min_damage
+            }
+        });
         let best = a
             .enemy
             .iter()
@@ -107,7 +116,7 @@ pub(crate) fn engage_with(
                     p.dmg_side
                 };
                 let kill = dmg >= hp[i];
-                if finish && !kill {
+                if !kill && (finish || dmg < min_damage as i32) {
                     return None;
                 }
                 // Prefer a fully visible path. Only an estimated lethal attack
@@ -118,8 +127,10 @@ pub(crate) fn engage_with(
                     }
                     route(remembered?, m.position, end, e.position, limit)
                 })?;
-                let risk = if guard {
+                let risk = if risk_percent > 0 {
                     crate::customs_v21::landing_risk(a, i, end, dir, m.hp, kill, &p)
+                        * risk_percent as i32
+                        / 100
                 } else {
                     0
                 };

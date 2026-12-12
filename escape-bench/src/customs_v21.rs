@@ -23,9 +23,10 @@ impl FloorMemory {
         radius: i32,
         cells: &HashSet<P2>,
         blocked: &HashSet<P2>,
+        ttl: u32,
     ) -> HashSet<P2> {
         self.last_seen
-            .retain(|q, t| now.saturating_sub(*t) <= 8 && !blocked.contains(q));
+            .retain(|q, t| now.saturating_sub(*t) <= ttl && !blocked.contains(q));
         for &q in cells {
             let r = ((q[0] - center[0]) as f64).hypot((q[1] - center[1]) as f64);
             if (r.round() as i32).abs_diff(radius) <= 2 && !blocked.contains(&q) {
@@ -40,7 +41,7 @@ impl FloorMemory {
 
 // Only lead the backup. The primary keeps the last confirmed location.
 // Require two straight steps, no recent dash and a visible continuation.
-pub(crate) fn intercept(e: &MouseDto, facing: Dir, cells: &[P2]) -> P2 {
+pub(crate) fn intercept(e: &MouseDto, facing: Dir, cells: &[P2], steps: u32) -> P2 {
     let Some([.., a, b, c]) = e.walked.as_deref() else {
         return e.position;
     };
@@ -53,7 +54,7 @@ pub(crate) fn intercept(e: &MouseDto, facing: Dir, cells: &[P2]) -> P2 {
         return e.position;
     }
     let mut q = e.position;
-    for _ in 0..e.speed.min(2) {
+    for _ in 0..e.speed.min(steps) {
         let next = [q[0] + dx, q[1] + dy];
         if !cells.contains(&next) {
             break;
@@ -249,8 +250,15 @@ mod tests {
         let mut memory = FloorMemory::default();
         let center = [411; 2];
         let cells = HashSet::from([[411, 18], [411, 19], [411, 15], [411, 24]]);
-        memory.extend_ring(1, center, 393, &cells, &HashSet::new());
-        let next = memory.extend_ring(2, center, 393, &HashSet::new(), &HashSet::from([[411, 19]]));
+        memory.extend_ring(1, center, 393, &cells, &HashSet::new(), 8);
+        let next = memory.extend_ring(
+            2,
+            center,
+            393,
+            &HashSet::new(),
+            &HashSet::from([[411, 19]]),
+            8,
+        );
         assert_eq!(next, HashSet::from([[411, 18]]));
     }
 
@@ -258,16 +266,16 @@ mod tests {
     fn lead_needs_straight_recent_steps_and_stops_before_unknown_floor() {
         let mut e = mouse("e", [9, 4], "right");
         let cells = [[10, 4], [11, 4], [12, 4]];
-        assert_eq!(intercept(&e, Dir::Right, &cells), e.position);
+        assert_eq!(intercept(&e, Dir::Right, &cells, 2), e.position);
         e.walked = Some(vec![[7, 4], [8, 4], [9, 4]]);
-        assert_eq!(intercept(&e, Dir::Right, &cells), [11, 4]);
-        assert_eq!(intercept(&e, Dir::Right, &cells[..1]), [10, 4]);
-        assert_eq!(intercept(&e, Dir::Right, &cells[1..]), [9, 4]);
+        assert_eq!(intercept(&e, Dir::Right, &cells, 2), [11, 4]);
+        assert_eq!(intercept(&e, Dir::Right, &cells[..1], 2), [10, 4]);
+        assert_eq!(intercept(&e, Dir::Right, &cells[1..], 2), [9, 4]);
         e.dash_cooldown = 3;
-        assert_eq!(intercept(&e, Dir::Right, &cells), [9, 4]);
+        assert_eq!(intercept(&e, Dir::Right, &cells, 2), [9, 4]);
         e.dash_cooldown = 0;
         e.walked = Some(vec![[8, 3], [8, 4], [9, 4]]);
-        assert_eq!(intercept(&e, Dir::Right, &cells), [9, 4]);
+        assert_eq!(intercept(&e, Dir::Right, &cells, 2), [9, 4]);
     }
 
     #[test]
@@ -286,7 +294,15 @@ mod tests {
         let cells = (0..=3).flat_map(|x| (0..=2).map(move |y| [x, y])).collect();
         let choose = |a: &Arena, guard| {
             let mut c = TeamCmd::default();
-            engage_with(a, &mut c, false, &cells, None, guard);
+            let genes = crate::customs_genome::Genome::default();
+            engage_with(
+                a,
+                &mut c,
+                false,
+                &cells,
+                None,
+                if guard { Some(&genes) } else { None },
+            );
             c.mice[0].target.clone().unwrap()
         };
         assert_eq!(choose(&a, false), "risky");

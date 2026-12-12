@@ -147,6 +147,9 @@ impl Memory {
             self.max = (self.max.0.max(m.position[0]), self.max.1.max(m.position[1]));
         }
         self.last_mice = a.mice.iter().map(|m| m.id.clone()).collect();
+        if fresh {
+            self.infer_room(a);
+        }
         for e in &a.trap_events {
             let kind = match e.kind.as_str() {
                 "hatch" => TrapKind::Hatch,
@@ -157,6 +160,50 @@ impl Memory {
             self.note_trap((e.position[0], e.position[1]), kind, a.turn_no.saturating_sub(1));
         }
         true
+    }
+
+    /// A fresh squad stands on scattered cells of its zone, so the cells it
+    /// stands on leave holes. CONFIRMED geometry (test server): the zone is a
+    /// closed 3×3 room plus a door corridor, and squads also stand on the
+    /// corridor and one cell past it. The room is the fully visible 3×3 block
+    /// of passages holding most of the squad; the corridor is the run of
+    /// passages leaving the room between two walls. Without this the shadow
+    /// cut a column leaving through a hole ("spawn", then "collision"): 18548
+    /// turn 78. The squad's own cells stay zone cells as before.
+    fn infer_room(&mut self, a: &Arena) {
+        let passage = |q: Pos| a.cells.iter().any(|c| c[0] == q.0 && c[1] == q.1);
+        let wall = |q: Pos| a.walls.iter().any(|c| c[0] == q.0 && c[1] == q.1);
+        let squad: Vec<Pos> = a.mice.iter().map(|m| (m.position[0], m.position[1])).collect();
+        let Some(&(sx, sy)) = squad.first() else { return };
+        let mut best: Option<(usize, Pos)> = None;
+        for y in sy - 4..=sy + 2 {
+            for x in sx - 4..=sx + 2 {
+                let cells = (0..9).map(|k| (x + k % 3, y + k / 3));
+                if !cells.clone().all(passage) {
+                    continue;
+                }
+                let held = squad.iter().filter(|q| (x..x + 3).contains(&q.0) && (y..y + 3).contains(&q.1)).count();
+                if held >= 2 && best.map_or(true, |(n, _)| held > n) {
+                    best = Some((held, (x, y)));
+                }
+            }
+        }
+        let Some((_, (x0, y0))) = best else { return };
+        for k in 0..9 {
+            self.spawn_cells.insert((x0 + k % 3, y0 + k / 3));
+        }
+        // the door: from the middle of each side, outward between two walls
+        for (start, d) in [((x0 + 1, y0 - 1), (0, -1)), ((x0 + 1, y0 + 3), (0, 1)), ((x0 - 1, y0 + 1), (-1, 0)), ((x0 + 3, y0 + 1), (1, 0))] {
+            let mut q: Pos = start;
+            for _ in 0..3 {
+                let sides = if d.0 == 0 { [(q.0 - 1, q.1), (q.0 + 1, q.1)] } else { [(q.0, q.1 - 1), (q.0, q.1 + 1)] };
+                if !passage(q) || !sides.iter().all(|&s| wall(s)) {
+                    break;
+                }
+                self.spawn_cells.insert(q);
+                q = (q.0 + d.0, q.1 + d.1);
+            }
+        }
     }
 
     fn note_trap(&mut self, q: Pos, kind: TrapKind, fired: u32) {

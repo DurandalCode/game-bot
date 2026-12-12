@@ -1,0 +1,1140 @@
+{
+ "meta": {
+  "raw": "/Users/danilaorehov/DatsEscape/.game-bot/surveyor-test/matches/datsescape-surveyor-test.raw.jsonl",
+  "journal": "/Users/danilaorehov/DatsEscape/.game-bot/surveyor-test/matches/datsescape-surveyor-test.jsonl",
+  "policy_events": [
+   {
+    "ts": 1797006249.6787899,
+    "policy": "surveyor",
+    "source": "launcher"
+   },
+   {
+    "ts": 1797007011.625908,
+    "policy": "coin-fix",
+    "source": "launcher"
+   },
+   {
+    "ts": 1797025294.350639,
+    "policy": "pack",
+    "source": "launcher"
+   },
+   {
+    "ts": 1797025387.326999,
+    "policy": "pack",
+    "source": "launcher"
+   },
+   {
+    "ts": 1797026152.2003021,
+    "policy": "pack",
+    "source": "launcher"
+   },
+   {
+    "ts": 1797028422.333343,
+    "policy": "ring",
+    "source": "launcher"
+   },
+   {
+    "ts": 1797029963.009164,
+    "policy": "customs2",
+    "source": "launcher"
+   },
+   {
+    "ts": 1797055673.508607,
+    "policy": "customs2",
+    "source": "launcher"
+   },
+   {
+    "ts": 1797056623.9215739,
+    "policy": "customs21",
+    "source": "launcher"
+   }
+  ],
+  "bands": "rim: r>=0.935*half, mid: r>=0.85*half, inner: below; r=euclid from ((w-1)/2,(h-1)/2), half=w/2",
+  "focus": "roundId prefix >= 18525"
+ },
+ "rounds": {
+  "18511-3736ab": {
+   "site_round": 2,
+   "records": {
+    "GET": 811,
+    "POST": 633,
+    "POST_status_200": 610,
+    "POST_status_None": 23,
+    "GET_status_None": 5
+   },
+   "get_frames_with_mice": 781,
+   "get_frames_without_mice": 30,
+   "first_turn": 66,
+   "last_turn": 898,
+   "distinct_turns_with_mice": 781,
+   "first_ts": 1797006250.016033,
+   "last_ts": 1797007498.088625,
+   "policies_by_frames": {
+    "surveyor": 491,
+    "coin-fix": 320
+   },
+   "map_size": [
+    911,
+    911
+   ],
+   "map_size_source": "inferred_from_max_coord",
+   "complete": false,
+   "focus": false,
+   "expeditions_detected": 7,
+   "min_radius_reached": 368.71,
+   "min_radius_turn": 154,
+   "union_walkable": 9789,
+   "union_walls": 2685,
+   "walk_wall_conflicts": 0
+  },
+  "18512-a857d0": {
+   "site_round": 3,
+   "records": {
+    "GET": 891,
+    "POST": 837,
+    "POST_status_200": 808,
+    "POST_status_None": 29
+   },
+   "get_frames_with_mice": 837,
+   "get_frames_without_mice": 54,
+   "first_turn": 1,
+   "last_turn": 898,
+   "distinct_turns_with_mice": 837,
+   "first_ts": 1797007502.673383,
+   "last_ts": 1797008848.843145,
+   "policies_by_frames": {
+    "coin-fix": 891
+   },
+   "map_size": [
+    911,
+    911
+   ],
+   "map_size_source": "inferred_from_max_coord",
+   "complete": true,
+   "focus": false,
+   "expeditions_detected": 12,
+   "min_radius_reached": 377.58,
+   "min_radius_turn": 66,
+   "union_walkable": 10155,
+   "union_walls": 3078,
+   "walk_wall_conflicts": 0
+  },
+  "18513-cb8b3a": {
+   "site_round": 4,
+   "records": {
+    "GET": 894,
+    "POST": 801,
+    "POST_status_200": 778,
+    "POST_status_None": 23,
+    "GET_status_None": 1
+   },
+   "get_frames_with_mice": 801,
+   "get_frames_without_mice": 93,
+   "first_turn": 1,
+   "last_turn": 898,
+   "distinct_turns_with_mice": 801,
+   "first_ts": 1797008850.348796,
+   "last_ts": 1797010198.209343,
+   "policies_by_frames": {
+    "coin-fix": 894
+   },
+   "map_size": [
+    911,
+    911
+   ],
+   "map_size_source": "inferred_from_max_coord",
+   "complete": true,
+   "focus": false,
+   "expeditions_detected": 19,
+   "min_radius_reached": 369.48,
+   "min_radius_turn": 248,
+   "union_walkable": 12450,
+   "union_walls": 2905,
+   "walk_wall_conflicts": 0
+  },
+  "18514-3dbb93": {
+   "site_round": 5,
+   "records": {
+    "GET": 52,
+    "POST": 52,
+    "POST_status_200": 49,
+    "POST_status_None": 3,
+    "GET_status_502": 1,
+    "GET_status_404": 5,
+    "GET_status_None": 1
+   },
+   "get_frames_with_mice": 52,
+   "get_frames_without_mice": 0,
+   "first_turn": 1,
+   "last_turn": 53,
+   "distinct_turns_with_mice": 52,
+   "first_ts": 1797010202.23011,
+   "last_ts": 1797010281.23611,
+   "policies_by_frames": {
+    "coin-fix": 52
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "inferred_from_max_coord",
+   "complete": false,
+   "focus": false,
+   "expeditions_detected": 1,
+   "min_radius_reached": 352.55,
+   "min_radius_turn": 38,
+   "union_walkable": 1815,
+   "union_walls": 582,
+   "walk_wall_conflicts": 0
+  },
+  "18514-4d0d4b": {
+   "site_round": 5,
+   "records": {
+    "GET": 301,
+    "POST": 281,
+    "POST_status_200": 273,
+    "GET_status_502": 9,
+    "GET_status_None": 224,
+    "POST_status_None": 8
+   },
+   "get_frames_with_mice": 281,
+   "get_frames_without_mice": 20,
+   "first_turn": 0,
+   "last_turn": 837,
+   "distinct_turns_with_mice": 281,
+   "first_ts": 1797010293.033174,
+   "last_ts": 1797011548.205277,
+   "policies_by_frames": {
+    "coin-fix": 301
+   },
+   "map_size": [
+    911,
+    911
+   ],
+   "map_size_source": "server",
+   "complete": false,
+   "focus": false,
+   "expeditions_detected": 5,
+   "min_radius_reached": 396.87,
+   "min_radius_turn": 599,
+   "union_walkable": 5775,
+   "union_walls": 1480,
+   "walk_wall_conflicts": 0
+  },
+  "18515-c97240": {
+   "site_round": 6,
+   "records": {
+    "GET": 895,
+    "POST": 835,
+    "POST_status_200": 808,
+    "POST_status_None": 27,
+    "GET_status_None": 1
+   },
+   "get_frames_with_mice": 835,
+   "get_frames_without_mice": 60,
+   "first_turn": 1,
+   "last_turn": 898,
+   "distinct_turns_with_mice": 835,
+   "first_ts": 1797011552.950007,
+   "last_ts": 1797012898.268027,
+   "policies_by_frames": {
+    "coin-fix": 895
+   },
+   "map_size": [
+    911,
+    911
+   ],
+   "map_size_source": "server",
+   "complete": true,
+   "focus": false,
+   "expeditions_detected": 13,
+   "min_radius_reached": 357.44,
+   "min_radius_turn": 103,
+   "union_walkable": 10503,
+   "union_walls": 3702,
+   "walk_wall_conflicts": 0
+  },
+  "18516-6b9e20": {
+   "site_round": 7,
+   "records": {
+    "GET": 891,
+    "POST": 831,
+    "POST_status_None": 41,
+    "POST_status_200": 790,
+    "GET_status_None": 2
+   },
+   "get_frames_with_mice": 831,
+   "get_frames_without_mice": 60,
+   "first_turn": 1,
+   "last_turn": 898,
+   "distinct_turns_with_mice": 831,
+   "first_ts": 1797012902.85269,
+   "last_ts": 1797014247.895727,
+   "policies_by_frames": {
+    "coin-fix": 891
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": true,
+   "focus": false,
+   "expeditions_detected": 13,
+   "min_radius_reached": 351.5,
+   "min_radius_turn": 576,
+   "union_walkable": 12184,
+   "union_walls": 3614,
+   "walk_wall_conflicts": 0
+  },
+  "18517-ed7bbc": {
+   "site_round": 8,
+   "records": {
+    "GET": 890,
+    "POST": 830,
+    "POST_status_200": 784,
+    "POST_status_None": 46
+   },
+   "get_frames_with_mice": 830,
+   "get_frames_without_mice": 60,
+   "first_turn": 1,
+   "last_turn": 899,
+   "distinct_turns_with_mice": 830,
+   "first_ts": 1797014249.479467,
+   "last_ts": 1797015599.216443,
+   "policies_by_frames": {
+    "coin-fix": 890
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": true,
+   "focus": false,
+   "expeditions_detected": 13,
+   "min_radius_reached": 355.88,
+   "min_radius_turn": 30,
+   "union_walkable": 11574,
+   "union_walls": 3261,
+   "walk_wall_conflicts": 0
+  },
+  "18518-b23bb3": {
+   "site_round": 9,
+   "records": {
+    "GET": 896,
+    "POST": 841,
+    "POST_status_200": 812,
+    "POST_status_None": 29,
+    "GET_status_None": 1
+   },
+   "get_frames_with_mice": 841,
+   "get_frames_without_mice": 55,
+   "first_turn": 1,
+   "last_turn": 898,
+   "distinct_turns_with_mice": 841,
+   "first_ts": 1797015600.726353,
+   "last_ts": 1797016947.9615,
+   "policies_by_frames": {
+    "coin-fix": 896
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": true,
+   "focus": false,
+   "expeditions_detected": 12,
+   "min_radius_reached": 350.96,
+   "min_radius_turn": 588,
+   "union_walkable": 10637,
+   "union_walls": 3374,
+   "walk_wall_conflicts": 0
+  },
+  "18519-9cf716": {
+   "site_round": 10,
+   "records": {
+    "GET": 895,
+    "POST": 850,
+    "POST_status_None": 24,
+    "POST_status_200": 826,
+    "GET_status_None": 1
+   },
+   "get_frames_with_mice": 850,
+   "get_frames_without_mice": 45,
+   "first_turn": 1,
+   "last_turn": 899,
+   "distinct_turns_with_mice": 850,
+   "first_ts": 1797016952.523514,
+   "last_ts": 1797018299.039418,
+   "policies_by_frames": {
+    "coin-fix": 895
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": true,
+   "focus": false,
+   "expeditions_detected": 11,
+   "min_radius_reached": 309.85,
+   "min_radius_turn": 243,
+   "union_walkable": 9631,
+   "union_walls": 2898,
+   "walk_wall_conflicts": 0
+  },
+  "18520-f50846": {
+   "site_round": 11,
+   "records": {
+    "GET": 177,
+    "POST": 172,
+    "POST_status_200": 166,
+    "POST_status_None": 5,
+    "POST_status_502": 1,
+    "GET_status_404": 6,
+    "GET_status_None": 1
+   },
+   "get_frames_with_mice": 172,
+   "get_frames_without_mice": 5,
+   "first_turn": 1,
+   "last_turn": 177,
+   "distinct_turns_with_mice": 172,
+   "first_ts": 1797018300.557667,
+   "last_ts": 1797018566.641498,
+   "policies_by_frames": {
+    "coin-fix": 177
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": false,
+   "focus": false,
+   "expeditions_detected": 2,
+   "min_radius_reached": 369.55,
+   "min_radius_turn": 32,
+   "union_walkable": 2679,
+   "union_walls": 756,
+   "walk_wall_conflicts": 0
+  },
+  "18520-fa89b5": {
+   "site_round": 11,
+   "records": {
+    "GET": 706,
+    "POST": 651,
+    "POST_status_200": 632,
+    "POST_status_None": 19,
+    "GET_status_None": 1
+   },
+   "get_frames_with_mice": 651,
+   "get_frames_without_mice": 55,
+   "first_turn": 1,
+   "last_turn": 714,
+   "distinct_turns_with_mice": 651,
+   "first_ts": 1797018577.832311,
+   "last_ts": 1797019646.456401,
+   "policies_by_frames": {
+    "coin-fix": 706
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": false,
+   "focus": false,
+   "expeditions_detected": 12,
+   "min_radius_reached": 355.55,
+   "min_radius_turn": 580,
+   "union_walkable": 10185,
+   "union_walls": 3019,
+   "walk_wall_conflicts": 0
+  },
+  "18521-02c86e": {
+   "site_round": 12,
+   "records": {
+    "GET": 898,
+    "POST": 829,
+    "POST_status_200": 804,
+    "POST_status_None": 25
+   },
+   "get_frames_with_mice": 829,
+   "get_frames_without_mice": 69,
+   "first_turn": 1,
+   "last_turn": 899,
+   "distinct_turns_with_mice": 829,
+   "first_ts": 1797019649.535339,
+   "last_ts": 1797020998.976689,
+   "policies_by_frames": {
+    "coin-fix": 898
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": true,
+   "focus": false,
+   "expeditions_detected": 15,
+   "min_radius_reached": 351.03,
+   "min_radius_turn": 828,
+   "union_walkable": 13294,
+   "union_walls": 4041,
+   "walk_wall_conflicts": 0
+  },
+  "18522-7a4240": {
+   "site_round": 13,
+   "records": {
+    "GET": 899,
+    "POST": 834,
+    "POST_status_200": 826,
+    "POST_status_None": 8
+   },
+   "get_frames_with_mice": 834,
+   "get_frames_without_mice": 65,
+   "first_turn": 1,
+   "last_turn": 899,
+   "distinct_turns_with_mice": 834,
+   "first_ts": 1797021000.501777,
+   "last_ts": 1797022349.432703,
+   "policies_by_frames": {
+    "coin-fix": 899
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": true,
+   "focus": false,
+   "expeditions_detected": 15,
+   "min_radius_reached": 302.31,
+   "min_radius_turn": 698,
+   "union_walkable": 8815,
+   "union_walls": 2896,
+   "walk_wall_conflicts": 0
+  },
+  "18523-410818": {
+   "site_round": 14,
+   "records": {
+    "GET": 899,
+    "POST": 829,
+    "POST_status_200": 808,
+    "POST_status_None": 21
+   },
+   "get_frames_with_mice": 829,
+   "get_frames_without_mice": 70,
+   "first_turn": 1,
+   "last_turn": 899,
+   "distinct_turns_with_mice": 829,
+   "first_ts": 1797022350.95271,
+   "last_ts": 1797023698.904223,
+   "policies_by_frames": {
+    "coin-fix": 899
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": true,
+   "focus": false,
+   "expeditions_detected": 15,
+   "min_radius_reached": 345.44,
+   "min_radius_turn": 474,
+   "union_walkable": 13060,
+   "union_walls": 3927,
+   "walk_wall_conflicts": 0
+  },
+  "18524-5ae1a4": {
+   "site_round": 15,
+   "records": {
+    "GET": 633,
+    "POST": 587,
+    "POST_status_200": 576,
+    "POST_status_None": 11,
+    "GET_status_None": 5
+   },
+   "get_frames_with_mice": 588,
+   "get_frames_without_mice": 45,
+   "first_turn": 1,
+   "last_turn": 634,
+   "distinct_turns_with_mice": 588,
+   "first_ts": 1797023700.421913,
+   "last_ts": 1797024651.894024,
+   "policies_by_frames": {
+    "coin-fix": 633
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": false,
+   "focus": false,
+   "expeditions_detected": 10,
+   "min_radius_reached": 342.53,
+   "min_radius_turn": 458,
+   "union_walkable": 8863,
+   "union_walls": 2399,
+   "walk_wall_conflicts": 0
+  },
+  "18525-68941e": {
+   "site_round": 16,
+   "records": {
+    "GET": 673,
+    "POST": 618,
+    "POST_status_200": 599,
+    "POST_status_None": 19
+   },
+   "get_frames_with_mice": 618,
+   "get_frames_without_mice": 55,
+   "first_turn": 225,
+   "last_turn": 899,
+   "distinct_turns_with_mice": 618,
+   "first_ts": 1797025387.688538,
+   "last_ts": 1797026399.2352,
+   "policies_by_frames": {
+    "pack": 673
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": false,
+   "focus": true,
+   "expeditions_detected": 12,
+   "min_radius_reached": 376.07,
+   "min_radius_turn": 777,
+   "union_walkable": 8114,
+   "union_walls": 1712,
+   "walk_wall_conflicts": 0
+  },
+  "18526-9fab89": {
+   "site_round": 17,
+   "records": {
+    "GET": 898,
+    "POST": 843,
+    "POST_status_200": 842,
+    "POST_status_None": 1
+   },
+   "get_frames_with_mice": 843,
+   "get_frames_without_mice": 55,
+   "first_turn": 1,
+   "last_turn": 898,
+   "distinct_turns_with_mice": 843,
+   "first_ts": 1797026400.723112,
+   "last_ts": 1797027748.147163,
+   "policies_by_frames": {
+    "pack": 898
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": true,
+   "focus": true,
+   "expeditions_detected": 12,
+   "min_radius_reached": 361.32,
+   "min_radius_turn": 649,
+   "union_walkable": 9475,
+   "union_walls": 2703,
+   "walk_wall_conflicts": 0
+  },
+  "18527-d7235c": {
+   "site_round": 18,
+   "records": {
+    "GET": 899,
+    "POST": 819,
+    "POST_status_200": 807,
+    "POST_status_None": 12
+   },
+   "get_frames_with_mice": 819,
+   "get_frames_without_mice": 80,
+   "first_turn": 1,
+   "last_turn": 899,
+   "distinct_turns_with_mice": 819,
+   "first_ts": 1797027749.662724,
+   "last_ts": 1797029099.042429,
+   "policies_by_frames": {
+    "pack": 447,
+    "ring": 452
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": true,
+   "focus": true,
+   "expeditions_detected": 17,
+   "min_radius_reached": 374.8,
+   "min_radius_turn": 109,
+   "union_walkable": 12999,
+   "union_walls": 4100,
+   "walk_wall_conflicts": 0
+  },
+  "18528-fa04ec": {
+   "site_round": 19,
+   "records": {
+    "GET": 899,
+    "POST": 833,
+    "POST_status_200": 830,
+    "POST_status_None": 3
+   },
+   "get_frames_with_mice": 834,
+   "get_frames_without_mice": 65,
+   "first_turn": 1,
+   "last_turn": 899,
+   "distinct_turns_with_mice": 834,
+   "first_ts": 1797029100.61355,
+   "last_ts": 1797030449.312884,
+   "policies_by_frames": {
+    "ring": 574,
+    "customs2": 325
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": true,
+   "focus": true,
+   "expeditions_detected": 14,
+   "min_radius_reached": 387.33,
+   "min_radius_turn": 848,
+   "union_walkable": 13147,
+   "union_walls": 4068,
+   "walk_wall_conflicts": 0
+  },
+  "18529-a773f4": {
+   "site_round": 20,
+   "records": {
+    "GET": 899,
+    "POST": 803,
+    "POST_status_200": 800,
+    "POST_status_None": 3,
+    "GET_status_None": 1
+   },
+   "get_frames_with_mice": 803,
+   "get_frames_without_mice": 96,
+   "first_turn": 1,
+   "last_turn": 899,
+   "distinct_turns_with_mice": 803,
+   "first_ts": 1797030450.838268,
+   "last_ts": 1797031799.172935,
+   "policies_by_frames": {
+    "customs2": 899
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": true,
+   "focus": true,
+   "expeditions_detected": 20,
+   "min_radius_reached": 383.7,
+   "min_radius_turn": 526,
+   "union_walkable": 11516,
+   "union_walls": 3129,
+   "walk_wall_conflicts": 0
+  },
+  "18530-9d16a8": {
+   "site_round": 21,
+   "records": {
+    "GET": 898,
+    "POST": 803,
+    "POST_status_None": 4,
+    "POST_status_200": 799
+   },
+   "get_frames_with_mice": 803,
+   "get_frames_without_mice": 95,
+   "first_turn": 1,
+   "last_turn": 898,
+   "distinct_turns_with_mice": 803,
+   "first_ts": 1797031803.166508,
+   "last_ts": 1797033148.144695,
+   "policies_by_frames": {
+    "customs2": 898
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": true,
+   "focus": true,
+   "expeditions_detected": 20,
+   "min_radius_reached": 383.48,
+   "min_radius_turn": 19,
+   "union_walkable": 11967,
+   "union_walls": 2936,
+   "walk_wall_conflicts": 0
+  },
+  "18531-a8b623": {
+   "site_round": 22,
+   "records": {
+    "GET": 528,
+    "POST": 478,
+    "POST_status_200": 477,
+    "POST_status_None": 1,
+    "GET_status_None": 7
+   },
+   "get_frames_with_mice": 478,
+   "get_frames_without_mice": 50,
+   "first_turn": 1,
+   "last_turn": 528,
+   "distinct_turns_with_mice": 478,
+   "first_ts": 1797033149.675575,
+   "last_ts": 1797033942.433746,
+   "policies_by_frames": {
+    "customs2": 528
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": false,
+   "focus": true,
+   "expeditions_detected": 11,
+   "min_radius_reached": 384.95,
+   "min_radius_turn": 483,
+   "union_walkable": 8880,
+   "union_walls": 1994,
+   "walk_wall_conflicts": 0
+  },
+  "18533-2aa0f1": {
+   "site_round": 24,
+   "records": {
+    "GET": 19,
+    "POST": 19,
+    "POST_status_None": 2,
+    "POST_status_200": 17,
+    "GET_status_None": 7
+   },
+   "get_frames_with_mice": 19,
+   "get_frames_without_mice": 0,
+   "first_turn": 771,
+   "last_turn": 789,
+   "distinct_turns_with_mice": 19,
+   "first_ts": 1797037005.153231,
+   "last_ts": 1797037033.769816,
+   "policies_by_frames": {
+    "customs2": 19
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": false,
+   "focus": true,
+   "expeditions_detected": 1,
+   "min_radius_reached": 389.2,
+   "min_radius_turn": 780,
+   "union_walkable": 787,
+   "union_walls": 112,
+   "walk_wall_conflicts": 0
+  },
+  "18536-35ca1a": {
+   "site_round": 27,
+   "records": {
+    "GET": 19,
+    "POST": 19,
+    "POST_status_None": 1,
+    "POST_status_200": 18,
+    "GET_status_None": 7
+   },
+   "get_frames_with_mice": 19,
+   "get_frames_without_mice": 0,
+   "first_turn": 123,
+   "last_turn": 141,
+   "distinct_turns_with_mice": 19,
+   "first_ts": 1797040085.164087,
+   "last_ts": 1797040112.773566,
+   "policies_by_frames": {
+    "customs2": 19
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": false,
+   "focus": true,
+   "expeditions_detected": 1,
+   "min_radius_reached": 390.0,
+   "min_radius_turn": 134,
+   "union_walkable": 944,
+   "union_walls": 128,
+   "walk_wall_conflicts": 0
+  },
+  "18538-1751b2": {
+   "site_round": 29,
+   "records": {
+    "GET": 46,
+    "POST": 44,
+    "POST_status_200": 43,
+    "GET_status_None": 2,
+    "POST_status_None": 1
+   },
+   "get_frames_with_mice": 44,
+   "get_frames_without_mice": 2,
+   "first_turn": 267,
+   "last_turn": 571,
+   "distinct_turns_with_mice": 44,
+   "first_ts": 1797043001.176733,
+   "last_ts": 1797043457.6768,
+   "policies_by_frames": {
+    "customs2": 46
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": false,
+   "focus": true,
+   "expeditions_detected": 2,
+   "min_radius_reached": 391.03,
+   "min_radius_turn": 553,
+   "union_walkable": 1348,
+   "union_walls": 273,
+   "walk_wall_conflicts": 0
+  },
+  "18539-2d3c7e": {
+   "site_round": 30,
+   "records": {
+    "GET": 31,
+    "POST": 26,
+    "POST_status_200": 26,
+    "GET_status_None": 9
+   },
+   "get_frames_with_mice": 26,
+   "get_frames_without_mice": 5,
+   "first_turn": 360,
+   "last_turn": 603,
+   "distinct_turns_with_mice": 26,
+   "first_ts": 1797044489.72254,
+   "last_ts": 1797044855.027128,
+   "policies_by_frames": {
+    "customs2": 31
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": false,
+   "focus": true,
+   "expeditions_detected": 2,
+   "min_radius_reached": 391.7,
+   "min_radius_turn": 601,
+   "union_walkable": 980,
+   "union_walls": 244,
+   "walk_wall_conflicts": 0
+  },
+  "18541-ad903c": {
+   "site_round": 32,
+   "records": {
+    "GET": 19,
+    "POST": 19,
+    "POST_status_None": 1,
+    "POST_status_200": 18
+   },
+   "get_frames_with_mice": 19,
+   "get_frames_without_mice": 0,
+   "first_turn": 806,
+   "last_turn": 824,
+   "distinct_turns_with_mice": 19,
+   "first_ts": 1797047860.152261,
+   "last_ts": 1797047886.546181,
+   "policies_by_frames": {
+    "customs2": 19
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": false,
+   "focus": true,
+   "expeditions_detected": 1,
+   "min_radius_reached": 391.08,
+   "min_radius_turn": 821,
+   "union_walkable": 1033,
+   "union_walls": 179,
+   "walk_wall_conflicts": 0
+  },
+  "18542-eb0a10": {
+   "site_round": 33,
+   "records": {
+    "GET": 31,
+    "POST": 31,
+    "POST_status_200": 30,
+    "POST_status_None": 1,
+    "GET_status_None": 6
+   },
+   "get_frames_with_mice": 31,
+   "get_frames_without_mice": 0,
+   "first_turn": 314,
+   "last_turn": 344,
+   "distinct_turns_with_mice": 31,
+   "first_ts": 1797048471.014087,
+   "last_ts": 1797048517.074873,
+   "policies_by_frames": {
+    "customs2": 31
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": false,
+   "focus": true,
+   "expeditions_detected": 1,
+   "min_radius_reached": 390.57,
+   "min_radius_turn": 344,
+   "union_walkable": 1322,
+   "union_walls": 244,
+   "walk_wall_conflicts": 0
+  },
+  "18544-2a75c8": {
+   "site_round": 35,
+   "records": {
+    "GET": 16,
+    "POST": 16,
+    "POST_status_200": 14,
+    "POST_status_None": 2
+   },
+   "get_frames_with_mice": 16,
+   "get_frames_without_mice": 0,
+   "first_turn": 660,
+   "last_turn": 675,
+   "distinct_turns_with_mice": 16,
+   "first_ts": 1797051688.746296,
+   "last_ts": 1797051713.223012,
+   "policies_by_frames": {
+    "customs2": 16
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": false,
+   "focus": true,
+   "expeditions_detected": 1,
+   "min_radius_reached": 391.78,
+   "min_radius_turn": 673,
+   "union_walkable": 543,
+   "union_walls": 102,
+   "walk_wall_conflicts": 0
+  },
+  "18545-dea1d8": {
+   "site_round": 36,
+   "records": {
+    "GET": 32,
+    "POST": 27,
+    "POST_status_None": 3,
+    "POST_status_200": 24,
+    "GET_status_None": 6
+   },
+   "get_frames_with_mice": 27,
+   "get_frames_without_mice": 5,
+   "first_turn": 55,
+   "last_turn": 713,
+   "distinct_turns_with_mice": 27,
+   "first_ts": 1797052132.719843,
+   "last_ts": 1797053120.165352,
+   "policies_by_frames": {
+    "customs2": 32
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": false,
+   "focus": true,
+   "expeditions_detected": 3,
+   "min_radius_reached": 390.57,
+   "min_radius_turn": 74,
+   "union_walkable": 1665,
+   "union_walls": 171,
+   "walk_wall_conflicts": 0
+  },
+  "18547-8cac0d": {
+   "site_round": 38,
+   "records": {
+    "GET": 444,
+    "POST": 404,
+    "POST_status_None": 2,
+    "POST_status_200": 402
+   },
+   "get_frames_with_mice": 404,
+   "get_frames_without_mice": 40,
+   "first_turn": 453,
+   "last_turn": 899,
+   "distinct_turns_with_mice": 404,
+   "first_ts": 1797055430.021704,
+   "last_ts": 1797056098.906822,
+   "policies_by_frames": {
+    "customs2": 444
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": false,
+   "focus": true,
+   "expeditions_detected": 9,
+   "min_radius_reached": 385.38,
+   "min_radius_turn": 472,
+   "union_walkable": 8914,
+   "union_walls": 2007,
+   "walk_wall_conflicts": 0
+  },
+  "18548-2b9508": {
+   "site_round": 39,
+   "records": {
+    "GET": 841,
+    "POST": 744,
+    "POST_status_200": 728,
+    "POST_status_None": 16
+   },
+   "get_frames_with_mice": 746,
+   "get_frames_without_mice": 95,
+   "first_turn": 1,
+   "last_turn": 841,
+   "distinct_turns_with_mice": 746,
+   "first_ts": 1797056100.374028,
+   "last_ts": 1797057362.499921,
+   "policies_by_frames": {
+    "customs2": 348,
+    "customs21": 493
+   },
+   "map_size": [
+    823,
+    823
+   ],
+   "map_size_source": "server",
+   "complete": false,
+   "focus": true,
+   "expeditions_detected": 20,
+   "min_radius_reached": 386.87,
+   "min_radius_turn": 683,
+   "union_walkable": 11765,
+   "union_walls": 3254,
+   "walk_wall_conflicts": 0
+  }
+ }
+}

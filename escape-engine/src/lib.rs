@@ -20,3 +20,9 @@ mod live_tests;
 
 #[cfg(test)]
 mod regression_tests;
+
+#[cfg(test)]
+mod server_v2_tests;
+
+#[cfg(test)]
+mod balance_tests;

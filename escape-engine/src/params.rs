@@ -53,7 +53,7 @@ pub struct Params {
     // spawn
     pub spawn_grace: u32,
     pub spawn_dmg_pct: i32,
-    /// The rules promise 5 turns of immunity after leaving the start zone.
+    /// Immunity duration after leaving the start zone, by balance revision.
     /// See `immunity_exit_turn_counts` for how the server shows them.
     pub immunity_turns: u32,
     pub recall_threshold: usize,
@@ -96,6 +96,34 @@ pub struct Params {
     /// visible enemy carries `walked` (its last turn's cells). false: piles
     /// are `[x, y, n]` and there is no `walked`.
     pub server_wire: bool,
+    /// MEASURED (test-server-v2): vision keeps only cells whose
+    /// centre-to-centre line from the mouse is clear (`vision::Rule::SERVER_V2`).
+    /// Over 23 rounds of frames it cuts cells shown wrongly from 40 % to 4 %
+    /// (escape-bench/results/server-v2/report.md, section 3). false: plain shadowcasting.
+    #[serde(default)]
+    pub vision_centre_line: bool,
+    /// MEASURED (test-server-v2): on the rim band (r >= 0.935 of the half
+    /// side, where the start rooms are) a coin, cheese or item pile drawn by
+    /// the generator is kept with this chance, [coins, cheese, items]. What our
+    /// mice saw there over 23 rounds is 4x fewer coins and 3x less cheese per
+    /// cell than a uniform layout gives (escape-bench/results/server-v2/report.md, section 4). 1.0 keeps
+    /// the uniform layout and the original random draws.
+    #[serde(default = "ones3")]
+    pub rim_resource_keep: [f64; 3],
+    /// MEASURED (test-server-v2): balls start at least 8 cells inside the rim
+    /// band; the server showed 0.5 ball sightings per 10k rim cells against
+    /// 92 in the band inside it.
+    #[serde(default)]
+    pub rim_ball_free: bool,
+    /// SCENARIO (centre unexplored, see escape-bench/results/server-v2/report.md, section 6): hatches,
+    /// teleports and balls are multiplied by this. 1.0 keeps the original
+    /// counts and draws.
+    #[serde(default = "one")]
+    pub trap_scale: f64,
+    /// SCENARIO: the exit is every floor cell within this Chebyshev distance
+    /// of the centre (0: the single centre cell, the original layout).
+    #[serde(default)]
+    pub exit_radius: i32,
 
     // Map generation. local-123 builds a 1-cell maze of radius `map_radius`.
     // test-server builds the same maze on a coarse grid and scales it by
@@ -192,6 +220,11 @@ impl Default for Params {
             ball_server_resolution: false,
             teleport_silent: false,
             server_wire: false,
+            vision_centre_line: false,
+            rim_resource_keep: [1.0; 3],
+            rim_ball_free: false,
+            trap_scale: 1.0,
+            exit_radius: 0,
             map_size: 0,
             maze_scale: 1,
             spawn_rooms: false,
@@ -208,7 +241,16 @@ impl Default for Params {
 }
 
 /// Names accepted by `Params::profile` and the CLIs.
-pub const PROFILES: [&str; 3] = ["local-123", "test-server", "test-server-911"];
+pub const CURRENT_BALANCE: &str = "test-server-7x8";
+pub const PROFILES: [&str; 7] = [
+    "local-123",
+    "test-server",
+    "test-server-911",
+    "test-server-v2",
+    "test-server-v2-optimistic",
+    "test-server-v2-pessimistic",
+    CURRENT_BALANCE,
+];
 
 impl Params {
     /// local-123 under its explicit name (same as `Default`).
@@ -223,6 +265,10 @@ impl Params {
             // CONFIRMED: every expedition had 5 mice (148 of 148 in the
             // calibration rounds), never more than 5 of one enemy team in view.
             squad_size: 5,
+            // CONFIRMED (2026-12-11/12): the server refused 34 recalls with
+            // "recall needs fewer than 3 active mice, the squad has 3" and
+            // accepted 129 with 1 or 2 mice. RULES.txt says 3 or fewer.
+            recall_threshold: 2,
             // CONFIRMED rules values kept from local-123: turns 900, spawn
             // grace 10 and 10 % per turn (all waiting mice died on the 20th
             // turn), respawn after 5 empty turns, 5 steps a move.
@@ -280,8 +326,53 @@ impl Params {
         Params { map_size: 911, map_radius: 449, spawn_ring: 443, outer_ring: 437, ..Params::test_server() }
     }
 
+    /// test-server-v2: the engine of the test server after the audit of
+    /// 2026-12-12 (escape-bench/results/server-v2/report.md). On top of
+    /// `test_server` (whose recall fixes are CONFIRMED and apply there too):
+    /// the measured vision rule, thinner resources and no balls on the rim,
+    /// carry capacity 7. The rival population of ~250 teams lives in the
+    /// bench (`rivals`, `arena`).
+    pub fn test_server_v2() -> Params {
+        Params {
+            vision_centre_line: true,
+            rim_resource_keep: [0.26, 0.34, 0.34],
+            rim_ball_free: true,
+            // MEASURED on the scoreboard, rounds 1-40: 168 teams evacuated,
+            // coins per evacuated mouse never above 7 and exactly 7 for 109
+            // of them; points = 15 per coin. Belts are on 1 % of the mice we
+            // see, so 7 is the base capacity, not 5 + belt. What a belt adds
+            // on the server is UNKNOWN (kept at +2).
+            carry_coins: 7,
+            ..Params::test_server()
+        }
+    }
+
+    /// Balance announcement, 2026-12-12. Preserve historical calibration and
+    /// replay profiles. The exit turn still counts unless new logs disprove it.
+    pub fn test_server_7x8() -> Params {
+        Params { squad_size: 7, immunity_turns: 8, ..Params::test_server_v2() }
+    }
+
+    /// Centre scenarios around test-server-v2. Nobody of ours got deeper than
+    /// radius 302 of 405, so the centre is ASSUMED: `optimistic` halves the
+    /// hidden traps and balls and widens the exit to a 5×5 plaza,
+    /// `pessimistic` doubles the traps. Base = `test_server_v2`.
+    pub fn test_server_v2_centre(scenario: &str) -> Option<Params> {
+        let base = Params::test_server_v2();
+        match scenario {
+            "optimistic" => Some(Params { trap_scale: 0.5, exit_radius: 2, ..base }),
+            "base" => Some(base),
+            "pessimistic" => Some(Params { trap_scale: 2.0, ..base }),
+            _ => None,
+        }
+    }
+
     pub fn profile(name: &str) -> Option<Params> {
         match name {
+            "test-server-v2-optimistic" => Params::test_server_v2_centre("optimistic"),
+            "test-server-v2-pessimistic" => Params::test_server_v2_centre("pessimistic"),
+            CURRENT_BALANCE => Some(Params::test_server_7x8()),
+            "test-server-v2" => Some(Params::test_server_v2()),
             "local-123" | "default" => Some(Params::local_123()),
             "test-server" => Some(Params::test_server()),
             "test-server-911" => Some(Params::test_server_911()),
@@ -390,4 +481,12 @@ impl<'de> Deserialize<'de> for Rate {
             _ => Err(D::Error::custom("penalty_rate: number, \"a/b\" or [a, b]")),
         }
     }
+}
+
+fn ones3() -> [f64; 3] {
+    [1.0; 3]
+}
+
+fn one() -> f64 {
+    1.0
 }
