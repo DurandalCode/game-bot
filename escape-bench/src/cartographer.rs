@@ -190,6 +190,11 @@ impl Cartographer {
         bot
     }
 
+    pub(crate) fn stalled_at(&self, now: u32) -> bool {
+        self.progress
+            .is_some_and(|(_, since)| now.saturating_sub(since) >= 12)
+    }
+
     pub(crate) fn release_history(&mut self, release: bool) {
         if self.map.balls.rule == Some(BallRule::Reflect) {
             self.map.balls.release = release;

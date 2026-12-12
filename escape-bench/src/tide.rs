@@ -58,6 +58,7 @@ pub struct Tide {
     attempts: u32,
     idle: u8,
     release_until: u32,
+    consecutive: u8,
     customs: CustomsV2,
     courier: Cartographer,
 }
@@ -77,6 +78,7 @@ impl Tide {
             attempts: 0,
             idle: 0,
             release_until: 0,
+            consecutive: 0,
             customs: if matches!(
                 timing,
                 Timing::Drive26
@@ -230,6 +232,7 @@ impl Tide {
         if self.previous.and_then(|t| t.checked_add(1)) != Some(a.turn_no) {
             self.idle = 0;
             self.release_until = 0;
+            self.consecutive = 0;
         }
         let resumed = self.previous.is_none()
             && a.turn_no > 1
@@ -281,6 +284,7 @@ impl Tide {
                     >= 5;
             self.idle = 0;
             self.release_until = 0;
+            self.consecutive = 0;
             self.exploring =
                 resumed || (a.mice.len() >= 5 && self.send(remaining) && gate && timely && window);
             self.attempts += u32::from(self.exploring);
@@ -300,7 +304,14 @@ impl Tide {
                 // A short ball corridor can be permanently closed by five
                 // historical lanes. Only release the history, never today's
                 // forecast. Ferry also checks hidden tracks for healthy mice.
-                self.courier.release_history(a.turn_no < self.release_until);
+                self.consecutive = self.consecutive.saturating_add(1);
+                // A team can keep walking while oscillating between two
+                // approaches. Opening stale exclusions only on idle misses it.
+                let looping = matches!(self.timing, Timing::Flex)
+                    && self.consecutive >= 4
+                    && self.courier.stalled_at(a.turn_no);
+                self.courier
+                    .release_history(looping || a.turn_no < self.release_until);
             }
             let cmd = self.courier.decide(a, size, remaining);
             if flex && !a.mice.is_empty() && cmd.mice.is_empty() && !cmd.recall {
