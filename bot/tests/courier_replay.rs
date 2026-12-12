@@ -30,6 +30,16 @@ fn convoy_replay() {
     }
 }
 
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn tide_replay() {
+    for &name in escape_bench::lineup::EXPERIMENTS {
+        println!("checking {name}");
+        replay(Surveyor::experiment(name).unwrap(), true);
+    }
+    replay(Surveyor::rotate25(&[]), true);
+}
+
 fn replay(policy: Surveyor, combat: bool) {
     let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
     let mut attacks = 0;

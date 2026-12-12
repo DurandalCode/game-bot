@@ -8,10 +8,13 @@ use escape_bench::{
     courier2::Courier2,
     customs_genome::Genome,
     customs_v2::{CustomsV2, Variant},
+    lineup::{Bot, EXPERIMENTS},
     pack, surveyor,
 };
 use serde_json::{json, Value};
 use std::{sync::Mutex, time::Duration};
+
+mod rotation;
 
 const ROUND_TURNS: u64 = 900;
 const FIRST_TURN: u64 = 1;
@@ -37,6 +40,8 @@ enum Controller {
     Courier(Box<Courier>),
     Courier2(Box<Courier2>),
     Convoy(Box<Convoy>),
+    Experiment(Bot),
+    Rotate(Box<rotation::Rotation>),
 }
 
 impl Default for Controller {
@@ -46,6 +51,28 @@ impl Default for Controller {
 }
 
 impl Surveyor {
+    /// Explicit opt-ins only. Use exactly the implementation scored by arena.
+    pub fn experiment(name: &str) -> Option<Self> {
+        if !EXPERIMENTS.contains(&name) {
+            return None;
+        }
+        Some(Self {
+            session: Mutex::new(Session {
+                policy: Controller::Experiment(Bot::by_name(name)?),
+                last_frame: None,
+            }),
+        })
+    }
+
+    pub fn rotate25(events: &[Value]) -> Self {
+        Self {
+            session: Mutex::new(Session {
+                policy: Controller::Rotate(Box::new(rotation::Rotation::restore(events))),
+                last_frame: None,
+            }),
+        }
+    }
+
     pub fn convoy(style: Style) -> Self {
         Self {
             session: Mutex::new(Session {
@@ -235,6 +262,18 @@ impl Policy for Surveyor {
                     Controller::Surveyor(p) => p.decide(&arena, remaining),
                     Controller::Courier(p) => p.decide(&arena, size()?),
                     Controller::Courier2(p) => p.decide(&arena, size()?),
+                    controller @ (Controller::Experiment(_) | Controller::Rotate(_)) => {
+                        let [w, h] = size()?;
+                        if w != h || !(3..=2048).contains(&w) {
+                            return None;
+                        }
+                        let bot = match controller {
+                            Controller::Experiment(bot) => bot,
+                            Controller::Rotate(rotation) => rotation.select(&arena.round_id)?,
+                            _ => unreachable!(),
+                        };
+                        bot.decide(&arena, remaining, w)
+                    }
                     Controller::Convoy(p) => p.decide(&arena, size()?, remaining),
                     Controller::Pack(p) => p.decide(&arena, remaining),
                     Controller::Ring(p) => p.ring(&arena, size()),
@@ -272,6 +311,13 @@ impl Policy for Surveyor {
             fallback: action.unwrap_or_else(|| wait_label.into()),
             candidates: vec![],
             safe_actions: vec![],
+        }
+    }
+
+    fn take_round_policy(&self) -> Option<(&'static str, &'static str)> {
+        match &mut self.session.lock().unwrap().policy {
+            Controller::Rotate(rotation) => rotation.take_assignment(),
+            _ => None,
         }
     }
 
@@ -324,6 +370,64 @@ mod tests {
             cmd["mice"][0]["path"],
             json!([[5, 8], [5, 7], [5, 6], [5, 5]])
         );
+    }
+
+    #[test]
+    fn rotate25_keeps_rounds_across_retries_restarts_and_stale_frames() {
+        let policy = Surveyor::rotate25(&[]);
+        let config = policy.normalize_strategy(&json!({})).unwrap();
+        let state = |id, tick| {
+            let mut s = frame(id, tick);
+            s["size"] = json!([11, 11]);
+            s
+        };
+        let mut invalid = state("bad", 10);
+        invalid["size"] = json!([11, 10]);
+        assert!(!policy.turn(&invalid, &config).should_submit);
+        assert!(policy.take_round_policy().is_none());
+
+        let a = state("a", 19);
+        let b = state("b", 7);
+        let first = policy.turn(&a, &config);
+        assert_eq!(first.fallback, Surveyor::experiment("tide-drive").unwrap().turn(&a, &config).fallback);
+        assert_eq!(policy.take_round_policy(), Some(("rotate25", "tide-drive")));
+        assert_eq!(first.fallback, policy.turn(&a, &config).fallback);
+        policy.turn(&state("a", 51), &config);
+        assert!(policy.take_round_policy().is_none());
+        let next = policy.turn(&b, &config);
+        assert_eq!(next.fallback, Surveyor::customs25().turn(&b, &config).fallback);
+        assert_eq!(policy.take_round_policy(), Some(("rotate25", "customs25")));
+
+        let resumed = Surveyor::rotate25(&[
+            json!({"event": "round_policy", "mode": "rotate25", "round_id": "a", "policy": "tide-drive"}),
+            json!({"event": "round_policy", "mode": "rotate25", "round_id": "b", "policy": "customs25"}),
+            json!({"event": "turn", "round_id": "unrelated"}),
+        ]);
+        assert_eq!(resumed.turn(&b, &config).fallback, next.fallback);
+        assert!(resumed.take_round_policy().is_none());
+        assert!(!resumed.turn(&a, &config).should_submit);
+        assert!(resumed.take_round_policy().is_none());
+        resumed.turn(&state("c", 1), &config);
+        assert_eq!(resumed.take_round_policy(), Some(("rotate25", "tide-drive")));
+    }
+
+    #[test]
+    fn experiments_use_the_same_turn_and_valid_dimensions() {
+        for &name in EXPERIMENTS {
+            let policy = Surveyor::experiment(name).unwrap();
+            let config = policy.normalize_strategy(&json!({})).unwrap();
+            let mut state = frame("test", 42);
+            state["size"] = json!([823, 822]);
+            assert!(!policy.turn(&state, &config).should_submit);
+            state["size"] = json!([11, 11]);
+            let command = policy.turn(&state, &config);
+            assert!(command.should_submit);
+            assert_eq!(command.fallback, policy.turn(&state, &config).fallback);
+            state["turnNo"] = json!(41);
+            assert!(!policy.turn(&state, &config).should_submit);
+        }
+        assert!(Surveyor::experiment("customs21").is_none());
+        assert!(Surveyor::experiment("unknown").is_none());
     }
 
     #[test]

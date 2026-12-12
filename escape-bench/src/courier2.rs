@@ -5,12 +5,51 @@ use crate::{
     model::Dir,
 };
 use std::collections::HashMap;
+mod balls;
+pub use balls::BallRule;
+mod dispatch;
+pub use dispatch::Dispatch;
+mod guide;
+mod safety;
+pub(crate) use guide::Escort;
+pub use guide::GuideStats;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Route {
     Standard,
     Scout,
     Carrier,
+    Rim,
+    Atlas,
+    Trail(Trail),
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Trail {
+    Raid,
+    Forage,
+    Supply24,
+    Medic,
+    Shelter,
+    Trace,
+    Relay,
+    Salvage,
+}
+
+impl Route {
+    fn shelter(self) -> bool {
+        matches!(
+            self,
+            Self::Trail(Trail::Shelter | Trail::Relay | Trail::Salvage)
+        )
+    }
+
+    fn trace(self) -> bool {
+        matches!(
+            self,
+            Self::Trail(Trail::Trace | Trail::Relay | Trail::Salvage)
+        )
+    }
 }
 
 const UNKNOWN: u8 = 0;
@@ -49,6 +88,15 @@ pub struct Courier2 {
     orders: HashMap<String, Vec<P2>>,
     last: Option<u32>,
     doors: Vec<usize>,
+    supply_remaining: u32,
+    forecast: Vec<P2>,
+    guide: guide::Guidance,
+    balls: balls::BallMemory,
+    dispatch: Option<Dispatch>,
+    runner: Option<String>,
+    paid: bool,
+    loads: HashMap<String, u32>,
+    spills: HashMap<P2, (u32, u32)>,
 }
 
 impl Courier2 {
@@ -58,6 +106,11 @@ impl Courier2 {
         let h = size[1] as usize + 2;
         *self = Self {
             round: a.round_id.clone(),
+            supply_remaining: self.supply_remaining,
+            guide: guide::Guidance::with_mode(self.guide.mode),
+            dispatch: self.dispatch,
+            paid: self.paid,
+            balls: balls::BallMemory::with_rule(self.balls.rule),
             side: size,
             stride: w,
             cells: vec![Cell::default(); w * h],
@@ -254,6 +307,66 @@ impl Courier2 {
         0
     }
 
+    // The usual Atlas route wins until we know a way out. After that,
+    // a nearby pile may justify a short side trip. The BFS tree gives a
+    // concrete return via the fork, even when Manhattan distance is misleading.
+    fn supply_stop(&self, m: &MouseDto, mut exit: usize) -> Option<usize> {
+        let room = (7 + 2 * u32::from(m.equipment.belt > 0)).saturating_sub(m.pocket.coins);
+        let speed = m.speed.max(1);
+        let direct = u32::from(self.cells[exit].depth - 1).div_ceil(speed);
+        let slack = self.supply_remaining.saturating_sub(direct + 2);
+        if room == 0 || slack == 0 || (m.pocket.coins > 0 && m.hp <= 50) {
+            return None;
+        }
+        let max_side: u32 = match m.pocket.coins {
+            0 => 20,
+            1..=4 => 10,
+            _ => 4,
+        };
+        let max_side = if self.dispatch.is_some_and(Dispatch::rich) {
+            max_side * 2
+        } else {
+            max_side
+        };
+        let mut trunk = vec![exit];
+        while self.cells[exit].depth > 1 {
+            exit = self.cells[exit].prev as usize;
+            trunk.push(exit);
+        }
+        trunk.reverse();
+        let mut best = None;
+        for &i in &self.queue {
+            let item = self.cells[i];
+            if item.depth <= 1 || item.busy || item.terrain != PASSAGE {
+                continue;
+            }
+            // Bag contents are opaque. Do not retry a bag already crossed
+            // by the team or risk an existing load for an uncertain pickup.
+            let coin = item.loot & COIN != 0;
+            if !coin && (item.loot & BAG == 0 || item.crossed || m.pocket.coins != 0) {
+                continue;
+            }
+            let mut fork = i;
+            let mut side = 0;
+            while side <= max_side && trunk.get(self.cells[fork].depth as usize - 1) != Some(&fork)
+            {
+                fork = self.cells[fork].prev as usize;
+                side += 1;
+            }
+            // The route through the exit would evacuate before the pickup.
+            if side > max_side || Some(&fork) == trunk.last() || 2 * side.div_ceil(speed) > slack {
+                continue;
+            }
+            let risk = u32::from(item.risk - self.cells[fork].risk);
+            let cost = 2 * side + risk * 2 + u32::from(item.depth) / 4 + 16 * u32::from(!coin);
+            if cost <= 4 * max_side {
+                let key = (cost, item.depth, i);
+                best = Some(best.map_or(key, |v| key.min(v)));
+            }
+        }
+        best.map(|(_, _, i)| i)
+    }
+
     fn route(&mut self, m: &MouseDto, now: u32, role: Route) -> Vec<P2> {
         let start = self.idx(m.position);
         let center = self.idx(self.center());
@@ -280,12 +393,101 @@ impl Courier2 {
                 } else {
                     self.value(c.loot, m)
                 };
-                if i == center || c.terrain == UNKNOWN || pickup > 0 {
+                // Commit only small detours to a visible or remembered coin.
+                // Keep the health/gear priority for an injured runner.
+                let pickup = if self.balls.freight()
+                    && c.loot & COIN != 0
+                    && m.pocket.coins < 5
+                    && (m.hp > 50 || m.pocket.coins == 0)
+                {
+                    pickup.max(if m.pocket.coins == 0 { 145 } else { 95 })
+                } else {
+                    pickup
+                };
+                let pickup = if c.loot == 0 {
+                    0
+                } else {
+                    self.dispatch_value(m, i, pickup)
+                };
+                let pickup = match role {
+                    Route::Trail(Trail::Salvage) if c.loot & BAG != 0 && m.pocket.coins < 7 => {
+                        pickup
+                            + self
+                                .spills
+                                .get(&self.pos(i))
+                                .map_or(0, |&(coins, _)| 55 * coins.min(7 - m.pocket.coins) as i32)
+                    }
+                    Route::Trail(Trail::Medic) if c.loot & CHEESE != 0 && m.pocket.cheese < 2 => {
+                        if m.hp <= 75 {
+                            460
+                        } else if m.pocket.cheese == 0 {
+                            260
+                        } else {
+                            120
+                        }
+                    }
+                    Route::Trail(Trail::Medic) if c.loot & CAP != 0 && m.equipment.cap == 0 => 350,
+                    Route::Trail(
+                        Trail::Supply24
+                        | Trail::Medic
+                        | Trail::Trace
+                        | Trail::Shelter
+                        | Trail::Relay
+                        | Trail::Salvage,
+                    ) => pickup,
+                    Route::Trail(Trail::Forage) => {
+                        let cash = if c.loot & (BAG | COIN) != 0 && m.pocket.coins < 7 {
+                            195
+                        } else {
+                            pickup
+                        };
+                        if c.loot & CHEESE != 0 && m.pocket.cheese < 2 {
+                            cash.max(if m.hp <= 75 { 380 } else { 280 })
+                        } else {
+                            cash
+                        }
+                    }
+                    Route::Trail(_) if c.loot & (BAG | COIN) != 0 && m.pocket.coins < 7 => {
+                        pickup * 3
+                    }
+                    _ => pickup,
+                };
+                let goal = if role == Route::Rim {
+                    self.radius(self.pos(i)) >= self.center()[0] - 21
+                } else {
+                    i == center
+                };
+                if goal || c.terrain == UNKNOWN || (pickup > 0 && role != Route::Rim) {
                     let gain = origin - self.radius(self.pos(i));
                     let risk = c.risk as i32;
+                    let caution = if self.dispatch == Some(Dispatch::Lane)
+                        && m.pocket.coins > 0
+                        && m.equipment.cap == 0
+                    {
+                        if m.hp <= 75 {
+                            6
+                        } else {
+                            4
+                        }
+                    } else {
+                        2
+                    };
                     // Progress toward the exit competes with length and the number
                     // of cells no teammate has yet traversed successfully.
                     let score = match role {
+                        Route::Rim => -6 * gain - d - 3 * risk,
+                        Route::Atlas
+                        | Route::Trail(
+                            Trail::Supply24
+                            | Trail::Medic
+                            | Trail::Trace
+                            | Trail::Shelter
+                            | Trail::Relay
+                            | Trail::Salvage,
+                        ) => 9 * gain - d - caution * risk + pickup,
+                        Route::Trail(Trail::Raid) => 8 * gain - d - 2 * risk + pickup,
+                        Route::Trail(_) => 10 * gain - d - 3 * risk + pickup,
+
                         Route::Standard => 6 * gain - d - 3 * risk + pickup,
                         Route::Scout => 7 * gain - d - 2 * risk + pickup,
                         // Prefer tested corridors and pick up the first load.
@@ -299,21 +501,42 @@ impl Courier2 {
                                 }
                         }
                     };
-                    let candidate = (i == center, score, -risk, i);
+                    let candidate = (goal, score, -risk, i);
                     best = Some(best.map_or(candidate, |v| candidate.max(v)));
                     // Look beyond the nearest frontier to reuse shared routes.
-                    limit = limit.min(d + 72);
+                    let horizon = match role {
+                        Route::Atlas
+                        | Route::Trail(
+                            Trail::Supply24
+                            | Trail::Medic
+                            | Trail::Trace
+                            | Trail::Shelter
+                            | Trail::Relay
+                            | Trail::Salvage,
+                        ) => 140,
+                        Route::Trail(_) => 240,
+                        _ => 72,
+                    };
+                    limit = limit.min(d + horizon);
                 }
             }
             // Probe at most one unknown cell before the next observation.
             if c.terrain == UNKNOWN {
                 continue;
             }
+            // Depth d is the number of steps before entering neighbour j.
+            // Near rechecks future corridors on the next observation. It
+            // still avoids stopping on a trap about to fire under the mouse.
+            let arrival = if !matches!(self.guide.mode, None | Some(Escort::Near)) {
+                now.saturating_add(d as u32 / m.speed.max(1))
+            } else {
+                now
+            };
             for j in [i - w, i + 1, i + w, i - 1] {
                 let n = &mut self.cells[j];
                 if n.terrain >= WALL
-                    || (n.hatch != 0 && n.hatch <= now)
-                    || (n.lane != 0 && now.saturating_add(1).saturating_sub(n.lane) <= 5)
+                    || (n.hatch != 0 && n.hatch <= arrival)
+                    || self.balls.lane_blocked(n.lane, now, d as u32, m.speed)
                 {
                     continue;
                 }
@@ -329,13 +552,37 @@ impl Courier2 {
             }
         }
         let mut path = vec![];
-        if let Some((_, _, _, mut i)) = best {
+        if let Some((goal, _, _, mut i)) = best {
+            if goal
+                && self.runner.as_ref() != Some(&m.id)
+                && (role == Route::Trail(Trail::Supply24) || self.balls.freight())
+            {
+                i = self.supply_stop(m, i).unwrap_or(i);
+            }
             while i != start {
                 path.push(self.pos(i));
                 i = self.cells[i].prev as usize;
             }
             path.reverse();
+            if role.trace() && m.pocket.coins > 0 && m.equipment.cap == 0 {
+                self.detour(start, &mut path);
+            }
+            if self.guide.uses_scouts() && m.pocket.coins > 0 && m.equipment.cap == 0 {
+                self.guide
+                    .routes
+                    .insert(m.id.clone(), path.iter().take(16).copied().collect());
+            }
             path.truncate(m.speed as usize);
+            if matches!(role, Route::Atlas | Route::Trail(_)) {
+                if let Some(k) = path.iter().position(|&q| {
+                    let c = self.cells[self.idx(q)];
+                    !c.busy
+                        && c.loot != 0
+                        && self.dispatch_value(m, self.idx(q), self.value(c.loot, m)) > 0
+                }) {
+                    path.truncate(k + 1);
+                }
+            }
             if role == Route::Carrier && m.pocket.coins == 0 {
                 if let Some(k) = path.iter().position(|&q| {
                     let c = self.cells[self.idx(q)];
@@ -344,7 +591,14 @@ impl Courier2 {
                     path.truncate(k + 1);
                 }
             }
-            while path.last().is_some_and(|&p| self.cells[self.idx(p)].busy) {
+            self.balls.limit(m, &mut path);
+            let shelter = role.shelter() && m.equipment.cap == 0;
+            while path.last().is_some_and(|&p| {
+                self.cells[self.idx(p)].busy
+                    || (shelter && self.forecast.contains(&p))
+                    || self.balls.unsafe_end(m, p)
+                    || (self.guide.mode.is_some() && self.expires(p, now))
+            }) {
                 path.pop();
             }
         }
@@ -377,7 +631,14 @@ impl Courier2 {
         if self.round != a.round_id || self.side != size {
             self.init(a, size);
         }
+        if self.guide.mode.is_some() {
+            self.read_probes(a);
+        }
         self.observe(a);
+        self.track_balls(a);
+        self.select_runner(a);
+        self.forecast.clear();
+        let mut forecasted = false;
         // Reserve stationary endpoints, not entire paths. Teammates
         // are allowed to follow the same tested corridor in a column.
         let mut busy = Vec::new();
@@ -396,6 +657,10 @@ impl Courier2 {
         }
         for m in &a.mice {
             let Some(role) = role_of(m) else { continue };
+            if !forecasted && role.shelter() {
+                self.forecast = self.forecast(a);
+                forecasted = true;
+            }
             let start = self.idx(m.position);
             self.cells[start].busy = false;
             let mut order = MouseCmd {
@@ -404,9 +669,16 @@ impl Courier2 {
             };
             if m.hp <= 75
                 && m.pocket.cheese > 0
-                && self.cells[start].lane != a.turn_no.saturating_add(1)
+                && !(self.guide.mode.is_some() && self.expires(m.position, a.turn_no))
+                && (self.balls.cure()
+                    || role.shelter()
+                    || self.cells[start].lane != a.turn_no.saturating_add(1))
             {
-                order.heal = Some(1);
+                order.heal = Some(if self.balls.cure() && m.hp <= 25 && m.pocket.cheese >= 2 {
+                    2
+                } else {
+                    1
+                });
             } else {
                 let path = self.route(m, a.turn_no, role);
                 if let Some(&end) = path.last() {
@@ -423,6 +695,9 @@ impl Courier2 {
             if order.path.is_some() || order.heal.is_some() {
                 cmd.mice.push(order);
             }
+        }
+        if self.guide.uses_scouts() {
+            self.escort(a, &mut cmd);
         }
         for i in busy {
             self.cells[i].busy = false;
@@ -450,6 +725,63 @@ mod tests {
             cells: (1..=5).map(|x| [x, 5]).collect(),
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn first_runner_skips_the_detour_until_a_confirmed_delivery() {
+        let mut a = frame();
+        a.cells.push([3, 4]);
+        a.coins.push(Pile::at(3, 4));
+        for (coins, paid, end) in [(3, false, [3, 4]), (4, false, [5, 5]), (4, true, [3, 4])] {
+            a.mice[0].pocket.coins = coins;
+            let mut bot = cartographer::Cartographer::dispatch(Dispatch::First);
+            bot.set_paid(paid);
+            let cmd = bot.decide(&a, [11; 2], 30);
+            assert_eq!(cmd.mice[0].path.as_ref().unwrap().last(), Some(&end));
+        }
+    }
+
+    #[test]
+    fn supply_only_tops_up_with_slack_and_healthy_cargo() {
+        let mut a = frame();
+        a.cells.push([3, 4]);
+        a.coins.push(Pile::at(3, 4));
+        for (load, hp, left, end) in [
+            (0, 100, 30, [3, 4]),
+            (3, 100, 30, [3, 4]),
+            (3, 50, 30, [5, 5]),
+            (7, 100, 30, [5, 5]),
+            (0, 100, 2, [5, 5]),
+        ] {
+            a.mice[0].pocket.coins = load;
+            a.mice[0].hp = hp;
+            for mut bot in [
+                cartographer::Cartographer::trail(Trail::Supply24),
+                cartographer::Cartographer::ball_rule(BallRule::Freight),
+                cartographer::Cartographer::ball_rule(BallRule::Ferry),
+                cartographer::Cartographer::dispatch(Dispatch::Freight25),
+                cartographer::Cartographer::dispatch(Dispatch::Rich),
+                cartographer::Cartographer::dispatch(Dispatch::Stock),
+            ] {
+                let cmd = bot.decide(&a, [11; 2], left);
+                assert_eq!(cmd.mice[0].path.as_ref().unwrap().last(), Some(&end));
+            }
+        }
+    }
+
+    #[test]
+    fn supply_does_not_chase_loot_beyond_exit_or_reserved_by_a_teammate() {
+        let mut a = frame();
+        a.cells.extend([[6, 5], [3, 4]]);
+        a.coins.extend([Pile::at(6, 5), Pile::at(3, 4)]);
+        let mut bot = Courier2 {
+            supply_remaining: 60,
+            ..Default::default()
+        };
+        let cmd = bot.plan(&a, [11; 2], &[[3, 4]], |_| {
+            Some(Route::Trail(Trail::Supply24))
+        });
+        assert_eq!(cmd.mice[0].path.as_ref().unwrap().last(), Some(&[5, 5]));
     }
 
     #[test]
@@ -534,3 +866,6 @@ mod tests {
             .all(|m| !m.path.as_deref().unwrap_or_default().contains(&[2, 5])));
     }
 }
+
+#[path = "cartographer.rs"]
+pub mod cartographer;

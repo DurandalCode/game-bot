@@ -6,7 +6,8 @@ use crate::{
     api::Arena,
     convoy::{Convoy, Style},
     courier::Courier,
-    courier2::Courier2,
+    courier2::{BallRule, Courier2, Dispatch},
+    tide::{Tide, Timing},
     customs_v2::{CustomsV2, Variant},
     engine::TeamCmd,
     hybrid::{Hybrid, Mode},
@@ -15,6 +16,7 @@ use crate::{
 };
 
 pub enum Bot {
+    Tide(Box<Tide>),
     Convoy(Box<Convoy>),
     Courier(Box<Courier>),
     Courier2(Box<Courier2>),
@@ -25,8 +27,18 @@ pub enum Bot {
     Surveyor(Box<surveyor::Policy>),
 }
 
+/// Evacuation policies also available in the server harness.
+pub const EXPERIMENTS: &[&str] = &[
+    "tide-drive", "tide-express", "tide-cache", "tide-freight25",
+    "tide-stock", "tide-lane", "tide-march", "tide-first",
+    "tide-rich", "tide-freight", "tide-phase", "tide-screen",
+];
+
 /// Fixed names accepted by `Bot::by_name`. The bench also accepts m25-<mask>.
-pub const NAMES: [&str; 42] = [
+pub const NAMES: [&str; 54] = [
+    "tide-drive", "tide-express", "tide-cache", "tide-freight25",
+    "tide-stock", "tide-lane", "tide-march", "tide-first",
+    "tide-rich", "tide-freight", "tide-phase", "tide-screen",
     "customs25",
     "customs24",
     "finish24", "cover24", "pivot24", "flank24", "joint24",
@@ -41,12 +53,26 @@ pub const NAMES: [&str; 42] = [
 
 impl Bot {
     pub fn by_name(name: &str) -> Option<Bot> {
+        let speed = |policy| Some(Bot::Tide(Box::new(Tide::new(Timing::Speed(policy)))));
+        let ball = |rule| Some(Bot::Tide(Box::new(Tide::new(Timing::Ball(rule)))));
         let cp = |v| Some(Bot::Checkpoint(v, Box::default()));
         let hy = |m| Some(Bot::Hybrid(m, Box::default()));
         if let Some(style) = Style::named(name) {
             return Some(Bot::Convoy(Box::new(Convoy::new(style))));
         }
         match name {
+            "tide-drive" => speed(Dispatch::Drive),
+            "tide-express" => speed(Dispatch::Express),
+            "tide-cache" => speed(Dispatch::Cache),
+            "tide-freight25" => speed(Dispatch::Freight25),
+            "tide-stock" => speed(Dispatch::Stock),
+            "tide-lane" => speed(Dispatch::Lane),
+            "tide-march" => speed(Dispatch::March),
+            "tide-first" => speed(Dispatch::First),
+            "tide-rich" => speed(Dispatch::Rich),
+            "tide-freight" => ball(BallRule::Freight),
+            "tide-phase" => ball(BallRule::Phase),
+            "tide-screen" => Some(Bot::Tide(Box::new(Tide::new(Timing::Screen)))),
             n if n.starts_with("m25-") => Some(Bot::Checkpoint(
                 Variant::Customs21,
                 Box::new(CustomsV2::trial25(n)?),
@@ -87,6 +113,7 @@ impl Bot {
     /// The team's command for this observation; `side` is the map size.
     pub fn decide(&mut self, a: &Arena, remaining: u32, side: i32) -> TeamCmd {
         match self {
+            Bot::Tide(bot) => bot.decide(a, [side; 2], remaining),
             Bot::Convoy(bot) => bot.decide(a, [side; 2], remaining),
             Bot::Courier(bot) => bot.decide(a, [side; 2]),
             Bot::Courier2(bot) => bot.decide(a, [side; 2]),
