@@ -74,7 +74,7 @@ def near_cheese(a, m, avoid):
 def audit(rows):
     lives, events, counts = [], [], Counter()
     walls, traps, visits = set(), {}, defaultdict(list)
-    previous, party, active, last = {}, 0, {}, -100
+    previous, party, active, prior_ids = {}, 0, {}, set()
     for t, r in rows.items():
         a = r["observation"]
         size = a["size"]
@@ -82,21 +82,12 @@ def audit(rows):
         walls.update(map(tuple, a.get("walls", [])))
         walls.add(center)
         mice = {m["id"]: m for m in a.get("mice", [])}
-        if mice and (
-            not active
-            or (
-                t - last > 5
-                and not a.get("moves")
-                and all(m["hp"] == 100 for m in mice.values())
-                and max(
-                    dist(position(m), position(next(iter(mice.values()))))
-                    for m in mice.values()
-                )
-                <= 5
-            )
-        ):
+        # Match the other two audits. A healthy lone survivor can go unseen
+        # through a long network gap without triggering a respawn.
+        if mice and not mice.keys() <= prior_ids:
             party += 1
             active = {}
+        prior_ids = set(mice)
         action = r.get("action") or ""
         cmd = json.loads(action) if action.startswith("{") else {}
         orders = {x["id"]: x for x in cmd.get("mice", [])}
@@ -311,7 +302,6 @@ def audit(rows):
         previous = {t: future}
         if not mice:
             active = {}
-        last = t
     summary = dict(
         first=min(rows),
         last=max(rows),

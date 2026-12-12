@@ -1,8 +1,8 @@
-import json, collections, statistics, sys
+import json, collections, sys
 
 
-def quant(l):
-    vals = sorted(x for x in l if x != None)
+def quant(samples):
+    vals = sorted(x for x in samples if x is not None)
     return (
         [round(vals[int((len(vals) - 1) * p)], 2) for p in [0.5, 0.95, 1]]
         if vals

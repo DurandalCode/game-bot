@@ -37,7 +37,7 @@ def save(path, rows):
         writer.writerows(rows)
 
 
-def run(phase, names, jobs, exe, count=None):
+def run(phase, names, jobs, exe, count=None, cached=False):
     first, n, copies = SCHEDULE[phase]
     plan = crowd.run.series(first, count or n, names, copies)
     if phase in ("check", "final"):
@@ -67,6 +67,8 @@ def run(phase, names, jobs, exe, count=None):
         key = hashlib.sha256(str(cmd[1:]).encode()).hexdigest()
         path = base / (key + ".json")
         if not path.exists():
+            if cached:
+                raise FileNotFoundError(f"No completed arena for {job}")
             data = subprocess.check_output(
                 cmd + ["--seen-dump", str(path.with_suffix(".seen"))]
             )
@@ -204,9 +206,14 @@ if __name__ == "__main__":
     p.add_argument("--names", default=SCREEN)
     p.add_argument("--binary", type=Path, default=BINARY)
     p.add_argument("--maps", type=int)
+    p.add_argument(
+        "--cached",
+        action="store_true",
+        help="never launch an arena, require every rotation in cache",
+    )
     args = p.parse_args()
     if args.jobs:
-        run(args.phase, args.names, args.jobs, args.binary, args.maps)
+        run(args.phase, args.names, args.jobs, args.binary, args.maps, args.cached)
     else:
         with (HERE / (args.phase + ".csv")).open() as f:
             analyze(list(csv.DictReader(f)))
