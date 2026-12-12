@@ -28,7 +28,7 @@ cd escape-bench && cargo build --release --offline --bin arena
 | `--dump-field` | `dump_field` | false | добавить счётчики всех команд (`all_teams`) |
 | `--seen-dump FILE` | `seen_dump` | — | записать, что видело место 0 за матч (для статистики карт) |
 
-Стратегии из `lineup::NAMES`: `cartographer caravan economist economist-pvp convoy convoy-fast convoy-pulse convoy-raid convoy-wave convoy-switch courier courier2 customs2 core21 lead21 guard21 customs21 pursuit traffic pack ring split adaptive rush research burst customs hit-and-loot surveyor`.
+Стратегии из `lineup::NAMES`: `tide-cash tide-finale tide-weak tide-paid tide-bank atlas-raid atlas-rescue customs22 evade22 support22 immune22 experiment-50 all22 cartographer caravan economist economist-pvp convoy convoy-fast convoy-pulse convoy-raid convoy-wave convoy-switch courier courier2 customs2 core21 lead21 guard21 customs21 pursuit traffic pack ring split adaptive rush research burst customs hit-and-loot surveyor`.
 Новая стратегия добавляется веткой в `lineup::Bot` (адаптер), сами стратегии не меняются.
 
 Воспроизводимость: при одинаковых входах выход совпадает побайтно, за исключением `simulation_time`.

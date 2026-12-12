@@ -52,6 +52,7 @@ impl Surveyor {
         if !matches!(
             name,
             "cartographer" | "caravan" | "economist" | "economist-pvp"
+            | "atlas-raid" | "atlas-rescue" | "tide-cash" | "tide-finale" | "tide-weak" | "tide-paid" | "tide-bank"
         ) {
             return None;
         }
@@ -336,7 +337,8 @@ mod tests {
 
     #[test]
     fn experiments_use_the_same_turn_and_valid_dimensions() {
-        for name in ["cartographer", "caravan", "economist", "economist-pvp"] {
+        for name in ["cartographer", "caravan", "economist", "economist-pvp",
+            "atlas-raid", "atlas-rescue", "tide-cash", "tide-finale", "tide-weak", "tide-paid", "tide-bank"] {
             let policy = Surveyor::experiment(name).unwrap();
             let config = policy.normalize_strategy(&json!({})).unwrap();
             let mut state = frame("test", 42);

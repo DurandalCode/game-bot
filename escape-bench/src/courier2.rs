@@ -13,6 +13,14 @@ pub(crate) enum Route {
     Carrier,
     Rim,
     Atlas,
+    Trail(Trail),
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Trail {
+    Rescue,
+    Raid,
+    Forage,
 }
 
 const UNKNOWN: u8 = 0;
@@ -282,6 +290,24 @@ impl Courier2 {
                 } else {
                     self.value(c.loot, m)
                 };
+                let pickup = match role {
+                    Route::Trail(Trail::Forage) => {
+                        let cash = if c.loot & (BAG | COIN) != 0 && m.pocket.coins < 7 {
+                            195
+                        } else {
+                            pickup
+                        };
+                        if c.loot & CHEESE != 0 && m.pocket.cheese < 2 {
+                            cash.max(if m.hp <= 75 { 380 } else { 280 })
+                        } else {
+                            cash
+                        }
+                    }
+                    Route::Trail(_) if c.loot & (BAG | COIN) != 0 && m.pocket.coins < 7 => {
+                        pickup * 3
+                    }
+                    _ => pickup,
+                };
                 let goal = if role == Route::Rim {
                     self.radius(self.pos(i)) >= self.center()[0] - 21
                 } else {
@@ -294,6 +320,8 @@ impl Courier2 {
                     // of cells no teammate has yet traversed successfully.
                     let score = match role {
                         Route::Rim => -6 * gain - d - 3 * risk,
+                        Route::Trail(Trail::Raid) => 8 * gain - d - 2 * risk + pickup,
+                        Route::Trail(_) => 10 * gain - d - 3 * risk + pickup,
                         Route::Atlas => 9 * gain - d - 2 * risk + pickup,
                         Route::Standard => 6 * gain - d - 3 * risk + pickup,
                         Route::Scout => 7 * gain - d - 2 * risk + pickup,
@@ -311,7 +339,12 @@ impl Courier2 {
                     let candidate = (goal, score, -risk, i);
                     best = Some(best.map_or(candidate, |v| candidate.max(v)));
                     // Look beyond the nearest frontier to reuse shared routes.
-                    limit = limit.min(d + if role == Route::Atlas { 140 } else { 72 });
+                    let horizon = match role {
+                        Route::Trail(_) => 240,
+                        Route::Atlas => 140,
+                        _ => 72,
+                    };
+                    limit = limit.min(d + horizon);
                 }
             }
             // Probe at most one unknown cell before the next observation.
@@ -345,7 +378,7 @@ impl Courier2 {
             }
             path.reverse();
             path.truncate(m.speed as usize);
-            if role == Route::Atlas {
+            if matches!(role, Route::Atlas | Route::Trail(_)) {
                 if let Some(k) = path.iter().position(|&q| {
                     let c = self.cells[self.idx(q)];
                     !c.busy && c.loot != 0 && self.value(c.loot, m) > 0

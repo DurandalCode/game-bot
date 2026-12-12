@@ -1,0 +1,240 @@
+//! Allocate complete expeditions. Never turn a loaded party away from the exit.
+use crate::{
+    api::{Arena, P2},
+    cartographer::Cartographer,
+    courier2::Trail,
+    customs_v2::CustomsV2,
+    engine::TeamCmd,
+};
+
+#[derive(Clone, Copy)]
+pub enum Timing {
+    Bank,
+    Finale,
+    Cash,
+    UntilPaid,
+    Weak,
+}
+
+pub struct Tide {
+    timing: Timing,
+    round: Option<(String, P2)>,
+    previous: Option<u32>,
+    squad: Vec<String>,
+    active: u32,
+    completed: u32,
+    exploring: bool,
+    delivered: bool,
+    loaded: Vec<String>,
+    attempts: u32,
+    customs: CustomsV2,
+    courier: Cartographer,
+}
+
+impl Tide {
+    pub fn new(timing: Timing) -> Self {
+        Self {
+            timing,
+            round: None,
+            previous: None,
+            squad: vec![],
+            active: 0,
+            completed: 0,
+            exploring: false,
+            delivered: false,
+            loaded: vec![],
+            attempts: 0,
+            customs: CustomsV2::customs22(),
+            courier: match timing {
+                Timing::Bank => Cartographer::trail(Trail::Raid),
+                Timing::UntilPaid | Timing::Weak => Cartographer::trail(Trail::Forage),
+                Timing::Finale | Timing::Cash => Cartographer::default(),
+            },
+        }
+    }
+
+    pub fn attempts(&self) -> u32 {
+        self.attempts
+    }
+
+    fn send(&self, left: u32) -> bool {
+        match self.timing {
+            // A late spawn cannot use a partially completed route in another sector.
+            Timing::Finale => left >= 210,
+            Timing::Cash => !self.delivered && left >= 210,
+            _ if self.delivered || left < 240 => false,
+            Timing::Bank => self.attempts < 2 && left >= 470,
+            Timing::UntilPaid => left >= 310,
+            Timing::Weak => {
+                self.attempts == 0 && self.active >= 190 && self.completed * 100 < self.active * 49
+            }
+        }
+    }
+
+    pub fn decide(&mut self, a: &Arena, size: P2, remaining: u32) -> TeamCmd {
+        if remaining == 0
+            || size.iter().any(|v| !(3..=2048).contains(v))
+            || a.mice
+                .iter()
+                .any(|m| (0..2).any(|i| !(0..size[i]).contains(&m.position[i])))
+        {
+            return TeamCmd::default();
+        }
+        if self
+            .round
+            .as_ref()
+            .is_none_or(|(id, board)| id != &a.round_id || *board != size)
+        {
+            *self = Self::new(self.timing);
+            self.round = Some((a.round_id.clone(), size));
+        }
+        if self.previous.and_then(|t| t.checked_add(1)) == Some(a.turn_no) && !self.squad.is_empty()
+        {
+            if self.exploring {
+                // A missing mouse alone is not evidence of a delivery.
+                self.delivered |= a.moves.iter().any(|r| {
+                    r.action == "move"
+                        && !r.alive
+                        && r.completed
+                        && r.position == size.map(|v| v / 2)
+                        && self.loaded.contains(&r.mouse_id)
+                });
+            } else {
+                self.active += 1;
+                self.completed += a
+                    .moves
+                    .iter()
+                    .filter(|r| {
+                        r.action == "dash" && r.completed && self.squad.contains(&r.mouse_id)
+                    })
+                    .count() as u32;
+            }
+        }
+        self.previous = Some(a.turn_no);
+        let fresh = !a.mice.is_empty() && a.mice.iter().all(|m| !self.squad.contains(&m.id));
+        if fresh {
+            self.exploring = a.mice.len() >= 5 && self.send(remaining);
+            self.attempts += u32::from(self.exploring);
+        }
+        self.squad.clear();
+        self.loaded.clear();
+        for m in &a.mice {
+            self.squad.push(m.id.clone());
+            if m.pocket.coins != 0 {
+                self.loaded.push(m.id.clone());
+            }
+        }
+        if self.exploring {
+            self.courier.decide(a, size, remaining)
+        } else {
+            self.customs.decide(a, Some(size))
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::api::{MouseDto, MoveResult};
+    const SIZE: P2 = [101, 101];
+    fn squad(id: &str, turn: u32) -> Arena {
+        Arena {
+            round_id: "r1".into(),
+            turn_no: turn,
+            mice: (0..7)
+                .map(|k| MouseDto {
+                    id: format!("{id}{k}"),
+                    hp: 100,
+                    speed: 5,
+                    position: [47 + k, 9],
+                    facing: "down".into(),
+                    ..Default::default()
+                })
+                .collect(),
+            ..Default::default()
+        }
+    }
+
+    #[test]
+    fn only_a_loaded_completed_exit_closes_the_next_trip() {
+        for (coins, completed, alive, goal, paid) in [
+            (0, true, false, [50; 2], false),
+            (7, false, false, [50; 2], false),
+            (7, true, true, [50; 2], false),
+            (7, true, false, [50, 51], false),
+            (7, true, false, [50; 2], true),
+        ] {
+            let mut bot = Tide::new(Timing::UntilPaid);
+            let mut a = squad("a", 1);
+            a.mice[0].pocket.coins = coins;
+            bot.decide(&a, SIZE, 900);
+            a.turn_no = 2;
+            let m = a.mice.remove(0);
+            a.moves.push(MoveResult {
+                mouse_id: m.id,
+                position: goal,
+                action: "move".into(),
+                alive,
+                completed,
+                ..Default::default()
+            });
+            bot.decide(&a, SIZE, 899);
+            assert!(bot.exploring); // never abandon survivors
+            assert_eq!(bot.delivered, paid);
+            bot.decide(&squad("b", 3), SIZE, 898);
+            assert_eq!(bot.exploring, !paid);
+        }
+    }
+
+    #[test]
+    fn closing_modes_respect_a_delivery_and_never_cut_off_the_current_party() {
+        for timing in [Timing::Cash, Timing::Finale] {
+            let mut bot = Tide::new(timing);
+            assert!(bot.send(210));
+            assert!(!bot.send(209));
+            bot.decide(&squad("a", 600), SIZE, 301);
+            bot.delivered = true;
+            assert_eq!(bot.send(300), matches!(timing, Timing::Finale));
+            bot.decide(&squad("a", 700), SIZE, 201);
+            assert!(bot.exploring);
+            bot.decide(&squad("b", 701), SIZE, 200);
+            assert!(!bot.exploring);
+        }
+    }
+
+    #[test]
+    fn bank_stops_after_two_and_resets() {
+        let mut bot = Tide::new(Timing::Bank);
+        bot.decide(&squad("a", 1), SIZE, 900);
+        bot.decide(&squad("b", 180), SIZE, 721);
+        assert!(bot.exploring);
+        bot.decide(&squad("c", 350), SIZE, 551);
+        assert!(!bot.exploring);
+        assert_eq!(bot.attempts(), 2);
+        let mut next = squad("d", 1);
+        next.round_id = "r2".into();
+        bot.decide(&next, SIZE, 900);
+        assert!(bot.exploring);
+        assert_eq!(bot.attempts(), 1);
+    }
+
+    #[test]
+    fn weak_checks_pace_on_complete_observations_only() {
+        let mut bot = Tide::new(Timing::Weak);
+        bot.decide(&squad("a", 1), SIZE, 900);
+        bot.decide(&squad("a", 5), SIZE, 896);
+        assert_eq!(bot.active, 0);
+        bot.active = 200;
+        bot.completed = 98;
+        assert!(!bot.send(240));
+        bot.completed = 97;
+        assert!(!bot.send(239));
+        assert!(bot.send(240));
+        bot.decide(&squad("a", 6), SIZE, 895);
+        assert!(!bot.exploring);
+        bot.decide(&squad("b", 7), SIZE, 894);
+        assert!(bot.exploring);
+        bot.decide(&squad("c", 8), SIZE, 893);
+        assert!(!bot.exploring);
+    }
+}

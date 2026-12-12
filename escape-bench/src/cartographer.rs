@@ -5,9 +5,17 @@ use super::*;
 #[derive(Default)]
 pub struct Cartographer {
     map: Courier2,
+    trail: Option<Trail>,
     progress: Option<(i32, u32)>,
 }
 impl Cartographer {
+    pub(crate) fn trail(trail: Trail) -> Self {
+        Self {
+            trail: Some(trail),
+            ..Self::default()
+        }
+    }
+
     fn annotate(&mut self, a: &Arena) {
         if self.map.last.and_then(|t| t.checked_add(1)) != Some(a.turn_no) {
             return;
@@ -45,7 +53,8 @@ impl Cartographer {
         } else {
             self.annotate(a);
         }
-        let cmd = self.map.plan(a, size, &[], |_| Some(Route::Atlas));
+        let role = self.trail.map_or(Route::Atlas, Route::Trail);
+        let cmd = self.map.plan(a, size, &[], |_| Some(role));
         let Some(r) = a.mice.iter().map(|m| self.map.radius(m.position)).min() else {
             return cmd;
         };

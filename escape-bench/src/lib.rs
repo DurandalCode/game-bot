@@ -49,3 +49,4 @@ mod customs_v21;
 mod customs_v22;
 pub mod rivals;
 pub mod lineup;
+pub mod tide;

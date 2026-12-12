@@ -44,6 +44,15 @@ fn experiment_replay() {
     }
 }
 
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn evac_next_replay() {
+    for name in ["atlas-raid", "atlas-rescue", "tide-cash", "tide-finale", "tide-weak", "tide-paid", "tide-bank"] {
+        println!("checking {name}");
+        replay(Surveyor::experiment(name).unwrap(), name.starts_with("tide-"), true);
+    }
+}
+
 fn replay(policy: Surveyor, combat: bool, may_recall: bool) {
     let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
     let mut attacks = 0;

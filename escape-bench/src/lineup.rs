@@ -4,12 +4,13 @@
 //! strategies themselves are unchanged; this is an adapter.
 use crate::{
     api::Arena,
+    tide::{Tide, Timing},
     caravan::Caravan,
     cartographer::Cartographer,
     economist::Economist,
     convoy::{Convoy, Style},
     courier::Courier,
-    courier2::Courier2,
+    courier2::{Courier2, Trail},
     customs_v2::{CustomsV2, Variant},
     engine::TeamCmd,
     hybrid::{Hybrid, Mode},
@@ -18,6 +19,7 @@ use crate::{
 };
 
 pub enum Bot {
+    Tide(Box<Tide>),
     Caravan(Box<Caravan>),
     Cartographer(Box<Cartographer>),
     Economist(Box<Economist>),
@@ -32,7 +34,9 @@ pub enum Bot {
 }
 
 /// Names accepted by `Bot::by_name`.
-pub const NAMES: [&str; 35] = [
+pub const NAMES: [&str; 42] = [
+    "tide-cash", "tide-finale",
+    "tide-weak", "tide-paid", "tide-bank", "atlas-raid", "atlas-rescue",
     "customs22", "evade22", "support22", "immune22", "experiment-50", "all22",
     "cartographer", "caravan", "economist", "economist-pvp",
     "convoy", "convoy-fast", "convoy-pulse", "convoy-raid", "convoy-wave", "convoy-switch",
@@ -49,6 +53,13 @@ impl Bot {
             return Some(Bot::Convoy(Box::new(Convoy::new(style))));
         }
         match name {
+            "tide-cash" => Some(Bot::Tide(Box::new(Tide::new(Timing::Cash)))),
+            "tide-finale" => Some(Bot::Tide(Box::new(Tide::new(Timing::Finale)))),
+            "tide-weak" => Some(Bot::Tide(Box::new(Tide::new(Timing::Weak)))),
+            "tide-paid" => Some(Bot::Tide(Box::new(Tide::new(Timing::UntilPaid)))),
+            "tide-bank" => Some(Bot::Tide(Box::new(Tide::new(Timing::Bank)))),
+            "atlas-raid" => Some(Bot::Cartographer(Box::new(Cartographer::trail(Trail::Raid)))),
+            "atlas-rescue" => Some(Bot::Cartographer(Box::new(Cartographer::trail(Trail::Rescue)))),
             "cartographer" => Some(Bot::Cartographer(Box::default())),
             "caravan" => Some(Bot::Caravan(Box::default())),
             "economist" => Some(Bot::Economist(Box::default())),
@@ -84,6 +95,7 @@ impl Bot {
     /// The team's command for this observation; `side` is the map size.
     pub fn decide(&mut self, a: &Arena, remaining: u32, side: i32) -> TeamCmd {
         match self {
+            Bot::Tide(bot) => bot.decide(a, [side; 2], remaining),
             Bot::Cartographer(bot) => bot.decide(a, [side; 2], remaining),
             Bot::Caravan(bot) => bot.decide(a, [side; 2], remaining),
             Bot::Economist(bot) => bot.decide(a, [side; 2], remaining),

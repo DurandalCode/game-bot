@@ -47,7 +47,7 @@ def extract(g, seed, rotation, plan):
     if (g["engine"], c["map_seed"], c["rotation"], tuple(c["lineup"]), c["copies"], c["teams"],
             g["size"], g["turns"], g["squad_size"], g["immunity_turns"], c["population"],
             [x["strategy"] for x in g["field"]], g["rivals"]["teams"]) != (
-            "test-server-7x8", seed, rotation, plan.order, plan.copies, 250, 823, 900, 7, 8, "server-v2", FIELD, 220):
+            "test-server-7x8", seed, rotation, plan.order, plan.copies, 250, 823, 900, 7, 8, "server-v2", FIELD, 250 - plan.slots - len(FIELD)):
         raise ValueError(f"{seed}/{rotation}: wrong profile")
     seats = g["seats"]
     if sorted(x["seat"] for x in seats) != list(range(plan.slots)):

@@ -11,21 +11,21 @@ LABELS = {
 }
 
 
-def tables(name):
+def tables(name, *, folder=HERE, labels=LABELS, count=None, per_map=12):
     """Keep only additive counts per map and strategy. Rotations stay together."""
-    with (HERE / (name + ".csv")).open(encoding="utf-8") as f:
+    with (folder / (name + ".csv")).open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     out = {}
     for r in rows:
-        counts = out.setdefault(r["seed"], {}).setdefault(LABELS[r["strategy"]], {})
+        counts = out.setdefault(r["seed"], {}).setdefault(labels[r["strategy"]], {})
         coins, points, rank = (int(r[k]) for k in ("coins_delivered", "tournament_points", "rank"))
         for k, v in dict(n=1, points=points, score=int(r["score"]), gold=rank == 1, top=rank <= 3,
                          zero=points == 0, delivered=coins > 0, big=coins >= 14, coins=coins,
                          pair=int(r["largest_group"]) >= 2, full=int(r["full_pair"])).items():
             counts[k] = counts.get(k, 0) + v
     for series in out.values():
-        assert len(series) == (6 if name == "league" else 3)
-        assert all(t["n"] == 12 for t in series.values())
+        assert len(series) == (count or (6 if name == "league" else 3))
+        assert all(t["n"] == per_map for t in series.values())
     return out
 
 
@@ -49,8 +49,8 @@ small{font-size:13px;color:#486268}strong{color:#08665e}
 </style>
 <header>DATSESCAPE · RUST ARENA</header>
 <h1>Эвакуация и PvP</h1>
-<p>150 матчей на 30 картах. В каждом матче 250 команд и 900 ходов. В отряде 7 мышей, иммунитет длится 8 ходов.</p>
-<nav><label>Серия<select id="series"><option value="league">Общая · 120 матчей</option><option value="control">Проверка PvP · 30 матчей</option></select></label>
+<p>MATCHES В каждом матче 250 команд и 900 ходов. В отряде 7 мышей, иммунитет длится 8 ходов.</p>
+<nav><label>Серия<select id="series">SERIES_OPTIONS</select></label>
 <label>Карта<select id="seed"></select></label><label>Сортировка<select id="metric">
 <option value="points">Турнирные баллы</option><option value="score">Игровой счёт</option>
 <option value="gold">Первые места</option><option value="top">Топ-3</option>
@@ -93,7 +93,14 @@ el("series").onchange=reset; el("seed").onchange=el("metric").onchange=draw; res
 </script></html>"""
 
 
+def render(data, names, matches, destination):
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    options = "".join(f'<option value="{k}">{names[k]}</option>' for k in data)
+    page = HTML.replace("SERIES_OPTIONS", options).replace("MATCHES", matches)
+    destination.write_text(page.replace("DATA_JSON", payload), encoding="utf-8")
+
+
 if __name__ == "__main__":
     data = {n: tables(n) for n in ("league", "control")}
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    (HERE / "results.html").write_text(HTML.replace("DATA_JSON", payload), encoding="utf-8")
+    render(data, {"league": "Общая · 120 матчей", "control": "Проверка PvP · 30 матчей"},
+           "150 матчей на 30 картах.", HERE / "results.html")
