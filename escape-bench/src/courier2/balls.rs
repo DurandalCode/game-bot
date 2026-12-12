@@ -17,7 +17,7 @@ pub enum BallRule {
 #[derive(Default)]
 pub(super) struct BallMemory {
     pub(super) rule: Option<BallRule>,
-    seen: HashSet<P2>,
+    pub(super) seen: HashSet<P2>,
     tracks: HashMap<(P2, Dir), u32>,
     danger: HashSet<P2>,
     next: HashSet<P2>,

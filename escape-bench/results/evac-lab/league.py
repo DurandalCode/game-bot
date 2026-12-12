@@ -96,12 +96,12 @@ def match(exe, cache, job, plan):
     return rows
 
 
-def verify(rows, plan):
+def verify(rows, plan, *, teams=250):
     if len(rows) != len(plan.jobs) * plan.slots:
         raise ValueError("Incomplete league")
     for row in rows:
         rank = int(row["rank"])
-        if not (1 <= rank <= 250) or not (0 <= int(row["rotation"]) < len(plan.order)):
+        if not (1 <= rank <= teams) or not (0 <= int(row["rotation"]) < len(plan.order)):
             raise ValueError("Rank or rotation out of range")
         pts = (150, 114, 89, 69, 58, 50)[rank-1] if rank <= 6 else max(0, 51-rank)
         if int(row["tournament_points"]) != pts:

@@ -236,3 +236,15 @@ fn experiment_pvp_matches_customs_configuration() {
     assert!(frames > 0);
     println!("Identical orders on {frames} frames");
 }
+
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn leader_replay() {
+    for name in [
+        "tide-clinic", "tide-basket", "tide-column",
+        "tide-sustain", "tide-prospect", "tide-topup", "tide-cove", "tide-haven",
+    ] {
+        println!("checking {name}");
+        replay(Surveyor::experiment(name).unwrap(), true, true);
+    }
+}

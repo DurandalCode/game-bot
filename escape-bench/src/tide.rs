@@ -110,7 +110,7 @@ impl Tide {
             // One more opportunity to score when there is no evidence of
             // any payout yet. Never cut a journey short to switch modes.
             Timing::Speed(Dispatch::Express) if !self.delivered => left >= 145,
-            Timing::Speed(Dispatch::Drive) => left >= 145,
+            Timing::Speed(policy) if policy.long_run() => left >= 145,
             Timing::Finale
             | Timing::Open
             | Timing::Route

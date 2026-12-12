@@ -8,6 +8,7 @@ use std::collections::HashMap;
 mod balls;
 pub use balls::BallRule;
 mod dispatch;
+mod reserve;
 pub use dispatch::Dispatch;
 mod guide;
 mod safety;
@@ -90,6 +91,7 @@ pub struct Courier2 {
     last: Option<u32>,
     doors: Vec<usize>,
     supply_remaining: u32,
+    search_until: HashMap<String, u32>,
     forecast: Vec<P2>,
     guide: guide::Guidance,
     balls: balls::BallMemory,
@@ -324,7 +326,15 @@ impl Courier2 {
             1..=4 => 10,
             _ => 4,
         };
-        let max_side = if self.dispatch.is_some_and(Dispatch::rich) {
+        let max_side = if self.dispatch.is_some_and(Dispatch::basket)
+            && self.radius(m.position) <= self.center()[0] / 2
+        {
+            match m.pocket.coins {
+                0..=3 => 32,
+                4..=6 => 16,
+                _ => 4,
+            }
+        } else if self.dispatch.is_some_and(Dispatch::rich) {
             max_side * 2
         } else {
             max_side
@@ -380,6 +390,8 @@ impl Courier2 {
         let mut head = 0;
         // Depth and node limits also bound the cost of a disconnected maze.
         let mut limit = 500;
+        let clinic = self.dispatch.is_some_and(Dispatch::clinic);
+        let mut treatment = None;
         while head < self.queue.len() {
             let i = self.queue[head];
             head += 1;
@@ -389,6 +401,12 @@ impl Courier2 {
                 break;
             }
             if i != start && !c.busy {
+                if clinic && c.loot != 0 {
+                    if let Some(cost) = self.treatment(m, i, d as u32) {
+                        let key = (cost, d, i);
+                        treatment = Some(treatment.map_or(key, |v| key.min(v)));
+                    }
+                }
                 let pickup = if c.loot == 0 {
                     0
                 } else {
@@ -554,18 +572,29 @@ impl Courier2 {
         }
         let mut path = vec![];
         if let Some((goal, _, _, mut i)) = best {
+            if let Some((_, _, stop)) = treatment.filter(|_| !goal) {
+                i = stop;
+            }
             if goal
                 && self.runner.as_ref() != Some(&m.id)
                 && (role == Route::Trail(Trail::Supply24) || self.balls.freight())
             {
                 i = self.supply_stop(m, i).unwrap_or(i);
+                if i == center
+                    && matches!(self.dispatch, Some(Dispatch::Prospect | Dispatch::Topup))
+                {
+                    i = self.prospect(m, now, center).unwrap_or(center);
+                }
             }
             while i != start {
                 path.push(self.pos(i));
                 i = self.cells[i].prev as usize;
             }
             path.reverse();
-            if role.trace() && m.pocket.coins > 0 && m.equipment.cap == 0 {
+            if role.trace()
+                && (m.pocket.coins > 0 || self.dispatch.is_some_and(Dispatch::column))
+                && m.equipment.cap == 0
+            {
                 self.detour(start, &mut path);
             }
             if self.guide.uses_scouts() && m.pocket.coins > 0 && m.equipment.cap == 0 {
@@ -593,6 +622,13 @@ impl Courier2 {
                 }
             }
             self.balls.limit(m, &mut path);
+            if m.hp <= 75
+                && m.equipment.cap == 0
+                && (self.dispatch == Some(Dispatch::Haven)
+                    || (self.dispatch == Some(Dispatch::Cove) && m.pocket.coins > 0))
+            {
+                self.sheltered_stop(m, now, &mut path);
+            }
             let shelter = role.shelter() && m.equipment.cap == 0;
             while path.last().is_some_and(|&p| {
                 self.cells[self.idx(p)].busy
@@ -672,14 +708,20 @@ impl Courier2 {
                 && m.pocket.cheese > 0
                 && !(self.guide.mode.is_some() && self.expires(m.position, a.turn_no))
                 && (self.balls.cure()
+                    || self.dispatch.is_some_and(Dispatch::clinic)
                     || role.shelter()
                     || self.cells[start].lane != a.turn_no.saturating_add(1))
             {
-                order.heal = Some(if self.balls.cure() && m.hp <= 25 && m.pocket.cheese >= 2 {
-                    2
-                } else {
-                    1
-                });
+                order.heal = Some(
+                    if (self.balls.cure() || self.dispatch.is_some_and(Dispatch::clinic))
+                        && m.hp <= 25
+                        && m.pocket.cheese >= 2
+                    {
+                        2
+                    } else {
+                        1
+                    },
+                );
             } else {
                 let path = self.route(m, a.turn_no, role);
                 if let Some(&end) = path.last() {

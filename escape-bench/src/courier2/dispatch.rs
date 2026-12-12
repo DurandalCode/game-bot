@@ -13,6 +13,14 @@ pub enum Dispatch {
     March,
     Drive,
     Express,
+    Clinic,
+    Basket,
+    Column,
+    Sustain,
+    Prospect,
+    Topup,
+    Cove,
+    Haven,
 }
 
 impl Dispatch {
@@ -57,6 +65,9 @@ impl Courier2 {
         }
         let load = m.pocket.coins;
         let capacity = 7 + 2 * u32::from(m.equipment.belt > 0);
+        if policy.basket() {
+            return self.inner_pickup(m, i, base);
+        }
         if policy == Dispatch::Stock {
             if c.loot & CAP != 0 && m.equipment.cap == 0 {
                 return base.max(295);

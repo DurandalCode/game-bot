@@ -31,8 +31,8 @@ PLANS = {
 }
 
 
-def analyze(rows, plan):
-    league.verify(rows, plan)
+def analyze(rows, plan, *, teams=250):
+    league.verify(rows, plan, teams=teams)
     assert not any(int(r["invalid_commands"]) for r in rows)
     stats = {}
     for name in plan.order:
