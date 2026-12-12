@@ -280,12 +280,18 @@ fn main() {
             field_names.push(name.to_string());
         }
     }
+    assert!(!field_names.iter().any(|n| n == "tide-blind26"), "blind control requires a tracked seat");
     let strategies = k + field_names.len();
     assert!(c.teams >= strategies, "teams ({}) must cover the {} strategy seats", c.teams, strategies);
     let mut bots: Vec<Bot> = names
         .iter()
         .chain(&field_names)
-        .map(|n| Bot::by_name(n).unwrap_or_else(|| panic!("unknown strategy {n}")))
+        .map(|n| {
+            // Negative control for the old adapter, deliberately unavailable
+            // through the production lineup.
+            let name = if n == "tide-blind26" { "tide-drive26" } else { n.as_str() };
+            Bot::by_name(name).unwrap_or_else(|| panic!("unknown strategy {n}"))
+        })
         .collect();
     for t in 0..c.teams {
         w.add_team(&format!("t{t}"), &format!("t{t}"));
@@ -323,6 +329,13 @@ fn main() {
             let mut a = observe(&w, i);
             if c.engine == "pc54" {
                 a.trap_events.clear();
+            }
+            if i < k && names[i] == "tide-blind26" {
+                for trap in &mut a.traps {
+                    if trap.kind == "ball" {
+                        trap.active = false;
+                    }
+                }
             }
             stats[i].active_turns += u32::from(!a.mice.is_empty());
             stats[i].encounters += u32::from(!a.enemy.is_empty());
