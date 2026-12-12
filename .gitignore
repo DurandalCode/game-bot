@@ -5,11 +5,9 @@ __pycache__/
 .env
 .env.*
 !.env.example
-rust-analyst/target/
+target/
 
 __pycache__/
 *.py[cod]
 /.local-runs/
 /examples/reliable/vendor/
-bot/target/
-escape-engine/target/
