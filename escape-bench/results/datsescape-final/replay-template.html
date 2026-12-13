@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>DatsEscape — повтор финала</title>
+<style>
+:root {
+  --page:#101513; --panel:#171e1a; --map:#111a16; --line:#324138;
+  --text:#edf1e9; --muted:#a9b5aa; --accent:#d1f58a; --own:#bbeb8b;
+  --enemy:#f3a18a; --dash:#f6cb7e; --lost:#ff8c8c; --recall:#aaafff;
+  --mono:ui-monospace,Consolas,monospace;
+  font:15px/1.5 system-ui,sans-serif; color:var(--text); background:var(--page);
+}
+* { box-sizing:border-box }
+body { margin:0 }
+main { max-width:1370px; margin:auto; padding:38px clamp(14px,4vw,52px) 34px }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(36px,6.1vw,76px); line-height:.97; letter-spacing:-.06em; font-weight:740 }
+h2 { font-size:17px; line-height:1.2; letter-spacing:-.025em }
+small,.muted { color:var(--muted) }
+.eyebrow,.meta,.metric-label,.round-caption { font:600 11px/1.4 var(--mono); letter-spacing:.075em; text-transform:uppercase }
+.eyebrow { color:var(--accent); margin-bottom:11px }
+.hero { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:23px }
+.hero .muted { margin-top:11px }
+.total { display:flex; gap:22px; padding:0 0 2px 20px; border-left:1px solid var(--line); flex:none }
+.total strong { display:block; font-size:29px; line-height:1.15; font-variant-numeric:tabular-nums }
+.rounds { display:grid; grid-template-columns:repeat(7,minmax(70px,1fr)); gap:7px; margin-bottom:14px }
+button,select { color:inherit; font:inherit; border:1px solid var(--line); background:var(--panel); border-radius:7px }
+button { cursor:pointer }
+button:hover { border-color:#819283 }
+button:focus-visible,select:focus-visible,input:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+.round { padding:8px 10px 9px; text-align:left }
+.round-caption { display:block; color:var(--muted) }
+.round strong { font-size:19px; line-height:1.25; display:block; font-variant-numeric:tabular-nums }
+.round small { display:block; font-size:11px }
+.round[aria-pressed=true] { border-color:var(--accent); background:#263423; color:var(--accent) }
+.round[aria-pressed=true] .round-caption { color:var(--accent) }
+.layout { display:grid; grid-template-columns:minmax(0,1.9fr) minmax(245px,1fr); gap:14px; align-items:start }
+.arena,.section { border:1px solid var(--line); border-radius:10px; background:var(--panel) }
+.arena { overflow:hidden }
+.arena-head { padding:12px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:9px }
+.arena-head strong { font-size:13px }
+.arena-head button,.controls button,.controls select { min-height:36px; padding:5px 10px; font-size:13px }
+.arena-head button { background:var(--map) }
+.viewport { position:relative; background:var(--map) }
+#map { width:100%; height:clamp(390px,58vh,650px); display:block; touch-action:none; cursor:grab }
+#map.dragging { cursor:grabbing }
+.map-stamp,.notice { pointer-events:none; position:absolute; border:1px solid #435346; background:#141c17ee; border-radius:6px; padding:5px 8px; font:11px/1.4 var(--mono); color:var(--muted) }
+.map-stamp { top:9px; left:9px }
+.notice { bottom:10px; left:10px; right:10px; padding:9px 10px; color:var(--text); font:13px/1.4 system-ui,sans-serif }
+.legend { display:flex; flex-wrap:wrap; gap:6px 15px; padding:8px 14px; color:var(--muted); font-size:12px; border-top:1px solid var(--line) }
+.legend span { display:inline-flex; gap:5px; align-items:center }
+.legend i { width:9px; height:9px; border-radius:50%; background:var(--dot); display:inline-block }
+.transport { padding:10px 14px 12px; border-block:1px solid var(--line) }
+.controls { display:flex; flex-wrap:wrap; gap:6px; align-items:center }
+.controls .play { min-width:90px; color:#151f11; background:var(--accent); border-color:var(--accent); font-weight:700 }
+.controls output { margin-left:auto; font:600 13px/1 var(--mono); white-space:nowrap }
+#turn { margin:10px 0 0; width:100%; display:block; accent-color:var(--accent); cursor:pointer }
+#coverage { width:100%; height:12px; display:block; cursor:pointer; margin-top:6px }
+#overview { position:absolute; width:110px; height:110px; bottom:10px; right:10px; border:1px solid #536758; border-radius:6px; pointer-events:none; background:#141c17 }
+.coverage-key { display:flex; flex-wrap:wrap; gap:4px 10px; padding-top:5px; font-size:11px; color:var(--muted) }
+.coverage-key b { margin-right:4px; display:inline-block; width:7px; height:7px; border-radius:1px }
+aside { display:grid; gap:10px }
+.section { padding:13px 15px }
+.metrics { margin:10px 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 12px }
+.metrics div { border-top:1px solid var(--line); padding-top:6px }
+.metrics dt { color:var(--muted); font-size:12px }
+.metrics dd { margin:0; font-size:21px; font-weight:690; font-variant-numeric:tabular-nums }
+.turn-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px }
+.turn-state { font-size:12px; color:var(--accent) }
+.turn-state[data-status="0"],.turn-state[data-status="3"],.turn-state[data-status="4"] { color:var(--dash) }
+.turn-detail { font-size:12px; color:var(--muted); margin:7px 0 4px }
+.mouse-list { list-style:none; padding:0; margin:4px 0 0; display:grid; gap:1px }
+.mouse-list button { width:100%; display:grid; gap:8px; grid-template-columns:1fr minmax(36px,55px) 28px; align-items:center; border-color:transparent; color:var(--muted); background:none; padding:3px 4px; font:12px/1.35 var(--mono); text-align:left }
+.mouse-list button:hover,.mouse-list button[aria-pressed=true] { color:var(--accent); border-color:var(--line) }
+.mouse-list button span:last-child { text-align:right }
+meter { width:100%; height:8px; accent-color:var(--own) }
+.scenes { list-style:none; margin:6px 0 0; padding:0 }
+.scenes button { background:none; width:100%; border-color:transparent; border-radius:4px; color:var(--muted); display:flex; justify-content:space-between; align-items:baseline; text-align:left; gap:8px; padding:6px 4px; font-size:13px }
+.scenes button:hover,.scenes button[aria-current=true] { color:var(--accent); border-color:var(--line) }
+.scenes time { font:12px/1.4 var(--mono); white-space:nowrap }
+.foot { margin-top:12px; font-size:12px; color:var(--muted); display:flex; gap:8px 18px; flex-wrap:wrap }
+a { color:var(--accent) }
+#error[hidden],[hidden] { display:none !important }
+#error { padding:12px 14px; border:1px solid var(--lost); border-radius:7px; margin-bottom:12px }
+@media(max-width:850px) {
+  main { padding-top:24px }
+  .layout { grid-template-columns:1fr }
+  aside { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #map { height:clamp(330px,71vw,540px) }
+}
+@media(max-width:560px) {
+  .hero { display:block }
+  .total { margin-top:14px; padding-left:0; border-left:0 }
+  .rounds { grid-template-columns:repeat(4,1fr) }
+  .round { padding:7px 8px }
+  aside { grid-template-columns:1fr }
+  .controls output { margin-left:3px }
+  #overview { width:83px; height:83px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">DatsEscape · 12 декабря 2026</p>
+      <h1>Повтор финала</h1>
+      <p class="muted">How do you do, fellow humans? · Таможня 2.8</p>
+    </div>
+    <div class="total" aria-label="Итог финала">
+      <div><strong id="total-place">21 / 372</strong><small>место команды</small></div>
+      <div><strong id="total-points">148</strong><small>турнирных баллов</small></div>
+    </div>
+  </header>
+  <p id="error" role="alert" hidden></p>
+  <nav id="rounds" class="rounds" aria-label="Финальные раунды"></nav>
+  <div class="layout" id="replay" hidden>
+    <section class="arena" aria-label="Просмотр раунда">
+      <div class="arena-head">
+        <strong id="round-title">Арена</strong>
+        <div>
+          <button type="button" id="focus">К отряду</button>
+          <button type="button" id="reset">Вся арена</button>
+        </div>
+      </div>
+      <div class="transport">
+        <div class="controls">
+          <button type="button" id="play" class="play" aria-pressed="false">▶ Играть</button>
+          <button type="button" id="start" aria-label="Начало раунда">|‹</button>
+          <button type="button" id="previous" aria-label="Предыдущий ход">‹</button>
+          <button type="button" id="next" aria-label="Следующий ход">›</button>
+          <select id="speed" aria-label="Скорость повтора">
+            <option value="1">1×</option><option value="4">4×</option>
+            <option value="8" selected>8×</option><option value="16">16×</option>
+            <option value="32">32×</option>
+          </select>
+          <output id="turn-value" for="turn"></output>
+        </div>
+        <input id="turn" type="range" min="1" max="900" value="1" aria-label="Ход раунда">
+        <canvas id="coverage" aria-hidden="true"></canvas>
+        <div class="coverage-key">
+          <span><b style="background:#94c66d"></b>Подтверждён</span>
+          <span><b style="background:#546b62"></b>Ожидание</span>
+          <span><b style="background:#e8bc78"></b>Без подтверждения</span>
+          <span><b style="background:#ce7d7a"></b>Без отправки</span>
+          <span><b style="background:#353b46"></b>Нет кадра</span>
+        </div>
+      </div>
+      <div class="viewport">
+        <canvas id="map" role="img" aria-label="Наблюдаемая карта и маршруты отряда"></canvas>
+        <canvas id="overview" width="220" height="220" aria-label="Положение текущего вида на арене" role="img" hidden></canvas>
+        <span class="map-stamp" id="map-stamp"></span>
+        <p id="notice" class="notice" hidden></p>
+      </div>
+      <div class="legend" aria-label="Обозначения карты">
+        <span><i style="--dot:var(--own)"></i>Наши мыши</span>
+        <span><i style="--dot:var(--enemy)"></i>Видимые соперники</span>
+        <span><i style="--dot:var(--dash)"></i>Рывок</span>
+        <span><i style="--dot:var(--lost)"></i>Гибель</span>
+        <span><i style="--dot:var(--recall)"></i>Отзыв</span>
+      </div>
+    </section>
+    <aside aria-label="Счёт и события">
+      <section class="section">
+        <h2>Итог раунда</h2>
+        <div id="result"></div>
+      </section>
+      <section class="section">
+        <div class="turn-head"><h2 id="turn-title">Ход</h2><span class="turn-state" id="turn-state"></span></div>
+        <p class="turn-detail" id="turn-detail"></p>
+        <ul class="mouse-list" id="mice" aria-label="Мыши в кадре и их здоровье"></ul>
+      </section>
+      <section class="section">
+        <h2>Ключевые ходы</h2>
+        <ul class="scenes" id="scenes"></ul>
+      </section>
+    </aside>
+  </div>
+  <footer class="foot">
+    <span>Карта открывается по мере наблюдений. Линии соединяют позиции на соседних кадрах.</span>
+    <span>Колесо меняет масштаб, перетаскивание двигает карту.</span>
+    <a href="https://gamethon.datsteam.dev/datsescape/stats">Статистика турнира</a>
+  </footer>
+</main>
+<script id="replay-data" type="application/octet-stream">__REPLAY_DATA__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const canvas = $("map");
+const context = canvas.getContext("2d");
+const terrainCanvas = document.createElement("canvas");
+const terrainContext = terrainCanvas.getContext("2d");
+const coverage = $("coverage");
+const coverageContext = coverage.getContext("2d");
+const overview = $("overview");
+const overviewContext = overview.getContext("2d");
+const statusNames = ["Нет кадра", "Команда подтверждена", "Ожидание", "Без подтверждения", "Без отправки"];
+const statusColors = ["#353b46", "#94c66d", "#546b62", "#e8bc78", "#ce7d7a"];
+const statusPriority = [4,0,1,2,3];
+const own = "#bbeb8b", enemy = "#f3a18a", dash = "#f6cb7e", lost = "#ff8c8c", recall = "#aaafff";
+const directions = [[0,-1],[1,0],[0,1],[-1,0]];
+const state = {
+  rounds: [], round: null, turn: 1, zoom: 1, camera: [0,0], follow: false,
+  mouse: null, timer: null, terrainCursor: 0, terrainTurn: 0, drag: null, mouseSignature: "",
+};
+
+function node(tag, value, className) {
+  const element = document.createElement(tag);
+  if (value !== undefined) element.textContent = value;
+  if (className) element.className = className;
+  return element;
+}
+
+function frame(turn = state.turn) {
+  return state.round.frames[turn - 1];
+}
+
+function limits() {
+  const rect = canvas.getBoundingClientRect();
+  return { width: rect.width, height: rect.height, ratio: Math.min(2, window.devicePixelRatio || 1) };
+}
+
+function transform() {
+  const { width, height, ratio } = limits();
+  const [mapWidth, mapHeight] = state.round.size;
+  const scale = Math.min((width-28) / mapWidth, (height-28) / mapHeight) * state.zoom;
+  return { width, height, ratio, scale, x: width / 2 - state.camera[0] * scale, y: height / 2 - state.camera[1] * scale };
+}
+
+function discover(turn) {
+  if (turn < state.terrainTurn) {
+    terrainContext.clearRect(0,0,terrainCanvas.width,terrainCanvas.height);
+    state.terrainCursor = 0;
+  }
+  const [width] = state.round.size;
+  const terrain = state.round.terrain;
+  while (state.terrainCursor < terrain.length && terrain[state.terrainCursor][0] <= turn) {
+    const [,cell,layer] = terrain[state.terrainCursor++];
+    terrainContext.fillStyle = layer ? "#7a9481" : "#3e5846";
+    terrainContext.fillRect(cell % width, Math.floor(cell / width), 1, 1);
+  }
+  state.terrainTurn = turn;
+}
+
+function fitSideGroup() {
+  const group = frame()?.[1] || [];
+  if (!group.length) return;
+  const target = group.find(m => m[0] === state.mouse);
+  state.camera = target ? target.slice(1,3) : [1,2].map(axis => {
+    const coords = group.map(m => m[axis]);
+    return (Math.min(...coords) + Math.max(...coords)) / 2;
+  });
+}
+
+function circle(x,y,r,fill,stroke) {
+  context.beginPath();
+  context.arc(x,y,r,0,2*Math.PI);
+  if (fill) { context.fillStyle=fill; context.fill(); }
+  if (stroke) { context.strokeStyle=stroke; context.stroke(); }
+}
+
+function drawOverview(view, current) {
+  overview.hidden=state.zoom<=1.2 || !current?.[1].length;
+  if (overview.hidden) return;
+  const [width,height]=state.round.size;
+  const scale=200/Math.max(width,height);
+  const x=110-width*scale/2, y=110-height*scale/2;
+  overviewContext.clearRect(0,0,220,220);
+  overviewContext.beginPath();
+  overviewContext.arc(110,110,Math.min(width,height)*scale/2,0,Math.PI*2);
+  overviewContext.fillStyle="#233429"; overviewContext.fill();
+  overviewContext.lineWidth=1.5;
+  overviewContext.strokeStyle="#708477"; overviewContext.stroke();
+  overviewContext.drawImage(terrainCanvas,x,y,width*scale,height*scale);
+  overviewContext.strokeStyle=own;
+  overviewContext.strokeRect(x-view.x/view.scale*scale,y-view.y/view.scale*scale,
+    view.width/view.scale*scale,view.height/view.scale*scale);
+  overviewContext.fillStyle=own;
+  for (const [,mx,my] of current[1]) overviewContext.fillRect(x+mx*scale-1,y+my*scale-1,2,2);
+}
+
+function drawMap() {
+  const t = transform();
+  if (t.width <= 30 || t.height <= 30) return;
+  if (canvas.width !== Math.round(t.width*t.ratio) || canvas.height !== Math.round(t.height*t.ratio)) {
+    canvas.width = Math.round(t.width*t.ratio);
+    canvas.height = Math.round(t.height*t.ratio);
+  }
+  context.setTransform(t.ratio,0,0,t.ratio,0,0);
+  context.fillStyle = "#111a16";
+  context.fillRect(0,0,t.width,t.height);
+  const [width,height] = state.round.size;
+  const middle = [width/2,height/2];
+  const pixel = (x,y) => [t.x + (x+.5)*t.scale, t.y + (y+.5)*t.scale];
+  const center = pixel(...middle);
+  const radius = Math.min(width,height)*t.scale/2;
+  context.lineWidth = 1;
+  circle(...center,radius,"#1a271e","#4b6352");
+  context.save();
+  context.clip();
+  for (let i=1;i<=3;i++) circle(...center,radius*i/4,null,"#2b3c30");
+  context.strokeStyle="#2b3c30";
+  context.beginPath();
+  context.moveTo(center[0]-radius,center[1]); context.lineTo(center[0]+radius,center[1]);
+  context.moveTo(center[0],center[1]-radius); context.lineTo(center[0],center[1]+radius);
+  context.stroke();
+  context.restore();
+  discover(state.turn);
+  context.imageSmoothingEnabled=false;
+  context.drawImage(terrainCanvas,t.x,t.y,width*t.scale,height*t.scale);
+  circle(...center,4,null,"#82998a");
+  const f = frame();
+  drawOverview(t,f);
+  if (!f) return;
+  context.lineCap="round";
+  for (const [id] of f[1]) {
+    if (state.mouse !== null && state.mouse !== id) continue;
+    let head=null;
+    for (let turn=state.turn; turn>=Math.max(1,state.turn-26);turn--) {
+      const m = frame(turn)?.[1].find(m => m[0]===id);
+      if (!m) break;
+      const next = pixel(m[1],m[2]);
+      if (head) {
+        context.beginPath(); context.moveTo(...head); context.lineTo(...next);
+        context.lineWidth = state.mouse === id ? 2.6 : 1.65;
+        context.strokeStyle=own;
+        context.globalAlpha=.7*(1-(state.turn-turn)/28);
+        context.stroke();
+      }
+      head=next;
+    }
+  }
+  context.globalAlpha=1;
+  for (const [x,y] of f[2]) circle(...pixel(x,y),2.6,enemy);
+  for (const [kind,id,x,y] of f[3]) {
+    const [sx,sy]=pixel(x,y);
+    context.globalAlpha=state.mouse===null || state.mouse===id ? .85 : .27;
+    context.lineWidth=1.5;
+    if (kind===1) {
+      context.strokeStyle=lost; context.beginPath();
+      context.moveTo(sx-4,sy-4); context.lineTo(sx+4,sy+4);
+      context.moveTo(sx+4,sy-4); context.lineTo(sx-4,sy+4); context.stroke();
+    } else circle(sx,sy,7,null,kind===2 ? recall : dash);
+  }
+  for (const [id,x,y,,facing] of f[1]) {
+    const [sx,sy]=pixel(x,y);
+    context.globalAlpha=state.mouse===null || state.mouse===id ? 1 : .35;
+    if (state.mouse===id) { context.lineWidth=1.5; circle(sx,sy,8,null,own); }
+    circle(sx,sy,3.8,own,"#1a2919");
+    const direction=directions[facing];
+    if (direction && state.zoom>=2.1) {
+      context.strokeStyle=own;
+      context.beginPath(); context.moveTo(sx,sy);
+      context.lineTo(sx+direction[0]*7,sy+direction[1]*7); context.stroke();
+    }
+  }
+  context.globalAlpha=1;
+}
+
+function drawCoverage() {
+  const bounds = coverage.getBoundingClientRect();
+  if (!bounds.width) return;
+  const ratio = Math.min(2,window.devicePixelRatio || 1);
+  coverage.width = Math.round(bounds.width*ratio);
+  coverage.height = Math.round(bounds.height*ratio);
+  const turns = state.round.frames.length;
+  for (let x=0;x<coverage.width;x++) {
+    const first=Math.floor(x*turns/coverage.width);
+    const end=Math.ceil((x+1)*turns/coverage.width);
+    let status=1;
+    for (let i=first;i<end;i++) {
+      const next=state.round.frames[i]?.[0] || 0;
+      if (statusPriority[next]>statusPriority[status]) status=next;
+    }
+    coverageContext.fillStyle=statusColors[status];
+    coverageContext.fillRect(x,0,1,coverage.height);
+  }
+  const x = Math.min(coverage.width-1,Math.round((state.turn-1)*coverage.width/(turns-1)));
+  coverageContext.fillStyle="#f1f8ec";
+  coverageContext.fillRect(x-1,0,3,coverage.height);
+}
+
+function showResult() {
+  const result = $("result");
+  result.replaceChildren();
+  if (!state.round.result) {
+    result.append(node("p","Раунд исключён из зачёта.","turn-detail"));
+    return;
+  }
+  const r = state.round.result;
+  const metrics = node("dl",undefined,"metrics");
+  for (const [label,value] of [
+    ["Место",r.place+" / "+r.teams], ["Турнирные баллы",r.tour],
+    ["Игровые очки",r.points], ["Убийства · потери",r.kills+" · "+r.deaths],
+  ]) {
+    const item = node("div");
+    item.append(node("dt",label),node("dd",value));
+    metrics.append(item);
+  }
+  result.append(metrics);
+}
+
+function showTurn() {
+  const current=frame();
+  const status=current?.[0] || 0;
+  $("turn").value=state.turn;
+  $("turn-value").value=state.turn+" / "+state.round.frames.length;
+  $("turn").setAttribute("aria-valuetext","Ход "+state.turn+" из "+state.round.frames.length);
+  $("turn-title").textContent="Ход "+state.turn;
+  $("turn-state").textContent=statusNames[status];
+  $("turn-state").dataset.status=status;
+  const group=current?.[1] || [];
+  const nEnemies=current?.[2].length || 0;
+  const events=current?.[3] || [];
+  const count=kind=>events.filter(e=>e[0]===kind).length;
+  const eventText=[[3,"Рывков"],[1,"Погибло"],[2,"Отозвано"]].filter(([kind])=>count(kind)).map(([kind,label])=>label+" "+count(kind));
+  $("turn-detail").textContent=current
+    ? ["В кадре наших "+group.length,"Соперников "+nEnemies,...eventText].join(" · ")
+    : "На этот ход нет записи.";
+  const mouseSignature=JSON.stringify([group.map(m=>[m[0],m[3]]),state.mouse]);
+  if (mouseSignature !== state.mouseSignature) {
+    state.mouseSignature=mouseSignature;
+    const list=$("mice");
+    const active=list.contains(document.activeElement) ? document.activeElement.dataset.mouse : null;
+    list.replaceChildren();
+    for (const [id,,,hp] of group) {
+      const row=node("li"), button=node("button");
+      button.type="button";
+      button.dataset.mouse=id;
+      button.setAttribute("aria-pressed",String(state.mouse===id));
+      button.setAttribute("aria-label","Мышь "+id+", здоровье "+hp);
+      const meter=node("meter");
+      meter.min=0; meter.max=100; meter.value=hp; meter.setAttribute("aria-hidden","true");
+      button.append(node("span","Мышь "+id),meter,node("span",hp));
+      button.onclick=()=>{
+        state.mouse=state.mouse===id ? null : id;
+        if (state.mouse!==null) zoomToSquad();
+        render();
+      };
+      row.append(button);
+      list.append(row);
+      if (active===String(id)) button.focus({preventScroll:true});
+    }
+  }
+  const notice=$("notice");
+  notice.hidden=!!current && group.length>0;
+  notice.textContent=current ? "Отряд вне карты. События показаны по отчёту сервера." : "Кадр отсутствует. На карте остались ранее наблюдавшиеся клетки.";
+  $("focus").disabled=!group.length;
+  for (const button of $("scenes").querySelectorAll("button")) {
+    button.setAttribute("aria-current",String(Number(button.dataset.turn)===state.turn));
+  }
+}
+
+function render() {
+  if (state.follow) fitSideGroup();
+  showTurn();
+  drawMap();
+  drawCoverage();
+}
+
+function changeTurn(turn) {
+  state.turn=Math.max(1,Math.min(state.round.frames.length,turn));
+  const current=frame();
+  if (state.mouse!==null && current && !current[1].some(mouse=>mouse[0]===state.mouse)) {
+    state.mouse=null;
+  }
+  if (state.turn===state.round.frames.length) pause();
+  render();
+}
+
+function pause() {
+  clearInterval(state.timer);
+  state.timer=null;
+  $("play").textContent="▶ Играть";
+  $("play").setAttribute("aria-pressed","false");
+}
+
+function togglePlay() {
+  if (state.timer!==null) { pause(); return; }
+  if (state.turn===state.round.frames.length) changeTurn(1);
+  $("play").textContent="Ⅱ Пауза";
+  $("play").setAttribute("aria-pressed","true");
+  const delay=1500 / Number($("speed").value);
+  state.timer=setInterval(()=>changeTurn(state.turn+1),delay);
+}
+
+function scenesFor(round) {
+  const frames=round.frames;
+  const scenes=[];
+  const entry=(i,label)=>{ if (i>=0 && scenes.every(s=>s[0]!==i+1)) scenes.push([i+1,label]); };
+  entry(frames.findIndex(f=>f?.[1].length),"Выход отряда");
+  entry(frames.findIndex(f=>f?.[2].length),"Первые соперники в кадре");
+  let dashIndex=-1, dashCount=0, gapIndex=-1, gapLength=0, gapStart=0, length=0;
+  const last=frames.findLastIndex(Boolean);
+  for (let i=0;i<=last;i++) {
+    if (!frames[i]) {
+      if (!length) gapStart=i;
+      if (++length>gapLength) { gapIndex=gapStart; gapLength=length; }
+    } else {
+      length=0;
+      const count=frames[i][3].filter(e=>e[0]===3).length;
+      if (count>dashCount && frames[i][1].length) { dashCount=count; dashIndex=i; }
+    }
+  }
+  entry(dashIndex,"Рывков за ход · "+dashCount);
+  if (gapLength>=2) entry(gapIndex,"Нет кадров · "+gapLength+" подряд");
+  entry(frames.findIndex(f=>f?.[3].some(e=>e[0]===2)),"Первый отзыв");
+  entry(last,"Последний кадр");
+  return scenes;
+}
+
+function selectRound(round, openingScene=false) {
+  pause();
+  state.round=round;
+  state.mouse=null; state.mouseSignature="";
+  state.terrainCursor=0; state.terrainTurn=0;
+  [terrainCanvas.width,terrainCanvas.height]=round.size;
+  const scenes=scenesFor(round);
+  $("round-title").textContent="Раунд "+round.number+(round.result ? "" : " · вне зачёта");
+  $("map-stamp").textContent=round.size.join(" × ")+" клеток";
+  $("scenes").replaceChildren(...scenes.map(([turn,label])=>{
+    const item=node("li"), button=node("button");
+    button.type="button"; button.dataset.turn=turn;
+    button.append(node("span",label),node("time","ход "+turn));
+    button.onclick=()=>{
+      pause(); state.mouse=null; resetCamera(); changeTurn(turn);
+      if (frame()?.[1].length) { zoomToSquad(); render(); }
+    };
+    item.append(button); return item;
+  }));
+  for (const button of $("rounds").querySelectorAll("button")) {
+    button.setAttribute("aria-pressed",String(Number(button.dataset.round)===round.number));
+  }
+  showResult();
+  resetCamera();
+  const featured=openingScene ? scenes.find(s=>s[1].startsWith("Рывков")) : null;
+  changeTurn(featured?.[0] || scenes[0][0]);
+  if (featured) { zoomToSquad(); render(); }
+}
+
+function resetCamera() {
+  state.camera=state.round.size.map(n=>n/2);
+  state.zoom=1;
+  state.follow=false;
+}
+
+function zoomToSquad() {
+  if (!frame()?.[1].length) return;
+  const group=frame()[1];
+  const span = Math.max(...[1,2].map(axis=>{
+    const coords=group.map(m=>m[axis]);
+    return Math.max(...coords)-Math.min(...coords);
+  }));
+  state.follow=true;
+  state.zoom=state.mouse===null ? Math.max(1,Math.min(7,480/Math.max(1,span))) : 8;
+  fitSideGroup();
+}
+
+function events() {
+  $("play").onclick=togglePlay;
+  $("start").onclick=()=>{ pause(); changeTurn(1); };
+  $("previous").onclick=()=>{ pause(); changeTurn(state.turn-1); };
+  $("next").onclick=()=>{ pause(); changeTurn(state.turn+1); };
+  $("speed").onchange=()=>{ if (state.timer!==null) { pause(); togglePlay(); } };
+  $("turn").oninput=e=>{ pause(); changeTurn(Number(e.target.value)); };
+  $("focus").onclick=()=>{ zoomToSquad(); drawMap(); };
+  $("reset").onclick=()=>{ state.mouse=null; resetCamera(); render(); };
+  coverage.onclick=e=>{
+    const bounds=coverage.getBoundingClientRect();
+    pause(); changeTurn(1+Math.floor((e.clientX-bounds.left)/bounds.width*state.round.frames.length));
+  };
+  canvas.addEventListener("wheel",e=>{
+    e.preventDefault();
+    const before=transform(), rect=canvas.getBoundingClientRect();
+    const px=e.clientX-rect.left, py=e.clientY-rect.top;
+    const location=[(px-before.x)/before.scale,(py-before.y)/before.scale];
+    state.follow=false;
+    state.zoom=Math.max(.65,Math.min(22,state.zoom*Math.exp(-e.deltaY*.0011)));
+    const after=transform();
+    state.camera=[location[0]-(px-after.width/2)/after.scale,location[1]-(py-after.height/2)/after.scale];
+    drawMap();
+  },{passive:false});
+  canvas.onpointerdown=e=>{
+    if (e.button!==0) return;
+    canvas.setPointerCapture(e.pointerId);
+    canvas.classList.add("dragging");
+    state.follow=false;
+    state.drag=[e.clientX,e.clientY];
+  };
+  canvas.onpointermove=e=>{
+    if (!state.drag) return;
+    const {scale}=transform();
+    state.camera[0] -= (e.clientX-state.drag[0])/scale;
+    state.camera[1] -= (e.clientY-state.drag[1])/scale;
+    state.drag=[e.clientX,e.clientY];
+    drawMap();
+  };
+  canvas.onlostpointercapture=()=>{ state.drag=null; canvas.classList.remove("dragging"); };
+  document.addEventListener("keydown",e=>{
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("button,input,select,a")) return;
+    if (e.key===" ") { e.preventDefault(); togglePlay(); }
+    if (e.key==="ArrowLeft" || e.key==="ArrowRight") {
+      e.preventDefault(); pause(); changeTurn(state.turn+(e.key==="ArrowLeft" ? -1 : 1));
+    }
+  });
+  new ResizeObserver(()=>{ drawMap(); drawCoverage(); }).observe($("replay"));
+}
+
+async function load() {
+  const compressed=Uint8Array.from(atob($("replay-data").textContent.trim()),c=>c.charCodeAt(0));
+  const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
+  state.rounds=await new Response(stream).json();
+  $("total-points").textContent=state.rounds.reduce((sum,r)=>sum+(r.result?.tour || 0),0);
+  const buttons=state.rounds.map(round=>{
+    const button=node("button",undefined,"round");
+    button.type="button";
+    button.dataset.round=round.number;
+    button.setAttribute("aria-pressed","false");
+    button.append(
+      node("span","Раунд "+round.number,"round-caption"),
+      node("strong",round.result ? round.result.place+"-е" : "—"),
+      node("small",round.result ? round.result.tour+" баллов" : "Вне зачёта"),
+    );
+    button.onclick=()=>selectRound(round);
+    return button;
+  });
+  $("rounds").replaceChildren(...buttons);
+  $("replay").hidden=false;
+  selectRound(state.rounds.find(r=>r.number===6) || state.rounds[0],true);
+  events();
+}
+
+load().catch(error=>{
+  console.error(error);
+  $("error").textContent="Не удалось открыть повтор. Скачайте HTML целиком и откройте его в актуальном браузере.";
+  $("error").hidden=false;
+});
+</script>
+</body>
+</html>
