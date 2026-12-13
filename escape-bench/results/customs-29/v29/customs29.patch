@@ -1,0 +1,382 @@
+diff --git a/escape-bench/src/customs_v2.rs b/escape-bench/src/customs_v2.rs
+--- a/escape-bench/src/customs_v2.rs
++++ b/escape-bench/src/customs_v2.rs
+@@ -136,6 +136,7 @@
+     pub(crate) opts24: crate::customs_v24::Options,
+     pub(crate) close25: bool,
+     pub(crate) opts27: crate::customs_v27::Options,
++    pub(crate) paired_setup: bool,
+     pub(crate) waited: Option<u32>,
+     pub(crate) opts26: crate::customs_v26::Options,
+     pub(crate) floor: crate::customs_v21::FloorMemory,
+@@ -163,6 +164,7 @@
+                 close25: self.close25,
+                 opts26: self.opts26,
+                 opts27: self.opts27,
++                paired_setup: self.paired_setup,
+                 ..Default::default()
+             };
+         }
+diff --git a/escape-bench/src/lib.rs b/escape-bench/src/lib.rs
+--- a/escape-bench/src/lib.rs
++++ b/escape-bench/src/lib.rs
+@@ -52,6 +52,7 @@
+ mod customs_v26;
+ mod customs_v27;
+ mod customs_v28;
++mod customs_v29;
+ mod customs_open27;
+ mod customs_follow26;
+ mod customs_pivot26;
+diff --git a/escape-bench/src/lineup.rs b/escape-bench/src/lineup.rs
+--- a/escape-bench/src/lineup.rs
++++ b/escape-bench/src/lineup.rs
+@@ -35,7 +35,7 @@
+ ];
+ 
+ /// Fixed names accepted by `Bot::by_name`. The bench also accepts m25-<mask>, m26-<mask>, m27-<mask> and m28-<mask>.
+-pub const NAMES: [&str; 58] = [
++pub const NAMES: [&str; 59] = [
+     "customs28",
+     "customs27",
+     "customs26",
+@@ -52,6 +52,7 @@
+     "courier", "courier2",
+     "customs2", "core21", "lead21", "guard21", "customs21", "pursuit", "traffic", "pack", "ring", "split", "adaptive", "rush",
+     "research", "burst", "customs", "hit-and-loot", "surveyor",
++    "customs29",
+ ];
+ 
+ impl Bot {
+@@ -106,6 +107,7 @@
+                 Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::trial24(name)?))),
+             "customs24" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs24()))),
+             "customs28" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs28()))),
++            "customs29" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs29()))),
+             "customs27" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs27()))),
+             "customs26" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs26()))),
+             "customs25" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs25()))),
+diff --git a/escape-bench/src/pack.rs b/escape-bench/src/pack.rs
+--- a/escape-bench/src/pack.rs
++++ b/escape-bench/src/pack.rs
+@@ -191,6 +191,8 @@
+         let forecast = (trial.forecast && !c.mice.is_empty())
+             .then(|| crate::customs_follow26::forecast(a, &c));
+         let targets = forecast.as_deref().unwrap_or(&a.enemy);
++        let mut pairs = watch.as_deref().filter(|w| w.paired_setup)
++            .map(|_| crate::customs_v29::Pairs::default());
+         let assignments = watch
+             .as_deref_mut()
+             .zip(ring)
+@@ -307,6 +309,9 @@
+                     if let Some(allies) = &allies {
+                         score += crate::customs_v26::support(q, allies, m);
+                     }
++                    if let Some(plan) = &pairs {
++                        score += plan.bonus(m, q, prev, &cells, &busy);
++                    }
+                     if (score, q) > best {
+                         best = (score, q);
+                         last_from = prev;
+@@ -350,6 +355,9 @@
+                 });
+                 continue;
+             }
++            if let Some(plan) = &mut pairs {
++                plan.record(targets, m, q, last_from, &cells, &busy);
++            }
+             busy.insert(q);
+             let mut path = vec![q];
+             q = last_from;
+diff --git a/escape-bench/src/customs_v29.rs b/escape-bench/src/customs_v29.rs
+new file mode 100644
+--- /dev/null
++++ b/escape-bench/src/customs_v29.rs
+@@ -0,0 +1,287 @@
++//! Prepare two distinct approaches for a projected finish on the next turn.
++//! Never changes this turn's dash allocator, visibility checks or recall.
++use crate::{
++    api::{MouseDto, P2},
++    customs_survival24::clear,
++    customs_v2::CustomsV2,
++    model::Dir,
++};
++use std::collections::HashSet;
++
++impl CustomsV2 {
++    pub fn customs29() -> Self {
++        Self::customs28().mutate24(|w| w.paired_setup = true)
++    }
++}
++
++#[derive(Default)]
++pub(crate) struct Pairs {
++    leads: Vec<Lead>,
++}
++
++struct Lead {
++    target: P2,
++    rear: P2,
++    adjacent: bool,
++    hp: i32,
++    paired: bool,
++}
++
++// Use only unboosted, visible lines. The real dash still needs to be
++// authorized by the next observation, including individual seen_by.
++fn line(
++    m: &MouseDto,
++    q: P2,
++    prev: P2,
++    target: P2,
++    cells: &HashSet<P2>,
++    busy: &HashSet<P2>,
++) -> Option<P2> {
++    let (dx, dy) = (q[0] - prev[0], q[1] - prev[1]);
++    let end = [target[0] - dx, target[1] - dy];
++    if (target[0] - q[0]) * dx + (target[1] - q[1]) * dy < 0
++        || end[0].abs_diff(q[0]) + end[1].abs_diff(q[1]) > 8
++    {
++        return None;
++    }
++    let open = |p| p == m.position || (cells.contains(&p) && !busy.contains(&p));
++    ((q == end || open(end)) && clear(q, target, open)).then_some(end)
++}
++
++impl Lead {
++    fn complements(
++        &self,
++        m: &MouseDto,
++        q: P2,
++        prev: P2,
++        cells: &HashSet<P2>,
++        busy: &HashSet<P2>,
++    ) -> bool {
++        if self.paired || self.rear == q || (!self.adjacent && busy.contains(&self.rear)) {
++            return false;
++        }
++        let Some(end) = line(m, q, prev, self.target, cells, busy) else {
++            return false;
++        };
++        // A second rear hit would require the same landing. Front damage
++        // is 20 and side damage 30, in addition to the lead's 50.
++        let opposite = end[0] + self.rear[0] == 2 * self.target[0]
++            && end[1] + self.rear[1] == 2 * self.target[1];
++        end != self.rear && self.hp <= if opposite { 70 } else { 80 }
++    }
++}
++
++impl Pairs {
++    pub(crate) fn bonus(
++        &self,
++        m: &MouseDto,
++        q: P2,
++        prev: P2,
++        cells: &HashSet<P2>,
++        busy: &HashSet<P2>,
++    ) -> u32 {
++        if m.dash_cooldown > 1 || m.immunity_turns > 1 {
++            return 0;
++        }
++        // Offset the existing rear-approach bonuses for one helper only.
++        1250 * u32::from(
++            self.leads
++                .iter()
++                .any(|l| l.complements(m, q, prev, cells, busy)),
++        )
++    }
++
++    pub(crate) fn record(
++        &mut self,
++        targets: &[MouseDto],
++        m: &MouseDto,
++        q: P2,
++        prev: P2,
++        cells: &HashSet<P2>,
++        busy: &HashSet<P2>,
++    ) {
++        if m.dash_cooldown > 1 || m.immunity_turns > 1 {
++            return;
++        }
++        for lead in &mut self.leads {
++            if lead.complements(m, q, prev, cells, busy) {
++                lead.paired = true;
++            }
++        }
++        let step = (q[0] - prev[0], q[1] - prev[1]);
++        for e in targets {
++            if !(51..=80).contains(&e.hp)
++                || e.immunity_turns > 1
++                || e.equipment.armor > 0
++                || Dir::parse(&e.facing).map(|d| d.delta()) != Some(step)
++                || self.leads.iter().any(|l| l.target == e.position)
++            {
++                continue;
++            }
++            if let Some(rear) = line(m, q, prev, e.position, cells, busy) {
++                self.leads.push(Lead {
++                    target: e.position,
++                    rear,
++                    adjacent: rear == q,
++                    hp: e.hp,
++                    paired: false,
++                });
++            }
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::{api::Arena, lineup::Bot};
++
++    fn mouse(x: i32, y: i32, hp: i32) -> MouseDto {
++        MouseDto {
++            id: format!("{x}_{y}"),
++            position: [x, y],
++            speed: 8,
++            hp,
++            facing: "right".into(),
++            ..Default::default()
++        }
++    }
++
++    fn floor() -> HashSet<P2> {
++        (0..=20)
++            .flat_map(|x| (0..=20).map(move |y| [x, y]))
++            .collect()
++    }
++
++    fn prep(e: MouseDto, lead: MouseDto) -> Pairs {
++        let mut plan = Pairs::default();
++        plan.record(&[e], &lead, [7, 10], [6, 10], &floor(), &HashSet::new());
++        plan
++    }
++
++    #[test]
++    fn only_distinct_sufficient_hits_earn_the_bonus() {
++        let cells = floor();
++        let busy = HashSet::from([[7, 10]]);
++        let helper = mouse(10, 4, 100);
++        for hp in [50, 51, 70, 71, 80, 81] {
++            let plan = prep(mouse(10, 10, hp), mouse(4, 10, 100));
++            let gain = |q, p| plan.bonus(&helper, q, p, &cells, &busy) > 0;
++            assert_eq!(gain([10, 7], [10, 6]), (51..=80).contains(&hp));
++            assert_eq!(gain([13, 10], [14, 10]), (51..=70).contains(&hp));
++            assert!(!gain([8, 10], [7, 10]));
++            assert!(!gain([9, 10], [9, 9]));
++            assert!(!gain([10, 0], [10, -1]));
++            assert!(!gain([10, 7], [10, 8]));
++        }
++    }
++
++    #[test]
++    fn eligibility_cover_and_single_helper_limit() {
++        let e = mouse(10, 10, 80);
++        let lead = mouse(4, 10, 100);
++        let mut helper = mouse(10, 4, 100);
++        let mut cells = floor();
++        let mut busy = HashSet::from([[7, 10]]);
++        let mut plan = prep(e.clone(), lead.clone());
++        let gain = |plan: &Pairs, helper: &MouseDto, cells: &HashSet<P2>, busy: &HashSet<P2>| {
++            plan.bonus(helper, [10, 7], [10, 6], cells, busy)
++        };
++        let mut shield = e.clone();
++        shield.equipment.armor = 1;
++        assert!(prep(shield, lead.clone()).leads.is_empty());
++        let mut protected = e.clone();
++        protected.immunity_turns = 2;
++        assert!(prep(protected, lead.clone()).leads.is_empty());
++        let mut late = lead.clone();
++        late.dash_cooldown = 2;
++        assert!(prep(e.clone(), late).leads.is_empty());
++        helper.dash_cooldown = 2;
++        assert_eq!(gain(&plan, &helper, &cells, &busy), 0);
++        helper.dash_cooldown = 1;
++        helper.immunity_turns = 2;
++        assert_eq!(gain(&plan, &helper, &cells, &busy), 0);
++        helper.immunity_turns = 1;
++        for pos in [[9, 10], [10, 9], [10, 8]] {
++            busy.insert(pos);
++            assert_eq!(gain(&plan, &helper, &cells, &busy), 0);
++            busy.remove(&pos);
++        }
++        cells.remove(&[10, 8]);
++        assert_eq!(gain(&plan, &helper, &cells, &busy), 0);
++        cells.insert([10, 8]);
++        assert!(gain(&plan, &helper, &cells, &busy) > 0);
++        plan.record(&[e], &helper, [10, 7], [10, 6], &cells, &busy);
++        assert_eq!(gain(&plan, &helper, &cells, &busy), 0);
++    }
++
++    #[test]
++    fn adjacent_lead_can_keep_its_own_landing() {
++        let cells = floor();
++        let mut plan = Pairs::default();
++        plan.record(
++            &[mouse(10, 10, 80)],
++            &mouse(5, 10, 100),
++            [9, 10],
++            [8, 10],
++            &cells,
++            &HashSet::new(),
++        );
++        let busy = HashSet::from([[9, 10]]);
++        assert!(plan.bonus(&mouse(10, 4, 100), [10, 7], [10, 6], &cells, &busy) > 0);
++    }
++
++    #[test]
++    fn named_variant_changes_setup_but_never_skips_visibility() {
++        let mut a = Arena {
++            mice: vec![
++                mouse(401, 18, 100),
++                mouse(407, 22, 100),
++                mouse(425, 18, 100),
++            ],
++            enemy: vec![mouse(411, 18, 80)],
++            cells: (394..=437)
++                .flat_map(|x| (14..=22).map(move |y| [x, y]))
++                .collect(),
++            ..Default::default()
++        };
++        let mut base = Bot::by_name("customs28").unwrap();
++        let mut trial = Bot::by_name("customs29").unwrap();
++        for round in ["one", "two"] {
++            a.round_id = round.into();
++            let x = base.decide(&a, 900, 823);
++            let y = trial.decide(&a, 900, 823);
++            assert!(!y.recall && y.mice.iter().all(|o| o.target.is_none()));
++            assert_eq!(x.mice[0], y.mice[0]);
++            assert_ne!(x.mice[1], y.mice[1], "{:?}", y.mice);
++            let step = |cmd: &crate::engine::TeamCmd, i: usize| {
++                let path = cmd.mice[i].path.as_ref().unwrap();
++                let q = path.last().unwrap();
++                let prev = path.iter().rev().nth(1).unwrap_or(&a.mice[i].position);
++                (q[0] - prev[0], q[1] - prev[1])
++            };
++            assert_eq!(step(&x, 1), (1, 0));
++            assert_eq!(step(&y, 0), (1, 0));
++            assert_eq!(step(&y, 1).0, 0);
++            // If both moves succeed and the target stands still, the next
++            // observation can authorize two hits on different landings.
++            let mut next = a.clone();
++            next.turn_no += 1;
++            for i in 0..2 {
++                next.mice[i].position = *y.mice[i].path.as_ref().unwrap().last().unwrap();
++                let dir = Dir::ALL
++                    .into_iter()
++                    .find(|d| d.delta() == step(&y, i))
++                    .unwrap();
++                next.mice[i].facing = dir.name().into();
++            }
++            next.enemy[0].seen_by = Some(next.mice[..2].iter().map(|m| m.id.clone()).collect());
++            let orders = trial.decide(&next, 899, 823);
++            let hits = orders
++                .mice
++                .iter()
++                .filter(|o| o.target.as_ref() == Some(&next.enemy[0].id));
++            assert_eq!(hits.count(), 2);
++        }
++    }
++}

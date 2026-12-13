@@ -2,6 +2,12 @@
 
 Инструменты для подготовки игровых экспериментов, адаптации стратегии и восстановления бота.
 
+## DatsEscape
+
+- [Финал и интерактивные карты тренировочных раундов 54–57](escape-bench/results/datsescape-final/report.md)
+- [Исследование эвакуации](escape-bench/results/pc-evac/report.md)
+- [PvP «Таможня 2.8»](escape-bench/results/customs-28/report.md) и [эксперименты после 2.8](escape-bench/results/customs-29/report.md)
+
 ## План хакатона
 
 - [Спецификация полигона, анализаторов и бота](docs/datsescape-training-spec.md)

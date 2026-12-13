@@ -1,0 +1,88 @@
+diff --git a/escape-bench/src/customs_v27.rs b/escape-bench/src/customs_v27.rs
+--- a/escape-bench/src/customs_v27.rs
++++ b/escape-bench/src/customs_v27.rs
+@@ -17,6 +17,8 @@
+     pub turn_back: bool,
+     pub scout: bool,
+     pub fragile: bool,
++    pub wide_rally: bool,
++    pub early_rally: bool,
+ }
+ 
+ impl CustomsV2 {
+@@ -58,6 +60,10 @@
+ // A visible contact just outside next-turn range can be a better direction
+ // than a tangent along the ring. Never replace a pursuit or a closer target.
+ pub(crate) fn rally(a: &Arena, m: &MouseDto) -> Option<P2> {
++    rally_with_margin(a, m, 14)
++}
++
++pub(crate) fn rally_with_margin(a: &Arena, m: &MouseDto, margin: u32) -> Option<P2> {
+     let nearest = a
+         .enemy
+         .iter()
+@@ -65,7 +71,7 @@
+         .map(|e| (dist(m.position, e.position), e.position))
+         .min()?;
+     let reach = m.speed + 9;
+-    (nearest.0 > reach && nearest.0 <= reach + 14).then_some(nearest.1)
++    (nearest.0 > reach && nearest.0 <= reach + margin).then_some(nearest.1)
+ }
+ 
+ pub(crate) fn progress(start: P2, q: P2, goal: P2) -> i32 {
+diff --git a/escape-bench/src/customs_v28.rs b/escape-bench/src/customs_v28.rs
+--- a/escape-bench/src/customs_v28.rs
++++ b/escape-bench/src/customs_v28.rs
+@@ -2,6 +2,14 @@
+ use crate::customs_v2::CustomsV2;
+ 
+ impl CustomsV2 {
++    pub fn rally_wide28() -> Self {
++        Self::customs28().mutate24(|w| w.opts27.wide_rally = true)
++    }
++
++    pub fn rally_early28() -> Self {
++        Self::customs28().mutate24(|w| w.opts27.early_rally = true)
++    }
++
+     pub(crate) fn trial28(name: &str) -> Option<Self> {
+         let mask = name.strip_prefix("m28-")?.parse::<u8>().ok()?;
+         if !(1..=7).contains(&mask) {
+diff --git a/escape-bench/src/lineup.rs b/escape-bench/src/lineup.rs
+--- a/escape-bench/src/lineup.rs
++++ b/escape-bench/src/lineup.rs
+@@ -35,7 +35,8 @@
+ ];
+ 
+ /// Fixed names accepted by `Bot::by_name`. The bench also accepts m25-<mask>, m26-<mask>, m27-<mask> and m28-<mask>.
+-pub const NAMES: [&str; 58] = [
++pub const NAMES: [&str; 60] = [
++    "wide28", "early28",
+     "customs28",
+     "customs27",
+     "customs26",
+@@ -106,6 +107,8 @@
+                 Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::trial24(name)?))),
+             "customs24" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs24()))),
+             "customs28" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs28()))),
++            "wide28" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::rally_wide28()))),
++            "early28" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::rally_early28()))),
+             "customs27" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs27()))),
+             "customs26" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs26()))),
+             "customs25" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs25()))),
+diff --git a/escape-bench/src/pack.rs b/escape-bench/src/pack.rs
+--- a/escape-bench/src/pack.rs
++++ b/escape-bench/src/pack.rs
+@@ -230,7 +230,11 @@
+                 .and_then(|(center, radius)| crate::customs_sweep26::sweep(a, m, center, radius))
+                 .map(|s| if next.turn_back { s.towards_contacts(a, m) } else { s })
+                 .map(|s| if next.scout { s.towards_scout(a, m) } else { s });
+-            let rally = if next.rally && sweep.is_some() {
++            let early = next.early_rally && assigned.is_none() && m.dash_cooldown == 2
++                && m.immunity_turns <= 1 && ring.is_some_and(|(_, r)| r > 0);
++            let rally = if next.wide_rally && sweep.is_some() {
++                crate::customs_v27::rally_with_margin(a, m, 30)
++            } else if next.rally && (sweep.is_some() || early) {
+                 crate::customs_v27::rally(a, m)
+             } else {
+                 None

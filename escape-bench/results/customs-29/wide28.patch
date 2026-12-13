@@ -1,0 +1,139 @@
+diff --git a/escape-bench/src/customs_v27.rs b/escape-bench/src/customs_v27.rs
+--- a/escape-bench/src/customs_v27.rs
++++ b/escape-bench/src/customs_v27.rs
+@@ -17,6 +17,7 @@
+     pub turn_back: bool,
+     pub scout: bool,
+     pub fragile: bool,
++    pub wide_rally: bool,
+ }
+ 
+ impl CustomsV2 {
+@@ -58,6 +59,10 @@
+ // A visible contact just outside next-turn range can be a better direction
+ // than a tangent along the ring. Never replace a pursuit or a closer target.
+ pub(crate) fn rally(a: &Arena, m: &MouseDto) -> Option<P2> {
++    rally_with_margin(a, m, 14)
++}
++
++pub(crate) fn rally_with_margin(a: &Arena, m: &MouseDto, margin: u32) -> Option<P2> {
+     let nearest = a
+         .enemy
+         .iter()
+@@ -65,7 +70,7 @@
+         .map(|e| (dist(m.position, e.position), e.position))
+         .min()?;
+     let reach = m.speed + 9;
+-    (nearest.0 > reach && nearest.0 <= reach + 14).then_some(nearest.1)
++    (nearest.0 > reach && nearest.0 <= reach + margin).then_some(nearest.1)
+ }
+ 
+ pub(crate) fn progress(start: P2, q: P2, goal: P2) -> i32 {
+diff --git a/escape-bench/src/customs_v28.rs b/escape-bench/src/customs_v28.rs
+--- a/escape-bench/src/customs_v28.rs
++++ b/escape-bench/src/customs_v28.rs
+@@ -2,6 +2,11 @@
+ use crate::customs_v2::CustomsV2;
+ 
+ impl CustomsV2 {
++    /// Opt-in trial. At speed 8 a free patrol can close from up to 47 cells.
++    pub fn rally_wide28() -> Self {
++        Self::customs28().mutate24(|w| w.opts27.wide_rally = true)
++    }
++
+     pub(crate) fn trial28(name: &str) -> Option<Self> {
+         let mask = name.strip_prefix("m28-")?.parse::<u8>().ok()?;
+         if !(1..=7).contains(&mask) {
+@@ -34,4 +39,50 @@
+             assert_eq!(Bot::by_name(&format!("m28-{mask}")).is_some(), (1..=7).contains(&mask));
+         }
+     }
++
++    #[test]
++    fn wide_patrol_only_extends_the_upper_distance_limit() {
++        use crate::api::{Arena, MouseDto};
++        use crate::customs_v27::{rally, rally_with_margin};
++        let m = MouseDto { speed: 8, position: [0, 0], ..Default::default() };
++        let mut a = Arena::default();
++        for d in [17, 18, 31, 32, 47, 48] {
++            let p = [d, 0];
++            a.enemy = vec![MouseDto { position: p, immunity_turns: 1, ..Default::default() }];
++            assert_eq!(rally(&a, &m), (18..=31).contains(&d).then_some(p));
++            assert_eq!(rally_with_margin(&a, &m, 30), (18..=47).contains(&d).then_some(p));
++            a.enemy[0].immunity_turns = 2;
++            assert_eq!(rally_with_margin(&a, &m, 30), None);
++        }
++    }
++
++    #[test]
++    fn wide_patrol_turns_only_the_free_mouse_and_survives_round_reset() {
++        use crate::api::{Arena, MouseDto};
++        let mouse = |id: &str, x, cd| MouseDto {
++            id: id.into(), position: [x, 18], facing: "right".into(),
++            hp: 100, speed: 8, dash_cooldown: cd, ..Default::default()
++        };
++        let mut a = Arena {
++            mice: vec![mouse("free", 411, 0), mouse("b", 469, 2), mouse("c", 485, 2)],
++            enemy: vec![mouse("enemy", 371, 0)],
++            cells: (400..=422).map(|x| [x, 18]).collect(),
++            ..Default::default()
++        };
++        let mut base = Bot::by_name("customs28").unwrap();
++        let mut trial = Bot::by_name("wide28").unwrap();
++        let mut mask = Bot::by_name("m28-7").unwrap();
++        for round in ["A", "B"] {
++            a.round_id = round.into();
++            let x = base.decide(&a, 900, 823);
++            let y = trial.decide(&a, 900, 823);
++            assert_eq!(x.mice, mask.decide(&a, 900, 823).mice);
++            assert_eq!(x.mice[0].path.as_ref().unwrap().last(), Some(&[419, 18]));
++            assert_eq!(y.mice[0].path.as_ref().unwrap().last(), Some(&[403, 18]));
++            assert_eq!(x.mice[1..], y.mice[1..]);
++        }
++        a.round_id = "C".into();
++        a.mice[0].dash_cooldown = 2;
++        assert_eq!(base.decide(&a, 900, 823).mice, trial.decide(&a, 900, 823).mice);
++    }
+ }
+diff --git a/escape-bench/src/lineup.rs b/escape-bench/src/lineup.rs
+--- a/escape-bench/src/lineup.rs
++++ b/escape-bench/src/lineup.rs
+@@ -35,7 +35,7 @@
+ ];
+ 
+ /// Fixed names accepted by `Bot::by_name`. The bench also accepts m25-<mask>, m26-<mask>, m27-<mask> and m28-<mask>.
+-pub const NAMES: [&str; 58] = [
++pub const NAMES: [&str; 59] = [
+     "customs28",
+     "customs27",
+     "customs26",
+@@ -52,6 +52,7 @@
+     "courier", "courier2",
+     "customs2", "core21", "lead21", "guard21", "customs21", "pursuit", "traffic", "pack", "ring", "split", "adaptive", "rush",
+     "research", "burst", "customs", "hit-and-loot", "surveyor",
++    "wide28",
+ ];
+ 
+ impl Bot {
+@@ -106,6 +107,7 @@
+                 Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::trial24(name)?))),
+             "customs24" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs24()))),
+             "customs28" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs28()))),
++            "wide28" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::rally_wide28()))),
+             "customs27" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs27()))),
+             "customs26" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs26()))),
+             "customs25" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs25()))),
+diff --git a/escape-bench/src/pack.rs b/escape-bench/src/pack.rs
+--- a/escape-bench/src/pack.rs
++++ b/escape-bench/src/pack.rs
+@@ -230,7 +230,9 @@
+                 .and_then(|(center, radius)| crate::customs_sweep26::sweep(a, m, center, radius))
+                 .map(|s| if next.turn_back { s.towards_contacts(a, m) } else { s })
+                 .map(|s| if next.scout { s.towards_scout(a, m) } else { s });
+-            let rally = if next.rally && sweep.is_some() {
++            let rally = if next.wide_rally && sweep.is_some() {
++                crate::customs_v27::rally_with_margin(a, m, 30)
++            } else if next.rally && sweep.is_some() {
+                 crate::customs_v27::rally(a, m)
+             } else {
+                 None
