@@ -1,0 +1,7 @@
+state,n,quantile,arena_ms,between_ms,move_ms,cycle_ms
+accepted,697,median,575.12,1.61,558.1,1140.91
+accepted,697,p95,713.36,2.46,661.11,1339.28
+late,59,median,781.76,1.99,628.39,1458.25
+late,59,p95,1284.3,3.41,906.72,1876.6
+unknown,46,median,672.69,1.68,744.77,1524.04
+unknown,46,p95,1286.58,2.54,975.83,1712.89

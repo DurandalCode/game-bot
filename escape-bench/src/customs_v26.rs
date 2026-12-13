@@ -141,6 +141,7 @@ mod tests {
                 &cells,
                 &HashSet::new(),
                 enabled,
+                false,
             )
         };
         assert_eq!(score(&m, false), 0);

@@ -23,7 +23,7 @@ use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
 
 const USAGE: &str = "usage: game-bot-harness run --data DIR [--env-file FILE] [--api-file FILE] [--arena URL] [--match-id ID] [--contract live|datsescape]
-  [--token-env VAR] [--policy snake|fixed|escape|surveyor|pack|ring|customs2|customs21|customs22|customs23|customs24|customs25|customs26|rotate25|rotate26|tide-drive26|tide-drive|tide-express|tide-cache|tide-freight25|tide-stock|tide-lane|tide-march|tide-first|tide-rich|tide-freight|tide-phase|tide-screen|courier|courier2|convoy|convoy-fast|convoy-pulse|convoy-raid|convoy-wave] [--strategy-file FILE] [--control-port N] [--no-control] [--analyst] [--review-every N]
+  [--token-env VAR] [--policy snake|fixed|escape|surveyor|pack|ring|customs2|customs21|customs22|customs23|customs24|customs25|customs26|customs27|customs28|rotate25|rotate26|tide-drive26|tide-drive|tide-express|tide-cache|tide-freight25|tide-stock|tide-lane|tide-march|tide-first|tide-rich|tide-freight|tide-phase|tide-screen|courier|courier2|convoy|convoy-fast|convoy-pulse|convoy-raid|convoy-wave] [--strategy-file FILE] [--control-port N] [--no-control] [--analyst] [--review-every N]
   [--review-timeout-s S] [--depth N] [--width N] [--budget-ms MS] [--workers N] [--send-margin-ms MS]
   [--seed N] [--turns N]
 Test-only faults: GAME_BOT_HARNESS_FAULT=planner_fail@T,crash_after_send@T,stop_before_report";
@@ -235,7 +235,7 @@ fn run() -> Result<ExitCode, String> {
     let experiment = Surveyor::experiment(&args.policy);
     let squad_policy = experiment.is_some() || convoy.is_some() || matches!(
         args.policy.as_str(),
-        "surveyor" | "pack" | "ring" | "customs2" | "customs21" | "customs22" | "customs23" | "customs24" | "customs25" | "customs26" | "rotate25" | "rotate26" | "courier" | "courier2"
+        "surveyor" | "pack" | "ring" | "customs2" | "customs21" | "customs22" | "customs23" | "customs24" | "customs25" | "customs26" | "customs27" | "customs28" | "rotate25" | "rotate26" | "courier" | "courier2"
     );
     if squad_policy && args.arena.starts_with("https://") && token.is_none() {
         return Err(format!("set {token_env} before launching {} on the server", args.policy));
@@ -291,6 +291,8 @@ fn run() -> Result<ExitCode, String> {
                 "customs24" => Surveyor::customs24(),
                 "customs25" => Surveyor::customs25(),
                 "customs26" => Surveyor::customs26(),
+                "customs27" => Surveyor::customs27(),
+                "customs28" => Surveyor::customs28(),
                 "rotate25" => Surveyor::rotate25(&events),
                 "rotate26" => Surveyor::rotate26(&events),
                 "ring" => Surveyor::ring(),
@@ -301,7 +303,7 @@ fn run() -> Result<ExitCode, String> {
             let initial = policy.normalize_strategy(&initial)?;
             (Box::new(policy), initial)
         }
-        other => return Err(format!("unknown policy {other}; use snake, fixed, escape, surveyor, pack, ring, customs2, customs21, customs22, customs23, customs24, customs25, customs26, rotate25, rotate26, courier, courier2, a tide policy or a convoy policy")),
+        other => return Err(format!("unknown policy {other}; use snake, fixed, escape, surveyor, pack, ring, customs2, customs21, customs22, customs23, customs24, customs25, customs26, customs27, customs28, rotate25, rotate26, courier, courier2, a tide policy or a convoy policy")),
     };
 
     let replay = store::replay(&events);

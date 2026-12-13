@@ -138,6 +138,7 @@ impl Patrol {
             .filter(|q| !self.spawn.contains(q))
             .collect();
         let experiment = watch.as_deref().map(|w| w.opts24).unwrap_or_default();
+        let next = watch.as_deref().map(|w| w.opts27).unwrap_or_default();
         let trial = watch.as_deref().map(|w| w.opts26).unwrap_or_default();
         let close = watch.as_deref().is_some_and(|w| w.close25);
         let opts = watch.as_deref().map(|w| w.opts23).unwrap_or_default();
@@ -162,7 +163,7 @@ impl Patrol {
                     combat.risk_percent = 0;
                 }
                 if experiment.finish {
-                    crate::customs_finish24::engage(a, &mut c, &cells, &extra, &combat, trial.pressure);
+                    crate::customs_finish24::engage(a, &mut c, &cells, &extra, &combat, trial.pressure, next);
                 } else {
                     crate::hunt::engage_timed(
                         a, &mut c, false, &cells, Some(&extra), Some(&combat), opts.tempo,
@@ -172,10 +173,17 @@ impl Patrol {
                 engage_on(a, &mut c, false, &cells);
             }
             if recall && regroup(a, &c) {
-                return TeamCmd {
-                    recall: true,
-                    ..Default::default()
-                };
+                let delay = next.delay && crate::customs_v27::can_wait(a)
+                    && watch.as_deref().is_some_and(|w| w.waited.and_then(|t| t.checked_add(1)) != Some(a.turn_no));
+                if !delay {
+                    return TeamCmd {
+                        recall: true,
+                        ..Default::default()
+                    };
+                }
+                if let Some(w) = watch.as_deref_mut() {
+                    w.waited = Some(a.turn_no);
+                }
             }
         }
         // Project our own orders for positioning only. Occupancy, threats and
@@ -219,7 +227,14 @@ impl Patrol {
             }
             let assigned = assignments.get(&m.id).copied();
             let sweep = ring.filter(|_| trial.sweep && assigned.is_none())
-                .and_then(|(center, radius)| crate::customs_sweep26::sweep(a, m, center, radius));
+                .and_then(|(center, radius)| crate::customs_sweep26::sweep(a, m, center, radius))
+                .map(|s| if next.turn_back { s.towards_contacts(a, m) } else { s })
+                .map(|s| if next.scout { s.towards_scout(a, m) } else { s });
+            let rally = if next.rally && sweep.is_some() {
+                crate::customs_v27::rally(a, m)
+            } else {
+                None
+            };
             let aim = watch.as_deref().filter(|_| sweep.is_none())
                 .and_then(|w| w.aim(m, a.turn_no, assigned));
             let approach = opts.approach && m.dash_cooldown <= 1 && !assignments.contains_key(&m.id);
@@ -274,16 +289,19 @@ impl Patrol {
                     let mut score = (10000 + age * 8 + progress + bonus).saturating_sub(penalty);
                     if experiment.cover {
                         score = score.saturating_add_signed(crate::customs_survival24::bonus(
-                            a, m, q, prev, &cells, &busy, trial.evade,
+                            a, m, q, prev, &cells, &busy, trial.evade, next.guard,
                         ));
                     }
                     if experiment.flank && m.dash_cooldown <= 1 {
                         score += crate::customs_v24::flank(targets, q, prev, &cells, &busy);
                     }
-                    if close && m.dash_cooldown <= 1 {
-                        score += crate::customs_v25::contact(targets, m, q, prev, &cells, &busy);
+                    if close && (m.dash_cooldown <= 1 || (next.advance && m.dash_cooldown == 2)) {
+                        let value = crate::customs_v25::contact(targets, m, q, prev, &cells, &busy, next.multiple);
+                        score += if m.dash_cooldown == 2 { value / 2 } else { value };
                     }
-                    if let Some(sweep) = &sweep {
+                    if let Some(goal) = rally {
+                        score = score.saturating_add_signed(crate::customs_v27::progress(m.position,q,goal));
+                    } else if let Some(sweep) = &sweep {
                         score += sweep.bonus(q);
                     }
                     if let Some(allies) = &allies {

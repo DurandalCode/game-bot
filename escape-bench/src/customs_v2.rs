@@ -48,6 +48,10 @@ impl CustomsV2 {
         self.run(a, size, self.default_variant)
     }
 
+    pub fn decide_timed(&mut self, a: &Arena, size: Option<P2>, remaining: u32) -> TeamCmd {
+        self.run_timed(a, size, self.default_variant, remaining)
+    }
+
     /// Use one immutable genome per match. A new round resets only observations.
     pub fn with_genome(genes: Genome) -> Self {
         Self {
@@ -88,8 +92,19 @@ impl CustomsV2 {
     }
 
     pub fn run(&mut self, a: &Arena, size: Option<P2>, variant: Variant) -> TeamCmd {
+        self.run_timed(a, size, variant, u32::MAX)
+    }
+
+    pub(crate) fn run_timed(
+        &mut self,
+        a: &Arena,
+        size: Option<P2>,
+        variant: Variant,
+        remaining: u32,
+    ) -> TeamCmd {
         self.watch.observe(a, variant);
-        self.patrol.checkpoint(a, size, &mut self.watch, true)
+        let recall = !self.watch.opts27.finish_round || remaining > 6;
+        self.patrol.checkpoint(a, size, &mut self.watch, recall)
     }
 
     /// Recall belongs to the whole team. Remember only orders accepted by the coordinator.
@@ -120,6 +135,8 @@ pub(crate) struct Watch {
     pub(crate) opts23: crate::customs_v23::Options,
     pub(crate) opts24: crate::customs_v24::Options,
     pub(crate) close25: bool,
+    pub(crate) opts27: crate::customs_v27::Options,
+    pub(crate) waited: Option<u32>,
     pub(crate) opts26: crate::customs_v26::Options,
     pub(crate) floor: crate::customs_v21::FloorMemory,
     // Each 8 x 8 sector stores (weight, last update). Quiet sectors expire.
@@ -145,6 +162,7 @@ impl Watch {
                 opts24: self.opts24,
                 close25: self.close25,
                 opts26: self.opts26,
+                opts27: self.opts27,
                 ..Default::default()
             };
         }

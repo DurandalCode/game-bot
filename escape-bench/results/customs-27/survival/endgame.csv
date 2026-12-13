@@ -1,0 +1,5 @@
+round,policy,first,last,frames,active_last,confirmed,recalled,matched_to_first_attack,min_delta,median_delta,attacked_by_delta_6,attacked_by_delta_7,attacked_by_delta_8,attacked_by_delta_9,attacked_by_delta_10,attacked_by_delta_12,attacked_by_delta_14,last_recall,accepted_last,accepted_last_6,explicit_last_6,recalled_last_6,recalled_last_10,recalled_last_12,recalled_last_16,recalled_last_30,attacks_last_12,frames_last_12
+49,customs24,1,898,886,2,13,25,7,7,9,0,1,2,4,6,6,7,854,898,2,0,0,0,0,0,0,9,10
+50,customs24,1,899,886,7,16,30,12,6,8.0,2,5,7,9,9,10,12,879,879,0,0,0,0,0,0,2,7,11
+51,customs25,1,898,877,3,13,26,9,6,8,2,3,6,7,7,8,8,831,831,0,0,0,0,0,0,0,3,10
+52,customs25,1,899,878,0,15,27,12,6,8.0,3,5,8,9,10,10,11,863,898,2,1,0,0,0,0,0,7,11

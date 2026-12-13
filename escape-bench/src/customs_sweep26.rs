@@ -48,6 +48,55 @@ pub(crate) fn sweep(a: &Arena, m: &MouseDto, center: P2, radius: i32) -> Option<
 }
 
 impl Sweep {
+    /// Flip only when all visible medium-range contacts are behind the patrol.
+    pub(crate) fn towards_contacts(mut self, a: &Arena, m: &MouseDto) -> Self {
+        let mut behind = false;
+        for e in &a.enemy {
+            let dx = e.position[0] - self.start[0];
+            let dy = e.position[1] - self.start[1];
+            if e.immunity_turns > 1 || dx.unsigned_abs() + dy.unsigned_abs() > m.speed + 24 {
+                continue;
+            }
+            if f64::from(dx) * self.tangent[0] + f64::from(dy) * self.tangent[1] >= 0.0 {
+                return self;
+            }
+            behind = true;
+        }
+        if behind {
+            self.tangent = self.tangent.map(|v| -v);
+        }
+        self
+    }
+
+    /// Keep a local contact's priority. In empty sectors, follow the nearest
+    /// ally with a contact without pulling the patrol off the ring.
+    pub(crate) fn towards_scout(mut self, a: &Arena, m: &MouseDto) -> Self {
+        let dist = |p: P2, q: P2| p[0].abs_diff(q[0]) + p[1].abs_diff(q[1]);
+        let contact = |p: P2, range: u32| {
+            a.enemy
+                .iter()
+                .any(|e| e.immunity_turns <= 1 && dist(p, e.position) <= range)
+        };
+        if a.enemy.is_empty() || contact(self.start, 32) {
+            return self;
+        }
+        let scout = a
+            .mice
+            .iter()
+            .filter(|ally| ally.id != m.id)
+            .map(|ally| (dist(self.start, ally.position), ally.position))
+            .filter(|&(d, p)| d <= 48 && contact(p, 17))
+            .min();
+        if let Some((_, p)) = scout {
+            let dx = f64::from(p[0] - self.start[0]);
+            let dy = f64::from(p[1] - self.start[1]);
+            if dx * self.tangent[0] + dy * self.tangent[1] < 0.0 {
+                self.tangent = self.tangent.map(|v| -v);
+            }
+        }
+        self
+    }
+
     pub(crate) fn bonus(&self, q: P2) -> u32 {
         let dx = f64::from(q[0] - self.center[0]);
         let dy = f64::from(q[1] - self.center[1]);
@@ -111,5 +160,65 @@ mod tests {
         m.dash_cooldown = 1;
         m.immunity_turns = 2;
         assert!(sweep(&a, &m, [411; 2], 393).is_none());
+    }
+
+    fn at(id: &str, x: i32) -> MouseDto {
+        MouseDto {
+            id: id.into(),
+            position: [x, 18],
+            ..Default::default()
+        }
+    }
+
+    fn follows_left(a: &Arena) -> bool {
+        let m = patrol();
+        sweep(a, &m, [411; 2], 393)
+            .unwrap()
+            .towards_scout(a, &m)
+            .bonus([403, 18])
+            == 360
+    }
+
+    #[test]
+    fn scout_ranges_are_inclusive_and_ignore_protected_targets() {
+        let mut a = Arena {
+            mice: vec![at("scout", 363)],
+            enemy: vec![at("far", 346)],
+            ..Default::default()
+        };
+        a.enemy[0].immunity_turns = 1;
+        assert!(follows_left(&a)); // scout at 48, contact at 17
+        a.mice[0].position[0] = 362;
+        assert!(!follows_left(&a)); // scout at 49
+        a.mice[0].position[0] = 363;
+        a.enemy[0].position[0] = 345;
+        assert!(!follows_left(&a)); // contact at 18
+        a.enemy[0].position[0] = 346;
+        a.enemy[0].immunity_turns = 2;
+        assert!(!follows_left(&a));
+        a.enemy[0].immunity_turns = 0;
+        a.enemy.push(at("local", 444));
+        assert!(follows_left(&a)); // 33
+        a.enemy[1].position[0] = 443;
+        a.enemy[1].immunity_turns = 1;
+        assert!(!follows_left(&a)); // 32
+        a.enemy[1].immunity_turns = 2;
+        assert!(follows_left(&a));
+        a.enemy.clear();
+        assert!(!follows_left(&a));
+    }
+
+    #[test]
+    fn nearest_scout_wins_with_position_breaking_ties() {
+        let mut a = Arena {
+            mice: vec![at("left", 371), at("right", 450)],
+            enemy: vec![at("west", 362), at("east", 460)],
+            ..Default::default()
+        };
+        assert!(!follows_left(&a)); // right scout closer
+        a.mice[1].position[0] = 451;
+        assert!(follows_left(&a));
+        a.mice.reverse();
+        assert!(follows_left(&a));
     }
 }

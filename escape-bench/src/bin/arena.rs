@@ -42,6 +42,9 @@ struct Config {
     /// Return a unique leaderboard while preserving legacy JSON by default.
     #[serde(skip_serializing_if = "is_false")]
     player_table: bool,
+    /// Simulate lost team submissions after planning. Public turn numbers start at one.
+    #[serde(skip_serializing_if = "std::collections::BTreeSet::is_empty")]
+    drop_lineup_turns: std::collections::BTreeSet<u32>,
     /// all teams on the map, seats and rivals together
     teams: usize,
     /// rivals: a `rivals::Profile` name or JSON file, or "crowd" (the old
@@ -76,6 +79,7 @@ impl Default for Config {
             size: None,
             speed: None,
             player_table: false,
+            drop_lineup_turns: Default::default(),
             teams: 250,
             population: "server-v2".into(),
             aggression: 0.3,
@@ -129,6 +133,22 @@ fn tournament_points(place: usize) -> u32 {
     }
 }
 
+fn drop_order(c: &Config, seat: usize, lineup_size: usize, elapsed: u32) -> bool {
+    seat < lineup_size && c.drop_lineup_turns.contains(&(elapsed + 1))
+}
+
+#[test]
+fn losses_affect_only_ranked_submissions_on_selected_turns() {
+    let mut c = Config::default();
+    assert!(!drop_order(&c, 0, 1, 0));
+    assert!(serde_json::to_value(&c).unwrap().get("drop_lineup_turns").is_none());
+    c.drop_lineup_turns.extend([1, 900]);
+    assert!(drop_order(&c, 0, 2, 0));
+    assert!(!drop_order(&c, 0, 2, 1));
+    assert!(drop_order(&c, 1, 2, 899));
+    assert!(!drop_order(&c, 2, 2, 899));
+}
+
 fn parse_args() -> Config {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mut c = Config::default();
@@ -150,6 +170,9 @@ fn parse_args() -> Config {
             "--size" => c.size = Some(val(&mut i).parse().unwrap()),
             "--speed" => c.speed = Some(val(&mut i).parse().unwrap()),
             "--player-table" => c.player_table = true,
+            "--drop-lineup-turns" => {
+                c.drop_lineup_turns = val(&mut i).split(',').map(|s| s.parse().unwrap()).collect();
+            }
             "--teams" => c.teams = val(&mut i).parse().unwrap(),
             "--population" => c.population = val(&mut i),
             "--aggression" => c.aggression = val(&mut i).parse().unwrap(),
@@ -188,6 +211,8 @@ fn params(c: &Config) -> Params {
     if let Some(t) = c.turns {
         p.turns = t;
     }
+    assert!(c.drop_lineup_turns.iter().all(|t| (1..=p.turns).contains(t)),
+            "dropped turn outside the one-based match interval");
     if let Some(speed) = c.speed {
         assert!(speed > 0 && speed <= p.map_size as usize, "invalid movement speed");
         p.speed = speed;
@@ -199,6 +224,7 @@ fn params(c: &Config) -> Params {
 struct SeatStats {
     invalid: u32,
     submitted: u32,
+    dropped: u32,
     rejected: u32,
     active_turns: u32,
     encounters: u32,
@@ -332,6 +358,10 @@ fn main() {
             }
             let order = bots[i].decide(&a, p.turns - w.turn, p.map_size);
             if !order.mice.is_empty() || order.recall {
+                if drop_order(&c, i, k, w.turn) {
+                    stats[i].dropped += 1;
+                    continue;
+                }
                 let (reply, cmd) = w.submit(i, &Command { mice: order.mice, recall: order.recall, ..Default::default() });
                 stats[i].submitted += 1;
                 stats[i].rejected += u32::from(!reply.errors.is_empty());
@@ -389,6 +419,9 @@ fn main() {
                 v["player_id"] = json!(player_id(i, k, c.rotation));
             }
             v["submitted_orders"] = json!(stats[i].submitted);
+            if !c.drop_lineup_turns.is_empty() {
+                v["dropped_orders"] = json!(stats[i].dropped);
+            }
             v["invalid_orders"] = json!(stats[i].rejected);
             v["invalid_commands"] = json!(stats[i].invalid);
             v["active_turns"] = json!(stats[i].active_turns);

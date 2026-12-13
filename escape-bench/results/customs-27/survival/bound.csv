@@ -1,0 +1,3 @@
+phase,n,closed,nonzero_1,mean_bound_1,nonzero_2,mean_bound_2
+control,120,8,4,0.033,8,0.1
+stress,10,1,0,0.0,1,0.1

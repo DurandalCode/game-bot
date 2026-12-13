@@ -23,6 +23,7 @@ pub struct LiveContract {
     kind: &'static str,
     authorization: Option<String>,
     last_request_started: Cell<Option<Instant>>,
+    // Round, tick, and earliest planned poll. Never used as the send deadline.
     last_observed: Option<(String, i64, Instant)>,
     raw: Option<RefCell<RawLog>>,
 }
@@ -35,6 +36,20 @@ struct RawLog {
 // Four starts spaced this far apart cannot fall in the same one-second window.
 const DATSESCAPE_REQUEST_SPACING: Duration = Duration::from_millis(350);
 
+fn next_poll(
+    deadline: Instant,
+    received: Instant,
+    request_start: Option<Instant>,
+    advance: bool,
+) -> Instant {
+    if !advance {
+        return deadline;
+    }
+    let elapsed = request_start.map_or(Duration::ZERO, |t| received.saturating_duration_since(t));
+    let lead = (elapsed / 2).min(Duration::from_millis(200));
+    deadline.checked_sub(lead).unwrap_or(received).max(received)
+}
+
 enum Transport {
     Local(Endpoint),
     Https(String),
@@ -43,6 +58,64 @@ enum Transport {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn poll_lead_is_bounded_and_never_extends_a_timeout() {
+        let start = Instant::now();
+        for (elapsed, lead) in [(0, 0), (80, 40), (350, 175), (400, 200), (1500, 200)] {
+            let received = start + Duration::from_millis(elapsed);
+            let deadline = received + Duration::from_millis(800);
+            assert_eq!(next_poll(deadline, received, Some(start), false), deadline);
+            assert_eq!(next_poll(deadline, received, None, true), deadline);
+            assert_eq!(next_poll(deadline, received, Some(start), true),
+                       deadline - Duration::from_millis(lead));
+            assert_eq!(next_poll(received, received, Some(start), true), received);
+        }
+    }
+
+    #[test]
+    fn early_poll_keeps_send_deadline_and_discards_duplicate_across_rounds() {
+        use std::io::{BufRead, BufReader};
+        use std::net::TcpListener;
+        let server = TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}", server.local_addr().unwrap());
+        let stub = std::thread::spawn(move || {
+            for (round, tick, seconds) in [("a", 9, 0.1), ("a", 9, 0.01), ("b", 1, 0.7)] {
+                let (mut socket, _) = server.accept().unwrap();
+                socket.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
+                let mut lines = BufReader::new(&socket).lines();
+                assert_eq!(lines.next().unwrap().unwrap(), "GET /api/arena HTTP/1.1");
+                for line in lines {
+                    if line.unwrap().is_empty() {
+                        break;
+                    }
+                }
+                std::thread::sleep(Duration::from_millis(30));
+                let body = json!({"roundId":round, "turnNo":tick, "nextTurnIn":seconds}).to_string();
+                write!(socket, "HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n{}", body.len(), body).unwrap();
+            }
+        });
+        let config = serde_json::from_str(include_str!("../../../examples/datsescape-contract.json")).unwrap();
+        let mut client = LiveContract::configured(
+            "datsescape", &base, None, HttpConfig::from_value(&config, true).unwrap(),
+        ).unwrap();
+        let first = client.observe(-1, Duration::from_secs(5)).unwrap();
+        let poll = client.last_observed.as_ref().unwrap().2;
+        assert_eq!(first.tick, 9);
+        if cfg!(feature = "early-observe") {
+            assert!(poll < first.deadline);
+            assert!(first.deadline.duration_since(poll) <= Duration::from_millis(200));
+        } else {
+            assert_eq!(poll, first.deadline);
+        }
+        let start = client.last_request_started.get().unwrap();
+        let next = client.observe(9, Duration::from_secs(5)).unwrap();
+        assert_eq!(next.round_id, "b");
+        assert_eq!(next.tick, 1);
+        assert!(client.last_request_started.get().unwrap().duration_since(start)
+                >= DATSESCAPE_REQUEST_SPACING * 2);
+        stub.join().unwrap();
+    }
 
     #[test]
     fn reconciles_only_explicitly_accepted_matching_commands() {
@@ -362,11 +435,11 @@ impl Contract for LiveContract {
             .ok_or_else(|| ObserveError::Protocol("invalid observe timeout".into()))?;
         loop {
             if self.kind == "datsescape" && self.config.after_query.is_none() {
-                if let Some((_, tick, deadline)) = &self.last_observed {
+                if let Some((_, tick, poll_at)) = &self.last_observed {
                     if *tick == after {
                         let now = Instant::now();
                         std::thread::sleep(
-                            deadline
+                            poll_at
                                 .saturating_duration_since(now)
                                 .min(until.saturating_duration_since(now)),
                         );
@@ -381,15 +454,22 @@ impl Contract for LiveContract {
                     until.saturating_duration_since(Instant::now()),
                 )
                 .map_err(|error| ObserveError::Transport(error.to_string()))?;
-            let observation = self.read_observation(response, Instant::now())?;
+            let received = Instant::now();
+            let observation = self.read_observation(response, received)?;
             let round_changed = self
                 .last_observed
                 .as_ref()
                 .is_some_and(|(round, _, _)| round != &observation.round_id);
+            // An early read can return the previous tick. In that case wait
+            // until its unmodified deadline. The 350 ms gate still applies.
+            let advance = cfg!(feature = "early-observe")
+                && self.kind == "datsescape"
+                && self.config.after_query.is_none()
+                && (observation.tick > after || round_changed);
             self.last_observed = Some((
                 observation.round_id.clone(),
                 observation.tick,
-                observation.deadline,
+                next_poll(observation.deadline, received, self.last_request_started.get(), advance),
             ));
             if self.config.after_query.is_some()
                 || observation.finished

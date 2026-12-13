@@ -34,8 +34,10 @@ pub const EXPERIMENTS: &[&str] = &[
     "tide-rich", "tide-freight", "tide-phase", "tide-screen",
 ];
 
-/// Fixed names accepted by `Bot::by_name`. The bench also accepts m25-<mask> and m26-<mask>.
-pub const NAMES: [&str; 56] = [
+/// Fixed names accepted by `Bot::by_name`. The bench also accepts m25-<mask>, m26-<mask>, m27-<mask> and m28-<mask>.
+pub const NAMES: [&str; 58] = [
+    "customs28",
+    "customs27",
     "customs26",
     "tide-drive26", "tide-drive", "tide-express", "tide-cache", "tide-freight25",
     "tide-stock", "tide-lane", "tide-march", "tide-first",
@@ -75,6 +77,14 @@ impl Bot {
             "tide-freight" => ball(BallRule::Freight),
             "tide-phase" => ball(BallRule::Phase),
             "tide-screen" => Some(Bot::Tide(Box::new(Tide::new(Timing::Screen)))),
+            n if n.starts_with("m28-") => Some(Bot::Checkpoint(
+                Variant::Customs21,
+                Box::new(CustomsV2::trial28(n)?),
+            )),
+            n if n.starts_with("m27-") => Some(Bot::Checkpoint(
+                Variant::Customs21,
+                Box::new(CustomsV2::trial27(n)?),
+            )),
             n if n.starts_with("m26-") => Some(Bot::Checkpoint(
                 Variant::Customs21,
                 Box::new(CustomsV2::trial26(n)?),
@@ -95,6 +105,8 @@ impl Bot {
             "finish24" | "cover24" | "pivot24" | "flank24" | "joint24" =>
                 Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::trial24(name)?))),
             "customs24" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs24()))),
+            "customs28" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs28()))),
+            "customs27" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs27()))),
             "customs26" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs26()))),
             "customs25" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs25()))),
             "customs23" => Some(Bot::Checkpoint(Variant::Customs21, Box::new(CustomsV2::customs23()))),
@@ -124,7 +136,7 @@ impl Bot {
             Bot::Convoy(bot) => bot.decide(a, [side; 2], remaining),
             Bot::Courier(bot) => bot.decide(a, [side; 2]),
             Bot::Courier2(bot) => bot.decide(a, [side; 2]),
-            Bot::Checkpoint(v, b) => b.run(a, Some([side; 2]), *v),
+            Bot::Checkpoint(v, b) => b.run_timed(a, Some([side; 2]), *v, remaining),
             Bot::Hybrid(m, b) => b.decide(a, remaining, side, *m),
             Bot::Customs(b) => b.decide(a, remaining),
             Bot::HitAndLoot(b) => b.decide(a, remaining),

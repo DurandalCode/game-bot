@@ -8,6 +8,8 @@ description = "Rust game loop, HTTP adapter, journal and control interface for t
 [features]
 default = ["snake"]
 snake = ["dep:game-bot-rust-analyst"]
+# Advance only the next DatsEscape observation, not the submission deadline.
+early-observe = []
 
 [[bin]]
 name = "game-bot-harness"

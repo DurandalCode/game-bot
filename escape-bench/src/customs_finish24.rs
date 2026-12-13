@@ -17,6 +17,7 @@ struct Dash {
     damage: i32,
     min_damage: i32,
     memory: bool,
+    fragile: bool,
     cost: [i32; 2],
     cmd: MouseCmd,
 }
@@ -27,6 +28,7 @@ struct Prey {
     armor: bool,
     cooling: bool,
     pressure: bool,
+    stationary: bool,
     value: i32,
 }
 
@@ -59,6 +61,11 @@ impl Prey {
                     0
                 }
         };
+        // Credit a predicted stationary target once, regardless of assists.
+        let value = value + i32::from(self.stationary) * if lethal { 75 } else { 35 };
+        // Discount the current target value, not the path cost. A helper
+        // bringing the target to 50 HP or below then recovers the discount.
+        let value = value - 90 * i32::from(dash.fragile && self.hp > 50);
         let gain = value - self.value - dash.cost[usize::from(lethal)];
         self.value = value;
         Some((self, gain))
@@ -115,6 +122,7 @@ pub(crate) fn engage(
     remembered: &HashSet<P2>,
     genes: &Genome,
     pressure: bool,
+    opts: crate::customs_v27::Options,
 ) {
     if c.recall || a.enemy.is_empty() {
         return;
@@ -182,12 +190,33 @@ pub(crate) fn engage(
                     / 100;
                 risk + 5 + path.len() as i32 + 5 * i32::from(boost) + 10 * i32::from(memory)
             });
+            let min_damage = if opts.open
+                && (1..=3).contains(&m.immunity_turns)
+                && damage < min_damage
+                && damage < e.hp
+                && !memory
+                && crate::customs_open27::safe_target(a, e, &busy)
+            {
+                genes.min_damage.max(20) as i32
+            } else {
+                min_damage
+            };
+            let fragile = opts.fragile
+                && a.mice.len() > 2
+                && (m.hp <= 20
+                    || (m.hp <= 50
+                        && !a.mice.iter().any(|o| {
+                            o.id != m.id
+                                && o.position[0].abs_diff(end[0]) + o.position[1].abs_diff(end[1])
+                                    <= 9
+                        })));
             row.push(Dash {
                 target: i,
                 end,
                 damage,
                 min_damage,
                 memory,
+                fragile,
                 cost,
                 cmd: MouseCmd {
                     id: m.id.clone(),
@@ -216,11 +245,16 @@ pub(crate) fn engage(
         prey: a
             .enemy
             .iter()
-            .map(|e| Prey {
+            .enumerate()
+            .map(|(i, e)| Prey {
                 hp: e.hp,
                 armor: e.equipment.armor > 0,
                 cooling: e.dash_cooldown > 0,
                 pressure,
+                stationary: opts.stationary
+                    && e.dash_cooldown == 0
+                    && rows.iter().flatten().any(|d| d.target == i)
+                    && crate::customs_open27::safe_target(a, e, &busy),
                 value: 0,
             })
             .collect(),
@@ -275,8 +309,71 @@ mod tests {
             immune_min_damage: 50,
             ..Genome::default()
         };
-        engage(a, &mut c, &cells, &cells, &genes, false);
+        engage(a, &mut c, &cells, &cells, &genes, false, Default::default());
         c
+    }
+
+    #[test]
+    fn fragile_guard_uses_landing_distance_and_preserves_small_squads() {
+        let mut a = scene();
+        a.enemy.truncate(1);
+        a.enemy[0].facing = "left".into();
+        a.enemy[0].hp = 100;
+        a.enemy[0].seen_by = Some(vec!["a".into()]);
+        a.mice[0].hp = 20;
+        let guarded = |a: &Arena| {
+            let cells = a.cells.iter().copied().collect();
+            let mut c = TeamCmd::default();
+            let opts = crate::customs_v27::Options {
+                fragile: true,
+                ..Default::default()
+            };
+            engage(a, &mut c, &cells, &cells, &Genome::default(), false, opts);
+            c.mice.len()
+        };
+        assert_eq!(guarded(&a), 1);
+        a.mice.push(mouse("c", [430, 18], "left", 100));
+        assert_eq!(run(&a).mice.len(), 1);
+        assert_eq!(guarded(&a), 0);
+        a.mice[0].hp = 50;
+        a.mice[1].position = [422, 18]; // Nine steps from the landing at [413, 18].
+        assert_eq!(guarded(&a), 1);
+        a.mice[1].position = [423, 18];
+        assert_eq!(guarded(&a), 0);
+        a.mice[0].hp = 51;
+        assert_eq!(guarded(&a), 1);
+    }
+
+    #[test]
+    fn joint_attack_recovers_the_fragile_discount_at_fifty_hp() {
+        let prey = Prey {
+            hp: 100,
+            armor: false,
+            cooling: false,
+            pressure: true,
+            stationary: false,
+            value: 0,
+        };
+        let strike = |damage, fragile| Dash {
+            target: 0,
+            end: [0, 0],
+            damage,
+            min_damage: 0,
+            memory: false,
+            fragile,
+            cost: [12, 8],
+            cmd: MouseCmd::default(),
+        };
+        let (base, first) = prey.after(&strike(20, false)).unwrap();
+        let (guard, discounted) = prey.after(&strike(20, true)).unwrap();
+        assert_eq!(discounted, first - 90);
+        let (base, second) = base.after(&strike(30, false)).unwrap();
+        let (guard, helper) = guard.after(&strike(30, true)).unwrap();
+        assert_eq!(guard.hp, 50);
+        assert_eq!(discounted + helper, first + second);
+        let (_, finish) = base.after(&strike(50, false)).unwrap();
+        let (_, guarded_finish) = guard.after(&strike(50, true)).unwrap();
+        assert_eq!(discounted + helper + guarded_finish, first + second + finish);
     }
 
     #[test]

@@ -79,10 +79,12 @@ pub(crate) fn contact(
     prev: P2,
     cells: &HashSet<P2>,
     busy: &HashSet<P2>,
+    multiple: bool,
 ) -> u32 {
     let open = |p| p == m.position || (cells.contains(&p) && !busy.contains(&p));
     let step = (q[0] - prev[0], q[1] - prev[1]);
     let reach = 8 + 3 * i32::from(m.pocket.cheese > 0) + 2 * i32::from(m.equipment.boots > 0);
+    let mut count = 0;
     let mut best = 0;
     for e in enemies {
         if e.immunity_turns > 1 || e.equipment.armor > 0 {
@@ -109,6 +111,7 @@ pub(crate) fn contact(
             30
         };
         let value = if distance <= reach {
+            count += 1;
             180 + 6 * (damage - 20)
                 + 480 * i32::from(damage >= e.hp)
                 + 100 * i32::from(e.dash_cooldown > 1)
@@ -117,7 +120,11 @@ pub(crate) fn contact(
         };
         best = best.max(value as u32);
     }
-    best
+    best + match (multiple, count) {
+        (true,2) => 115,
+        (true,3..) => 170,
+        _ => 0,
+    }
 }
 
 #[cfg(test)]
@@ -200,7 +207,7 @@ mod tests {
             ..Default::default()
         };
         let score =
-            |a: &Arena, x, busy: &HashSet<P2>| contact(&a.enemy, &m, [x, 1], [x - 1, 1], &cells, busy);
+            |a: &Arena, x, busy: &HashSet<P2>| contact(&a.enemy, &m, [x, 1], [x - 1, 1], &cells, busy, false);
         a.enemy.push(e.clone());
         let busy = HashSet::new();
         assert!(score(&a, 2, &busy) > score(&a, 1, &busy));

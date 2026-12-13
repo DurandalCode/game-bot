@@ -136,6 +136,14 @@ impl Surveyor {
         Self::frozen_customs(Controller::FrozenCustoms(Box::new(CustomsV2::customs26())))
     }
 
+    pub fn customs27() -> Self {
+        Self::frozen_customs(Controller::FrozenCustoms(Box::new(CustomsV2::customs27())))
+    }
+
+    pub fn customs28() -> Self {
+        Self::frozen_customs(Controller::FrozenCustoms(Box::new(CustomsV2::customs28())))
+    }
+
     fn frozen_customs(policy: Controller) -> Self {
         Self {
             session: Mutex::new(Session {
@@ -289,7 +297,9 @@ impl Policy for Surveyor {
                     Controller::Convoy(p) => p.decide(&arena, size()?, remaining),
                     Controller::Pack(p) => p.decide(&arena, remaining),
                     Controller::Ring(p) => p.ring(&arena, size()),
-                    Controller::Customs22(p) | Controller::FrozenCustoms(p) => p.decide(&arena, size()),
+                    Controller::Customs22(p) | Controller::FrozenCustoms(p) => {
+                        p.decide_timed(&arena, size(), remaining)
+                    }
                     Controller::Customs(p, variant) => {
                         if *variant == Variant::Customs21 {
                             let genes = match strategy.get("genome") {
@@ -536,6 +546,8 @@ mod tests {
             Surveyor::customs24(),
             Surveyor::customs25(),
             Surveyor::customs26(),
+            Surveyor::customs28(),
+            Surveyor::customs27(),
         ] {
             check_customs_frames(policy);
         }
@@ -593,12 +605,68 @@ mod tests {
             Surveyor::customs24(),
             Surveyor::customs25(),
             Surveyor::customs26(),
+            Surveyor::customs28(),
         ] {
-            check_frozen_customs(p);
+            check_frozen_customs(p, false);
+        }
+        check_frozen_customs(Surveyor::customs27(), true);
+    }
+
+    #[test]
+    #[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+    fn customs28_matches_selected_arena_policy_on_recordings() {
+        use std::io::{BufRead, BufReader};
+        let f = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
+        let start = std::env::var("ESCAPE_START_ROUND").unwrap();
+        let stop = std::env::var("ESCAPE_STOP_BEFORE_ROUND").unwrap();
+        let selected = Surveyor::frozen_customs(Controller::Experiment(Bot::by_name("m28-7").unwrap()));
+        let policy = Surveyor::customs28();
+        let config = policy.normalize_strategy(&json!({})).unwrap();
+        let mut frames = 0;
+        let mut ended = false;
+        for line in BufReader::new(f).lines() {
+            let row: Value = serde_json::from_str(&line.unwrap()).unwrap();
+            if row["event"] != "turn" {
+                continue;
+            }
+            let a = &row["observation"];
+            if a["roundId"] == stop {
+                ended = true;
+                break;
+            }
+            if frames == 0 && a["roundId"] != start {
+                continue;
+            }
+            let x = policy.turn(a, &config);
+            let y = selected.turn(a, &config);
+            assert!(x.should_submit == y.should_submit && x.fallback == y.fallback,
+                    "mismatch at frame {frames}");
+            frames += 1;
+        }
+        assert!(frames > 0 && ended);
+        println!("identical decisions on {frames} frames");
+    }
+
+    #[test]
+    fn customs27_uses_public_time_for_last_six_turns() {
+        let p = Surveyor::customs27();
+        for first in [0, 1] {
+            let config = p.normalize_strategy(&json!({"first_turn": first})).unwrap();
+            let round = format!("end-{first}");
+            for left in [7, 6, 1] {
+                let mut a = frame(&round, first + 900 - left);
+                a["size"] = json!([823, 823]);
+                let cmd = p.turn(&a, &config);
+                assert!(cmd.should_submit);
+                assert_eq!(cmd.fallback, p.turn(&a, &config).fallback);
+                let body: Value = serde_json::from_str(&cmd.fallback).unwrap();
+                assert_eq!(body["recall"] == true, left > 6);
+                assert_eq!(body["mice"].as_array().unwrap().len(), usize::from(left <= 6));
+            }
         }
     }
 
-    fn check_frozen_customs(p: Surveyor) {
+    fn check_frozen_customs(p: Surveyor, delay: bool) {
         assert!(p.normalize_strategy(&json!({"genome": Genome::default()})).is_err());
         let config = p.normalize_strategy(&json!({})).unwrap();
         let mut a = frame("one", 90);
@@ -613,7 +681,10 @@ mod tests {
         assert_eq!(decide(&a), hit);
         a["roundId"] = json!("two");
         a["turnNo"] = json!(1);
-        assert_eq!(decide(&a)["recall"], true);
+        let immune = decide(&a);
+        assert_eq!(immune["recall"] == true, !delay);
+        assert!(immune["mice"].as_array().unwrap().iter().all(|m| m["target"].is_null()));
+        assert_eq!(decide(&a), immune);
         a["turnNo"] = json!(2);
         a["enemy"][0]["immunityTurns"] = json!(0);
         a["enemy"][0]["seenBy"] = json!(["m2"]);
@@ -621,7 +692,9 @@ mod tests {
         a["turnNo"] = json!(3);
         a["enemy"][0]["seenBy"] = json!(["m1"]);
         a["mice"][0]["dashCooldown"] = json!(1);
-        assert_eq!(decide(&a)["recall"], true);
+        let cooling = decide(&a);
+        assert_eq!(cooling["recall"] == true, !delay);
+        assert!(cooling["mice"].as_array().unwrap().iter().all(|m| m["target"].is_null()));
         a["enemy"] = json!([]);
         for n in 2..=7 {
             a["turnNo"] = json!(n + 2);
