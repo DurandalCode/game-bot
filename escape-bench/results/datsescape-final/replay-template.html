@@ -27,6 +27,9 @@ small,.muted { color:var(--muted) }
 .total { display:flex; gap:22px; padding:0 0 2px 20px; border-left:1px solid var(--line); flex:none }
 .total strong { display:block; font-size:29px; line-height:1.15; font-variant-numeric:tabular-nums }
 .rounds { display:grid; grid-template-columns:repeat(7,minmax(70px,1fr)); gap:7px; margin-bottom:14px }
+.collections { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:9px }
+.collections button { padding:5px 11px; font-size:13px }
+.collections button[aria-pressed=true] { border-color:var(--accent); color:var(--accent) }
 button,select { color:inherit; font:inherit; border:1px solid var(--line); background:var(--panel); border-radius:7px }
 button { cursor:pointer }
 button:hover { border-color:#819283 }
@@ -106,17 +109,21 @@ a { color:var(--accent) }
 <main>
   <header class="hero">
     <div>
-      <p class="eyebrow">DatsEscape · 12 декабря 2026</p>
-      <h1>Повтор финала</h1>
-      <p class="muted">How do you do, fellow humans? · Таможня 2.8</p>
+      <p id="eyebrow" class="eyebrow">DatsEscape · 12 декабря 2026</p>
+      <h1 id="page-title">Повтор финала</h1>
+      <p id="subtitle" class="muted">How do you do, fellow humans? · Таможня 2.8</p>
     </div>
-    <div class="total" aria-label="Итог финала">
-      <div><strong id="total-place">21 / 372</strong><small>место команды</small></div>
-      <div><strong id="total-points">148</strong><small>турнирных баллов</small></div>
+    <div class="total" aria-label="Итог">
+      <div><strong id="total-place">21 / 372</strong><small id="place-label">место команды</small></div>
+      <div><strong id="total-points">148</strong><small id="points-label">турнирных баллов</small></div>
     </div>
   </header>
   <p id="error" role="alert" hidden></p>
-  <nav id="rounds" class="rounds" aria-label="Финальные раунды"></nav>
+  <nav id="collections" class="collections" aria-label="Подборки повторов" hidden>
+    <button id="choose-final" type="button" aria-pressed="true">Финал на сервере</button>
+    <button id="choose-escape" type="button" aria-pressed="false">Escape · симуляция</button>
+  </nav>
+  <nav id="rounds" class="rounds" aria-label="Доступные повторы"></nav>
   <div class="layout" id="replay" hidden>
     <section class="arena" aria-label="Просмотр раунда">
       <div class="arena-head">
@@ -141,12 +148,16 @@ a { color:var(--accent) }
         </div>
         <input id="turn" type="range" min="1" max="900" value="1" aria-label="Ход раунда">
         <canvas id="coverage" aria-hidden="true"></canvas>
-        <div class="coverage-key">
+        <div class="coverage-key" id="coverage-final">
           <span><b style="background:#94c66d"></b>Подтверждён</span>
           <span><b style="background:#546b62"></b>Ожидание</span>
           <span><b style="background:#e8bc78"></b>Без подтверждения</span>
           <span><b style="background:#ce7d7a"></b>Без отправки</span>
           <span><b style="background:#353b46"></b>Нет кадра</span>
+        </div>
+        <div class="coverage-key" id="coverage-escape" hidden>
+          <span><b style="background:#546b62"></b>Ход симуляции</span>
+          <span><b style="background:#eed37b"></b>Доставка монет</span>
         </div>
       </div>
       <div class="viewport">
@@ -161,6 +172,8 @@ a { color:var(--accent) }
         <span><i style="--dot:var(--dash)"></i>Рывок</span>
         <span><i style="--dot:var(--lost)"></i>Гибель</span>
         <span><i style="--dot:var(--recall)"></i>Отзыв</span>
+        <span id="legend-coin" hidden><i style="--dot:#eed37b"></i>Монеты и доставка</span>
+        <span id="legend-ball" hidden><i style="--dot:#cb9bfa"></i>Активный шар</span>
       </div>
     </section>
     <aside aria-label="Счёт и события">
@@ -197,14 +210,16 @@ const coverage = $("coverage");
 const coverageContext = coverage.getContext("2d");
 const overview = $("overview");
 const overviewContext = overview.getContext("2d");
-const statusNames = ["Нет кадра", "Команда подтверждена", "Ожидание", "Без подтверждения", "Без отправки"];
+const statusNames = ["Нет кадра", "Команда подтверждена", "Ожидание", "Без подтверждения", "Без отправки", "Кадр симуляции"];
 const statusColors = ["#353b46", "#94c66d", "#546b62", "#e8bc78", "#ce7d7a"];
 const statusPriority = [4,0,1,2,3];
 const own = "#bbeb8b", enemy = "#f3a18a", dash = "#f6cb7e", lost = "#ff8c8c", recall = "#aaafff";
+const gold = "#eed37b", ball = "#cb9bfa";
 const directions = [[0,-1],[1,0],[0,1],[-1,0]];
 const state = {
   rounds: [], round: null, turn: 1, zoom: 1, camera: [0,0], follow: false,
   mouse: null, timer: null, terrainCursor: 0, terrainTurn: 0, drag: null, mouseSignature: "",
+  deliveryTurns: [], coinsByTurn: [],
 };
 
 function node(tag, value, className) {
@@ -262,8 +277,16 @@ function circle(x,y,r,fill,stroke) {
   if (stroke) { context.strokeStyle=stroke; context.stroke(); }
 }
 
+function square(x,y,r,fill) {
+  context.fillStyle=fill;
+  context.beginPath();
+  context.moveTo(x,y-r); context.lineTo(x+r,y); context.lineTo(x,y+r); context.lineTo(x-r,y);
+  context.closePath(); context.fill();
+}
+
 function drawOverview(view, current) {
-  overview.hidden=state.zoom<=1.2 || !current?.[1].length;
+  const exits=current?.[3].filter(event=>event[0]===4) || [];
+  overview.hidden=state.zoom<=1.2 || !(current?.[1].length || exits.length);
   if (overview.hidden) return;
   const [width,height]=state.round.size;
   const scale=200/Math.max(width,height);
@@ -280,6 +303,8 @@ function drawOverview(view, current) {
     view.width/view.scale*scale,view.height/view.scale*scale);
   overviewContext.fillStyle=own;
   for (const [,mx,my] of current[1]) overviewContext.fillRect(x+mx*scale-1,y+my*scale-1,2,2);
+  overviewContext.fillStyle=gold;
+  for (const [,,mx,my] of exits) overviewContext.fillRect(x+mx*scale-2,y+my*scale-2,4,4);
 }
 
 function drawMap() {
@@ -316,17 +341,20 @@ function drawMap() {
   drawOverview(t,f);
   if (!f) return;
   context.lineCap="round";
-  for (const [id] of f[1]) {
+  const exits=f[3].filter(event=>event[0]===4);
+  const tracks=[...f[1].map(([id])=>[id,null]), ...exits.map(([,id,x,y])=>[id,pixel(x,y)])];
+  for (const [id,finish] of tracks) {
     if (state.mouse !== null && state.mouse !== id) continue;
-    let head=null;
-    for (let turn=state.turn; turn>=Math.max(1,state.turn-26);turn--) {
+    let head=finish;
+    for (let turn=state.turn-Number(!!finish); turn>=Math.max(1,state.turn-26);turn--) {
       const m = frame(turn)?.[1].find(m => m[0]===id);
       if (!m) break;
       const next = pixel(m[1],m[2]);
       if (head) {
+        if (Math.hypot(head[0]-next[0],head[1]-next[1])>24*t.scale) break;
         context.beginPath(); context.moveTo(...head); context.lineTo(...next);
         context.lineWidth = state.mouse === id ? 2.6 : 1.65;
-        context.strokeStyle=own;
+        context.strokeStyle=finish ? gold : own;
         context.globalAlpha=.7*(1-(state.turn-turn)/28);
         context.stroke();
       }
@@ -334,8 +362,10 @@ function drawMap() {
     }
   }
   context.globalAlpha=1;
+  for (const [x,y] of f[5] || []) square(...pixel(x,y),2.65,gold);
+  for (const [x,y] of f[4] || []) circle(...pixel(x,y),3.7,ball);
   for (const [x,y] of f[2]) circle(...pixel(x,y),2.6,enemy);
-  for (const [kind,id,x,y] of f[3]) {
+  for (const [kind,id,x,y,coins] of f[3]) {
     const [sx,sy]=pixel(x,y);
     context.globalAlpha=state.mouse===null || state.mouse===id ? .85 : .27;
     context.lineWidth=1.5;
@@ -343,13 +373,17 @@ function drawMap() {
       context.strokeStyle=lost; context.beginPath();
       context.moveTo(sx-4,sy-4); context.lineTo(sx+4,sy+4);
       context.moveTo(sx+4,sy-4); context.lineTo(sx-4,sy+4); context.stroke();
+    } else if (kind===4) {
+      circle(sx,sy,11,null,coins>0 ? gold : own);
+      square(sx,sy,5,coins>0 ? gold : own);
     } else circle(sx,sy,7,null,kind===2 ? recall : dash);
   }
-  for (const [id,x,y,,facing] of f[1]) {
+  for (const [id,x,y,,facing,coins] of f[1]) {
     const [sx,sy]=pixel(x,y);
     context.globalAlpha=state.mouse===null || state.mouse===id ? 1 : .35;
     if (state.mouse===id) { context.lineWidth=1.5; circle(sx,sy,8,null,own); }
     circle(sx,sy,3.8,own,"#1a2919");
+    if (state.round.simulation && coins>0) circle(sx+4,sy-4,2.4,gold);
     const direction=directions[facing];
     if (direction && state.zoom>=2.1) {
       context.strokeStyle=own;
@@ -367,7 +401,15 @@ function drawCoverage() {
   coverage.width = Math.round(bounds.width*ratio);
   coverage.height = Math.round(bounds.height*ratio);
   const turns = state.round.frames.length;
-  for (let x=0;x<coverage.width;x++) {
+  if (state.round.simulation) {
+    coverageContext.fillStyle="#546b62";
+    coverageContext.fillRect(0,0,coverage.width,coverage.height);
+    coverageContext.fillStyle=gold;
+    for (const turn of state.deliveryTurns) {
+      const position=Math.round((turn-1)*coverage.width/(turns-1));
+      coverageContext.fillRect(position-1,0,3,coverage.height);
+    }
+  } else for (let x=0;x<coverage.width;x++) {
     const first=Math.floor(x*turns/coverage.width);
     const end=Math.ceil((x+1)*turns/coverage.width);
     let status=1;
@@ -392,10 +434,14 @@ function showResult() {
   }
   const r = state.round.result;
   const metrics = node("dl",undefined,"metrics");
-  for (const [label,value] of [
+  const rows = state.round.simulation ? [
+    ["Место",r.place+" / "+r.teams], ["Игровые очки",r.points],
+    ["Доставлено монет",r.coins], ["Эвакуировано мышей",r.evacuated],
+  ] : [
     ["Место",r.place+" / "+r.teams], ["Турнирные баллы",r.tour],
     ["Игровые очки",r.points], ["Убийства · потери",r.kills+" · "+r.deaths],
-  ]) {
+  ];
+  for (const [label,value] of rows) {
     const item = node("div");
     item.append(node("dt",label),node("dd",value));
     metrics.append(item);
@@ -417,24 +463,29 @@ function showTurn() {
   const events=current?.[3] || [];
   const count=kind=>events.filter(e=>e[0]===kind).length;
   const eventText=[[3,"Рывков"],[1,"Погибло"],[2,"Отозвано"]].filter(([kind])=>count(kind)).map(([kind,label])=>label+" "+count(kind));
+  if (state.round.simulation) {
+    eventText.unshift("Доставлено "+state.coinsByTurn[state.turn-1]);
+    if (count(4)) eventText.push("У выхода +"+events.filter(e=>e[0]===4).reduce((sum,e)=>sum+e[4],0));
+  }
   $("turn-detail").textContent=current
     ? ["В кадре наших "+group.length,"Соперников "+nEnemies,...eventText].join(" · ")
     : "На этот ход нет записи.";
-  const mouseSignature=JSON.stringify([group.map(m=>[m[0],m[3]]),state.mouse]);
+  const mouseSignature=JSON.stringify([group.map(m=>[m[0],m[3],m[5]]),state.mouse]);
   if (mouseSignature !== state.mouseSignature) {
     state.mouseSignature=mouseSignature;
     const list=$("mice");
     const active=list.contains(document.activeElement) ? document.activeElement.dataset.mouse : null;
     list.replaceChildren();
-    for (const [id,,,hp] of group) {
+    for (const [id,,,hp,,coins] of group) {
       const row=node("li"), button=node("button");
       button.type="button";
       button.dataset.mouse=id;
       button.setAttribute("aria-pressed",String(state.mouse===id));
-      button.setAttribute("aria-label","Мышь "+id+", здоровье "+hp);
+      const cargo=state.round.simulation && coins>0 ? " · "+coins+" мон." : "";
+      button.setAttribute("aria-label","Мышь "+id+", здоровье "+hp+cargo);
       const meter=node("meter");
       meter.min=0; meter.max=100; meter.value=hp; meter.setAttribute("aria-hidden","true");
-      button.append(node("span","Мышь "+id),meter,node("span",hp));
+      button.append(node("span","Мышь "+id+cargo),meter,node("span",hp));
       button.onclick=()=>{
         state.mouse=state.mouse===id ? null : id;
         if (state.mouse!==null) zoomToSquad();
@@ -447,7 +498,7 @@ function showTurn() {
   }
   const notice=$("notice");
   notice.hidden=!!current && group.length>0;
-  notice.textContent=current ? "Отряд вне карты. События показаны по отчёту сервера." : "Кадр отсутствует. На карте остались ранее наблюдавшиеся клетки.";
+  notice.textContent=current ? "Отряд вне карты. События хода остаются видимыми." : "Кадр отсутствует. На карте остались ранее наблюдавшиеся клетки.";
   $("focus").disabled=!group.length;
   for (const button of $("scenes").querySelectorAll("button")) {
     button.setAttribute("aria-current",String(Number(button.dataset.turn)===state.turn));
@@ -490,8 +541,27 @@ function togglePlay() {
 function scenesFor(round) {
   const frames=round.frames;
   const scenes=[];
-  const entry=(i,label)=>{ if (i>=0 && scenes.every(s=>s[0]!==i+1)) scenes.push([i+1,label]); };
+  const entry=(i,label,focusExit=false,mouse=null)=>{ if (i>=0 && scenes.every(s=>s[0]!==i+1)) scenes.push([i+1,label,focusExit,mouse]); };
   entry(frames.findIndex(f=>f?.[1].length),"Выход отряда");
+  if (round.simulation) {
+    const paid=frames.map(f=>f?.[3].filter(event=>event[0]===4).reduce((sum,e)=>sum+e[4],0) || 0);
+    const first=paid.findIndex(coins=>coins>0);
+    if (first>=0) {
+      const runner=frames[first][3].find(event=>event[0]===4 && event[4]>0)[1];
+      const from=Math.max(0,first-36);
+      const offset=frames.slice(from,first).findIndex(f=>f?.[1].some(mouse=>mouse[0]===runner));
+      if (offset>=0) entry(from+offset,"Подход к выходу",false,runner);
+      entry(first,"Первая доставка · +"+paid[first],true);
+      let total=0;
+      paid.forEach((coins,i)=>{
+        const previous=total;
+        total+=coins;
+        if (previous<20 && total>=20) entry(i,"Всего доставлено · "+total,true);
+      });
+    }
+    entry(frames.findLastIndex(Boolean),"Последний ход");
+    return scenes;
+  }
   entry(frames.findIndex(f=>f?.[2].length),"Первые соперники в кадре");
   let dashIndex=-1, dashCount=0, gapIndex=-1, gapLength=0, gapStart=0, length=0;
   const last=frames.findLastIndex(Boolean);
@@ -518,16 +588,36 @@ function selectRound(round, openingScene=false) {
   state.mouse=null; state.mouseSignature="";
   state.terrainCursor=0; state.terrainTurn=0;
   [terrainCanvas.width,terrainCanvas.height]=round.size;
+  state.deliveryTurns=[];
+  let total=0;
+  state.coinsByTurn=round.frames.map((f,i)=>{
+    for (const e of f?.[3] || []) if (e[0]===4) {
+      if (e[4]>0 && state.deliveryTurns.at(-1)!==i+1) state.deliveryTurns.push(i+1);
+      total+=e[4];
+    }
+    return total;
+  });
+  $("coverage-final").hidden=!!round.simulation;
+  $("coverage-escape").hidden=!round.simulation;
+  $("legend-coin").hidden=!round.simulation;
+  $("legend-ball").hidden=!round.simulation;
   const scenes=scenesFor(round);
-  $("round-title").textContent="Раунд "+round.number+(round.result ? "" : " · вне зачёта");
+  $("round-title").textContent=round.simulation
+    ? round.simulation.strategy+" · карта "+round.simulation.seed
+    : "Раунд "+round.number+(round.result ? "" : " · вне зачёта");
   $("map-stamp").textContent=round.size.join(" × ")+" клеток";
-  $("scenes").replaceChildren(...scenes.map(([turn,label])=>{
+  $("scenes").replaceChildren(...scenes.map(([turn,label,focusExit,mouse])=>{
     const item=node("li"), button=node("button");
     button.type="button"; button.dataset.turn=turn;
     button.append(node("span",label),node("time","ход "+turn));
     button.onclick=()=>{
-      pause(); state.mouse=null; resetCamera(); changeTurn(turn);
-      if (frame()?.[1].length) { zoomToSquad(); render(); }
+      pause(); state.mouse=mouse; resetCamera(); changeTurn(turn);
+      if (focusExit) {
+        const position=frame()[3].find(event=>event[0]===4 && event[4]>0).slice(2,4);
+        state.camera=position;
+        state.zoom=7;
+        render();
+      } else if (frame()?.[1].length) { zoomToSquad(); render(); }
     };
     item.append(button); return item;
   }));
@@ -609,27 +699,46 @@ function events() {
   new ResizeObserver(()=>{ drawMap(); drawCoverage(); }).observe($("replay"));
 }
 
-async function load() {
-  const compressed=Uint8Array.from(atob($("replay-data").textContent.trim()),c=>c.charCodeAt(0));
-  const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
-  state.rounds=await new Response(stream).json();
-  $("total-points").textContent=state.rounds.reduce((sum,r)=>sum+(r.result?.tour || 0),0);
-  const buttons=state.rounds.map(round=>{
+function selectCollection(escapeMode) {
+  const rounds=state.rounds.filter(round=>Boolean(round.simulation)===escapeMode);
+  const highlight=escapeMode ? rounds[0] : rounds.find(round=>round.number===6) || rounds[0];
+  if (!highlight) return;
+  $("choose-final").setAttribute("aria-pressed",String(!escapeMode));
+  $("choose-escape").setAttribute("aria-pressed",String(escapeMode));
+  $("rounds").hidden=escapeMode && rounds.length===1;
+  $("page-title").textContent=escapeMode ? "Забег Tide Flex" : "Повтор финала";
+  $("eyebrow").textContent=escapeMode ? "DatsEscape · локальная симуляция" : "DatsEscape · 12 декабря 2026";
+  $("subtitle").textContent=escapeMode ? "Полная партия · "+highlight.frames.length+" ходов · "+highlight.result.teams+" команд"
+    : "How do you do, fellow humans? · Таможня 2.8";
+  $("total-place").textContent=escapeMode ? highlight.result.place+" / "+highlight.result.teams : "21 / 372";
+  $("total-points").textContent=escapeMode ? highlight.result.coins : rounds.reduce((sum,r)=>sum+(r.result?.tour || 0),0);
+  $("points-label").textContent=escapeMode ? "доставлено монет" : "турнирных баллов";
+  const buttons=rounds.map(round=>{
     const button=node("button",undefined,"round");
     button.type="button";
     button.dataset.round=round.number;
     button.setAttribute("aria-pressed","false");
     button.append(
-      node("span","Раунд "+round.number,"round-caption"),
-      node("strong",round.result ? round.result.place+"-е" : "—"),
-      node("small",round.result ? round.result.tour+" баллов" : "Вне зачёта"),
+      node("span",escapeMode ? "Запись симулятора" : "Раунд "+round.number,"round-caption"),
+      node("strong",escapeMode ? "Tide Flex" : round.result ? round.result.place+"-е" : "—"),
+      node("small",escapeMode ? "Карта "+round.simulation.seed : round.result ? round.result.tour+" баллов" : "Вне зачёта"),
     );
     button.onclick=()=>selectRound(round);
     return button;
   });
   $("rounds").replaceChildren(...buttons);
+  selectRound(highlight,!escapeMode);
+}
+
+async function load() {
+  const compressed=Uint8Array.from(atob($("replay-data").textContent.trim()),c=>c.charCodeAt(0));
+  const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
+  state.rounds=await new Response(stream).json();
+  $("collections").hidden=!state.rounds.some(round=>round.simulation);
+  $("choose-final").onclick=()=>selectCollection(false);
+  $("choose-escape").onclick=()=>selectCollection(true);
   $("replay").hidden=false;
-  selectRound(state.rounds.find(r=>r.number===6) || state.rounds[0],true);
+  selectCollection(location.hash==="#escape" && !$("collections").hidden);
   events();
 }
 

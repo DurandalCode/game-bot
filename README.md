@@ -4,7 +4,7 @@
 
 ## DatsEscape
 
-- [Интерактивный повтор семи финальных раундов и карты тренировок 54–57](escape-bench/results/datsescape-final/report.md)
+- [Интерактивный повтор финала, удачная партия Tide Flex и карты тренировок 54–57](escape-bench/results/datsescape-final/report.md)
 - [Исследование эвакуации](escape-bench/results/pc-evac/report.md)
 - [PvP «Таможня 2.8»](escape-bench/results/customs-28/report.md) и [эксперименты после 2.8](escape-bench/results/customs-29/report.md)
 

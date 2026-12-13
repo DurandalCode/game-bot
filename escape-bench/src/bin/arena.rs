@@ -14,6 +14,8 @@ mod crowd;
 mod cargo;
 #[path = "arena/pc54.rs"]
 mod pc54;
+#[path = "arena/replay.rs"]
+mod replay;
 use escape_bench::{
     api::Command,
     engine::{TeamCmd, World},
@@ -71,6 +73,9 @@ struct Config {
     /// write what seat 0 saw over the match (cells, walls, resources) to this
     /// file, for map statistics comparable with the server journal
     seen_dump: Option<String>,
+    /// Record the view and own deliveries of one ranked seat.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    replay: Option<replay::Config>,
 }
 
 impl Default for Config {
@@ -95,6 +100,7 @@ impl Default for Config {
             turns: None,
             dump_field: false,
             seen_dump: None,
+            replay: None,
         }
     }
 }
@@ -188,6 +194,10 @@ fn parse_args() -> Config {
             "--turns" => c.turns = Some(val(&mut i).parse().unwrap()),
             "--dump-field" => c.dump_field = true,
             "--seen-dump" => c.seen_dump = Some(val(&mut i)),
+            "--replay-seat" => {
+                let seat = val(&mut i).parse().expect("zero-based replay seat");
+                c.replay = Some(replay::Config { seat, path: val(&mut i) });
+            }
             "-h" | "--help" => {
                 eprintln!("see escape-bench/results/server-v2/interface.md");
                 std::process::exit(0);
@@ -293,6 +303,7 @@ fn main() {
         seats.extend(c.lineup.iter().cloned());
     }
     let k = seats.len();
+    let mut replay = c.replay.as_ref().map(|options| replay::Writer::open(options, k));
     let names: Vec<String> = (0..k).map(|i| seats[player_id(i, k, c.rotation) - 1].clone()).collect();
     let mut field_names: Vec<String> = Vec::new();
     // the population's elite layer plays as field strategies
@@ -425,6 +436,9 @@ fn main() {
         }
         let event_start = w.events.len();
         w.step(&cmds);
+        if let Some(recording) = &mut replay {
+            recording.turn(&w, &w.events[event_start..]);
+        }
         for event in &w.events[event_start..] {
             if event.kind == "ball" && event.team < k {
                 traces[event.team].impact(event, &w);
@@ -436,6 +450,9 @@ fn main() {
             }
             s.invalid += w.teams[i].last_moves.iter().filter(|r| r.reason == "invalid").count() as u32;
         }
+    }
+    if let Some(recording) = replay {
+        recording.finish();
     }
     w.finish();
 
