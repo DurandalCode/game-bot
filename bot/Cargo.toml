@@ -10,6 +10,8 @@ default = ["snake"]
 snake = ["dep:game-bot-rust-analyst"]
 # Advance only the next DatsEscape observation, not the submission deadline.
 early-observe = []
+keep-https = ["dep:ureq"]
+
 
 [[bin]]
 name = "game-bot-harness"
@@ -17,6 +19,7 @@ path = "src/main.rs"
 required-features = ["snake"]
 
 [dependencies]
+ureq = {version = "=2.12.1", default-features = false, features = ["tls"], optional = true}
 serde_json = "1"
 escape-bench = { path = "../escape-bench", default-features = false }
 escape-strategy = { path = "../escape-strategy" }

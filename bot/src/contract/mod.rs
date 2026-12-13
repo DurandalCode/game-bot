@@ -10,6 +10,8 @@ use std::time::{Duration, Instant};
 
 mod config;
 mod datsescape;
+#[cfg(feature = "keep-https")]
+mod pooled;
 pub use config::HttpConfig;
 pub mod live;
 

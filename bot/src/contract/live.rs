@@ -18,11 +18,14 @@ use std::path::Path;
 use std::time::{Duration, Instant};
 
 pub struct LiveContract {
+    #[cfg(feature = "keep-https")]
+    pool: ureq::Agent,
     transport: Transport,
     config: HttpConfig,
     kind: &'static str,
     authorization: Option<String>,
     last_request_started: Cell<Option<Instant>>,
+    retry_after: Cell<Option<Instant>>,
     // Round, tick, and earliest planned poll. Never used as the send deadline.
     last_observed: Option<(String, i64, Instant)>,
     raw: Option<RefCell<RawLog>>,
@@ -80,7 +83,8 @@ mod tests {
         let server = TcpListener::bind("127.0.0.1:0").unwrap();
         let base = format!("http://{}", server.local_addr().unwrap());
         let stub = std::thread::spawn(move || {
-            for (round, tick, seconds) in [("a", 9, 0.1), ("a", 9, 0.01), ("b", 1, 0.7)] {
+            let repeated = if cfg!(feature = "early-observe") { 1.57 } else { 0.01 };
+            for (round, tick, seconds) in [("a", 9, 0.1), ("a", 9, repeated), ("a", 10, 0.1), ("b", 1, 0.7)] {
                 let (mut socket, _) = server.accept().unwrap();
                 socket.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
                 let mut lines = BufReader::new(&socket).lines();
@@ -110,10 +114,51 @@ mod tests {
         }
         let start = client.last_request_started.get().unwrap();
         let next = client.observe(9, Duration::from_secs(5)).unwrap();
+        assert_eq!(next.tick, 10);
+        assert!(start.elapsed() < Duration::from_millis(1500));
+        let next = client.observe(10, Duration::from_secs(5)).unwrap();
         assert_eq!(next.round_id, "b");
         assert_eq!(next.tick, 1);
         assert!(client.last_request_started.get().unwrap().duration_since(start)
                 >= DATSESCAPE_REQUEST_SPACING * 2);
+        stub.join().unwrap();
+    }
+
+    #[test]
+    fn rate_limit_waits_for_one_new_observation_without_replaying_move() {
+        use std::io::{BufRead, BufReader};
+        use std::net::TcpListener;
+        let server = TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}", server.local_addr().unwrap());
+        let stub = std::thread::spawn(move || {
+            let mut first = None;
+            for (method, status) in [("POST", 429), ("GET", 200)] {
+                let (mut socket, _) = server.accept().unwrap();
+                socket.set_read_timeout(Some(Duration::from_secs(3))).unwrap();
+                let mut lines = BufReader::new(&socket).lines();
+                assert!(lines.next().unwrap().unwrap().starts_with(method));
+                for line in lines {
+                    if line.unwrap().is_empty() { break; }
+                }
+                if let Some(t) = first {
+                    assert!(Instant::now().duration_since(t) >= Duration::from_secs(1));
+                }
+                let body = json!({"roundId":"a","turnNo":11,"nextTurnIn":1.2}).to_string();
+                first = Some(Instant::now());
+                write!(socket, "HTTP/1.1 {status} Case\r\nContent-Length: {}\r\n\r\n{}", body.len(), body).unwrap();
+            }
+        });
+        let config = serde_json::from_str(include_str!("../../../examples/datsescape-contract.json")).unwrap();
+        let mut client = LiveContract::configured(
+            "datsescape", &base, None, HttpConfig::from_value(&config, true).unwrap(),
+        ).unwrap();
+        let budget = Duration::from_secs(3);
+        assert_eq!(client.request("POST", "/api/move", None, budget).unwrap().status, 429);
+        assert!(client.retry_after.get().is_some());
+        assert!(matches!(client.request("GET", "/api/arena", None, Duration::from_millis(100)), Err(HttpError::NotSent(_))));
+        assert!(client.retry_after.get().is_some());
+        assert_eq!(client.observe(10, budget).unwrap().tick, 11);
+        assert!(client.retry_after.get().is_none());
         stub.join().unwrap();
     }
 
@@ -231,11 +276,14 @@ impl LiveContract {
         };
         let authorization = token.map(|token| format!("{}{token}", config.auth_prefix));
         Ok(Self {
+            #[cfg(feature = "keep-https")]
+            pool: super::pooled::client(),
             transport,
             config,
             kind,
             authorization,
             last_request_started: Cell::new(None),
+            retry_after: Cell::new(None),
             last_observed: None,
             raw: None,
         })
@@ -252,6 +300,11 @@ impl LiveContract {
         let sent_at = crate::store::now_seconds();
         let started = Instant::now();
         let result = self.exchange(method, path, body, timeout);
+        // Only a new arena observation can open another turn. No retry of
+        // the failed move. Extend the existing wait instead of stacking sleeps.
+        if self.kind == "datsescape" && matches!(&result, Ok(r) if r.status == 429) {
+            self.retry_after.set(Some(Instant::now() + Duration::from_secs(1)));
+        }
         if let Some(raw) = &self.raw {
             let (status, headers, response, error) = match &result {
                 Ok(reply) => (
@@ -294,6 +347,9 @@ impl LiveContract {
                 .map_or(Duration::ZERO, |last| {
                     DATSESCAPE_REQUEST_SPACING.saturating_sub(started.duration_since(last))
                 });
+            let delay = self.retry_after.get().map_or(delay, |t| {
+                delay.max(t.saturating_duration_since(started))
+            });
             if delay >= timeout {
                 return Err(HttpError::NotSent(
                     "request window closed before rate limit cleared".into(),
@@ -306,6 +362,7 @@ impl LiveContract {
             if remaining.is_zero() {
                 return Err(HttpError::NotSent("request window closed".into()));
             }
+            self.retry_after.set(None);
             self.last_request_started.set(Some(Instant::now()));
             remaining
         } else {
@@ -319,6 +376,12 @@ impl LiveContract {
         match &self.transport {
             Transport::Local(endpoint) => endpoint.request(method, path, headers, body, timeout),
             Transport::Https(base) => {
+                #[cfg(feature = "keep-https")]
+                if self.kind == "datsescape" && base == "https://games.datsteam.dev" {
+                    return super::pooled::request(
+                        &self.pool, method, &format!("{base}{path}"), headers, body, timeout,
+                    );
+                }
                 datsescape::request(base, method, path, headers, body, timeout)
             }
         }
@@ -460,8 +523,12 @@ impl Contract for LiveContract {
                 .last_observed
                 .as_ref()
                 .is_some_and(|(round, _, _)| round != &observation.round_id);
-            // An early read can return the previous tick. In that case wait
-            // until its unmodified deadline. The 350 ms gate still applies.
+            // The server can return the previous tick with nextTurnIn already
+            // reset to the following turn. Re-read through the 350ms gate.
+            let duplicate = cfg!(feature = "early-observe")
+                && self.kind == "datsescape"
+                && !round_changed
+                && observation.tick == after;
             let advance = cfg!(feature = "early-observe")
                 && self.kind == "datsescape"
                 && self.config.after_query.is_none()
@@ -469,7 +536,11 @@ impl Contract for LiveContract {
             self.last_observed = Some((
                 observation.round_id.clone(),
                 observation.tick,
-                next_poll(observation.deadline, received, self.last_request_started.get(), advance),
+                if duplicate {
+                    received
+                } else {
+                    next_poll(observation.deadline, received, self.last_request_started.get(), advance)
+                },
             ));
             if self.config.after_query.is_some()
                 || observation.finished
