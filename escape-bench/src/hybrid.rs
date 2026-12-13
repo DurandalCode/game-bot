@@ -2,6 +2,7 @@
 //! comes from the public arena size (missing from the original Arena DTO).
 use crate::{
     api::{Arena, MouseCmd, MouseDto, P2},
+    customs_v2::CustomsV2,
     engine::TeamCmd,
     model::Dir,
     pack::Patrol,
@@ -29,6 +30,7 @@ pub const MODES: [Mode; 5] = [
 #[derive(Default)]
 pub struct Hybrid {
     pack: Patrol,
+    customs: Option<CustomsV2>,
     round: Option<String>,
     floor: HashSet<P2>,
     walls: HashSet<P2>,
@@ -71,7 +73,10 @@ impl Hybrid {
             self.assigned.clear();
             self.blocked.clear();
             self.orders = None;
-            return self.pack.decide(a, remaining);
+            return self
+                .customs
+                .get_or_insert_with(CustomsV2::customs24)
+                .decide(a, Some([side; 2]));
         }
         self.floor.extend(a.cells.iter().copied());
         self.walls.extend(a.walls.iter().copied());
@@ -147,17 +152,29 @@ impl Hybrid {
         if mode == Mode::Burst && a.mice.len() <= 2 {
             self.assigned.clear();
         }
-        let mut c = self.pack.plan(
-            a,
-            false,
-            true,
-            self.assigned.is_empty(),
-            research.then_some((center, ring)),
-        );
+        let customs = self.customs.get_or_insert_with(CustomsV2::customs24);
         if self.assigned.is_empty() {
-            return c;
+            return customs.decide(a, Some([side; 2]));
         }
-        c.mice.retain(|cmd| !self.assigned.contains(&cmd.id));
+        // Only guards enter the joint attack search. A runner cannot
+        // supply the second hit, and its current cell is reserved.
+        let mut guards = a.clone();
+        let mut runners = HashSet::new();
+        guards.mice.retain(|m| {
+            if self.assigned.contains(&m.id) {
+                runners.insert(m.position);
+                false
+            } else {
+                true
+            }
+        });
+        guards.cells.retain(|q| !runners.contains(q));
+        let mut c = customs.detachment(&guards, [side; 2], |cmd| {
+            cmd.path
+                .as_ref()
+                .and_then(|p| p.iter().rev().nth(usize::from(cmd.target.is_some())))
+                .is_none_or(|q| !runners.contains(q))
+        });
         let mut busy: HashSet<_> = a.mice.iter().chain(&a.enemy).map(|m| m.position).collect();
         for cmd in &c.mice {
             if let Some(path) = &cmd.path {
@@ -173,7 +190,6 @@ impl Hybrid {
             }
             c.mice.push(cmd);
         }
-        self.pack.remember_orders(a.turn_no, &c);
         self.orders = Some((a.turn_no, c.mice.clone()));
         c
     }

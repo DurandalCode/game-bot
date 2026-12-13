@@ -27,6 +27,16 @@ pub enum Timing {
     Ball(BallRule),
     Speed(Dispatch),
     Drive26,
+    Flex,
+    Reflect,
+    Pilot,
+    Porter,
+    Spacing,
+    Relief,
+    Chart,
+    Beacon,
+    Swing,
+    Rescue,
     Late,
     Relay,
     Salvage,
@@ -48,6 +58,9 @@ pub struct Tide {
     delivered: bool,
     loaded: Vec<String>,
     attempts: u32,
+    idle: u8,
+    release_until: u32,
+    consecutive: u8,
     customs: CustomsV2,
     courier: Cartographer,
 }
@@ -65,7 +78,23 @@ impl Tide {
             delivered: false,
             loaded: vec![],
             attempts: 0,
-            customs: if matches!(timing, Timing::Drive26) {
+            idle: 0,
+            release_until: 0,
+            consecutive: 0,
+            customs: if matches!(
+                timing,
+                Timing::Drive26
+                    | Timing::Flex
+                    | Timing::Reflect
+                    | Timing::Pilot
+                    | Timing::Porter
+                    | Timing::Spacing
+                    | Timing::Relief
+                    | Timing::Chart
+                    | Timing::Beacon
+                    | Timing::Swing
+                    | Timing::Rescue
+            ) {
                 CustomsV2::customs26()
             } else if matches!(timing, Timing::Speed(_)) {
                 CustomsV2::customs25()
@@ -82,6 +111,14 @@ impl Tide {
                 Timing::Guide => Cartographer::escorted(Escort::Guide),
                 Timing::Late => Cartographer::ball_rule(BallRule::Freight),
                 Timing::Speed(policy) => Cartographer::dispatch(policy),
+                Timing::Chart | Timing::Swing => Cartographer::fallback(Dispatch::Topup),
+                Timing::Rescue => Cartographer::fallback(Dispatch::Rescue),
+                Timing::Beacon => Cartographer::fallback(Dispatch::Beacon),
+                Timing::Flex => Cartographer::dispatch(Dispatch::Topup),
+                Timing::Reflect => Cartographer::reflect(),
+                Timing::Pilot => Cartographer::pilot(),
+                Timing::Porter | Timing::Relief => Cartographer::porter(),
+                Timing::Spacing => Cartographer::spacing(),
                 Timing::Drive26 => Cartographer::dispatch(Dispatch::Drive),
                 Timing::Ball(rule) => Cartographer::ball_rule(rule),
                 Timing::Near => Cartographer::escorted(Escort::Near),
@@ -114,7 +151,18 @@ impl Tide {
             // One more opportunity to score when there is no evidence of
             // any payout yet. Never cut a journey short to switch modes.
             Timing::Speed(Dispatch::Express) if !self.delivered => left >= 145,
-            Timing::Speed(Dispatch::Drive) | Timing::Drive26 => left >= 145,
+            // Bank early PvP. Open multiple courier trips, preferentially
+            // from short rooms, without recalling a party for the transition.
+            Timing::Swing => (145..=570).contains(&left),
+            Timing::Relief if !self.delivered && self.attempts >= 3 => left >= 265,
+            Timing::Flex
+            | Timing::Reflect
+            | Timing::Pilot
+            | Timing::Porter
+            | Timing::Spacing
+            | Timing::Relief => left >= 120,
+            Timing::Drive26 | Timing::Chart | Timing::Beacon | Timing::Rescue => left >= 145,
+            Timing::Speed(policy) if policy.long_run() => left >= 145,
             Timing::Finale
             | Timing::Open
             | Timing::Route
@@ -190,6 +238,22 @@ impl Tide {
                     .count() as u32;
             }
         }
+        // The ball tracker drops its phase after a missing observation.
+        // Never relax its older lane warnings until fresh evidence accumulates.
+        if self.previous.and_then(|t| t.checked_add(1)) != Some(a.turn_no) {
+            self.idle = 0;
+            self.release_until = 0;
+            self.consecutive = 0;
+        }
+        let resumed = self.previous.is_none()
+            && a.turn_no > 1
+            && matches!(
+                self.timing,
+                Timing::Flex | Timing::Pilot | Timing::Porter | Timing::Spacing | Timing::Relief
+            )
+            && a.mice.iter().any(|m| m.pocket.coins != 0)
+            && a.mice.len() < 5
+            && remaining >= 145;
         self.previous = Some(a.turn_no);
         let fresh = !a.mice.is_empty() && a.mice.iter().all(|m| !self.squad.contains(&m.id));
         if fresh {
@@ -205,7 +269,43 @@ impl Tide {
                     })
                     .count()
                     >= 5;
-            self.exploring = a.mice.len() >= 5 && self.send(remaining) && gate;
+            // Allow two walking steps per unit of Manhattan progress, plus
+            // 20 turns for exploration and congestion. Commit only at spawn.
+            let timely = !matches!(
+                self.timing,
+                Timing::Flex
+                    | Timing::Reflect
+                    | Timing::Pilot
+                    | Timing::Porter
+                    | Timing::Spacing
+                    | Timing::Relief
+            ) || a
+                .mice
+                .iter()
+                .filter(|m| {
+                    let distance =
+                        m.position[0].abs_diff(size[0] / 2) + m.position[1].abs_diff(size[1] / 2);
+                    (2 * distance).div_ceil(m.speed.max(1)) + 20 <= remaining
+                })
+                .count()
+                >= 5;
+            let window = !matches!(self.timing, Timing::Swing)
+                || self.attempts > 0
+                || remaining <= 450
+                || a.mice
+                    .iter()
+                    .filter(|m| {
+                        let distance = m.position[0].abs_diff(size[0] / 2)
+                            + m.position[1].abs_diff(size[1] / 2);
+                        distance <= m.speed.saturating_mul(61)
+                    })
+                    .count()
+                    >= 5;
+            self.idle = 0;
+            self.release_until = 0;
+            self.consecutive = 0;
+            self.exploring =
+                resumed || (a.mice.len() >= 5 && self.send(remaining) && gate && timely && window);
             self.attempts += u32::from(self.exploring);
         }
         self.squad.clear();
@@ -218,12 +318,62 @@ impl Tide {
         }
         if self.exploring {
             self.courier.set_paid(self.delivered);
-            self.courier.decide(a, size, remaining)
+            let flex = matches!(
+                self.timing,
+                Timing::Flex | Timing::Pilot | Timing::Porter | Timing::Spacing | Timing::Relief
+            );
+            if flex {
+                // A short ball corridor can be permanently closed by five
+                // historical lanes. Only release the history, never today's
+                // forecast. Ferry also checks hidden tracks for healthy mice.
+                self.consecutive = self.consecutive.saturating_add(1);
+                // A team can keep walking while oscillating between two
+                // approaches. Opening stale exclusions only on idle misses it.
+                let looping = matches!(self.timing, Timing::Flex)
+                    && self.consecutive >= 4
+                    && self.courier.stalled_at(a.turn_no);
+                self.courier
+                    .release_history(looping || a.turn_no < self.release_until);
+            }
+            let mut cmd = self.courier.decide(a, size, remaining);
+            // Recover an empty, depleted expedition far outside the inner maze.
+            // A successful delivery or live cargo prevents this extra recall.
+            if matches!(self.timing, Timing::Relief)
+                && !self.delivered
+                && (1..=2).contains(&a.mice.len())
+                && remaining >= 65
+                && self.courier.stalled_at(a.turn_no)
+                && a.mice.iter().all(|m| {
+                    m.pocket.coins == 0 && {
+                        let dx = m.position[0] - size[0] / 2;
+                        let dy = m.position[1] - size[1] / 2;
+                        dx * dx + dy * dy > (size[0] / 3).pow(2)
+                    }
+                })
+            {
+                cmd = TeamCmd {
+                    recall: true,
+                    ..Default::default()
+                };
+            }
+            if flex && !a.mice.is_empty() && cmd.mice.is_empty() && !cmd.recall {
+                self.idle = self.idle.saturating_add(1);
+                if self.idle >= 3 {
+                    self.release_until = a.turn_no.saturating_add(7);
+                }
+            } else {
+                self.idle = 0;
+            }
+            cmd
         } else {
             self.customs.decide(a, Some(size))
         }
     }
 }
+
+#[cfg(test)]
+#[path = "tide_audit.rs"]
+mod audit;
 
 #[cfg(test)]
 mod tests {
@@ -246,6 +396,25 @@ mod tests {
                 .collect(),
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn relief_only_recalls_a_stranded_empty_pair_with_time_to_restart() {
+        for (coins, left, recall) in [(0, 100, true), (1, 100, false), (0, 64, false)] {
+            let mut bot = Tide::new(Timing::Relief);
+            let mut a = squad("a", 1);
+            bot.decide(&a, SIZE, 900);
+            a.turn_no = 14;
+            a.mice.truncate(2);
+            a.mice[0].pocket.coins = coins;
+            assert_eq!(bot.decide(&a, SIZE, left).recall, recall, "{coins} {left}");
+        }
+        let mut bot = Tide::new(Timing::Relief);
+        bot.attempts = 3;
+        assert!(!bot.send(264));
+        assert!(bot.send(265));
+        bot.delivered = true;
+        assert!(bot.send(160));
     }
 
     #[test]

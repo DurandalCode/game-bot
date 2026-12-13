@@ -10,12 +10,16 @@
 //! /api/arena shape the server sends; they never get the World.
 #[path = "server_profile/crowd.rs"]
 mod crowd;
+#[path = "arena/cargo.rs"]
+mod cargo;
+#[path = "arena/pc54.rs"]
+mod pc54;
 use escape_bench::{
     api::Command,
     engine::{TeamCmd, World},
     lineup::Bot,
     map::generate,
-    model::Rng,
+    model::{Fate, Rng},
     obs::observe,
     params::Params,
     rivals::{Population, Profile},
@@ -198,7 +202,10 @@ fn parse_args() -> Config {
 /// The engine profile, resized when `size` is given (radii keep the
 /// test-server offsets: rooms 6 and ring 12 cells inside the wall radius).
 fn params(c: &Config) -> Params {
-    let mut p = Params::profile(&c.engine).unwrap_or_else(|| panic!("unknown engine profile {}", c.engine));
+    let mut p = match c.engine.as_str() {
+        "pc54" => pc54::params(),
+        _ => Params::profile(&c.engine).unwrap_or_else(|| panic!("unknown engine profile {}", c.engine)),
+    };
     if let Some(n) = c.size {
         assert!(n >= 61 && n % 2 == 1, "size must be odd and at least 61");
         p.map_size = n;
@@ -259,7 +266,17 @@ fn main() {
     let p = params(&c);
     let world_seed = c.world_seed.unwrap_or(c.map_seed);
     let rival_seed = c.rival_seed.unwrap_or(c.map_seed);
-    let g = generate(&p, &mut Rng::new(c.map_seed));
+    let mut g = generate(&p, &mut Rng::new(c.map_seed));
+    if c.engine == "pc54" {
+        pc54::open_corners(&mut g.grid, c.map_seed);
+        // Keep the generator RNG and all locations intact. The early live
+        // samples around r=165..395 paid one coin per non-bag pickup.
+        for (pos, n) in &mut g.coins {
+            if g.grid.dist_c(*pos) >= 160.0 {
+                *n = 1;
+            }
+        }
+    }
     let mut w = World::new(p.clone(), g.grid, world_seed ^ 0xA5A5, format!("m{}", c.map_seed));
     w.coins.extend(g.coins);
     w.cheese.extend(g.cheese);
@@ -289,12 +306,18 @@ fn main() {
             field_names.push(name.to_string());
         }
     }
+    assert!(!field_names.iter().any(|n| n == "tide-blind26"), "blind control requires a tracked seat");
     let strategies = k + field_names.len();
     assert!(c.teams >= strategies, "teams ({}) must cover the {} strategy seats", c.teams, strategies);
     let mut bots: Vec<Bot> = names
         .iter()
         .chain(&field_names)
-        .map(|n| Bot::by_name(n).unwrap_or_else(|| panic!("unknown strategy {n}")))
+        .map(|n| {
+            // Negative control for the old adapter, deliberately unavailable
+            // through the production lineup.
+            let name = if n == "tide-blind26" { "tide-drive26" } else { n.as_str() };
+            Bot::by_name(name).unwrap_or_else(|| panic!("unknown strategy {n}"))
+        })
         .collect();
     for t in 0..c.teams {
         w.add_team(&format!("t{t}"), &format!("t{t}"));
@@ -317,16 +340,29 @@ fn main() {
             panic!("no free start zone for team {t}: the map has {} zones", w.grid.spawns.len());
         }
     }
+    let initial_rooms = w.team_zone[..k].to_vec();
     w.refresh_vision();
     let mut stats = vec![SeatStats::default(); strategies];
     let mut view = View::default();
     let mut seen: [std::collections::HashSet<[i32; 2]>; 6] = Default::default();
+    let mut traces: Vec<cargo::Trace> = (0..k).map(|_| cargo::Trace::default()).collect();
     let mut decide_s = 0.0;
+    let mut decision_ns = vec![0u128; k];
     while w.turn < p.turns {
         let mut cmds: Vec<Option<TeamCmd>> = vec![None; c.teams];
         let t0 = Instant::now();
         for i in 0..strategies {
-            let a = observe(&w, i);
+            let mut a = observe(&w, i);
+            if c.engine == "pc54" {
+                a.trap_events.clear();
+            }
+            if i < k && names[i] == "tide-blind26" {
+                for trap in &mut a.traps {
+                    if trap.kind == "ball" {
+                        trap.active = false;
+                    }
+                }
+            }
             stats[i].active_turns += u32::from(!a.mice.is_empty());
             stats[i].encounters += u32::from(!a.enemy.is_empty());
             if i == 0 && c.seen_dump.is_some() {
@@ -356,7 +392,15 @@ fn main() {
                     view.last.insert((i, e.id.clone()), e.position);
                 }
             }
+            let start = Instant::now();
             let order = bots[i].decide(&a, p.turns - w.turn, p.map_size);
+            if i < k {
+                decision_ns[i] += start.elapsed().as_nanos();
+            }
+            if i < k && matches!(&bots[i], Bot::Tide(tide) if tide.exploring()) {
+                traces[i].observe(&a, p.map_size);
+                traces[i].before(&a, &w);
+            }
             if !order.mice.is_empty() || order.recall {
                 if drop_order(&c, i, k, w.turn) {
                     stats[i].dropped += 1;
@@ -379,7 +423,13 @@ fn main() {
             Field::Rivals(pop) => pop.decide(&w, &mut cmds),
             Field::Crowd(cr) => cr.decide(&w, &rival_teams, &mut cmds),
         }
+        let event_start = w.events.len();
         w.step(&cmds);
+        for event in &w.events[event_start..] {
+            if event.kind == "ball" && event.team < k {
+                traces[event.team].impact(event, &w);
+            }
+        }
         for (i, s) in stats.iter_mut().enumerate() {
             if cmds[i].is_some() && w.teams[i].last_moves.iter().any(|r| r.reason == "invalid") {
                 s.rejected += 1;
@@ -389,7 +439,13 @@ fn main() {
     }
     w.finish();
 
-    let order = ranked_seats(&w.teams.iter().map(|t| t.score).collect::<Vec<_>>(), c.map_seed);
+    let mut order = ranked_seats(&w.teams.iter().map(|t| t.score).collect::<Vec<_>>(), c.map_seed);
+    if c.engine == "pc54" {
+        order.sort_by_key(|&i| {
+            let t = &w.teams[i];
+            (std::cmp::Reverse(t.score), std::cmp::Reverse(t.kills), t.lost, t.distance)
+        });
+    }
     let mut places = vec![0; c.teams];
     for (i, &t) in order.iter().enumerate() {
         places[t] = if !c.player_table && i > 0 && w.teams[order[i - 1]].score == w.teams[t].score {
@@ -410,9 +466,43 @@ fn main() {
             "rank": places[t], "tournament_points": tournament_points(places[t]),
         })
     };
+    // Post-match only. A team's spawn turn identifies one expedition.
+    let mut cargo = vec![std::collections::BTreeMap::<u32, Vec<u32>>::new(); k];
+    let mut first_delivery = vec![None; k];
+    for (index, mouse) in w.mice.iter().enumerate() {
+        if mouse.team < k && mouse.coins > 0 && w.fate(index) == Fate::Evacuated {
+            cargo[mouse.team].entry(mouse.spawned_at).or_default().push(mouse.coins);
+        }
+    }
+    for event in &w.events {
+        if event.team < k && event.kind == "evacuate" && event.value > p.score_per_mouse {
+            first_delivery[event.team].get_or_insert(event.turn + 1);
+        }
+    }
     let seat_json: Vec<Value> = (0..k)
         .map(|i| {
             let mut v = counters(i);
+            if let Bot::Switch24(bot) = &bots[i] {
+                v["probes"] = json!({"attempts":bot.attempts(), "committed":bot.attempts(), "returned":0});
+            }
+            if let Bot::Tide(bot) = &bots[i] {
+                if let Some(stats) = bot.guide_stats() {
+                    v["guidance"] = json!(stats);
+                }
+                v["courier_loads"] = json!(traces[i].finish(&w, i));
+                v["probes"] = json!({"attempts":bot.attempts(), "committed":bot.attempts(), "returned":0});
+            }
+            if let Bot::Economist(bot) = &bots[i] {
+                if let Some([attempts, committed, returned]) = bot.probe_counts() {
+                    v["probes"] = json!({"attempts":attempts, "committed":committed, "returned":returned});
+                }
+            }
+            if let Bot::Convoy(bot) = &bots[i] {
+                if let Some([attempts, committed, returned]) = bot.probe_counts() {
+                    v["probes"] = json!({"attempts":attempts, "committed":committed, "returned":returned});
+                }
+            }
+            v["decision_us"] = json!(decision_ns[i] as f64 / (1000. * p.turns as f64));
             v["seat"] = json!(i);
             v["strategy"] = json!(names[i]);
             if c.player_table {
@@ -424,6 +514,9 @@ fn main() {
             }
             v["invalid_orders"] = json!(stats[i].rejected);
             v["invalid_commands"] = json!(stats[i].invalid);
+            v["first_delivery_turn"] = json!(first_delivery[i]);
+            v["cargo_by_expedition"] = json!(cargo[i]);
+            v["initial_room"] = json!(initial_rooms[i]);
             v["active_turns"] = json!(stats[i].active_turns);
             v["encounters"] = json!(stats[i].encounters);
             v
@@ -528,7 +621,11 @@ fn main() {
         }
         out["players"] = Value::Array(players);
         out["speed"] = json!(p.speed);
-        out["unreliable"]["rank"] = json!("unique places, tied scores ordered by seeded seat lottery; server tie-break unknown");
+        out["unreliable"]["rank"] = if c.engine == "pc54" {
+            json!("ties by kills, lost incl. recalls, distance, seeded lottery")
+        } else {
+            json!("unique places, tied scores ordered by seeded seat lottery; server tie-break unknown")
+        };
     }
     println!("{out}");
 }

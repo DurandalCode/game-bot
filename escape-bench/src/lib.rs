@@ -23,9 +23,10 @@ pub mod shadow;
 pub mod valid;
 pub mod courier;
 pub mod courier2;
-pub use courier2::cartographer;
-pub mod tide;
 pub mod convoy;
+pub use courier2::cartographer;
+pub mod caravan;
+pub mod economist;
 pub mod expedition;
 
 pub mod navigator;
@@ -60,3 +61,5 @@ mod customs_finish24;
 mod customs_survival24;
 pub mod rivals;
 pub mod lineup;
+pub mod tide;
+pub mod switch24;

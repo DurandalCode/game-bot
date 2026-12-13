@@ -30,7 +30,7 @@ cd escape-bench && cargo build --release --offline --bin arena
 | `--dump-field` | `dump_field` | false | добавить счётчики всех команд (`all_teams`) |
 | `--seen-dump FILE` | `seen_dump` | — | записать, что видело место 0 за матч (для статистики карт) |
 
-Стратегии из `lineup::NAMES`: `convoy convoy-fast convoy-pulse convoy-raid convoy-wave courier courier2 customs2 core21 lead21 guard21 customs21 pursuit traffic pack ring split adaptive rush research burst customs hit-and-loot surveyor`.
+Стратегии из `lineup::NAMES`: `tide-cash tide-finale tide-weak tide-paid tide-bank atlas-raid atlas-rescue customs22 evade22 support22 immune22 experiment-50 all22 cartographer caravan economist economist-pvp convoy convoy-fast convoy-pulse convoy-raid convoy-wave convoy-switch courier courier2 customs2 core21 lead21 guard21 customs21 pursuit traffic pack ring split adaptive rush research burst customs hit-and-loot surveyor`.
 Новая стратегия добавляется веткой в `lineup::Bot` (адаптер), сами стратегии не меняются.
 
 Воспроизводимость: при одинаковых входах выход совпадает побайтно, за исключением `simulation_time`.
@@ -74,6 +74,10 @@ arena --engine test-server-7x8 --speed 8 --population server-v2 --teams 250 --si
 | Поле | Смысл | Надёжность |
 |---|---|---|
 | `strategy`, `seat` | имя стратегии, номер места | — |
+| `initial_room` | номер комнаты первого появления команды для сверки ротаций | считается стендом |
+| `first_delivery_turn` | ход первой эвакуации с монетами, считая с единицы, либо null | считается после матча |
+| `cargo_by_expedition` | ключ — ход появления отряда, значение — список грузов эвакуированных мышей с монетами | считается после матча |
+| `probes` | для адаптивных политик число начатых попыток (`attempts`), решений продолжать (`committed`) и вернуться (`returned`) | решение о возврате не гарантирует его успех |
 | `score` | итоговый счёт после штрафов | механика CONFIRMED |
 | `kills` | убийства с зачётом команде (при совместной атаке — команде с наибольшим уроном) | правило зачёта ASSUMED |
 | `deaths` | погибшие мыши **без** отозванных (как на сайте) | CONFIRMED: журнал 60 смертей, сайт 61 |

@@ -1,4 +1,4 @@
-//! Customs 2.1 holds the rim while scouts and a carrier explore the centre.
+//! Customs 2.4 holds the rim while scouts and a carrier explore the centre.
 //! All roles see only the squad's observation. Only this coordinator can recall.
 use crate::{
     api::{Arena, MouseCmd, MouseDto, P2},
@@ -7,6 +7,7 @@ use crate::{
     engine::TeamCmd,
 };
 use std::collections::HashMap;
+mod switch;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Style {
@@ -16,6 +17,7 @@ pub enum Style {
     Pulse,
     Raid,
     Wave,
+    Switch,
 }
 
 impl Style {
@@ -26,6 +28,7 @@ impl Style {
             "convoy-pulse" => Some(Self::Pulse),
             "convoy-raid" => Some(Self::Raid),
             "convoy-wave" => Some(Self::Wave),
+            "convoy-switch" => Some(Self::Switch),
             _ => None,
         }
     }
@@ -52,6 +55,7 @@ pub struct Convoy {
     expedition: u32,
     exit_seen: bool,
     expanded: bool,
+    selector: switch::Switch,
 }
 
 fn distance(q: P2, center: P2) -> u32 {
@@ -62,8 +66,15 @@ impl Convoy {
     pub fn new(style: Style) -> Self {
         Self {
             style,
+            customs: CustomsV2::customs24(),
             ..Self::default()
         }
+    }
+
+    /// Attempts, continued probes, and rejected probes. A squad may be lost before evaluation.
+    pub fn probe_counts(&self) -> Option<[u32; 3]> {
+        let s = &self.selector;
+        (self.style == Style::Switch).then_some([s.attempts, s.committed, s.returned])
     }
 
     fn assign(&mut self, a: &Arena, center: P2, remaining: u32) {
@@ -79,6 +90,22 @@ impl Convoy {
         if fresh {
             self.expedition += 1;
             self.expanded = false;
+        }
+        if self.style == Style::Switch {
+            for m in &a.mice {
+                self.roster.entry(m.id.clone()).or_default();
+            }
+            self.selector.update(
+                a,
+                center,
+                remaining,
+                self.expedition,
+                fresh,
+                &mut self.roster,
+            );
+            return;
+        }
+        if fresh {
             let mut mice = a.mice.iter().collect::<Vec<_>>();
             mice.sort_by_key(|m| (d(m), &m.id));
             // Do not send a new expedition if even a direct run would be too late.
@@ -89,6 +116,7 @@ impl Convoy {
                 Style::Balanced | Style::Fast => 1,
                 Style::Pulse | Style::Raid => 3,
                 Style::Wave => 4,
+                Style::Switch => unreachable!(),
             };
             let explore = enough_time && (self.exit_seen || (self.expedition - 1) % interval == 0);
             for (i, m) in mice.into_iter().enumerate() {
@@ -155,7 +183,7 @@ impl Convoy {
         self.assign(a, center, remaining);
         // On raid turns empty-handed runners may also take an immediate
         // attack on the rim. They never pursue at the expense of exploration.
-        let overlay = matches!(self.style, Style::Raid | Style::Wave);
+        let overlay = matches!(self.style, Style::Raid | Style::Wave | Style::Switch);
         let mut guards = a.clone();
         let mut occupied = Vec::new();
         guards.mice.retain(|m| {
@@ -186,7 +214,7 @@ impl Convoy {
             && !cmd.mice.iter().any(|c| c.target.is_some())
             && !a.mice.iter().any(|m| {
                 let d = distance(m.position, center);
-                self.roster[&m.id].is_some()
+                self.roster[&m.id].is_some_and(|r| r != Route::Rim)
                     && d <= m.speed.saturating_mul(remaining)
                     && (!matches!(self.style, Style::Fast | Style::Pulse)
                         || d <= size[0] as u32 / 4

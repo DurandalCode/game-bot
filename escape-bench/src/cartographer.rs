@@ -16,6 +16,8 @@ struct Lattice {
     samples: [HashMap<P2, bool>; 2],
     checked: bool,
     floor_only: bool,
+    fallback: bool,
+    inner: Option<HashMap<P2, bool>>,
 }
 
 impl Lattice {
@@ -34,10 +36,35 @@ impl Lattice {
     }
 
     fn learn(&mut self, map: &mut Courier2, a: &Arena) {
-        if self.checked || map.side[0] != map.side[1] {
+        if map.side[0] != map.side[1] {
             return;
         }
         const N: usize = 24;
+        if self.checked {
+            // One fresh sample after rejecting the rim corners. A passage
+            // contradicts the assumption that all inner corners are walls.
+            let Some(mut sample) = self.inner.take() else {
+                return;
+            };
+            for (positions, is_wall) in [(&a.cells, false), (&a.walls, true)] {
+                for &p in positions {
+                    if sample.len() < N
+                        && map.inside(p)
+                        && map.radius(p) < 365
+                        && !self.samples[1].contains_key(&p)
+                        && self.predict(map, p) == Some(WALL)
+                    {
+                        sample.insert(p, is_wall);
+                    }
+                }
+            }
+            if sample.len() < N {
+                self.inner = Some(sample);
+            } else if sample.values().all(|&ok| ok) {
+                self.fill_unknown(map, Some(WALL));
+            }
+            return;
+        }
         for (positions, actual) in [(&a.cells, PASSAGE), (&a.walls, WALL)] {
             for &p in positions {
                 if !map.inside(p) {
@@ -60,21 +87,42 @@ impl Lattice {
             return;
         }
         self.checked = true;
+        if self.fallback {
+            if self.samples[0].values().any(|&ok| !ok) {
+                return;
+            }
+            if self.samples[1].values().filter(|&&ok| !ok).count() > tolerance {
+                // Exclude the *entire* deciding frame, not just its first
+                // 24 corners. A duplicate frame cannot validate a new region.
+                self.samples[1].extend(a.cells.iter().chain(&a.walls).map(|&p| (p, false)));
+                self.inner = Some(HashMap::new());
+                self.fill_unknown(map, Some(PASSAGE));
+                return;
+            }
+        }
         if samples
             .iter()
             .any(|s| s.values().filter(|&&ok| !ok).count() > tolerance)
         {
             return;
         }
-        // One pass per round. Guesses have no crossed flag and direct sight
-        // or a failed move can still overwrite them in Courier2::observe.
+        self.fill_unknown(map, None);
+    }
+
+    // After rejecting rim corners, restrict new wall guesses to r < 365.
+    // Guesses never imply a safe crossing. Direct sight can overwrite them.
+    fn fill_unknown(&self, map: &mut Courier2, only: Option<u8>) {
         for y in 0..map.side[1] {
             for x in 0..map.side[0] {
                 let p = [x, y];
                 let i = map.idx(p);
                 if map.cells[i].terrain == UNKNOWN {
                     if let Some(guess) = self.predict(map, p) {
-                        map.cells[i].terrain = guess;
+                        if only.is_none_or(|kind| kind == guess)
+                            && (only != Some(WALL) || map.radius(p) < 365)
+                        {
+                            map.cells[i].terrain = guess;
+                        }
                     }
                 }
             }
@@ -108,10 +156,61 @@ impl Cartographer {
         bot
     }
 
+    pub(crate) fn reflect() -> Self {
+        let mut bot = Self::dispatch(Dispatch::Topup);
+        bot.map.balls.rule = Some(BallRule::Reflect);
+        bot
+    }
+
     pub(crate) fn dispatch(policy: Dispatch) -> Self {
         let mut bot = Self::ball_rule(BallRule::Freight);
         bot.map.dispatch = Some(policy);
         bot
+    }
+
+    // A real rim can have open corners while the 4-cell room pitch holds.
+    pub(crate) fn fallback(policy: Dispatch) -> Self {
+        let mut bot = Self::dispatch(policy);
+        bot.lattice = Some(Lattice {
+            fallback: true,
+            ..Default::default()
+        });
+        bot
+    }
+
+    pub(crate) fn pilot() -> Self {
+        let mut bot = Self::fallback(Dispatch::Beacon);
+        bot.map.balls.rule = Some(BallRule::Reflect);
+        bot
+    }
+
+    pub(crate) fn porter() -> Self {
+        let mut bot = Self::pilot();
+        bot.map.avoid_loops = true;
+        bot
+    }
+
+    pub(crate) fn spacing() -> Self {
+        let mut bot = Self::porter();
+        bot.map.spacing = true;
+        bot
+    }
+
+    pub(crate) fn stalled_at(&self, now: u32) -> bool {
+        self.progress
+            .is_some_and(|(_, since)| now.saturating_sub(since) >= 12)
+    }
+
+    pub(crate) fn release_history(&mut self, release: bool) {
+        if self.map.balls.rule == Some(BallRule::Reflect) {
+            self.map.balls.release = release;
+            return;
+        }
+        self.map.balls.rule = Some(if release {
+            BallRule::Ferry
+        } else {
+            BallRule::Freight
+        });
     }
 
     pub(crate) fn set_paid(&mut self, paid: bool) {
@@ -139,6 +238,16 @@ impl Cartographer {
         Self {
             trail: Some(trail),
             ..Self::default()
+        }
+    }
+
+    #[cfg(test)]
+    pub(crate) fn recorded_paths(&mut self, orders: &[MouseCmd]) {
+        self.map.orders.clear();
+        for m in orders {
+            if let Some(path) = &m.path {
+                self.map.orders.insert(m.id.clone(), path.clone());
+            }
         }
     }
 
@@ -179,6 +288,7 @@ impl Cartographer {
             if let Some(lattice) = &mut self.lattice {
                 *lattice = Lattice {
                     floor_only: lattice.floor_only,
+                    fallback: lattice.fallback,
                     ..Default::default()
                 };
             }
@@ -187,6 +297,16 @@ impl Cartographer {
             self.progress = None;
         } else {
             self.annotate(a);
+        }
+        // A moving party can also circle a short historical lane. Limit
+        // exclusions to current danger until radial progress resumes.
+        if self.map.balls.rule == Some(BallRule::Reflect)
+            && self.map.dispatch == Some(Dispatch::Beacon)
+            && self
+                .progress
+                .is_some_and(|(_, since)| a.turn_no.saturating_sub(since) >= 12)
+        {
+            self.map.balls.release = true;
         }
         let role = self.trail.map_or(Route::Atlas, Route::Trail);
         if self.trail == Some(Trail::Salvage) {
@@ -208,7 +328,12 @@ impl Cartographer {
             *best = r;
             *since = a.turn_no;
         }
-        let stalled = r > 25 && a.turn_no.saturating_sub(*since) >= 45;
+        let valuable = self.map.dispatch == Some(Dispatch::Rescue)
+            && a.mice
+                .iter()
+                .any(|m| m.pocket.coins >= 4 && self.map.radius(m.position) <= size[0] / 4);
+        let patience = if valuable { 90 } else { 45 };
+        let stalled = r > 25 && a.turn_no.saturating_sub(*since) >= patience;
         // Don't spend half an expedition crossing the outer maze with only
         // empty pockets when a full replacement can still reach the exit.
         let empty = self.map.dispatch == Some(Dispatch::March)
@@ -230,6 +355,94 @@ impl Cartographer {
 mod tests {
     use super::*;
     use crate::api::MoveResult;
+
+    #[test]
+    fn pilot_keeps_hatch_and_reflection_evidence_during_recovery() {
+        for (dt, loss, infer) in [(1, 50, true), (2, 50, false), (1, 75, false)] {
+            let mut bot = Cartographer::pilot();
+            let mut a = crate::courier2::tests::frame();
+            let first = bot.decide(&a, [11; 2], 300);
+            let path = first.mice[0].path.as_ref().unwrap();
+            let pos = path[0];
+            a.turn_no += dt;
+            a.mice[0].hp -= loss;
+            a.mice[0].position = pos;
+            a.moves.push(MoveResult {
+                action: "move".into(),
+                mouse_id: "c".into(),
+                position: pos,
+                reason: "trap".into(),
+                steps: 1,
+                requested: path.len() as u32,
+                alive: true,
+                ..Default::default()
+            });
+            bot.release_history(true);
+            bot.decide(&a, [11; 2], 299);
+            assert!(bot.map.balls.rule == Some(BallRule::Reflect));
+            assert!(bot.map.balls.lane_blocked(12, 11, 0, 5));
+            assert!(!bot.map.balls.lane_blocked(11, 11, 0, 5));
+            let idx = bot.map.idx(pos);
+            assert_eq!(bot.map.cells[idx].hatch, if infer { 15 } else { 0 });
+            a.mice.clear();
+            a.moves.clear();
+            a.turn_no += 5;
+            bot.decide(&a, [11; 2], 294);
+            assert_eq!(bot.map.cells[idx].hatch, if infer { 15 } else { 0 });
+            a.round_id.push('2');
+            bot.decide(&a, [11; 2], 294);
+            assert_eq!(bot.map.cells[idx].hatch, 0);
+        }
+    }
+
+    #[test]
+    fn only_the_collector_ignores_the_leftover() {
+        for bot in [
+            Cartographer::fallback(Dispatch::Rescue),
+            Cartographer::porter(),
+        ] {
+            check_leftover(bot);
+        }
+    }
+
+    fn check_leftover(mut bot: Cartographer) {
+        use crate::api::BagDto;
+        let mut a = Arena {
+            round_id: "bag".into(),
+            turn_no: 1,
+            mice: vec![MouseDto {
+                id: "courier".into(),
+                hp: 100,
+                speed: 8,
+                position: [10, 15],
+                ..Default::default()
+            }],
+            cells: vec![[10, 15], [11, 15]],
+            bags: vec![BagDto {
+                position: [10, 15],
+                armor: 1,
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+        bot.decide(&a, [31; 2], 800);
+        a.turn_no += 1;
+        a.mice[0].position = [11, 15];
+        a.bags.clear();
+        a.cells = vec![[11, 15]];
+        // Only the lingering bag behind and a forward frontier are available.
+        a.walls = vec![[11, 14], [11, 16], [10, 14], [10, 16], [9, 15]];
+        let cmd = bot.decide(&a, [31; 2], 799);
+        assert_ne!(cmd.mice[0].path.as_ref().unwrap().last(), Some(&[10, 15]));
+        a.turn_no += 1;
+        a.mice[0].id = "other".into();
+        let other = bot.decide(&a, [31; 2], 798);
+        assert_eq!(other.mice[0].path.as_ref().unwrap().last(), Some(&[10, 15]));
+        a.turn_no += 1;
+        a.cells.push([10, 15]);
+        bot.decide(&a, [31; 2], 797);
+        assert!(bot.map.inspected.is_empty());
+    }
 
     fn evidence() -> Arena {
         let mut a = Arena {
@@ -308,6 +521,51 @@ mod tests {
         bot.decide(&a, [257; 2], 900);
         assert_eq!(bot.map.cells[bot.map.idx(floor)].terrain, PASSAGE);
         assert_eq!(bot.map.cells[bot.map.idx(corner)].terrain, UNKNOWN);
+    }
+
+    #[test]
+    fn fallback_keeps_clean_rooms_and_requires_new_inner_corner_evidence() {
+        let mut bot = Cartographer::fallback(Dispatch::Topup);
+        let mut a = evidence();
+        let size = [823; 2];
+        // Translate evidence from [128,128] to [411,411] without changing
+        // its phase relative to the centre.
+        for p in a.cells.iter_mut().chain(&mut a.walls) {
+            *p = p.map(|x| x + 283);
+        }
+        a.cells.extend(a.walls.drain(..3));
+        let terrain = |bot: &Cartographer, p| bot.map.cells[bot.map.idx(p)].terrain;
+        bot.decide(&a, size, 900);
+        assert_eq!(terrain(&bot, [443, 411]), PASSAGE);
+        assert_eq!(terrain(&bot, [445, 413]), UNKNOWN);
+        bot.decide(&a, size, 899);
+        assert_eq!(terrain(&bot, [445, 413]), UNKNOWN);
+
+        // A second clean set of 24 *different* corners is enough inside.
+        a.cells.clear();
+        a.walls = (480..504)
+            .flat_map(|x| (410..418).map(move |y| [x, y]))
+            .filter(|[x, y]| (x - 411i32).rem_euclid(4) >= 2 && (y - 411i32).rem_euclid(4) >= 2)
+            .collect();
+        let sample = a.walls.pop().unwrap();
+        assert_eq!(a.walls.len(), 47);
+        a.walls.truncate(23);
+        bot.decide(&a, size, 898);
+        assert_eq!(terrain(&bot, [445, 413]), UNKNOWN);
+        a.walls.push(sample);
+        bot.decide(&a, size, 897);
+        assert_eq!(terrain(&bot, [445, 413]), WALL);
+        assert_eq!(terrain(&bot, [781, 413]), UNKNOWN);
+
+        // A single bad room in the new round disables all inference.
+        a = evidence();
+        let bad = a.cells.remove(0);
+        a.cells.truncate(23);
+        a.walls.push(bad);
+        a.round_id = "two".into();
+        bot.decide(&a, [257; 2], 900);
+        assert_eq!(terrain(&bot, [160, 128]), UNKNOWN);
+        assert_eq!(terrain(&bot, [162, 130]), UNKNOWN);
     }
 
     #[test]

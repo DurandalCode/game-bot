@@ -199,6 +199,15 @@ fn arena(state: &Value) -> Option<Arena> {
             }
         }
     }
+    // Recent test-server frames omit active even on rolling balls. Treat
+    // unknown activity as a threat, preserving explicit disarmed states.
+    if let Some(traps) = wire.get_mut("traps").and_then(Value::as_array_mut) {
+        for trap in traps.iter_mut().filter_map(Value::as_object_mut) {
+            if trap.get("type").and_then(Value::as_str) == Some("ball") {
+                trap.entry("active").or_insert(Value::Bool(true));
+            }
+        }
+    }
     if let Some(moves) = wire.get_mut("moves").and_then(Value::as_array_mut) {
         for result in moves.iter_mut().filter_map(Value::as_object_mut) {
             // An omitted alive flag is insufficient to identify an evacuation.
@@ -783,6 +792,50 @@ mod tests {
         }
         assert!(!policy.turn(&frame("r2", 901), &config).should_submit);
         assert!(!policy.turn(&frame("r2", 900), &config).should_submit);
+    }
+
+    #[test]
+    fn only_a_ball_without_an_activity_flag_defaults_to_dangerous() {
+        let mut state = frame("rolling", 1);
+        state["traps"] = json!([
+            {"position":[5,7],"type":"ball","facing":"down"},
+            {"position":[7,5],"type":"ball","facing":"left","active":false},
+            {"position":[7,8],"type":"ball","facing":"right","active":true},
+            {"position":[6,5],"type":"hatch"}
+        ]);
+        let parsed = arena(&state).unwrap();
+        let active: Vec<_> = parsed.traps.iter().map(|b| b.active).collect();
+        assert_eq!(active, [true, false, true, false]);
+        assert!(state["traps"][0].get("active").is_none());
+    }
+
+    #[test]
+    fn topup_resets_the_search_deadline_for_a_respawned_mouse_with_the_same_id() {
+        let policy = Surveyor::experiment("tide-topup").unwrap();
+        let config = policy.normalize_strategy(&json!({})).unwrap();
+        // One unexplored branch immediately next to the known exit.
+        let mut state = json!({
+            "roundId":"same", "size":[31,31], "cells":[[14,15],[15,15]],
+            "walls":[[13,15],[14,16]],
+            "mice":[{"id":"carrier","position":[14,15],"hp":100,"speed":8,"pocket":{"coins":2}}]
+        });
+        for i in 1..=4 {
+            state["mice"].as_array_mut().unwrap().push(json!({
+                "id":format!("other{i}"),"position":[i,1],"hp":100,"speed":8
+            }));
+        }
+        let path = |turn: u32| {
+            let mut s = state.clone();
+            s["turnNo"] = json!(turn);
+            let cmd: Value = serde_json::from_str(&policy.turn(&s, &config).fallback).unwrap();
+            let mice = cmd["mice"].as_array().unwrap();
+            mice.iter().find(|m| m["id"] == "carrier").unwrap()["path"].clone()
+        };
+        assert_eq!(path(1), json!([[14,14]]));
+        assert_eq!(path(5), json!([[15,15]]));
+        let empty = json!({"roundId":"same","turnNo":6,"size":[31,31]});
+        assert!(!policy.turn(&empty, &config).should_submit);
+        assert_eq!(path(12), json!([[14,14]]));
     }
 
     #[test]

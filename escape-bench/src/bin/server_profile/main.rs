@@ -5,7 +5,7 @@
 //!
 //!   server_profile [--profile test-server] [--seed N] [--turns N]
 //!                  [--crowd N] [--aggression P] [--depth N]
-//!                  [--surveyors N] [--policy surveyor|courier|courier2|convoy|convoy-fast|convoy-pulse|convoy-raid|convoy-wave|customs21|customs25|tide-drive|tide-express|tide-cache|rush] [--journal PATH]
+//!                  [--surveyors N] [--policy surveyor|courier|courier2|convoy|convoy-fast|convoy-pulse|convoy-raid|convoy-wave|convoy-switch|cartographer|caravan|economist|economist-pvp|atlas-raid|atlas-rescue|tide-cash|tide-finale|tide-weak|tide-paid|tide-bank|tide-early|tide-route|tide-supply|tide-open|tide-route310|tide-open310|tide-gate|tide-medic|tide-shelter|tide-trace|tide-window|tide-guide|tide-screen|tide-guard|tide-near|tide-freight25|tide-first|tide-rich|tide-cache|tide-stock|tide-lane|tide-march|tide-drive|tide-express|tide-clinic|tide-basket|tide-column|tide-sustain|tide-prospect|tide-topup|tide-cove|tide-haven|tide-ferry|tide-late|tide-orbit|tide-freight|tide-flow|tide-cure|tide-phase|tide-peek|tide-prism|tide-relay|tide-salvage|switch24|adaptive|customs24|customs25|customs26|customs27|customs28|customs21|rush] [--journal PATH]
 //!
 //! JSON to stdout. `--journal` writes the first evaluated team's frames and
 //! commands in the format of the live raw journal (one GET /api/arena line
@@ -93,7 +93,7 @@ fn main() {
                 let mut bot = Hybrid::default();
                 Box::new(move |a, left| bot.decide(a, left, size[0], Mode::Rush))
             }
-            name if name == "customs25" || escape_bench::lineup::EXPERIMENTS.contains(&name) => {
+            name if matches!(name, "customs24" | "customs25" | "customs26" | "customs27" | "customs28") || escape_bench::lineup::EXPERIMENTS.contains(&name) => {
                 let mut bot = escape_bench::lineup::Bot::by_name(name).unwrap();
                 Box::new(move |a, left| bot.decide(a, left, size[0]))
             }

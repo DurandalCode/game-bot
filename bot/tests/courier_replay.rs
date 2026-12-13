@@ -12,7 +12,7 @@ use std::{
 #[test]
 #[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
 fn courier2_replay() {
-    replay(Surveyor::courier2(), false);
+    replay(Surveyor::courier2(), false, false);
 }
 
 #[test]
@@ -24,30 +24,88 @@ fn convoy_replay() {
         Style::Pulse,
         Style::Raid,
         Style::Wave,
+        Style::Switch,
     ] {
         println!("checking {style:?}");
-        replay(Surveyor::convoy(style), true);
+        replay(Surveyor::convoy(style), true, true);
     }
 }
 
 #[test]
 #[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
-fn tide_replay() {
-    for &name in escape_bench::lineup::EXPERIMENTS {
+fn experiment_replay() {
+    for name in ["cartographer", "caravan", "economist", "economist-pvp"] {
         println!("checking {name}");
-        replay(Surveyor::experiment(name).unwrap(), true);
+        replay(
+            Surveyor::experiment(name).unwrap(),
+            name.starts_with("economist"),
+            name != "caravan",
+        );
     }
-    replay(Surveyor::rotate25(&[]), true);
 }
 
 #[test]
 #[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
-fn rotation26_replay() {
-    replay(Surveyor::experiment("tide-drive26").unwrap(), true);
-    replay(Surveyor::rotate26(&[]), true);
+fn evac_next_replay() {
+    for name in ["atlas-raid", "atlas-rescue", "tide-cash", "tide-finale", "tide-weak", "tide-paid", "tide-bank", "tide-early", "tide-route", "tide-supply", "tide-open", "switch24", "adaptive"] {
+        println!("checking {name}");
+        replay(Surveyor::experiment(name).unwrap(), !name.starts_with("atlas-"), true);
+    }
 }
 
-fn replay(policy: Surveyor, combat: bool) {
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn cargo_replay() {
+    for name in ["tide-route310", "tide-open310", "tide-gate", "tide-medic", "tide-shelter", "tide-trace", "tide-relay", "tide-salvage"] {
+        println!("checking {name}");
+        replay(Surveyor::experiment(name).unwrap(), true, true);
+    }
+}
+
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn guide_replay() {
+    for name in ["tide-window", "tide-guide", "tide-screen", "tide-guard", "tide-near"] {
+        println!("checking {name}");
+        replay(Surveyor::experiment(name).unwrap(), true, true);
+    }
+}
+
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn dispatch_replay() {
+    for name in [
+        "tide-freight25", "tide-first", "tide-rich", "tide-cache",
+        "tide-stock", "tide-lane", "tide-march", "tide-drive", "tide-express",
+    ] {
+        println!("checking {name}");
+        replay(Surveyor::experiment(name).unwrap(), true, true);
+    }
+}
+
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn ball_replay() {
+    for name in [
+        // Ball trials
+        "tide-ferry", "tide-late",
+        "tide-orbit", "tide-freight", "tide-flow",
+        "tide-cure", "tide-phase", "tide-peek", "tide-prism",
+    ] {
+        println!("checking {name}");
+        replay(Surveyor::experiment(name).unwrap(), true, true);
+    }
+}
+
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn rotation_replay() {
+    for policy in [Surveyor::rotate25(&[]), Surveyor::rotate26(&[])] {
+        replay(policy, true, true);
+    }
+}
+
+fn replay(policy: Surveyor, combat: bool, may_recall: bool) {
     let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
     let mut attacks = 0;
     let mut recalls = 0;
@@ -87,7 +145,7 @@ fn replay(policy: Surveyor, combat: bool) {
         let body: Value = serde_json::from_str(&cmd.fallback).unwrap();
         let mice = a["mice"].as_array().unwrap();
         if body["recall"] == true {
-            assert!(combat && (1..=2).contains(&mice.len()));
+            assert!(may_recall && (1..=2).contains(&mice.len()));
             assert!(body["mice"].as_array().unwrap().is_empty());
             recalls += 1;
             continue;
@@ -165,4 +223,47 @@ fn replay(policy: Surveyor, combat: bool) {
         times[times.len() * 99 / 100],
         times.last().unwrap()
     );
+}
+
+/// The pure adaptive control must reproduce 2.4 including its tactical options.
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn experiment_pvp_matches_customs_configuration() {
+    let builtin = Surveyor::experiment("economist-pvp").unwrap();
+    let baseline = Surveyor::customs24();
+    let settings = builtin.normalize_strategy(&json!({})).unwrap();
+    let config = baseline.normalize_strategy(&json!({})).unwrap();
+    let file = std::fs::File::open(std::env::var("ESCAPE_JOURNAL").unwrap()).unwrap();
+    let mut frames = 0;
+    for line in BufReader::new(file).lines() {
+        let rec: Value = serde_json::from_str(&line.unwrap()).unwrap();
+        let a = &rec["observation"];
+        if rec["event"] != "turn" || a["size"] != json!([823, 823]) {
+            continue;
+        }
+        let x = builtin.turn(a, &settings);
+        let y = baseline.turn(a, &config);
+        assert_eq!(
+            (x.should_submit, x.fallback),
+            (y.should_submit, y.fallback),
+            "round {} turn {}",
+            a["roundId"],
+            a["turnNo"]
+        );
+        frames += 1;
+    }
+    assert!(frames > 0);
+    println!("Identical orders on {frames} frames");
+}
+
+#[test]
+#[ignore = "requires a local match journal in ESCAPE_JOURNAL"]
+fn leader_replay() {
+    for name in [
+        "tide-clinic", "tide-basket", "tide-column",
+        "tide-sustain", "tide-prospect", "tide-topup", "tide-cove", "tide-haven",
+    ] {
+        println!("checking {name}");
+        replay(Surveyor::experiment(name).unwrap(), true, true);
+    }
 }

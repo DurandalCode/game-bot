@@ -8,6 +8,11 @@ use std::collections::HashMap;
 mod balls;
 pub use balls::BallRule;
 mod dispatch;
+mod harvest;
+mod reserve;
+mod scout;
+mod shield;
+mod spacing;
 pub use dispatch::Dispatch;
 mod guide;
 mod safety;
@@ -26,6 +31,7 @@ pub(crate) enum Route {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Trail {
+    Rescue,
     Raid,
     Forage,
     Supply24,
@@ -86,9 +92,15 @@ pub struct Courier2 {
     cells: Vec<Cell>,
     queue: Vec<usize>,
     orders: HashMap<String, Vec<P2>>,
+    prior_hp: HashMap<String, i32>,
+    avoid_loops: bool,
+    spacing: bool,
+    held: std::collections::HashSet<String>,
+    inspected: HashMap<(String, P2), u32>,
     last: Option<u32>,
     doors: Vec<usize>,
     supply_remaining: u32,
+    search_until: HashMap<String, u32>,
     forecast: Vec<P2>,
     guide: guide::Guidance,
     balls: balls::BallMemory,
@@ -109,6 +121,8 @@ impl Courier2 {
             supply_remaining: self.supply_remaining,
             guide: guide::Guidance::with_mode(self.guide.mode),
             dispatch: self.dispatch,
+            avoid_loops: self.avoid_loops,
+            spacing: self.spacing,
             paid: self.paid,
             balls: balls::BallMemory::with_rule(self.balls.rule),
             side: size,
@@ -155,7 +169,11 @@ impl Courier2 {
         let fresh = self.cells[i].terrain == UNKNOWN;
         self.cells[i].terrain = terrain;
         self.cells[i].loot = 0;
-        if fresh {
+        // The server has single-tile openings in otherwise solid corners.
+        // Observe each corner tile independently, keep normal room prediction.
+        let corner = matches!(self.dispatch, Some(Dispatch::Beacon | Dispatch::Rescue))
+            && (0..2).all(|axis| (p[axis] - self.center()[axis]).rem_euclid(4) >= 2);
+        if fresh && !corner {
             let r = self.radius(p);
             let half = self.side[0] / 2;
             if r > 5 && r < half - 24 && (r - (half - 18) / 2).abs() > 5 {
@@ -196,6 +214,24 @@ impl Courier2 {
                     continue;
                 }
                 let n = r.steps as usize;
+                if matches!(self.dispatch, Some(Dispatch::Beacon | Dispatch::Rescue))
+                    && r.reason == "trap"
+                    && n > 0
+                    && path.get(n - 1) == Some(&r.position)
+                    && a.trap_events.iter().all(|e| e.mouse_id != r.mouse_id)
+                {
+                    // A 50 HP loss without relocation is consistent with a hatch.
+                    // Ambiguous fatal collisions only close the lane temporarily.
+                    let hatch = a.mice.iter().find(|m| m.id == r.mouse_id).is_some_and(|m| {
+                        self.prior_hp.get(&m.id).is_some_and(|&hp| hp - m.hp == 50)
+                    });
+                    let i = self.idx(r.position);
+                    if hatch {
+                        self.cells[i].hatch = a.turn_no.saturating_add(4);
+                    } else if !r.alive {
+                        self.cells[i].lane = a.turn_no.saturating_add(1);
+                    }
+                }
                 for (j, &q) in path.iter().take(n).enumerate() {
                     let i = self.idx(q);
                     self.cells[i].terrain = PASSAGE;
@@ -232,6 +268,28 @@ impl Courier2 {
         }
         for p in &a.cheese {
             self.loot(p.position, CHEESE);
+        }
+        if self.avoid_loops || self.dispatch == Some(Dispatch::Rescue) {
+            // Bags can retain duplicate equipment after pickup. Suppress only
+            // this collector, and forget the mark if the bag disappears.
+            if self.avoid_loops {
+                // A new casualty may have replenished the bag. Mouse IDs
+                // can also be reused once an expedition ends.
+                self.inspected.retain(|(id, q), _| {
+                    a.mice.iter().any(|m| m.id == *id)
+                        && !a.moves.iter().any(|r| !r.alive && r.position == *q)
+                });
+            }
+            self.inspected.retain(|(_, q), until| {
+                *until > a.turn_no
+                    && (!a.cells.contains(q) || a.bags.iter().any(|b| b.position == *q))
+            });
+            for m in &a.mice {
+                if a.bags.iter().any(|b| b.position == m.position) {
+                    self.inspected
+                        .insert((m.id.clone(), m.position), a.turn_no.saturating_add(45));
+                }
+            }
         }
         for p in &a.bags {
             self.loot(p.position, BAG);
@@ -323,7 +381,15 @@ impl Courier2 {
             1..=4 => 10,
             _ => 4,
         };
-        let max_side = if self.dispatch.is_some_and(Dispatch::rich) {
+        let max_side = if self.dispatch.is_some_and(Dispatch::basket)
+            && self.radius(m.position) <= self.center()[0] / 2
+        {
+            match m.pocket.coins {
+                0..=3 => 32,
+                4..=6 => 16,
+                _ => 4,
+            }
+        } else if self.dispatch.is_some_and(Dispatch::rich) {
             max_side * 2
         } else {
             max_side
@@ -372,6 +438,18 @@ impl Courier2 {
         let center = self.idx(self.center());
         let origin = self.radius(m.position);
         let w = self.stride;
+        let mut suppressed = Vec::new();
+        if self.avoid_loops || self.dispatch == Some(Dispatch::Rescue) {
+            for (id, pos) in self.inspected.keys() {
+                if id == &m.id {
+                    let i = self.idx(*pos);
+                    if self.cells[i].loot & BAG != 0 {
+                        self.cells[i].loot &= !BAG;
+                        suppressed.push(i);
+                    }
+                }
+            }
+        }
         let mut best = None;
         self.cells[start].depth = 1;
         self.cells[start].risk = 0;
@@ -379,6 +457,8 @@ impl Courier2 {
         let mut head = 0;
         // Depth and node limits also bound the cost of a disconnected maze.
         let mut limit = 500;
+        let clinic = self.dispatch.is_some_and(Dispatch::clinic);
+        let mut treatment = None;
         while head < self.queue.len() {
             let i = self.queue[head];
             head += 1;
@@ -388,6 +468,12 @@ impl Courier2 {
                 break;
             }
             if i != start && !c.busy {
+                if clinic && c.loot != 0 {
+                    if let Some(cost) = self.treatment(m, i, d as u32) {
+                        let key = (cost, d, i);
+                        treatment = Some(treatment.map_or(key, |v| key.min(v)));
+                    }
+                }
                 let pickup = if c.loot == 0 {
                     0
                 } else {
@@ -533,6 +619,12 @@ impl Courier2 {
                 now
             };
             for j in [i - w, i + 1, i + w, i - 1] {
+                if self.balls.rule == Some(BallRule::Reflect)
+                    && (d as u32) < m.speed
+                    && self.balls.incoming(self.pos(j))
+                {
+                    continue;
+                }
                 let n = &mut self.cells[j];
                 if n.terrain >= WALL
                     || (n.hatch != 0 && n.hatch <= arrival)
@@ -553,19 +645,38 @@ impl Courier2 {
         }
         let mut path = vec![];
         if let Some((goal, _, _, mut i)) = best {
+            if let Some((_, _, stop)) = treatment.filter(|_| !goal) {
+                i = stop;
+            }
             if goal
                 && self.runner.as_ref() != Some(&m.id)
                 && (role == Route::Trail(Trail::Supply24) || self.balls.freight())
             {
                 i = self.supply_stop(m, i).unwrap_or(i);
+                if i == center
+                    && self
+                        .dispatch
+                        .is_some_and(|p| p == Dispatch::Prospect || p.topup())
+                {
+                    i = self.prospect(m, now, center).unwrap_or(center);
+                }
             }
             while i != start {
                 path.push(self.pos(i));
                 i = self.cells[i].prev as usize;
             }
             path.reverse();
-            if role.trace() && m.pocket.coins > 0 && m.equipment.cap == 0 {
+            if role.trace()
+                && (m.pocket.coins > 0 || self.dispatch.is_some_and(Dispatch::column))
+                && m.equipment.cap == 0
+            {
                 self.detour(start, &mut path);
+                if self.dispatch == Some(Dispatch::Shield) {
+                    self.shield(m, now, &mut path);
+                }
+            }
+            if self.dispatch == Some(Dispatch::Harvest) {
+                self.harvest(m, now, &mut path);
             }
             if self.guide.uses_scouts() && m.pocket.coins > 0 && m.equipment.cap == 0 {
                 self.guide
@@ -592,6 +703,13 @@ impl Courier2 {
                 }
             }
             self.balls.limit(m, &mut path);
+            if m.hp <= 75
+                && m.equipment.cap == 0
+                && (self.dispatch == Some(Dispatch::Haven)
+                    || (self.dispatch == Some(Dispatch::Cove) && m.pocket.coins > 0))
+            {
+                self.sheltered_stop(m, now, &mut path);
+            }
             let shelter = role.shelter() && m.equipment.cap == 0;
             while path.last().is_some_and(|&p| {
                 self.cells[self.idx(p)].busy
@@ -601,6 +719,9 @@ impl Courier2 {
             }) {
                 path.pop();
             }
+        }
+        for i in suppressed {
+            self.cells[i].loot |= BAG;
         }
         for i in self.queue.drain(..) {
             self.cells[i].depth = 0;
@@ -635,6 +756,17 @@ impl Courier2 {
             self.read_probes(a);
         }
         self.observe(a);
+        if matches!(self.dispatch, Some(Dispatch::Beacon | Dispatch::Rescue)) {
+            self.prior_hp.clear();
+            self.prior_hp
+                .extend(a.mice.iter().map(|m| (m.id.clone(), m.hp)));
+        }
+        // The server reuses the IDs of fallen mice in subsequent expeditions.
+        self.search_until
+            .retain(|id, _| a.mice.iter().any(|m| &m.id == id));
+        if self.dispatch == Some(Dispatch::Scout) {
+            self.scout_tracks(a);
+        }
         self.track_balls(a);
         self.select_runner(a);
         self.forecast.clear();
@@ -671,14 +803,20 @@ impl Courier2 {
                 && m.pocket.cheese > 0
                 && !(self.guide.mode.is_some() && self.expires(m.position, a.turn_no))
                 && (self.balls.cure()
+                    || self.dispatch.is_some_and(Dispatch::clinic)
                     || role.shelter()
                     || self.cells[start].lane != a.turn_no.saturating_add(1))
             {
-                order.heal = Some(if self.balls.cure() && m.hp <= 25 && m.pocket.cheese >= 2 {
-                    2
-                } else {
-                    1
-                });
+                order.heal = Some(
+                    if (self.balls.cure() || self.dispatch.is_some_and(Dispatch::clinic))
+                        && m.hp <= 25
+                        && m.pocket.cheese >= 2
+                    {
+                        2
+                    } else {
+                        1
+                    },
+                );
             } else {
                 let path = self.route(m, a.turn_no, role);
                 if let Some(&end) = path.last() {
@@ -699,6 +837,9 @@ impl Courier2 {
         if self.guide.uses_scouts() {
             self.escort(a, &mut cmd);
         }
+        if self.spacing {
+            self.separate(a, &mut cmd);
+        }
         for i in busy {
             self.cells[i].busy = false;
         }
@@ -710,7 +851,7 @@ mod tests {
     use super::*;
     use crate::api::{MoveResult, Pile, TrapEventDto};
 
-    fn frame() -> Arena {
+    pub(super) fn frame() -> Arena {
         Arena {
             round_id: "r1".into(),
             turn_no: 10,
